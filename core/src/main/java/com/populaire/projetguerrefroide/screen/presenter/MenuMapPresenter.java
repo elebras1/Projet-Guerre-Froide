@@ -1,0 +1,298 @@
+package com.populaire.projetguerrefroide.screen.presenter;
+
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.github.tommyettinger.ds.IntList;
+import com.github.tommyettinger.ds.ObjectList;
+import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
+import com.populaire.projetguerrefroide.protocol.request.MapMode;
+import com.populaire.projetguerrefroide.protocol.request.RequestKind;
+import com.populaire.projetguerrefroide.protocol.request.SortType;
+import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
+import com.populaire.projetguerrefroide.screen.GameFlowHandler;
+import com.populaire.projetguerrefroide.screen.GameSession;
+import com.populaire.projetguerrefroide.ui.UiCatalog;
+import com.populaire.projetguerrefroide.ui.UiContext;
+import com.populaire.projetguerrefroide.ui.request.RequestWatch;
+import com.populaire.projetguerrefroide.ui.view.gotobox.GotoWindow;
+import com.populaire.projetguerrefroide.ui.view.gotobox.ProvinceGotoEntry;
+import com.populaire.projetguerrefroide.ui.view.menubar.ChatEntry;
+import com.populaire.projetguerrefroide.ui.view.menubar.LogText;
+import com.populaire.projetguerrefroide.ui.view.menubar.MenuBar;
+import com.populaire.projetguerrefroide.ui.view.menubar.MenuBarListener;
+import com.populaire.projetguerrefroide.ui.view.menubar.MessageCategory;
+import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
+import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
+import com.populaire.projetguerrefroide.ui.widget.UiList;
+
+public class MenuMapPresenter extends RequestingPresenter implements MenuBarListener {
+    private static final int MAX_GOTO_RESULTS = 50;
+    private static final int MAX_MESSAGES = 100;
+
+    private final UiContext uiContext;
+    private final GameFlowHandler gameFlowHandler;
+    private MenuBar menuBar;
+    private UiList<ChatEntry> chatlog;
+    private RequestWatch<RegionsBuildings> regionsWatch;
+    private final IntList gotoProvinces;
+    private final ObjectList<Long> pendingBuildingLevelUps;
+    private final ObjectList<Message> messages;
+
+    private record Message(MessageCategory category, String text) {
+    }
+
+    public MenuMapPresenter(GameSession session, UiContext uiContext, GameFlowHandler gameFlowHandler) {
+        super(session);
+        this.uiContext = uiContext;
+        this.gameFlowHandler = gameFlowHandler;
+        this.gotoProvinces = new IntList();
+        this.pendingBuildingLevelUps = new ObjectList<>();
+        this.messages = new ObjectList<>();
+    }
+
+    @Override
+    public void initialize(Stage stage) {
+        UiBuilder ui = new UiBuilder(this.uiContext);
+        this.menuBar = new MenuBar(ui, this);
+        stage.addActor(this.menuBar);
+        // chat_list EvW (racine de menubar.gui, rendue par le moteur) : messages en haut à gauche
+        // allwaystransparent dans EvW : affichage seul, la zone reste cliquable pour la carte
+        this.chatlog = ui.list(this.menuBar, 5f, 120f, 265f, 246f, UiAnchor.UPPER_LEFT, 1f, 32f, 32f, ChatEntry::new);
+        this.chatlog.setTouchable(Touchable.disabled);
+        this.regionsWatch = this.watch(RequestKind.REGIONS_BUILDINGS, new RegionsBuildings(), new RegionsBuildings(),
+            () -> !this.pendingBuildingLevelUps.isEmpty(), params -> params.option(SortType.DEFAULT.ordinal()),
+            RequestWatch.Staleness.NEVER, this::applyRegions);
+    }
+
+    @Override
+    protected void afterRequests(float delta) {
+        ObjectList<Long> levelUps = this.session.pendingBuildingLevelUps();
+        if (!levelUps.isEmpty()) {
+            for (int i = 0; i < levelUps.size(); i++) {
+                this.pendingBuildingLevelUps.add(levelUps.get(i));
+            }
+            levelUps.clear();
+            this.regionsWatch.invalidate();
+        }
+    }
+
+    @Override
+    public void moveCamera(int x, int y) {
+        this.gameFlowHandler.moveCameraTo(x, y);
+    }
+
+    @Override
+    public void zoomIn() {
+        this.gameFlowHandler.zoomIn();
+    }
+
+    @Override
+    public void zoomOut() {
+        this.gameFlowHandler.zoomOut();
+    }
+
+    @Override
+    public void changeMapMode(String mapMode) {
+        MapMode mode = switch (mapMode) {
+            case "mapmode_political" -> MapMode.POLITICAL;
+            case "mapmode_strength" -> MapMode.IDEOLOGICAL;
+            case "mapmode_diplomatic" -> MapMode.CULTURAL;
+            case "mapmode_intel" -> MapMode.RELIGIOUS;
+            case "mapmode_terrain" -> MapMode.TERRAIN;
+            case "mapmode_terrain_2" -> MapMode.TERRAIN_2;
+            case "mapmode_resources" -> MapMode.RESOURCES;
+            case "mapmode_region" -> MapMode.REGION;
+            case "mapmode_theatre" -> MapMode.RELATIONS;
+            case "mapmode_weather" -> MapMode.POPULATION;
+            default -> null;
+        };
+        if (mode == null) {
+            // mode EvW conservé sans donnée PGF (naval, aérien, révolte, ravitaillement,
+            // infrastructures, économique) : le mode ne change pas, on recoche le mode actif
+            this.menuBar.checkMapMode(this.mapModeName(this.session.uiState().mapMode()));
+            this.uiContext.getAudioContext().playError();
+            return;
+        }
+        this.session.uiState().mapMode(mode);
+    }
+
+    private String mapModeName(MapMode mode) {
+        return switch (mode) {
+            case POLITICAL -> "mapmode_political";
+            case IDEOLOGICAL -> "mapmode_strength";
+            case CULTURAL -> "mapmode_diplomatic";
+            case RELIGIOUS -> "mapmode_intel";
+            case TERRAIN -> "mapmode_terrain";
+            case TERRAIN_2 -> "mapmode_terrain_2";
+            case RESOURCES -> "mapmode_resources";
+            case REGION -> "mapmode_region";
+            case RELATIONS -> "mapmode_theatre";
+            case POPULATION -> "mapmode_weather";
+        };
+    }
+
+    @Override
+    public void updateHoverTooltip(String content) {
+        this.gameFlowHandler.showTooltip(content);
+    }
+
+    @Override
+    public void hideUiTooltip() {
+        this.gameFlowHandler.hideTooltip();
+    }
+
+    @Override
+    public void onChatHotkey() {
+        if (this.gameFlowHandler.isPaused() || this.menuBar.isTextFieldFocused()) {
+            return;
+        }
+        this.menuBar.toggleChat();
+    }
+
+    @Override
+    public void onChatMessage(String message) {
+        UiCatalog catalog = this.session.uiCatalog();
+        int playerCountry = this.session.uiState().playerCountry();
+        String countryName = catalog.countryName(playerCountry);
+        String line = (countryName == null ? "" : countryName + " : ") + message;
+        int row = this.chatlog.getRowCount();
+        this.chatlog.setRowCount(row + 1);
+        ChatEntry entry = this.chatlog.row(row);
+        entry.setFlag(catalog.flag(playerCountry));
+        entry.setText(line);
+        this.chatlog.layout();
+        this.chatlog.setScrollPercentY(1f);
+    }
+
+    @Override
+    public void onMessageCategoriesChanged() {
+        this.refreshMessages();
+    }
+
+    @Override
+    public void onGotoSearch() {
+        this.refreshGotoResults();
+    }
+
+    @Override
+    public void onGotoSelected() {
+        GotoWindow window = this.menuBar.gotoWindow();
+        int row = window.selectedRow();
+        if (row < 0 && window.provinces().getRowCount() > 0) {
+            row = 0;
+        }
+        if (row < 0) {
+            return;
+        }
+        int province = this.gotoProvinces.get(row);
+        ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        this.gameFlowHandler.moveCameraTo(provinces.positionX(province), provinces.positionY(province));
+    }
+
+    @Override
+    public void onOpenLedger() {
+        this.gameFlowHandler.toggleCountryRankingPanel();
+    }
+
+    @Override
+    public void dispose() {
+    }
+
+    private void refreshGotoResults() {
+        GotoWindow window = this.menuBar.gotoWindow();
+        String search = window.searchText().trim().toLowerCase();
+        UiCatalog catalog = this.session.uiCatalog();
+        ProvinceTable provinces = catalog.catalog().provinces();
+        this.gotoProvinces.clear();
+        for (int i = 0; i < provinces.size() && this.gotoProvinces.size() < MAX_GOTO_RESULTS; i++) {
+            String name = catalog.provinceName(i);
+            if (name != null && !name.isEmpty() && name.toLowerCase().contains(search)) {
+                this.gotoProvinces.add(i);
+            }
+        }
+        UiList<ProvinceGotoEntry> list = window.provinces();
+        int count = this.gotoProvinces.size();
+        list.setRowCount(count);
+        for (int row = 0; row < count; row++) {
+            int province = this.gotoProvinces.get(row);
+            ProvinceGotoEntry entry = list.row(row);
+            String name = catalog.provinceName(province);
+            entry.setProvinceName(name == null ? "" : name);
+            int index = row;
+            entry.setOnSelect(() -> window.select(index));
+        }
+        window.clearSelection();
+        list.layout();
+    }
+
+    private void applyRegions(RegionsBuildings regions) {
+        if (!regions.found()) {
+            this.pendingBuildingLevelUps.clear();
+            return;
+        }
+        UiCatalog catalog = this.session.uiCatalog();
+        String prefix = this.uiContext.getLocalisation().getOrDefault("LOG_BUILDING_LEVEL_UP", "LOG_BUILDING_LEVEL_UP") + " ";
+        String levelKey = this.uiContext.getLocalisation().getOrDefault("LOG_LEVEL", "LOG_LEVEL") + " ";
+        for (int p = this.pendingBuildingLevelUps.size() - 1; p >= 0; p--) {
+            long buildingId = this.pendingBuildingLevelUps.get(p);
+            int index = -1;
+            for (int i = 0; i < regions.buildingCount(); i++) {
+                if (regions.buildingId(i) == buildingId) {
+                    index = i;
+                    break;
+                }
+            }
+            if (index < 0) {
+                this.pendingBuildingLevelUps.removeAt(p);
+                continue;
+            }
+            String building = catalog.buildingTypeName(regions.buildingType(index));
+            String region = catalog.regionName(this.regionOfBuilding(regions, index));
+            String text = prefix + (building == null ? "" : building)
+                + " (" + (region == null ? "" : region) + ") — " + levelKey
+                + regions.buildingSize(index);
+            this.addMessage(new Message(MessageCategory.PROVINCES, text));
+            this.pendingBuildingLevelUps.removeAt(p);
+        }
+        this.refreshMessages();
+    }
+
+    private int regionOfBuilding(RegionsBuildings regions, int buildingIndex) {
+        for (int region = 0; region < regions.regionCount(); region++) {
+            int start = regions.regionBuildingStart(region);
+            if (buildingIndex >= start && buildingIndex < start + regions.regionBuildingCount(region)) {
+                return regions.regionIndex(region);
+            }
+        }
+        return -1;
+    }
+
+    private void addMessage(Message message) {
+        this.messages.add(message);
+        while (this.messages.size() > MAX_MESSAGES) {
+            this.messages.removeAt(0);
+        }
+    }
+
+    private void refreshMessages() {
+        UiList<LogText> list = this.menuBar.messageLog().messages();
+        int count = 0;
+        for (int i = 0; i < this.messages.size(); i++) {
+            if (this.menuBar.messageLog().shows(this.messages.get(i).category())) {
+                count++;
+            }
+        }
+        list.setRowCount(count);
+        int row = 0;
+        for (int i = 0; i < this.messages.size(); i++) {
+            Message message = this.messages.get(i);
+            if (!this.menuBar.messageLog().shows(message.category())) {
+                continue;
+            }
+            list.row(row).setText(message.text());
+            row++;
+        }
+        list.layout();
+        list.setScrollPercentY(1f);
+    }
+}

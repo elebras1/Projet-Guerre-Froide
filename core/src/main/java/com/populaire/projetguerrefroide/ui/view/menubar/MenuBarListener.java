@@ -12,4 +12,16 @@ public interface MenuBarListener {
     void updateHoverTooltip(String content);
 
     void hideUiTooltip();
+
+    void onChatHotkey();
+
+    void onChatMessage(String message);
+
+    void onMessageCategoriesChanged();
+
+    void onGotoSearch();
+
+    void onGotoSelected();
+
+    void onOpenLedger();
 }

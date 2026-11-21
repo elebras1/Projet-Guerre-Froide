@@ -10,8 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.utils.Array;
 import com.github.tommyettinger.ds.ObjectList;
 import com.monstrous.gdx.webgpu.graphics.utils.WgScreenUtils;
 import com.populaire.projetguerrefroide.adapter.graphics.WgCustomStage;
@@ -47,7 +45,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final TooltipPresenter tooltipPresenter;
     private final EconomyPanelPresenter economyPanelPresenter;
     private final CountryRankingPresenter countryRankingPresenter;
-    private final MiniMapPresenter minimapPresenter;
+    private final MenuMapPresenter menuMapPresenter;
     private final List<Presenter> presenters;
     private final Stage stage;
     private float time;
@@ -83,7 +81,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
         this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
-        this.minimapPresenter = new MiniMapPresenter(session, this.uiContext, this);
+        this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.initializeDebug();
 
         this.mainMenuInGamePresenter.initialize(this.stage);
@@ -91,13 +89,13 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.provincePanelPresenter.initialize(this.stage);
         this.tooltipPresenter.initialize(this.stage);
         this.economyPanelPresenter.initialize(this.stage);
-        this.minimapPresenter.initialize(this.stage);
+        this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
         this.presenters.add(this.topBarPresenter);
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
         this.presenters.add(this.economyPanelPresenter);
-        this.presenters.add(this.minimapPresenter);
+        this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
         this.multiplexer.addProcessor(this.stage);
         this.multiplexer.addProcessor(this.inputHandler);
@@ -146,6 +144,11 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     public void openInGameMenu() {
         this.pause();
         this.mainMenuInGamePresenter.show();
+    }
+
+    @Override
+    public boolean isPaused() {
+        return this.paused;
     }
 
     private boolean isMouseOverUI() {

@@ -12,4 +12,5 @@ public interface GameFlowHandler {
     void zoomIn();
     void zoomOut();
     void openInGameMenu();
+    boolean isPaused();
 }

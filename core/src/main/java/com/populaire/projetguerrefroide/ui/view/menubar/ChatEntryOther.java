@@ -16,4 +16,9 @@ public class ChatEntryOther extends UiWindow {
         this.textShadow = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK, 33f, 5f, 512f, 18f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.text = ui.label(this, "", FontsSkin.Styles.Label.ARIAL14, 32f, 4f, 512f, 18f, Align.topLeft, UiAnchor.UPPER_LEFT);
     }
+
+    public void setText(String text) {
+        this.textShadow.setText(text);
+        this.text.setText(text);
+    }
 }

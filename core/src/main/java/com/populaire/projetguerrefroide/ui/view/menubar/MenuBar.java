@@ -8,7 +8,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.github.tommyettinger.ds.ObjectObjectMap;
+import com.populaire.projetguerrefroide.ui.view.gotobox.GotoWindow;
+import com.populaire.projetguerrefroide.ui.view.mission.AlliedMissionWindow;
+import com.populaire.projetguerrefroide.ui.view.modifier.ModifierWindow;
+import com.populaire.projetguerrefroide.ui.view.nuclear.NuclearTargetList;
+import com.populaire.projetguerrefroide.ui.view.nuclear.NuclearWindow;
+import com.populaire.projetguerrefroide.ui.view.spycard.SpyCardWindow;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiMinimapSkin;
 import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
@@ -48,7 +56,14 @@ public class MenuBar extends UiWindow {
     private final Button mapmode1;
     private final Image minimapBg;
     private final Image minimap;
+    private final AlliedMissionWindow alliedMissionWindow;
+    private final NuclearWindow nuclearWindow;
+    private final NuclearTargetList nuclearTargetList;
+    private final SpyCardWindow spyCardWindow;
+    private final ModifierWindow modifierWindow;
+    private final GotoWindow gotoWindow;
     private final ButtonGroup<Button> mapModes;
+    private final ObjectObjectMap<String, Button> mapModeButtons;
     private final MenuBarListener listener;
 
     public MenuBar(UiBuilder ui, MenuBarListener listener) {
@@ -57,12 +72,12 @@ public class MenuBar extends UiWindow {
         Skin minimapSkin = ui.skin(Skins.UI_MINIMAP);
         this.minimapBg = ui.image(this, minimapSkin, UiMinimapSkin.Drawables.MINIMAP_BG, -417f, -164f, UiAnchor.LOWER_RIGHT);
         this.minimap = ui.image(this, minimapSkin, UiMinimapSkin.Drawables.MINIMAP, -406f, -128f, UiAnchor.LOWER_RIGHT);
-        this.messagelogWindow = ui.add(this, new MessageLogWindow(ui), -826f, -156f, UiAnchor.LOWER_RIGHT);
+        this.messagelogWindow = ui.add(this, new MessageLogWindow(ui, listener::onMessageCategoriesChanged), -826f, -156f, UiAnchor.LOWER_RIGHT);
         this.messagelogWindow.setVisible(false);
         this.oPENbutton = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.OPENLOG_BUTTON_BTN, -436f, -22f, UiAnchor.LOWER_RIGHT);
-        // raccourci EvW OPENbutton : "<" non traduit
-        this.chatWindow = ui.add(this, new ChatWindow(ui), 0f, -136f, UiAnchor.LOWER_LEFT);
+        this.chatWindow = ui.add(this, new ChatWindow(ui, listener::onChatMessage), 0f, -136f, UiAnchor.LOWER_LEFT);
         this.chatWindow.setVisible(false);
+        ui.shortcut(this, this, Input.Keys.ENTER, listener::onChatHotkey);
         this.menubarPanelBg = ui.image(this, minimapSkin, UiMinimapSkin.Drawables.MENUBAR_PANEL_BG, -60f, -295f, UiAnchor.LOWER_RIGHT);
         this.menubarMission = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.MINIMAP_MISSION_TGL, -41f, -224f, UiAnchor.LOWER_RIGHT);
         this.menubarNuke = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.MINIMAP_NUKE_TGL, -41f, -187f, UiAnchor.LOWER_RIGHT);
@@ -90,9 +105,34 @@ public class MenuBar extends UiWindow {
         this.mapmode3 = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.MAPMODE_WEATHER_TGL, -363f, -154f, UiAnchor.LOWER_RIGHT);
         this.mapmode14 = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.MAPMODE_TERRAIN_2_TGL, -385f, -154f, UiAnchor.LOWER_RIGHT);
         this.mapmode1 = ui.button(this, minimapSkin, UiMinimapSkin.Styles.Button.MAPMODE_TERRAIN_TGL, -407f, -154f, UiAnchor.LOWER_RIGHT);
+        this.alliedMissionWindow = ui.add(this, new AlliedMissionWindow(ui), -725f, -207f, UiAnchor.LOWER_RIGHT);
+        this.alliedMissionWindow.setVisible(false);
+        this.nuclearTargetList = ui.add(this, new NuclearTargetList(ui), -424f, -532f, UiAnchor.LOWER_RIGHT);
+        this.nuclearTargetList.setVisible(false);
+        this.nuclearTargetList.onClose(() -> this.nuclearTargetList.setVisible(false));
+        this.nuclearTargetList.onOpenLedger(listener::onOpenLedger);
+        this.nuclearWindow = ui.add(this, new NuclearWindow(ui), -932f, -172f, UiAnchor.LOWER_RIGHT);
+        this.nuclearWindow.setVisible(false);
+        this.nuclearWindow.onClose(() -> this.close(this.nuclearWindow, this.menubarNuke));
+        this.nuclearWindow.onToggleTargetList(() -> this.nuclearTargetList.setVisible(!this.nuclearTargetList.isVisible()));
+        this.spyCardWindow = ui.add(this, new SpyCardWindow(ui), -512f, -344f, UiAnchor.CENTER);
+        this.spyCardWindow.setVisible(false);
+        this.spyCardWindow.onClose(() -> this.close(this.spyCardWindow, this.menubarSpy));
+        this.modifierWindow = ui.add(this, new ModifierWindow(ui), -380f, -320f, UiAnchor.CENTER);
+        this.modifierWindow.setVisible(false);
+        this.modifierWindow.onClose(() -> this.close(this.modifierWindow, this.menubarModifiersButton));
+        this.gotoWindow = ui.add(this, new GotoWindow(ui), -306f, -206f, UiAnchor.CENTER);
+        this.gotoWindow.setVisible(false);
+        this.gotoWindow.onClose(() -> {
+            this.close(this.gotoWindow, this.buttonGoto);
+            this.gotoWindow.unfocusEdit();
+        });
+        this.gotoWindow.onSearch(listener::onGotoSearch);
+        this.gotoWindow.onGoto(listener::onGotoSelected);
         this.mapModes = new ButtonGroup<>();
         this.mapModes.setMinCheckCount(1);
         this.mapModes.setMaxCheckCount(1);
+        this.mapModeButtons = new ObjectObjectMap<>();
         this.mapMode(this.mapmode16, "mapmode_naval");
         this.mapMode(this.mapmode15, "mapmode_air");
         this.mapMode(this.mapmode12, "mapmode_strength");
@@ -119,14 +159,63 @@ public class MenuBar extends UiWindow {
         ui.onClick(this.mapZoomIn, listener::zoomIn);
         ui.onClick(this.mapZoomOut, listener::zoomOut);
         ui.onClick(this.oPENbutton, () -> this.messagelogWindow.setVisible(!this.messagelogWindow.isVisible()));
+        ui.onClick(this.menubarMission, () -> this.toggle(this.alliedMissionWindow, this.menubarMission));
+        ui.onClick(this.menubarNuke, () -> this.toggle(this.nuclearWindow, this.menubarNuke));
+        ui.onClick(this.menubarSpy, () -> this.toggle(this.spyCardWindow, this.menubarSpy));
+        ui.onClick(this.menubarGoalsButton, () -> ui.context().getAudioContext().playError());
+        ui.onClick(this.menubarModifiersButton, () -> this.toggle(this.modifierWindow, this.menubarModifiersButton));
+        ui.onClick(this.buttonGoto, () -> {
+            this.toggle(this.gotoWindow, this.buttonGoto);
+            if (this.gotoWindow.isVisible()) {
+                this.gotoWindow.focusEdit();
+                listener.onGotoSearch();
+            } else {
+                this.gotoWindow.unfocusEdit();
+            }
+        });
     }
 
     public void showChat(boolean visible) {
-        this.chatWindow.setVisible(visible);
+        this.chatWindow.show(visible);
+    }
+
+    public void toggleChat() {
+        this.showChat(!this.chatWindow.isVisible());
+    }
+
+    public boolean isTextFieldFocused() {
+        return this.getStage() != null && this.getStage().getKeyboardFocus() instanceof TextField;
+    }
+
+    public MessageLogWindow messageLog() {
+        return this.messagelogWindow;
+    }
+
+    public GotoWindow gotoWindow() {
+        return this.gotoWindow;
+    }
+
+    public void checkMapMode(String mapMode) {
+        Button button = this.mapModeButtons.get(mapMode);
+        if (button != null) {
+            button.setChecked(true);
+        }
+    }
+
+    private void toggle(UiWindow window, Button button) {
+        boolean visible = !window.isVisible();
+        window.setVisible(visible);
+        button.setChecked(visible);
+    }
+
+    private void close(UiWindow window, Button button) {
+        window.setVisible(false);
+        button.setChecked(false);
     }
 
     private void mapMode(Button button, String mapMode) {
         this.mapModes.add(button);
+        this.mapModeButtons.put(mapMode, button);
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {

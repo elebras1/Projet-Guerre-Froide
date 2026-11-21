@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.screen;
 
 import com.badlogic.gdx.utils.Disposable;
+import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.LoadingStage;
 import com.populaire.projetguerrefroide.protocol.SimulationChannel;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
@@ -17,6 +18,7 @@ public final class GameSession implements Disposable {
     private final SimulationChannel channel;
     private final UiContext uiContext;
     private final UiState uiState;
+    private final ObjectList<Long> pendingBuildingLevelUps;
     private UiCatalog uiCatalog;
     private MapView mapView;
     private boolean disposed;
@@ -25,6 +27,7 @@ public final class GameSession implements Disposable {
         this.channel = channel;
         this.uiContext = uiContext;
         this.uiState = new UiState();
+        this.pendingBuildingLevelUps = new ObjectList<>();
     }
 
     public LoadingStage loadingStage() {
@@ -54,8 +57,14 @@ public final class GameSession implements Disposable {
             this.uiState.version();
             if (events.kind() == EventKind.COMMAND_REJECTED) {
                 this.uiContext.getAudioContext().playError();
+            } else if (events.kind() == EventKind.BUILDING_LEVEL_UP) {
+                this.pendingBuildingLevelUps.add(events.first());
             }
         }
+    }
+
+    public ObjectList<Long> pendingBuildingLevelUps() {
+        return this.pendingBuildingLevelUps;
     }
 
     public void endFrame() {

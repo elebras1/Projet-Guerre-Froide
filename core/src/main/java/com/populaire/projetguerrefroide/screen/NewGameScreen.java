@@ -181,6 +181,11 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     }
 
     @Override
+    public boolean isPaused() {
+        return this.paused;
+    }
+
+    @Override
     public void render(float delta) {
         this.session.beginFrame();
         this.time += delta;

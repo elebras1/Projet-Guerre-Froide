@@ -90,6 +90,11 @@ public class UiResources {
         assetManager.load(Skins.UI_PROVINCE, Skin.class);
         assetManager.load(Skins.UI_ECONOMY, Skin.class);
         assetManager.load(Skins.UI_LEDGER, Skin.class);
+        assetManager.load(Skins.UI_GOTO, Skin.class);
+        assetManager.load(Skins.UI_MISSION, Skin.class);
+        assetManager.load(Skins.UI_NUCLEAR, Skin.class);
+        assetManager.load(Skins.UI_SPYCARD, Skin.class);
+        assetManager.load(Skins.UI_MODIFIER, Skin.class);
     }
 
     public void loadMainMenuLocalisation(UiContext uiContext) {
