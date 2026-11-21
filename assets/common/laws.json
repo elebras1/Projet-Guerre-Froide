@@ -473,7 +473,8 @@
         "peasant_levies": {
           "requirements": [],
           "modifiers": {
-            "military_spending": -0.3
+            "military_spending": -0.3,
+            "conscription": 1
           },
           "interest_ideologies": {
             "paternal_auto_idolg": 1,
@@ -496,7 +497,8 @@
           "requirements": ["citizen_militia"],
           "modifiers": {
             "military_spending": 0.1,
-            "construction_speed": 0.05
+            "construction_speed": 0.05,
+            "conscription": 1
           },
           "interest_ideologies": {
             "left_wing_radical_idolg": 1,
@@ -507,7 +509,8 @@
         "mass_conscript_army": {
           "requirements": ["mass_conscription"],
           "modifiers": {
-            "military_spending": 0.5
+            "military_spending": 0.5,
+            "conscription": 1
           },
           "interest_ideologies": {
             "left_wing_radical_idolg": -1

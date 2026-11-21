@@ -35,6 +35,7 @@ public class CountryBudgetSystem {
         int[] incomeTypes = this.ecsConstants.incomeTypes();
         boolean[] assistedTypes = this.ecsConstants.assistedTypes();
         boolean[] wageEarnerTypes = this.ecsConstants.wageEarnerPopTypes();
+        boolean[] conscriptTypes = this.ecsConstants.conscriptPopTypes();
         int statePostIndex = this.ecsConstants.statePostIndex();
         float[] baseWorkforceShares = this.ecsConstants.baseWorkforceShares();
         int day = iter.stage().obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
@@ -71,12 +72,12 @@ public class CountryBudgetSystem {
             double stateConsumptionCost = administrationConsumptionCost + healthConsumptionCost;
             double militarySupplyCost = militarySupplyCost(countryMilitary, countryMarket);
             double maintenanceCost = maintenanceCost(countryMaintenance, countryMarket);
-            double needs = dailyNeeds(incomeTypes, assistedTypes, wageEarnerTypes, countryMarket, countryDemographics, countryBudgetPolicy, countryEducationPolicy, statePostIndex, baseWorkforceShares, workforceShareModifier)
+            double needs = dailyNeeds(incomeTypes, assistedTypes, wageEarnerTypes, conscriptTypes, countryMarket, countryDemographics, countryBudgetPolicy, countryEducationPolicy, statePostIndex, baseWorkforceShares, workforceShareModifier)
                 + stateConsumptionCost + militarySupplyCost + maintenanceCost;
             double revenue = countryMarket.taxRevenue() + countryMarket.tariffRevenue() + countryMarket.profitRevenue();
             double revenueTrend = countryBudget.revenueTrend() > 0.0 ? countryBudget.revenueTrend() + (revenue - countryBudget.revenueTrend()) / trendWeight : revenue;
             double creditLimit = STATE_CREDIT_LIMIT_YEARS * DAYS_PER_YEAR * revenueTrend;
-            double postWage = statePostIndex >= 0 ? wageRate(countryMarket, statePostIndex, wageSlider(incomeTypes[statePostIndex], countryBudgetPolicy, countryEducationPolicy)) : 0.0;
+            double postWage = statePostIndex >= 0 ? wageRate(countryMarket, statePostIndex, wageSlider(incomeTypes[statePostIndex], countryBudgetPolicy, countryEducationPolicy), 0f) : 0.0;
             double postSupplies = statePostIndex >= 0 ? StateConsumptionUtils.dailyCost(stateConsumption, countryMarket, slider(countryBudgetPolicy.administrationSpendingRate()), 0f) : 0.0;
             double postNeeds = (statePostIndex >= 0 ? scaledWageBase(countryDemographics, statePostIndex, statePostIndex, incomeTypes[statePostIndex]) * postWage : 0.0)
                 + administrationConsumptionCost;
@@ -156,7 +157,7 @@ public class CountryBudgetSystem {
                     popTypeSocialRate = spendingRatio * socialRate(countryMarket, p, socialSlider);
                     socialBudget += (double) scaledUnemployed(countryDemographics, p, EmploymentUtils.activeShare(baseWorkforceShares[p], workforceShareModifier)) * popTypeSocialRate;
                 } else {
-                    popTypeWageRate = (p == statePostIndex ? postRatio : spendingRatio) * wageRate(countryMarket, p, wageSlider(incomeTypes[p], countryBudgetPolicy, countryEducationPolicy));
+                    popTypeWageRate = (p == statePostIndex ? postRatio : spendingRatio) * wageRate(countryMarket, p, wageSlider(incomeTypes[p], countryBudgetPolicy, countryEducationPolicy), subsistenceShare(conscriptTypes[p], countryBudgetPolicy));
                     wagesBudget += scaledWageBase(countryDemographics, p, statePostIndex, incomeTypes[p]) * popTypeWageRate;
                 }
                 countryBudget.wageRatesByPopType(p, popTypeWageRate);

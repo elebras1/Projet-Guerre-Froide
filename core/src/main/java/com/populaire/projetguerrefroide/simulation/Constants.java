@@ -91,6 +91,7 @@ public class Constants {
     public static final String PUBLIC_WORKS = "public_works";
     public static final String PENSION = "pension";
     public static final String BASIC_PENSION = "basic_pension";
+    public static final String CONSCRIPTION = "conscription";
     public static final String PRODUCTION_MODIFIER = "production_modifier";
     public static final String STORAGE_CAPACITY = "storage_capacity";
     public static final String NAVAL_CAPACITY = "naval_capacity";

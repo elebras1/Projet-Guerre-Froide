@@ -64,6 +64,18 @@
                     "strength": 0.88,
                     "experience": 0.13,
                     "name_id": "BEL_U3"
+                },
+                {
+                    "type": "light_infantry",
+                    "strength": 0.9,
+                    "experience": 0.13,
+                    "name_id": "BEL_U17"
+                },
+                {
+                    "type": "artillery",
+                    "strength": 0.88,
+                    "experience": 0.13,
+                    "name_id": "BEL_U22"
                 }
             ]
         },
@@ -88,6 +100,18 @@
                     "strength": 0.92,
                     "experience": 0.04,
                     "name_id": "BEL_U6"
+                },
+                {
+                    "type": "light_infantry",
+                    "strength": 0.95,
+                    "experience": 0.15,
+                    "name_id": "BEL_U18"
+                },
+                {
+                    "type": "combat_support",
+                    "strength": 0.92,
+                    "experience": 0.04,
+                    "name_id": "BEL_U23"
                 }
             ]
         },
@@ -112,6 +136,12 @@
                     "strength": 0.95,
                     "experience": 0.04,
                     "name_id": "BEL_U10"
+                },
+                {
+                    "type": "light_infantry",
+                    "strength": 0.875,
+                    "experience": 0.05,
+                    "name_id": "BEL_U19"
                 }
             ]
         },
@@ -136,6 +166,12 @@
                     "strength": 0.85,
                     "experience": 0.05,
                     "name_id": "BEL_U13"
+                },
+                {
+                    "type": "light_infantry",
+                    "strength": 0.9,
+                    "experience": 0.05,
+                    "name_id": "BEL_U20"
                 }
             ]
         },
@@ -160,6 +196,12 @@
                     "strength": 0.84,
                     "experience": 0.05,
                     "name_id": "BEL_U16"
+                },
+                {
+                    "type": "light_infantry",
+                    "strength": 0.875,
+                    "experience": 0.05,
+                    "name_id": "BEL_U21"
                 }
             ]
         }

@@ -221,6 +221,9 @@ public final class EconomyLoader {
             if (Boolean.FALSE.equals(populationTypeJson.incomeTax())) {
                 populationType.add(this.ecsConstants.incomeTaxExemptTag());
             }
+            if (Boolean.TRUE.equals(populationTypeJson.conscript())) {
+                populationType.add(this.ecsConstants.conscriptTag());
+            }
 
             int[] lifeNeedsGoodIndexes = new int[MAX_LIFE_NEEDS_GOODS];
             Arrays.fill(lifeNeedsGoodIndexes, -1);

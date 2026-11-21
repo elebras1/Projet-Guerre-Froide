@@ -72,22 +72,10 @@
             "province": 2290,
             "regiments": [
                 {
-                    "type": "light_infantry",
-                    "strength": 0.95,
-                    "experience": 0.05,
-                    "name_id": "COL_U4"
-                },
-                {
                     "type": "artillery",
                     "strength": 0.96,
                     "experience": 0.04,
                     "name_id": "COL_U5"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.05,
-                    "name_id": "COL_U6"
                 }
             ]
         },
@@ -96,70 +84,10 @@
             "province": 2292,
             "regiments": [
                 {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.1,
-                    "name_id": "COL_U7"
-                },
-                {
                     "type": "artillery",
                     "strength": 0.92,
                     "experience": 0.1,
                     "name_id": "COL_U8"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.975,
-                    "experience": 0.1,
-                    "name_id": "COL_U9"
-                }
-            ]
-        },
-        {
-            "name_id": "COL_A4",
-            "province": 2292,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.04,
-                    "name_id": "COL_U11"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.95,
-                    "experience": 0.04,
-                    "name_id": "COL_U12"
-                },
-                {
-                    "type": "artillery",
-                    "strength": 1.0,
-                    "experience": 0.04,
-                    "name_id": "COL_U13"
-                }
-            ]
-        },
-        {
-            "name_id": "COL_A5",
-            "province": 2292,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.04,
-                    "name_id": "COL_U14"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.95,
-                    "experience": 0.05,
-                    "name_id": "COL_U15"
-                },
-                {
-                    "type": "artillery",
-                    "strength": 0.96,
-                    "experience": 0.05,
-                    "name_id": "COL_U16"
                 }
             ]
         }

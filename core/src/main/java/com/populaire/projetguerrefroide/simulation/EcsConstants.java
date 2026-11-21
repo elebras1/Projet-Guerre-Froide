@@ -70,6 +70,7 @@ public class EcsConstants {
     public static final String EMPLOYEE_TAG = "EmployeeTag";
     public static final String WAGE_EARNER_TAG = "WageEarnerTag";
     public static final String INCOME_TAX_EXEMPT_TAG = "IncomeTaxExemptTag";
+    public static final String CONSCRIPT_TAG = "ConscriptTag";
     public static final String RELIGIOUS_TAG = "ReligiousTag";
     public static final String SEA_FORCE_TAG = "SeaForceTypeTag";
     public static final String LAND_FORCE_TAG = "LandForceTypeTag";
@@ -113,6 +114,7 @@ public class EcsConstants {
     private final long employeeTag;
     private final long wageEarnerTag;
     private final long incomeTaxExemptTag;
+    private final long conscriptTag;
     private final long religiousTag;
     private final long seaForceTag;
     private final long landForceTag;
@@ -124,6 +126,7 @@ public class EcsConstants {
     private final boolean[] employeePopTypes;
     private final boolean[] wageEarnerPopTypes;
     private final boolean[] incomeTaxExemptPopTypes;
+    private final boolean[] conscriptPopTypes;
     private final float[] goodCosts;
     private final float[] civilianGoodCosts;
     private final long[] technologyIds;
@@ -196,6 +199,7 @@ public class EcsConstants {
         this.employeeTag = ecsWorld.entity(EMPLOYEE_TAG);
         this.wageEarnerTag = ecsWorld.entity(WAGE_EARNER_TAG);
         this.incomeTaxExemptTag = ecsWorld.entity(INCOME_TAX_EXEMPT_TAG);
+        this.conscriptTag = ecsWorld.entity(CONSCRIPT_TAG);
         this.religiousTag = ecsWorld.entity(RELIGIOUS_TAG);
         this.seaForceTag = ecsWorld.entity(SEA_FORCE_TAG);
         this.landForceTag = ecsWorld.entity(LAND_FORCE_TAG);
@@ -207,6 +211,7 @@ public class EcsConstants {
         this.employeePopTypes = new boolean[POP_TYPE_COUNT];
         this.wageEarnerPopTypes = new boolean[POP_TYPE_COUNT];
         this.incomeTaxExemptPopTypes = new boolean[POP_TYPE_COUNT];
+        this.conscriptPopTypes = new boolean[POP_TYPE_COUNT];
         this.goodCosts = new float[GOOD_COUNT];
         this.civilianGoodCosts = new float[GOOD_COUNT];
         this.technologyIds = new long[MAX_TECHNOLOGIES];
@@ -252,6 +257,7 @@ public class EcsConstants {
             this.employeePopTypes[p] = populationTypeEntity.has(this.employeeTag);
             this.wageEarnerPopTypes[p] = populationTypeEntity.has(this.wageEarnerTag);
             this.incomeTaxExemptPopTypes[p] = populationTypeEntity.has(this.incomeTaxExemptTag);
+            this.conscriptPopTypes[p] = populationTypeEntity.has(this.conscriptTag);
         }
         GlobalGoodView globalGoodData = ecsWorld.obtainEntityView(this.globalGood).getView(GlobalGood.class);
         for (int g = 0; g < GOOD_COUNT; g++) {
@@ -515,6 +521,11 @@ public class EcsConstants {
         return this.incomeTaxExemptPopTypes;
     }
 
+    public boolean[] conscriptPopTypes() {
+        this.requireGlobals();
+        return this.conscriptPopTypes;
+    }
+
     public float[] civilianGoodCosts() {
         this.requireGlobals();
         return this.civilianGoodCosts;
@@ -771,6 +782,10 @@ public class EcsConstants {
 
     public long incomeTaxExemptTag() {
         return this.incomeTaxExemptTag;
+    }
+
+    public long conscriptTag() {
+        return this.conscriptTag;
     }
 
     public long religiousTag() {

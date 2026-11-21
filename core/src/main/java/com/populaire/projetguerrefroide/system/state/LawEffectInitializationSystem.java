@@ -120,6 +120,7 @@ public class LawEffectInitializationSystem {
                             case PUBLIC_WORKS -> productionPolicy.publicWorksModifier(productionPolicy.publicWorksModifier() + modifierValue);
                             case PENSION -> budgetPolicy.pensionRate(budgetPolicy.pensionRate() + modifierValue);
                             case BASIC_PENSION -> budgetPolicy.basicPensionRate(budgetPolicy.basicPensionRate() + modifierValue);
+                            case CONSCRIPTION -> budgetPolicy.conscriptionRate(budgetPolicy.conscriptionRate() + modifierValue);
                         }
                     }
                 }
@@ -184,6 +185,7 @@ public class LawEffectInitializationSystem {
                             case PUBLIC_WORKS -> productionPolicy.publicWorksModifier(overrideValue);
                             case PENSION -> budgetPolicy.pensionRate(overrideValue);
                             case BASIC_PENSION -> budgetPolicy.basicPensionRate(overrideValue);
+                            case CONSCRIPTION -> budgetPolicy.conscriptionRate(overrideValue);
                         }
                     }
                 }
@@ -207,6 +209,7 @@ public class LawEffectInitializationSystem {
             productionPolicy.publicWorksModifier(Math.max(-1f, productionPolicy.publicWorksModifier()));
             budgetPolicy.pensionRate(Math.max(0f, budgetPolicy.pensionRate()));
             budgetPolicy.basicPensionRate(Math.max(0f, budgetPolicy.basicPensionRate()));
+            budgetPolicy.conscriptionRate(Math.clamp(budgetPolicy.conscriptionRate(), 0f, 1f));
         }
     }
 }

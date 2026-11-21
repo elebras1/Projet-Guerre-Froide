@@ -231,6 +231,7 @@ public final class TechnologyEffectUtils {
         budgetPolicy.publicHealthRate(Math.clamp(budgetPolicy.publicHealthRate(), 0f, 1f));
         budgetPolicy.pensionRate(Math.max(0f, budgetPolicy.pensionRate()));
         budgetPolicy.basicPensionRate(Math.max(0f, budgetPolicy.basicPensionRate()));
+        budgetPolicy.conscriptionRate(Math.clamp(budgetPolicy.conscriptionRate(), 0f, 1f));
         CountryPopulationPolicyMutView populationPolicy = country.getMutView(CountryPopulationPolicy.class);
         populationPolicy.workforceShareModifier(Math.max(-1f, populationPolicy.workforceShareModifier()));
         CountryProductionPolicyMutView productionPolicy = country.getMutView(CountryProductionPolicy.class);

@@ -124,18 +124,6 @@
                     "strength": 0.925,
                     "experience": 0.05,
                     "name_id": "ARG_U10"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.85,
-                    "experience": 0.05,
-                    "name_id": "ARG_U11"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.875,
-                    "experience": 0.04,
-                    "name_id": "ARG_U12"
                 }
             ]
         },
@@ -144,22 +132,10 @@
             "province": 2757,
             "regiments": [
                 {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.05,
-                    "name_id": "ARG_U13"
-                },
-                {
                     "type": "irregular",
                     "strength": 0.85,
                     "experience": 0.05,
                     "name_id": "ARG_U14"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.875,
-                    "experience": 0.04,
-                    "name_id": "ARG_U15"
                 }
             ]
         },
@@ -167,18 +143,6 @@
             "name_id": "ARG_A6",
             "province": 2754,
             "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.05,
-                    "name_id": "ARG_U16"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.05,
-                    "name_id": "ARG_U17"
-                },
                 {
                     "type": "artillery",
                     "strength": 0.84,
@@ -188,104 +152,14 @@
             ]
         },
         {
-            "name_id": "ARG_A7",
-            "province": 2756,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.875,
-                    "experience": 0.0,
-                    "name_id": "ARG_U19"
-                },
-                {
-                    "type": "irregular",
-                    "strength": 0.9,
-                    "experience": 0.01,
-                    "name_id": "ARG_U20"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.95,
-                    "experience": 0.01,
-                    "name_id": "ARG_U21"
-                }
-            ]
-        },
-        {
             "name_id": "ARG_A8",
             "province": 3435,
             "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.05,
-                    "name_id": "ARG_U34"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.05,
-                    "name_id": "ARG_U35"
-                },
                 {
                     "type": "artillery",
                     "strength": 0.84,
                     "experience": 0.05,
                     "name_id": "ARG_U36"
-                }
-            ]
-        },
-        {
-            "name_id": "ARG_A9",
-            "province": 3435,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.04,
-                    "name_id": "ARG_U37"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.85,
-                    "experience": 0.04,
-                    "name_id": "ARG_U38"
-                },
-                {
-                    "type": "artillery",
-                    "strength": 0.88,
-                    "experience": 0.04,
-                    "name_id": "ARG_U39"
-                }
-            ]
-        },
-        {
-            "name_id": "ARG_A10",
-            "province": 3435,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.875,
-                    "experience": 0.09,
-                    "name_id": "ARG_U40"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.09,
-                    "name_id": "ARG_U41"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.85,
-                    "experience": 0.1,
-                    "name_id": "ARG_U42"
-                },
-                {
-                    "type": "artillery",
-                    "strength": 0.88,
-                    "experience": 0.1,
-                    "name_id": "ARG_U43"
                 }
             ]
         }

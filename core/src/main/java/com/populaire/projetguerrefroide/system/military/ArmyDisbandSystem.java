@@ -136,13 +136,15 @@ public class ArmyDisbandSystem {
             cost += (double) unit.supplyCostAmounts(k) * scale * countryMarket.goodBudgetPrices(goodIndex);
         }
 
-        float wageSlider = StateBudgetUtils.wageSlider(MILITARY_INCOME_TYPE, country.getView(CountryBudgetPolicy.class), country.getView(CountryEducationPolicy.class));
+        CountryBudgetPolicyView budgetPolicy = country.getView(CountryBudgetPolicy.class);
+        boolean[] conscriptTypes = ecsConstants.conscriptPopTypes();
+        float wageSlider = StateBudgetUtils.wageSlider(MILITARY_INCOME_TYPE, budgetPolicy, country.getView(CountryEducationPolicy.class));
         for (int k = 0; k < unit.crewPopTypeIndexesLength(); k++) {
             int popTypeIndex = unit.crewPopTypeIndexes(k);
             if (popTypeIndex < 0) {
                 break;
             }
-            cost += (double) unit.crewAmounts(k) * fillRatio / NEEDS_SCALING_FACTOR * StateBudgetUtils.wageRate(countryMarket, popTypeIndex, wageSlider);
+            cost += (double) unit.crewAmounts(k) * fillRatio / NEEDS_SCALING_FACTOR * StateBudgetUtils.wageRate(countryMarket, popTypeIndex, wageSlider, StateBudgetUtils.subsistenceShare(conscriptTypes[popTypeIndex], budgetPolicy));
         }
         return cost;
     }

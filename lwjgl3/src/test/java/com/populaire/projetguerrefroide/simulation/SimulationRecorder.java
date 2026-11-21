@@ -1362,7 +1362,7 @@ public class SimulationRecorder implements AutoCloseable {
                         social += (double) StateBudgetUtils.scaledUnemployed(cd, p, workforceShare) * StateBudgetUtils.socialRate(cm, p, socialSlider);
                     } else {
                         float slider = StateBudgetUtils.wageSlider(incomeTypes[p], budgetPolicy, educationPolicy);
-                        pay[incomeTypes[p]] += StateBudgetUtils.scaledWageBase(cd, p, statePostIndex, incomeTypes[p]) * StateBudgetUtils.wageRate(cm, p, slider);
+                        pay[incomeTypes[p]] += StateBudgetUtils.scaledWageBase(cd, p, statePostIndex, incomeTypes[p]) * StateBudgetUtils.wageRate(cm, p, slider, StateBudgetUtils.subsistenceShare(this.ecsConstants.conscriptPopTypes()[p], budgetPolicy));
                     }
                     if (incomeTypes[p] == MILITARY_INCOME_TYPE) {
                         militaryPops += cd.totalByPopType(p);

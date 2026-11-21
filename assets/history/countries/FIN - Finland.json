@@ -118,12 +118,6 @@
                     "strength": 0.95,
                     "experience": 0.18,
                     "name_id": "FIN_U10"
-                },
-                {
-                    "type": "irregular",
-                    "strength": 0.85,
-                    "experience": 0.19,
-                    "name_id": "FIN_U11"
                 }
             ]
         },
@@ -142,36 +136,6 @@
                     "strength": 0.88,
                     "experience": 0.2,
                     "name_id": "FIN_U13"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.925,
-                    "experience": 0.17,
-                    "name_id": "FIN_U14"
-                }
-            ]
-        },
-        {
-            "name_id": "FIN_A5",
-            "province": 6777,
-            "regiments": [
-                {
-                    "type": "light_infantry",
-                    "strength": 0.9,
-                    "experience": 0.26,
-                    "name_id": "FIN_U16"
-                },
-                {
-                    "type": "artillery",
-                    "strength": 0.92,
-                    "experience": 0.23,
-                    "name_id": "FIN_U17"
-                },
-                {
-                    "type": "light_infantry",
-                    "strength": 0.85,
-                    "experience": 0.23,
-                    "name_id": "FIN_U18"
                 }
             ]
         }

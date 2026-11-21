@@ -36,9 +36,14 @@ public class StateBudgetUtils {
         };
     }
 
-    public static float wageRate(CountryMarketView countryMarket, int popTypeIndex, float wageSlider) {
-        return wageSlider * (countryMarket.lifeCostsByPopType(popTypeIndex) + countryMarket.everydayCostsByPopType(popTypeIndex)
+    public static float wageRate(CountryMarketView countryMarket, int popTypeIndex, float wageSlider, float subsistenceShare) {
+        float lifeCosts = countryMarket.lifeCostsByPopType(popTypeIndex);
+        return subsistenceShare * lifeCosts + (1f - subsistenceShare) * wageSlider * (lifeCosts + countryMarket.everydayCostsByPopType(popTypeIndex)
             + STATE_LUXURY_WAGE_SHARE * countryMarket.luxuryCostsByPopType(popTypeIndex));
+    }
+
+    public static float subsistenceShare(boolean conscript, CountryBudgetPolicyView budgetPolicy) {
+        return conscript ? budgetPolicy.conscriptionRate() : 0f;
     }
 
     public static float socialRate(CountryMarketView countryMarket, int popTypeIndex, float socialSlider) {
@@ -82,7 +87,7 @@ public class StateBudgetUtils {
         return cost;
     }
 
-    public static double dailyNeeds(int[] incomeTypes, boolean[] assistedTypes, boolean[] wageEarnerTypes, CountryMarketView countryMarket, CountryDemographicsView countryDemographics,
+    public static double dailyNeeds(int[] incomeTypes, boolean[] assistedTypes, boolean[] wageEarnerTypes, boolean[] conscriptTypes, CountryMarketView countryMarket, CountryDemographicsView countryDemographics,
                                     CountryBudgetPolicyView budgetPolicy, CountryEducationPolicyView educationPolicy, int statePostIndex,
                                     float[] baseWorkforceShares, float workforceShareModifier) {
         float socialSlider = slider(budgetPolicy.socialSpendingRate());
@@ -91,7 +96,7 @@ public class StateBudgetUtils {
             if (assistedTypes[p]) {
                 needs += (double) scaledUnemployed(countryDemographics, p, EmploymentUtils.activeShare(baseWorkforceShares[p], workforceShareModifier)) * socialRate(countryMarket, p, socialSlider);
             } else {
-                needs += scaledWageBase(countryDemographics, p, statePostIndex, incomeTypes[p]) * wageRate(countryMarket, p, wageSlider(incomeTypes[p], budgetPolicy, educationPolicy));
+                needs += scaledWageBase(countryDemographics, p, statePostIndex, incomeTypes[p]) * wageRate(countryMarket, p, wageSlider(incomeTypes[p], budgetPolicy, educationPolicy), subsistenceShare(conscriptTypes[p], budgetPolicy));
             }
             needs += (double) countryDemographics.seniorsByPopType(p) / NEEDS_SCALING_FACTOR * pensionRate(countryMarket, p, pensionShare(budgetPolicy, wageEarnerTypes[p]));
         }

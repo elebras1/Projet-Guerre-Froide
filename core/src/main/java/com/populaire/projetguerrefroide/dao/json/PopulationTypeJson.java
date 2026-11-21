@@ -18,5 +18,6 @@ public record PopulationTypeJson(
     @JsonAttribute(name = "state_posts") StatePostsJson statePosts,
     @JsonAttribute(name = "workforce_share") Double workforceShare,
     @JsonAttribute(name = "wage_earner") Boolean wageEarner,
-    @JsonAttribute(name = "income_tax") Boolean incomeTax) {
+    @JsonAttribute(name = "income_tax") Boolean incomeTax,
+    @JsonAttribute(name = "conscript") Boolean conscript) {
 }
