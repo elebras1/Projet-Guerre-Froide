@@ -55,6 +55,7 @@ public class PopulationIncomeDistributionSystem {
         CountryMarketMutView countryMarket = null;
         CountryTaxPolicyView countryTaxPolicy = null;
         CountryCulturePolicyView countryCulturePolicy = null;
+        CountryEducationPolicyView countryEducationPolicy = null;
         CountryPopulationPolicyView countryPopulationPolicy = null;
         CountryBudgetView countryBudget = null;
         CountryBankMutView countryBank = null;
@@ -91,6 +92,7 @@ public class PopulationIncomeDistributionSystem {
                 countryMarket = country.getMutView(CountryMarket.class);
                 countryTaxPolicy = country.getMutView(CountryTaxPolicy.class);
                 countryCulturePolicy = country.getView(CountryCulturePolicy.class);
+                countryEducationPolicy = country.getView(CountryEducationPolicy.class);
                 countryPopulationPolicy = country.getView(CountryPopulationPolicy.class);
                 countryBudget = country.getMutView(CountryBudget.class);
                 countryBank = country.getMutView(CountryBank.class);
@@ -145,8 +147,12 @@ public class PopulationIncomeDistributionSystem {
             float tax = grossIncome * taxRate * regionInstance.taxCollectionShare();
             float netIncome = grossIncome - tax;
             float donation = 0f;
-            if (donor && regionDemographics.totalByPopType(religiousIndex) > 0) {
-                donation = Math.max(0f, netIncome) * countryCulturePolicy.religiousDonationRate();
+            int clergy = donor ? regionDemographics.totalByPopType(religiousIndex) : 0;
+            if (clergy > 0) {
+                int adults = regionDemographics.totalAdults();
+                float literacy = adults > 0 ? Math.clamp(regionDemographics.literacy() / adults, 0f, 1f) : 0f;
+                float teachers = Math.min(clergy, regionDemographics.totalChildren() * literacy * TEACHER_RATIO * countryEducationPolicy.religiousSchooling());
+                donation = Math.max(0f, netIncome) * countryCulturePolicy.religiousDonationRate() * (1f + teachers / clergy);
                 regionInstanceIncome.donations(regionInstanceIncome.donations() + donation);
                 regionInstanceIncome.donationsByPopType(typeIdx, regionInstanceIncome.donationsByPopType(typeIdx) + donation);
             }

@@ -991,6 +991,7 @@
           "modifiers": {
             "education_efficiency": 0.1,
             "education_spending": 0.1,
+            "religious_schooling": 1,
             "social_mobility": -0.05,
             "religious_conversion_speed": 0.1
           },
@@ -1023,6 +1024,7 @@
           "modifiers": {
             "education_efficiency": 0.25,
             "education_spending": 0.15,
+            "public_schooling": 0.9,
             "social_mobility": 0.1,
             "class_rigidity": -0.05
           },
@@ -1035,6 +1037,7 @@
           "modifiers": {
             "education_efficiency": 0.3,
             "education_spending": 0.3,
+            "public_schooling": 1,
             "social_mobility": 0.15,
             "class_rigidity": -0.1
           },

@@ -52,6 +52,8 @@ public class Constants {
     public static final String TARIFF_FLOOR = "tariff_floor";
     public static final String MILITARY_SPENDING = "military_spending";
     public static final String EDUCATION_SPENDING = "education_spending";
+    public static final String PUBLIC_SCHOOLING = "public_schooling";
+    public static final String RELIGIOUS_SCHOOLING = "religious_schooling";
     public static final String ADMINISTRATION_SPENDING = "administration_spending";
     public static final String SOCIAL_SPENDING = "social_spending";
     public static final String CAPITALIST_PROFIT_SHARE = "capitalist_profit_share";
@@ -171,6 +173,7 @@ public class Constants {
     public static final float MAXIMUM_PRICE_RATIO = 4f;
     public static final float STOCK_TARGET_DAYS = 15f;
     public static final float STOCK_ADJUSTMENT_DAYS = 60f;
+    public static final float TEACHER_RATIO = 0.0155f;
     public static final double TRADE_ELASTICITY = 5.0;
     public static final double TRADE_COST = 2.0;
     public static final float STORAGE_BUY_PRICE_RATIO = 0.5f;

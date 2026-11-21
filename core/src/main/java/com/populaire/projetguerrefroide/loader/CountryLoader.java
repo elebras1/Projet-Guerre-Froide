@@ -150,7 +150,7 @@ public final class CountryLoader {
             country.set(new CountryBank(0d, 0d, new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], 0d, 0d, 0d, 0f, 0f, 0f, 0, 0d, 0d,
                 new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT]));
             country.set(new CountryBudget(new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0d, 0d, 0d, 0d, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -1f, 0f));
-            country.set(new CountryEducationPolicy(0f, 0f, 0f));
+            country.set(new CountryEducationPolicy(0f, 0f, 0f, 0f, 0f));
             country.set(new CountryStateConsumption(new float[GOOD_COUNT], 0d));
             country.set(new CountryMaintenance(new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 1f));
             country.set(new CountryStrategicStock(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT],

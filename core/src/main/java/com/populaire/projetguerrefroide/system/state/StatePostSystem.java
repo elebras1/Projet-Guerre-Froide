@@ -8,6 +8,8 @@ import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.system.population.EmploymentUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.TEACHER_RATIO;
+
 public class StatePostSystem {
     private final EcsConstants ecsConstants;
 
@@ -42,6 +44,7 @@ public class StatePostSystem {
         float postShare = 1f;
         float efficiency = 1f;
         float workforceShare = 0f;
+        float teacherFactor = 0f;
 
         Field<RegionInstance> regionInstanceField = iter.field(RegionInstance.class, 0);
         Field<RegionInstanceIncome> regionInstanceIncomeField = iter.field(RegionInstanceIncome.class, 1);
@@ -61,6 +64,8 @@ public class StatePostSystem {
                 CountryPopulationPolicyView populationPolicy = country.getView(CountryPopulationPolicy.class);
                 workforceShare = EmploymentUtils.activeShare(postBaseShare, populationPolicy.workforceShareModifier());
                 administrationSlider = StateBudgetUtils.slider(budgetPolicy.administrationSpendingRate());
+                CountryEducationPolicyView educationPolicy = country.getView(CountryEducationPolicy.class);
+                teacherFactor = educationPolicy.publicSchooling();
                 efficiency = Math.max(0f, 1f + politicalPolicy.administrativeEfficiency());
                 CountryDemographicsView countryDemographics = country.getView(CountryDemographics.class);
                 long countryRural = 0L;
@@ -81,9 +86,13 @@ public class StatePostSystem {
                     ruralAdults += regionDemographics.totalByPopType(p);
                 }
             }
-            float nonRuralAdults = Math.max(0, regionDemographics.totalAdults() - ruralAdults);
+            int adults = regionDemographics.totalAdults();
+            float nonRuralAdults = Math.max(0, adults - ruralAdults);
+            float literacy = adults > 0 ? Math.clamp(regionDemographics.literacy() / adults, 0f, 1f) : 0f;
             float statePosts = (managementPosts + administrationRatio * nonRuralAdults * administrationSlider) * postShare;
-            float buildingPosts = regionSpecialBuildings.staffPosts();
+            float teacherPosts = regionDemographics.totalChildren() * literacy * TEACHER_RATIO * teacherFactor * postShare;
+            float staffPosts = regionSpecialBuildings.staffPosts();
+            float buildingPosts = staffPosts + teacherPosts;
             float posts = statePosts + buildingPosts;
             int holders = regionDemographics.totalByPopType(postIndex);
             float activeHolders = holders * workforceShare;

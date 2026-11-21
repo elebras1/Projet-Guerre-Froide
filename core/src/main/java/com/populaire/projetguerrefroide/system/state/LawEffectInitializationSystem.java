@@ -84,6 +84,8 @@ public class LawEffectInitializationSystem {
                             case TARIFF_FLOOR -> tradePolicy.tariffFloor(tradePolicy.tariffFloor() + modifierValue);
                             case MILITARY_SPENDING -> budgetPolicy.militarySpendingRate(budgetPolicy.militarySpendingRate() + modifierValue);
                             case EDUCATION_SPENDING -> educationPolicy.educationSpendingRate(educationPolicy.educationSpendingRate() + modifierValue);
+                            case PUBLIC_SCHOOLING -> educationPolicy.publicSchooling(educationPolicy.publicSchooling() + modifierValue);
+                            case RELIGIOUS_SCHOOLING -> educationPolicy.religiousSchooling(educationPolicy.religiousSchooling() + modifierValue);
                             case ADMINISTRATION_SPENDING -> budgetPolicy.administrationSpendingRate(budgetPolicy.administrationSpendingRate() + modifierValue);
                             case SOCIAL_SPENDING -> budgetPolicy.socialSpendingRate(budgetPolicy.socialSpendingRate() + modifierValue);
                             case CAPITALIST_PROFIT_SHARE -> profitDistributionPolicy.capitalistProfitShareRate(profitDistributionPolicy.capitalistProfitShareRate() + modifierValue);
@@ -144,6 +146,8 @@ public class LawEffectInitializationSystem {
                             case TARIFF_FLOOR -> tradePolicy.tariffFloor(overrideValue);
                             case MILITARY_SPENDING -> budgetPolicy.militarySpendingRate(overrideValue);
                             case EDUCATION_SPENDING -> educationPolicy.educationSpendingRate(overrideValue);
+                            case PUBLIC_SCHOOLING -> educationPolicy.publicSchooling(overrideValue);
+                            case RELIGIOUS_SCHOOLING -> educationPolicy.religiousSchooling(overrideValue);
                             case ADMINISTRATION_SPENDING -> budgetPolicy.administrationSpendingRate(overrideValue);
                             case SOCIAL_SPENDING -> budgetPolicy.socialSpendingRate(overrideValue);
                             case CAPITALIST_PROFIT_SHARE -> profitDistributionPolicy.capitalistProfitShareRate(overrideValue);
