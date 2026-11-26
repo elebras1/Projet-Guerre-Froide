@@ -50,6 +50,16 @@ public class EconomyBuildingConsumptionSystem {
                 economyBuilding.goodInputDemandAmounts(g, purchase);
                 budgetCost += (double) purchase * countryMarket.goodBudgetPrices(goodIndex);
             }
+            float maintenanceScale = maintenanceScale(level);
+            for (int k = 0; k < economyBuildingTypeData.goodCostIndexesLength(); k++) {
+                int goodIndex = economyBuildingTypeData.goodCostIndexes(k);
+                if (goodIndex < 0) {
+                    break;
+                }
+                float need = maintenanceScale * economyBuildingTypeData.goodCostAmounts(k);
+                economyBuilding.maintenanceDemandAmounts(k, need);
+                budgetCost += (double) need * countryMarket.goodBudgetPrices(goodIndex);
+            }
             double available = Math.max(0.0, economyBuilding.treasury());
             float budgetRatio = budgetCost > available ? (float) (available / budgetCost) : 1f;
 
@@ -61,6 +71,16 @@ public class EconomyBuildingConsumptionSystem {
                 float demand = economyBuilding.goodInputDemandAmounts(g) * budgetRatio;
                 economyBuilding.goodInputDemandAmounts(g, demand);
                 countryMarket.goodDemandAmounts(goodIndex, countryMarket.goodDemandAmounts(goodIndex) + demand);
+            }
+            for (int k = 0; k < economyBuildingTypeData.goodCostIndexesLength(); k++) {
+                int goodIndex = economyBuildingTypeData.goodCostIndexes(k);
+                if (goodIndex < 0) {
+                    break;
+                }
+                float demand = economyBuilding.maintenanceDemandAmounts(k) * budgetRatio;
+                economyBuilding.maintenanceDemandAmounts(k, demand);
+                countryMarket.goodDemandAmounts(goodIndex, countryMarket.goodDemandAmounts(goodIndex) + demand);
+                countryMarket.goodDeferrableDemandAmounts(goodIndex, countryMarket.goodDeferrableDemandAmounts(goodIndex) + demand);
             }
         }
     }

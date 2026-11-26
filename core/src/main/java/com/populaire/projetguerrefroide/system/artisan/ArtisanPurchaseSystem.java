@@ -4,6 +4,7 @@ import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
 
@@ -38,7 +39,7 @@ public class ArtisanPurchaseSystem {
                     regionArtisans.inputFills(g, demanded <= 0f ? 1f : 0f);
                     continue;
                 }
-                float delivered = demanded * countryMarket.goodConsumedAmounts(g) / demand;
+                float delivered = demanded * MarketUtils.deliveredShare(countryMarket, g, false);
                 double cost = (double) delivered * countryMarket.goodPrices(g);
                 countryMarket.goodRevenues(g, countryMarket.goodRevenues(g) + cost);
                 regionArtisans.inputFills(g, delivered / demanded);

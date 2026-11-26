@@ -11,10 +11,10 @@
         "amount": 1489,
         "template": 3,
         "populations": {
-            "farmers": 0.82028,
+            "farmers": 0.82023,
             "labourers": 0.0,
-            "craftsmen": 0.0,
-            "clerks": 0.0,
+            "craftsmen": 4e-05,
+            "clerks": 1e-05,
             "aristocrats": 0.00354,
             "artisans": 0.12394,
             "bureaucrats": 0.0,
@@ -39,5 +39,19 @@
             "size": 1
         }
     ],
-    "terrain": "desert"
+    "terrain": "desert",
+    "economy_buildings": [
+        {
+            "name": "coal_powerplant",
+            "size": 1
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
+        }
+    ]
 }

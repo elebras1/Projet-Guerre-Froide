@@ -36,6 +36,8 @@ public class Constants {
     public static final float TECHNOLOGY_DATE_DOUBLING_YEARS = 3f;
     public static final float TECHNOLOGY_DATE_FLOOR = 0.5f;
     public static final float DEVELOPMENT_OUTPUT_RATIO_LOW = 0.25f;
+    public static final float NETWORK_ACCESS_MIDPOINT = 0.68f;
+    public static final float NETWORK_ACCESS_SLOPE = 7f;
     public static final float DEVELOPMENT_OUTPUT_RATIO_HIGH = 4f;
     public static final float DEVELOPMENT_FACTOR_LOWEST_INDEX = 3f;
     public static final float DEVELOPMENT_FACTOR_HIGHEST_INDEX = 0.5f;
@@ -133,6 +135,7 @@ public class Constants {
     public static final float INFLATION_TREND_DAYS = 365f;
     public static final float PUBLIC_WORKS_RATE = 0.02f;
     public static final float MAINTENANCE_DECAY_YEARS = 2f;
+    public static final float FACTORY_MAINTENANCE_RATE = 0.035f;
     public static final float ARTISAN_OUTPUT_SHARE = 0.01f;
     public static final float ARTISAN_REALLOCATION_RATE = 0.1f;
     public static final float ARTISAN_TREASURY_BUFFER_DAYS = 15f;
@@ -168,8 +171,11 @@ public class Constants {
     public static final float COOPERATIVE_RETAINED_SHARE = 0.2f;
     public static final float CAPITALIST_MINIMUM_RETURN = 0.1f;
     public static final float STATE_MINIMUM_RETURN = 0f;
-    public static final float MINIMUM_UTILIZATION_FOR_EXPANSION = 0.8f;
     public static final float PRICE_ADJUSTMENT_RATE = 0.01f;
+    public static final int WAGE_REVISION_DAYS = 365;
+    public static final float WAGE_EVERYDAY_SHARE = 0.2f;
+    public static final float BASE_MARKUP = 0.2f;
+    public static final float MARKUP_BAND = 0.1f;
     public static final float MINIMUM_PRICE_RATIO = 0.1f;
     public static final float MAXIMUM_PRICE_RATIO = 4f;
     public static final float STOCK_TARGET_DAYS = 15f;

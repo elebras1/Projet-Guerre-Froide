@@ -9,10 +9,10 @@
         "amount": 835864,
         "template": 45,
         "populations": {
-            "farmers": 0.5671,
+            "farmers": 0.55306,
             "labourers": 0.0,
-            "craftsmen": 0.25929,
-            "clerks": 0.0617,
+            "craftsmen": 0.27126,
+            "clerks": 0.06377,
             "aristocrats": 0.0,
             "artisans": 0.0,
             "bureaucrats": 0.09122,
@@ -53,6 +53,11 @@
         {
             "name": "inorganic_chemicals_factory",
             "size": 5
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1,
+            "input_mode": "advanced"
         }
     ]
 }

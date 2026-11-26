@@ -8,10 +8,10 @@
         "amount": 1923761,
         "template": 73,
         "populations": {
-            "farmers": 0.196,
+            "farmers": 0.17198,
             "labourers": 0.0,
-            "craftsmen": 0.35392,
-            "clerks": 0.30576,
+            "craftsmen": 0.37387,
+            "clerks": 0.30983,
             "aristocrats": 0.00406,
             "artisans": 0.00249,
             "bureaucrats": 0.07463,
@@ -49,8 +49,7 @@
         },
         {
             "name": "paper_factory",
-            "size": 10,
-            "input_mode": "advanced"
+            "size": 10
         },
         {
             "name": "inorganic_chemicals_factory",
@@ -59,6 +58,18 @@
         {
             "name": "services_firm",
             "size": 48
+        },
+        {
+            "name": "coal_powerplant",
+            "size": 3
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
         }
     ]
 }

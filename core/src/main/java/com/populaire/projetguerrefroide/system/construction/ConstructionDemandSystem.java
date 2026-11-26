@@ -63,6 +63,7 @@ public class ConstructionDemandSystem {
                 float demanded = Math.min(site.goodsLeft(k), site.dailyGoods(k)) * ratio;
                 site.demandedGoods(k, demanded);
                 countryMarket.goodDemandAmounts(goodIndex, countryMarket.goodDemandAmounts(goodIndex) + demanded);
+                countryMarket.goodDeferrableDemandAmounts(goodIndex, countryMarket.goodDeferrableDemandAmounts(goodIndex) + demanded);
             }
         }
     }

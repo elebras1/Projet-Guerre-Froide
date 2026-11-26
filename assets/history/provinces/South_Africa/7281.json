@@ -8,10 +8,10 @@
         "amount": 429947,
         "template": 4,
         "populations": {
-            "farmers": 0.38558,
+            "farmers": 0.37633,
             "labourers": 0.0,
-            "craftsmen": 0.37206,
-            "clerks": 0.0644,
+            "craftsmen": 0.37995,
+            "clerks": 0.06576,
             "aristocrats": 0.00385,
             "artisans": 0.0,
             "bureaucrats": 0.11785,
@@ -52,6 +52,10 @@
         {
             "name": "canned_fruits_factory",
             "size": 4
+        },
+        {
+            "name": "coal_powerplant",
+            "size": 1
         }
     ]
 }

@@ -8,10 +8,10 @@
         "amount": 2029391,
         "template": 60,
         "populations": {
-            "farmers": 0.04176,
+            "farmers": 0.03921,
             "labourers": 0.0,
-            "craftsmen": 0.50244,
-            "clerks": 0.21192,
+            "craftsmen": 0.50461,
+            "clerks": 0.2123,
             "aristocrats": 0.0029,
             "artisans": 0.00514,
             "bureaucrats": 0.1731,
@@ -45,13 +45,11 @@
         },
         {
             "name": "cement_factory",
-            "size": 18,
-            "input_mode": "advanced"
+            "size": 18
         },
         {
             "name": "aluminium_factory",
-            "size": 18,
-            "input_mode": "advanced"
+            "size": 18
         }
     ]
 }

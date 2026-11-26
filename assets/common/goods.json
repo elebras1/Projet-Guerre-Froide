@@ -4,6 +4,7 @@
       "value": 18.32,
       "cost": 1.4,
       "stock_decay": 0.02,
+      "stock_days": 4.75,
       "tariff_category": "food",
       "color": [
         200,
@@ -15,6 +16,7 @@
       "value": 2.97,
       "cost": 1.2,
       "stock_decay": 0.005,
+      "stock_days": 12,
       "tariff_category": "food",
       "color": [
         255,
@@ -26,6 +28,7 @@
       "value": 5.09,
       "cost": 1.2,
       "stock_decay": 0.02,
+      "stock_days": 7.5,
       "tariff_category": "food",
       "color": [
         34,
@@ -37,6 +40,7 @@
       "value": 3.27,
       "cost": 1.4,
       "stock_decay": 0.02,
+      "stock_days": 7.5,
       "tariff_category": "food",
       "color": [
         255,
@@ -48,6 +52,7 @@
       "value": 3.25,
       "cost": 1.8,
       "stock_decay": 0.02,
+      "stock_days": 2.35,
       "tariff_category": "food",
       "color": [
         255,
@@ -67,7 +72,7 @@
       ]
     },
     "coal": {
-      "value": 143.63,
+      "value": 165.0,
       "cost": 1.7,
       "stock_decay": 0.002,
       "tariff_category": "raw",
@@ -78,7 +83,7 @@
       ]
     },
     "gas": {
-      "value": 85.62,
+      "value": 112.14,
       "cost": 2.5,
       "stock_decay": 0.002,
       "tariff_category": "raw",
@@ -89,7 +94,7 @@
       ]
     },
     "wood": {
-      "value": 96.12,
+      "value": 202.71,
       "cost": 1.2,
       "stock_decay": 0.002,
       "tariff_category": "raw",
@@ -320,6 +325,8 @@
   "service_goods": {
     "electricity": {
       "cost": 3.5,
+      "network": true,
+      "tradable": false,
       "tariff_category": "raw",
       "color": [
         0,
@@ -329,6 +336,8 @@
     },
     "transport": {
       "cost": 4.0,
+      "network": true,
+      "tradable": false,
       "tariff_category": "raw",
       "color": [
         133,
@@ -338,6 +347,8 @@
     },
     "communication": {
       "cost": 4,
+      "network": true,
+      "tradable": false,
       "tariff_category": "raw",
       "color": [
         129,

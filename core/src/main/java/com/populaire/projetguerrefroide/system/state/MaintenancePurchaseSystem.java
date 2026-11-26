@@ -4,6 +4,7 @@ import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 
 public class MaintenancePurchaseSystem {
 
@@ -31,7 +32,7 @@ public class MaintenancePurchaseSystem {
                 if (demanded <= 0f || demand <= 0f) {
                     continue;
                 }
-                float delivered = demanded * countryMarket.goodConsumedAmounts(g) / demand;
+                float delivered = demanded * MarketUtils.deliveredShare(countryMarket, g, true);
                 double cost = (double) delivered * countryMarket.goodPrices(g);
                 countryMarket.goodRevenues(g, countryMarket.goodRevenues(g) + cost);
                 paid += cost;

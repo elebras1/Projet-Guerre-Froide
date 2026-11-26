@@ -5,7 +5,6 @@ import com.populaire.projetguerrefroide.component.GlobalMarketMutView;
 import com.populaire.projetguerrefroide.component.GlobalMarketView;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_STOCK_ADJUSTMENT_DAYS;
-import static com.populaire.projetguerrefroide.simulation.Constants.STOCK_TARGET_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
 import static com.populaire.projetguerrefroide.simulation.Constants.TRADE_COST;
 import static com.populaire.projetguerrefroide.simulation.Constants.TRADE_ELASTICITY;
@@ -43,31 +42,41 @@ public class MarketUtils {
         return foreignValue / foreignWeight;
     }
 
+    public static float deliveredShare(CountryMarketView countryMarket, int goodIndex, boolean deferrable) {
+        float deferred = countryMarket.goodDeferrableDemandAmounts(goodIndex);
+        float priority = countryMarket.goodDemandAmounts(goodIndex) - deferred;
+        float consumed = countryMarket.goodConsumedAmounts(goodIndex);
+        if (deferrable) {
+            return deferred > 0f ? Math.clamp((consumed - Math.max(0f, priority)) / deferred, 0f, 1f) : 0f;
+        }
+        return priority > 0f ? Math.min(1f, consumed / priority) : 0f;
+    }
+
     public static float countryClearingGap(CountryMarketView countryMarket, int goodIndex) {
         float production = countryMarket.goodProducedAmounts(goodIndex);
         float demand = countryMarket.goodSalesAmounts(goodIndex);
         return production > 0f ? demand / production - 1f : (demand > 0f ? 1f : 0f);
     }
 
-    public static float clearingGap(GlobalMarketView globalMarket, int goodIndex, float stockDecay) {
+    public static float clearingGap(GlobalMarketView globalMarket, int goodIndex, float stockDecay, float stockDays) {
         float worldProduction = globalMarket.goodProductionAmounts(goodIndex);
-        float clearingProduction = clearingProduction(globalMarket, goodIndex, stockDecay);
+        float clearingProduction = clearingProduction(globalMarket, goodIndex, stockDecay, stockDays);
         return worldProduction > 0f ? clearingProduction / worldProduction - 1f : (clearingProduction > 0f ? 1f : 0f);
     }
 
-    public static float clearingProduction(GlobalMarketView globalMarket, int goodIndex, float stockDecay) {
+    public static float clearingProduction(GlobalMarketView globalMarket, int goodIndex, float stockDecay, float stockDays) {
         float worldProduction = globalMarket.goodProductionAmounts(goodIndex);
         float worldDemand = globalMarket.goodDemandAmounts(goodIndex);
         float inventory = globalMarket.goodStockAmounts(goodIndex) - worldProduction;
-        float target = STOCK_TARGET_DAYS * worldDemand;
+        float target = stockDays * worldDemand;
         return Math.max(0f, worldDemand + stockDecay * target - (inventory - target) / RGO_STOCK_ADJUSTMENT_DAYS);
     }
 
-    public static float trendClearingProduction(GlobalMarketView globalMarket, int goodIndex, float stockDecay) {
+    public static float trendClearingProduction(GlobalMarketView globalMarket, int goodIndex, float stockDecay, float stockDays) {
         float worldProduction = globalMarket.goodProductionAmounts(goodIndex);
         float worldDemand = globalMarket.goodTrendDemands(goodIndex);
         float inventory = globalMarket.goodStockAmounts(goodIndex) - worldProduction;
-        float target = STOCK_TARGET_DAYS * worldDemand;
+        float target = stockDays * worldDemand;
         return Math.max(0f, worldDemand + stockDecay * target - (inventory - target) / RGO_STOCK_ADJUSTMENT_DAYS);
     }
 

@@ -9,10 +9,10 @@
         "amount": 1595294,
         "template": 69,
         "populations": {
-            "farmers": 0.08791,
+            "farmers": 0.0793,
             "labourers": 0.0,
-            "craftsmen": 0.48221,
-            "clerks": 0.29904,
+            "craftsmen": 0.48907,
+            "clerks": 0.30079,
             "aristocrats": 0.00393,
             "artisans": 0.00265,
             "bureaucrats": 0.05462,
@@ -50,8 +50,7 @@
         },
         {
             "name": "paper_factory",
-            "size": 11,
-            "input_mode": "advanced"
+            "size": 11
         },
         {
             "name": "clothes_factory",
@@ -61,6 +60,14 @@
         {
             "name": "services_firm",
             "size": 41
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
         }
     ]
 }

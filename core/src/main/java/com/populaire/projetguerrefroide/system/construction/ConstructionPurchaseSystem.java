@@ -5,6 +5,7 @@ import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.STATE_OWNER;
@@ -49,7 +50,7 @@ public class ConstructionPurchaseSystem {
                 if (demanded <= 0f || demand <= 0f) {
                     continue;
                 }
-                float delivered = demanded * countryMarket.goodConsumedAmounts(goodIndex) / demand;
+                float delivered = demanded * MarketUtils.deliveredShare(countryMarket, goodIndex, true);
                 double cost = (double) delivered * countryMarket.goodPrices(goodIndex);
                 countryMarket.goodRevenues(goodIndex, countryMarket.goodRevenues(goodIndex) + cost);
                 site.goodsLeft(k, Math.max(0f, site.goodsLeft(k) - delivered));

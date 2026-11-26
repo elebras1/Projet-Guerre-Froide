@@ -42,22 +42,19 @@
     "economy_buildings": [
         {
             "name": "glass_factory",
-            "size": 22,
-            "input_mode": "advanced"
+            "size": 22
         },
         {
             "name": "cement_factory",
-            "size": 22,
-            "input_mode": "advanced"
+            "size": 22
         },
         {
             "name": "steel_factory",
-            "size": 22,
-            "input_mode": "advanced"
+            "size": 22
         },
         {
             "name": "multimodal_transport",
-            "size": 22,
+            "size": 10,
             "input_mode": "advanced"
         }
     ]

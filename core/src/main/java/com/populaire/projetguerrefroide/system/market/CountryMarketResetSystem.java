@@ -30,6 +30,7 @@ public class CountryMarketResetSystem {
 
             for(int g = 0; g < countryMarket.goodDemandAmountsLength(); g++) {
                 countryMarket.goodDemandAmounts(g, 0f);
+                countryMarket.goodDeferrableDemandAmounts(g, 0f);
                 countryMarket.goodPopulationDemandAmounts(g, 0f);
                 countryMarket.goodProducedAmounts(g, 0f);
                 countryMarket.goodConsumedAmounts(g, 0f);

@@ -61,7 +61,7 @@ public class RGOModeSystem {
                 if (this.candidateGains[g] <= 0.0) {
                     continue;
                 }
-                double shortfall = MarketUtils.trendClearingProduction(globalMarket, g, decays[g]) - globalMarket.goodProductionAmounts(g)
+                double shortfall = MarketUtils.trendClearingProduction(globalMarket, g, decays[g], this.ecsConstants.goodStockDays()[g]) - globalMarket.goodProductionAmounts(g)
                     - globalMarket.goodPendingRgoOutputs(g) - this.pendingGains[g];
                 this.adoptionShares[g] = Math.clamp(shortfall / this.candidateGains[g], 0.0, 1.0);
                 this.diffusion[g] = offset;

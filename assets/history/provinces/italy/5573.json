@@ -8,10 +8,10 @@
         "amount": 1581628,
         "template": 64,
         "populations": {
-            "farmers": 0.39325,
+            "farmers": 0.38431,
             "labourers": 0.0,
-            "craftsmen": 0.39509,
-            "clerks": 0.07414,
+            "craftsmen": 0.40271,
+            "clerks": 0.07546,
             "aristocrats": 0.00432,
             "artisans": 0.00126,
             "bureaucrats": 0.06678,
@@ -48,12 +48,15 @@
         },
         {
             "name": "paper_factory",
-            "size": 13,
-            "input_mode": "advanced"
+            "size": 13
         },
         {
             "name": "canned_vegetables_factory",
             "size": 8
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
         }
     ]
 }

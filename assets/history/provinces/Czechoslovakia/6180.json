@@ -9,10 +9,10 @@
         "amount": 473463,
         "template": 47,
         "populations": {
-            "labourers": 0.03191,
-            "farmers": 0.05834,
-            "craftsmen": 0.41169,
-            "clerks": 0.2579,
+            "labourers": 0.03115,
+            "farmers": 0.05694,
+            "craftsmen": 0.41328,
+            "clerks": 0.25847,
             "aristocrats": 0.00447,
             "artisans": 0.00906,
             "bureaucrats": 0.13774,
@@ -47,8 +47,7 @@
     "economy_buildings": [
         {
             "name": "steel_factory",
-            "size": 1,
-            "input_mode": "advanced"
+            "size": 1
         },
         {
             "name": "pharmaceuticals_factory",

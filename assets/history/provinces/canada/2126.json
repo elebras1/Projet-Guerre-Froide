@@ -41,8 +41,7 @@
     "economy_buildings": [
         {
             "name": "steel_factory",
-            "size": 1,
-            "input_mode": "advanced"
+            "size": 1
         },
         {
             "name": "multimodal_transport",
@@ -51,8 +50,7 @@
         },
         {
             "name": "aluminium_factory",
-            "size": 1,
-            "input_mode": "advanced"
+            "size": 1
         }
     ]
 }

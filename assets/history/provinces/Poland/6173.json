@@ -8,10 +8,10 @@
         "amount": 633822,
         "template": 49,
         "populations": {
-            "labourers": 0.01177,
-            "farmers": 0.05798,
-            "craftsmen": 0.53882,
-            "clerks": 0.11886,
+            "labourers": 0.01155,
+            "farmers": 0.05688,
+            "craftsmen": 0.53979,
+            "clerks": 0.11921,
             "aristocrats": 0.00387,
             "artisans": 0.00958,
             "bureaucrats": 0.19928,
@@ -47,6 +47,10 @@
         {
             "name": "ships_factory",
             "size": 10
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
         }
     ]
 }

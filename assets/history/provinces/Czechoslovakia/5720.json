@@ -9,10 +9,10 @@
         "amount": 190930,
         "template": 47,
         "populations": {
-            "labourers": 0.01296,
-            "farmers": 0.06249,
-            "craftsmen": 0.54084,
-            "clerks": 0.14216,
+            "labourers": 0.0123,
+            "farmers": 0.05931,
+            "craftsmen": 0.5439,
+            "clerks": 0.14294,
             "aristocrats": 0.00382,
             "artisans": 0.01275,
             "bureaucrats": 0.13959,
@@ -42,7 +42,7 @@
     "economy_buildings": [
         {
             "name": "coal_powerplant",
-            "size": 9
+            "size": 4
         }
     ]
 }

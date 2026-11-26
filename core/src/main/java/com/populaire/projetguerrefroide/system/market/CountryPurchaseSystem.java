@@ -26,8 +26,10 @@ public class CountryPurchaseSystem {
         GlobalMarketView globalMarketData = globalMarket.getMutView(GlobalMarket.class);
 
         Field<CountryMarket> countryMarketField = iter.field(CountryMarket.class, 0);
+        boolean[] networkGoods = this.ecsConstants.networkGoods();
         for (int i = 0; i < iter.count(); i++) {
             CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
+            float householdAccess = iter.stage().obtainEntityView(iter.entity(i)).<CountryDevelopmentView>getView(CountryDevelopment.class).householdAccess();
 
             for (int g = 0; g < countryMarket.goodRevenuesLength(); g++) {
                 float paidPrice = this.paidPrice(countryMarket, g);
@@ -48,8 +50,8 @@ public class CountryPurchaseSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    lifeCost += popTypeData.lifeNeedsGoodAmounts(j) * this.paidPrice(countryMarket, goodIndex);
-                    lifeFullCost += popTypeData.lifeNeedsGoodAmounts(j) * countryMarket.goodPrices(goodIndex);
+                    lifeCost += popTypeData.lifeNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * this.paidPrice(countryMarket, goodIndex);
+                    lifeFullCost += popTypeData.lifeNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * countryMarket.goodPrices(goodIndex);
                 }
 
                 float everydayCost = 0f;
@@ -62,8 +64,8 @@ public class CountryPurchaseSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    everydayCost += popTypeData.everydayNeedsGoodAmounts(j) * this.paidPrice(countryMarket, goodIndex);
-                    everydayFullCost += popTypeData.everydayNeedsGoodAmounts(j) * countryMarket.goodPrices(goodIndex);
+                    everydayCost += popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * this.paidPrice(countryMarket, goodIndex);
+                    everydayFullCost += popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * countryMarket.goodPrices(goodIndex);
                 }
 
                 float luxuryCost = 0f;
@@ -76,8 +78,8 @@ public class CountryPurchaseSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    luxuryCost += popTypeData.luxuryNeedsGoodAmounts(j) * this.paidPrice(countryMarket, goodIndex);
-                    luxuryFullCost += popTypeData.luxuryNeedsGoodAmounts(j) * countryMarket.goodPrices(goodIndex);
+                    luxuryCost += popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * this.paidPrice(countryMarket, goodIndex);
+                    luxuryFullCost += popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f) * countryMarket.goodPrices(goodIndex);
                 }
 
                 countryMarket.paidLifeCostsByPopType(ptIndex, lifeCost);
@@ -95,6 +97,6 @@ public class CountryPurchaseSystem {
         if (demand <= 0f) {
             return 0f;
         }
-        return countryMarket.goodPrices(goodIndex) * countryMarket.goodConsumedAmounts(goodIndex) / demand;
+        return countryMarket.goodPrices(goodIndex) * MarketUtils.deliveredShare(countryMarket, goodIndex, false);
     }
 }

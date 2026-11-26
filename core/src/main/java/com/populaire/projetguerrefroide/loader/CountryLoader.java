@@ -131,7 +131,7 @@ public final class CountryLoader {
             Arrays.fill(currentTechnologyIndexes, -1);
             country.set(new CountryTechnology(acquiredTechnologies, currentTechnologyIndexes, new float[MAX_TECHNOLOGIES]));
             float literacy = countryHistory.literacy() != null ? countryHistory.literacy().floatValue() : 0f;
-            country.set(new CountryDevelopment(literacy, 0f, 0f, 0f, 0f));
+            country.set(new CountryDevelopment(literacy, 0f, 0f, 0f, 0f, 1f));
             boolean[] rgoModes = new boolean[MAX_RGO_MODES];
             if (countryHistory.rgoModes() != null) {
                 for (String modeName : countryHistory.rgoModes()) {
@@ -142,7 +142,8 @@ public final class CountryLoader {
                 }
             }
             country.set(new CountryProductionTechnology(new float[GOOD_COUNT], new float[MAX_ECONOMY_BUILDING_TYPES], new boolean[MAX_ECONOMY_BUILDING_TYPES], new int[GOOD_COUNT], rgoModes));
-            country.set(new CountryMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new double[GOOD_COUNT], 0f, 0f, 0d, 0d, 0d, new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT]));
+            country.set(new CountryMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new double[GOOD_COUNT], 0f, 0f, 0d, 0d, 0d, new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT],
+                new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT]));
             country.set(new CountryDemographics(0, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f, new long[POP_TYPE_COUNT], new long[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0, 0, new float[POP_TYPE_COUNT]));
             country.set(new CountryTaxPolicy(0f, 0f, 0f, 0f, 0f));
             country.set(new CountryBudgetPolicy(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f));

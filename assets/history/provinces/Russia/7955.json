@@ -9,10 +9,10 @@
         "amount": 4117881,
         "template": 45,
         "populations": {
-            "labourers": 0.02483,
-            "farmers": 0.08721,
-            "craftsmen": 0.54878,
-            "clerks": 0.1299,
+            "labourers": 0.02279,
+            "farmers": 0.08003,
+            "craftsmen": 0.55613,
+            "clerks": 0.13177,
             "aristocrats": 0.0,
             "artisans": 0.0,
             "bureaucrats": 0.18971,
@@ -61,6 +61,15 @@
         {
             "name": "electronic_components_factory",
             "size": 10
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1,
+            "input_mode": "advanced"
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
         }
     ]
 }

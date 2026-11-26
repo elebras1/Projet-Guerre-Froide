@@ -75,7 +75,7 @@ public class StrategicStockPlanSystem {
                 }
                 float release = (float) (amount * excessShare);
                 float priceRatio = countryMarket.goodPrices(g) / costs[g];
-                boolean shortage = priceRatio >= 1f && countryMarket.goodStocks(g) < STOCK_TARGET_DAYS * countryMarket.goodDemandAmounts(g);
+                boolean shortage = priceRatio >= 1f && countryMarket.goodStocks(g) < this.ecsConstants.goodStockDays()[g] * countryMarket.goodDemandAmounts(g);
                 if (priceRatio > STORAGE_SELL_PRICE_RATIO || shortage) {
                     release = Math.max(release, amount / STORAGE_RELEASE_DAYS);
                 }

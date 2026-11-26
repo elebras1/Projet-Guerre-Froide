@@ -31,6 +31,7 @@ public class MaintenanceDemandSystem {
                 countryMaintenance.demandedAmounts(g, demanded);
                 if (demanded > 0f) {
                     countryMarket.goodDemandAmounts(g, countryMarket.goodDemandAmounts(g) + demanded);
+                    countryMarket.goodDeferrableDemandAmounts(g, countryMarket.goodDeferrableDemandAmounts(g) + demanded);
                 }
             }
         }

@@ -17,7 +17,7 @@
             "bureaucrats": 0.09912,
             "capitalists": 0.03521,
             "clergymen": 0.01948,
-            "officers": 0.00001,
+            "officers": 1e-05,
             "slaves": 0.0,
             "soldiers": 0.0
         },
@@ -41,7 +41,7 @@
     "economy_buildings": [
         {
             "name": "coal_powerplant",
-            "size": 17
+            "size": 14
         }
     ]
 }

@@ -35,7 +35,8 @@ public class CountryCentralBankSystem {
             CountryDemographicsView countryDemographics = countryDemographicsField.getMutView(i);
 
             if (countryCentralBank.priceIndex() <= 0f) {
-                initialize(world, globalPopulationType, countryCentralBank, countryMarket, countryDemographics, baseCosts);
+                initialize(world, globalPopulationType, countryCentralBank, countryMarket, countryDemographics, baseCosts, this.ecsConstants.networkGoods(),
+                    world.obtainEntityView(iter.entity(i)).<CountryDevelopmentView>getView(CountryDevelopment.class).householdAccess());
                 countryCentralBank.policyRate(taylorRate(0f));
                 continue;
             }
@@ -64,7 +65,8 @@ public class CountryCentralBankSystem {
     }
 
     private static void initialize(World world, GlobalPopulationTypeView globalPopulationType, CountryCentralBankMutView countryCentralBank,
-                                   CountryMarketView countryMarket, CountryDemographicsView countryDemographics, float[] baseCosts) {
+                                   CountryMarketView countryMarket, CountryDemographicsView countryDemographics, float[] baseCosts, boolean[] networkGoods,
+                                   float householdAccess) {
         double[] weights = new double[baseCosts.length];
         for (int p = 0; p < POP_TYPE_COUNT; p++) {
             double units = countryDemographics.totalByPopType(p) / NEEDS_SCALING_FACTOR;
@@ -75,13 +77,13 @@ public class CountryCentralBankSystem {
             for (int k = 0; k < populationType.lifeNeedsGoodIndexesLength(); k++) {
                 int goodIndex = populationType.lifeNeedsGoodIndexes(k);
                 if (goodIndex >= 0) {
-                    weights[goodIndex] += units * populationType.lifeNeedsGoodAmounts(k) * baseCosts[goodIndex];
+                    weights[goodIndex] += units * populationType.lifeNeedsGoodAmounts(k) * (networkGoods[goodIndex] ? householdAccess : 1f) * baseCosts[goodIndex];
                 }
             }
             for (int k = 0; k < populationType.everydayNeedsGoodIndexesLength(); k++) {
                 int goodIndex = populationType.everydayNeedsGoodIndexes(k);
                 if (goodIndex >= 0) {
-                    weights[goodIndex] += 0.5 * units * populationType.everydayNeedsGoodAmounts(k) * baseCosts[goodIndex];
+                    weights[goodIndex] += 0.5 * units * populationType.everydayNeedsGoodAmounts(k) * (networkGoods[goodIndex] ? householdAccess : 1f) * baseCosts[goodIndex];
                 }
             }
         }

@@ -8,10 +8,10 @@
         "amount": 911737,
         "template": 63,
         "populations": {
-            "labourers": 0.01452,
-            "farmers": 0.08696,
-            "craftsmen": 0.45292,
-            "clerks": 0.28843,
+            "labourers": 0.01439,
+            "farmers": 0.08619,
+            "craftsmen": 0.45362,
+            "clerks": 0.28863,
             "aristocrats": 0.00433,
             "artisans": 0.00773,
             "bureaucrats": 0.06843,
@@ -52,6 +52,14 @@
         {
             "name": "services_firm",
             "size": 16
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
         }
     ]
 }

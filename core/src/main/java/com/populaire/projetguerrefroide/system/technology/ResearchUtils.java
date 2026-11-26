@@ -19,6 +19,14 @@ public final class ResearchUtils {
         return (outputPosition + literacy) / 2f;
     }
 
+    public static float householdAccess(float index) {
+        return (float) (logistic(index) / logistic(1f));
+    }
+
+    private static double logistic(float index) {
+        return 1.0 / (1.0 + Math.exp(-NETWORK_ACCESS_SLOPE * (index - NETWORK_ACCESS_MIDPOINT)));
+    }
+
     public static float researchFactor(float index) {
         return (float) (DEVELOPMENT_FACTOR_LOWEST_INDEX * Math.pow(DEVELOPMENT_FACTOR_HIGHEST_INDEX / DEVELOPMENT_FACTOR_LOWEST_INDEX, index));
     }

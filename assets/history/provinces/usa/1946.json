@@ -41,12 +41,11 @@
     "economy_buildings": [
         {
             "name": "glass_factory",
-            "size": 10,
-            "input_mode": "advanced"
+            "size": 10
         },
         {
             "name": "multimodal_transport",
-            "size": 10,
+            "size": 4,
             "input_mode": "advanced"
         }
     ]

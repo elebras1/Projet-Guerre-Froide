@@ -8,10 +8,10 @@
         "amount": 4793984,
         "template": 60,
         "populations": {
-            "farmers": 0.05341,
+            "farmers": 0.0502,
             "labourers": 0.0,
-            "craftsmen": 0.40074,
-            "clerks": 0.30168,
+            "craftsmen": 0.40348,
+            "clerks": 0.30215,
             "aristocrats": 0.00306,
             "artisans": 0.00566,
             "bureaucrats": 0.17048,
@@ -53,8 +53,7 @@
         },
         {
             "name": "glass_factory",
-            "size": 27,
-            "input_mode": "advanced"
+            "size": 27
         },
         {
             "name": "pharmaceuticals_factory",
@@ -67,6 +66,10 @@
         {
             "name": "services_firm",
             "size": 108
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 2
         }
     ]
 }

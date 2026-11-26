@@ -59,6 +59,7 @@ public class EcsConstants {
     public static final String MILITARY_GOOD_TAG = "MilitaryGoodTag";
     public static final String SERVICE_GOOD_TAG = "ServiceGoodTag";
     public static final String LOCAL_GOOD_TAG = "LocalGoodTag";
+    public static final String NETWORK_GOOD_TAG = "NetworkGoodTag";
     public static final String ON_MAP = "OnMap";
     public static final String SUSPENDED = "Suspended";
     public static final String LEVELED_UP = "LeveledUp";
@@ -103,6 +104,7 @@ public class EcsConstants {
     private final long militaryGoodTag;
     private final long serviceGoodTag;
     private final long localGoodTag;
+    private final long networkGoodTag;
     private final long onMap;
     private final long suspended;
     private final long leveledUp;
@@ -154,7 +156,9 @@ public class EcsConstants {
     private final int[] mechanizationUpkeepGoods = new int[RGO_MECHANIZATION_UPKEEP_GOODS.length];
     private int technologyCount;
     private final float[] goodStockDecays;
+    private final float[] goodStockDays;
     private final boolean[] localGoods;
+    private final boolean[] networkGoods;
     private final int[] goodTariffCategories;
     private long globalMarket;
     private long globalPopulationType;
@@ -187,6 +191,7 @@ public class EcsConstants {
         this.militaryGoodTag = ecsWorld.entity(MILITARY_GOOD_TAG);
         this.serviceGoodTag = ecsWorld.entity(SERVICE_GOOD_TAG);
         this.localGoodTag = ecsWorld.entity(LOCAL_GOOD_TAG);
+        this.networkGoodTag = ecsWorld.entity(NETWORK_GOOD_TAG);
         this.onMap = ecsWorld.entity(ON_MAP);
         this.suspended = ecsWorld.entity(SUSPENDED);
         this.leveledUp = ecsWorld.entity(LEVELED_UP);
@@ -231,7 +236,9 @@ public class EcsConstants {
         this.technologyRgoModes = new int[MAX_TECHNOLOGIES][0];
         this.rgoMechanization = ecsWorld.entity("RgoMechanization");
         this.goodStockDecays = new float[GOOD_COUNT];
+        this.goodStockDays = new float[GOOD_COUNT];
         this.localGoods = new boolean[GOOD_COUNT];
+        this.networkGoods = new boolean[GOOD_COUNT];
         this.goodTariffCategories = new int[GOOD_COUNT];
         this.declareTypeInheritance(ecsWorld);
     }
@@ -265,7 +272,9 @@ public class EcsConstants {
             GoodView good = goodEntity.getView(Good.class);
             this.goodCosts[g] = good.cost();
             this.goodStockDecays[g] = good.stockDecay();
+            this.goodStockDays[g] = good.stockDays();
             this.localGoods[g] = goodEntity.has(this.localGoodTag);
+            this.networkGoods[g] = goodEntity.has(this.networkGoodTag);
             this.goodTariffCategories[g] = good.tariffCategory();
             this.civilianGoodCosts[g] = goodEntity.has(this.militaryGoodTag) ? 0f : good.cost();
         }
@@ -640,9 +649,19 @@ public class EcsConstants {
         return this.goodStockDecays;
     }
 
+    public float[] goodStockDays() {
+        this.requireGlobals();
+        return this.goodStockDays;
+    }
+
     public boolean[] localGoods() {
         this.requireGlobals();
         return this.localGoods;
+    }
+
+    public boolean[] networkGoods() {
+        this.requireGlobals();
+        return this.networkGoods;
     }
 
     public int[] goodTariffCategories() {
@@ -738,6 +757,10 @@ public class EcsConstants {
 
     public long localGoodTag() {
         return this.localGoodTag;
+    }
+
+    public long networkGoodTag() {
+        return this.networkGoodTag;
     }
 
     public long onMap() {

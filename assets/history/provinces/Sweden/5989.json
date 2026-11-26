@@ -45,13 +45,11 @@
     "economy_buildings": [
         {
             "name": "cement_factory",
-            "size": 1,
-            "input_mode": "advanced"
+            "size": 1
         },
         {
             "name": "steel_factory",
-            "size": 1,
-            "input_mode": "advanced"
+            "size": 1
         }
     ]
 }

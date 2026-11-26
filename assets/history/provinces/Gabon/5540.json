@@ -9,10 +9,10 @@
         "amount": 220913,
         "template": 2,
         "populations": {
-            "labourers": 0.01168,
-            "farmers": 0.50971,
-            "craftsmen": 0.05756,
-            "clerks": 0.14877,
+            "labourers": 0.01167,
+            "farmers": 0.50927,
+            "craftsmen": 0.05793,
+            "clerks": 0.14885,
             "aristocrats": 0.0031,
             "artisans": 0.21512,
             "bureaucrats": 0.0,
@@ -49,6 +49,18 @@
     "economy_buildings": [
         {
             "name": "services_firm",
+            "size": 1
+        },
+        {
+            "name": "coal_powerplant",
+            "size": 1
+        },
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
             "size": 1
         }
     ]

@@ -41,13 +41,8 @@
     ],
     "economy_buildings": [
         {
-            "name": "coal_powerplant",
-            "size": 2
-        },
-        {
             "name": "steel_factory",
-            "size": 3,
-            "input_mode": "advanced"
+            "size": 3
         },
         {
             "name": "machine_parts_factory",

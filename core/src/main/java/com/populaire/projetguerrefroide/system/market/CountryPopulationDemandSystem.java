@@ -26,8 +26,10 @@ public class CountryPopulationDemandSystem {
         GlobalMarketView globalMarketData = globalMarket.getMutView(GlobalMarket.class);
 
         Field<CountryMarket> countryMarketField = iter.field(CountryMarket.class, 0);
+        boolean[] networkGoods = this.ecsConstants.networkGoods();
         for (int i = 0; i < iter.count(); i++) {
             CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
+            float householdAccess = iter.stage().obtainEntityView(iter.entity(i)).<CountryDevelopmentView>getView(CountryDevelopment.class).householdAccess();
 
             for (int ptIndex = 0; ptIndex < globalPopTypeData.popTypeIdsLength(); ptIndex++) {
                 EntityView popType = iter.stage().obtainEntityView(globalPopTypeData.popTypeIds(ptIndex));
@@ -42,7 +44,7 @@ public class CountryPopulationDemandSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    this.addDemand(countryMarket, goodIndex, lifeUnits * popTypeData.lifeNeedsGoodAmounts(j));
+                    this.addDemand(countryMarket, goodIndex, lifeUnits * popTypeData.lifeNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f));
                 }
 
                 double everydayUnits = countryMarket.everydayDemandUnitsByPopType(ptIndex);
@@ -54,7 +56,7 @@ public class CountryPopulationDemandSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    this.addDemand(countryMarket, goodIndex, everydayUnits * popTypeData.everydayNeedsGoodAmounts(j));
+                    this.addDemand(countryMarket, goodIndex, everydayUnits * popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f));
                 }
 
                 double luxuryUnits = countryMarket.luxuryDemandUnitsByPopType(ptIndex);
@@ -66,7 +68,7 @@ public class CountryPopulationDemandSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    this.addDemand(countryMarket, goodIndex, luxuryUnits * popTypeData.luxuryNeedsGoodAmounts(j));
+                    this.addDemand(countryMarket, goodIndex, luxuryUnits * popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f));
                 }
             }
         }

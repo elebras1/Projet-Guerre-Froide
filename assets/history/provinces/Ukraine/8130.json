@@ -9,10 +9,10 @@
         "amount": 1218671,
         "template": 45,
         "populations": {
-            "labourers": 0.0395,
-            "farmers": 0.07084,
-            "craftsmen": 0.50243,
-            "clerks": 0.18501,
+            "labourers": 0.03787,
+            "farmers": 0.06792,
+            "craftsmen": 0.50606,
+            "clerks": 0.18593,
             "aristocrats": 0.0,
             "artisans": 0.00028,
             "bureaucrats": 0.18204,
@@ -43,18 +43,15 @@
     "economy_buildings": [
         {
             "name": "glass_factory",
-            "size": 4,
-            "input_mode": "advanced"
+            "size": 4
         },
         {
             "name": "cement_factory",
-            "size": 4,
-            "input_mode": "advanced"
+            "size": 4
         },
         {
             "name": "steel_factory",
-            "size": 4,
-            "input_mode": "advanced"
+            "size": 4
         }
     ]
 }

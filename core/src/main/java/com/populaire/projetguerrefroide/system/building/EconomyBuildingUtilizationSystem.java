@@ -66,13 +66,19 @@ public class EconomyBuildingUtilizationSystem {
 
             int level = building.size();
             double value = (double) economyBuilding.unitRevenue() * buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, factoryProductivity, buildingTypeData, level, 1f, level)
-                * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance));
-            double costs = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, level, level))
+                * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState();
+            double costs = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, level, level)) + maintenanceCost(buildingTypeData, countryMarket, level)
                 + wageBill(countryMarket, regionInstance, buildingTypeData, countryLaborPolicy.minWageFactor(),
                     administeredWage(economyBuilding, countryLaborPolicy, this.stateOwnerTag),
                     maxWorkers(buildingTypeData, level, buildingTypeData.primaryWorkerPopTypeRatio()),
                     maxWorkers(buildingTypeData, level, buildingTypeData.secondaryWorkerPopTypeRatio()));
+            economyBuilding.normalCost((float) costs);
+            economyBuilding.fullOutput(buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, factoryProductivity, buildingTypeData, level, 1f, level)
+                * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState());
             float unitMargin = costs > 0.0 ? (float) ((value - costs) / costs) : (value > 0.0 ? 1f : 0f);
+            if (economyBuilding.markup() <= 0f) {
+                economyBuilding.markup(Math.max(BASE_MARKUP, unitMargin));
+            }
             economyBuilding.unitMargin(unitMargin);
             float coveredMargin = unitMargin < 0f ? unitMargin * (1f - countryProductionPolicy.industrySubsidyRate()) : unitMargin;
             economyBuilding.lossDays(coveredMargin < 0f ? economyBuilding.lossDays() + 1 : 0);
@@ -97,8 +103,10 @@ public class EconomyBuildingUtilizationSystem {
             float signal;
             if (economyBuilding.ownerTagId() == this.stateOwnerTag && countryMarket.treasury() > countryBudget.targetTreasury()) {
                 signal = Math.clamp(MarketUtils.countryClearingGap(countryMarket, buildingTypeData.goodOutputIndex()), -1f, 1f);
-            } else {
+            } else if (coveredMargin < 0f) {
                 signal = Math.clamp(coveredMargin, -1f, 1f);
+            } else {
+                signal = Math.clamp(MarketUtils.countryClearingGap(countryMarket, buildingTypeData.goodOutputIndex()), -1f, 1f);
             }
             float utilization = economyBuilding.utilization() + FACTORY_UTILIZATION_RATE * signal;
             economyBuilding.utilization(Math.clamp(utilization, 0f, 1f));

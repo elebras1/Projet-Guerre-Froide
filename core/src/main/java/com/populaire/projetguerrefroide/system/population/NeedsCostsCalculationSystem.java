@@ -5,6 +5,9 @@ import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
+
+import static com.populaire.projetguerrefroide.simulation.Constants.WAGE_EVERYDAY_SHARE;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAGE_REVISION_DAYS;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
 public class NeedsCostsCalculationSystem {
@@ -25,9 +28,12 @@ public class NeedsCostsCalculationSystem {
         EntityView globalMarket = iter.stage().obtainEntityView(this.ecsConstants.globalMarket());
         GlobalMarketView globalMarketData = globalMarket.getMutView(GlobalMarket.class);
 
+        boolean revision = iter.stage().obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day() % WAGE_REVISION_DAYS == 0;
         Field<CountryMarket> countryMarketField = iter.field(CountryMarket.class, 0);
+        boolean[] networkGoods = this.ecsConstants.networkGoods();
         for (int i = 0; i < iter.count(); i++) {
             CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
+            float householdAccess = iter.stage().obtainEntityView(iter.entity(i)).<CountryDevelopmentView>getView(CountryDevelopment.class).householdAccess();
 
             for (int ptIndex = 0; ptIndex < globalPopTypeData.popTypeIdsLength(); ptIndex++) {
                 long typeId = globalPopTypeData.popTypeIds(ptIndex);
@@ -43,7 +49,7 @@ public class NeedsCostsCalculationSystem {
                     if(!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    float amount = popTypeData.lifeNeedsGoodAmounts(j);
+                    float amount = popTypeData.lifeNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f);
                     countryMarket.lifeCostsByPopType(ptIndex, countryMarket.lifeCostsByPopType(ptIndex) + amount * countryMarket.goodPrices(goodIndex));
                     countryMarket.lifeBudgetCostsByPopType(ptIndex, countryMarket.lifeBudgetCostsByPopType(ptIndex) + amount * countryMarket.goodBudgetPrices(goodIndex));
                 }
@@ -56,7 +62,7 @@ public class NeedsCostsCalculationSystem {
                     if(!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    float amount = popTypeData.everydayNeedsGoodAmounts(j);
+                    float amount = popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f);
                     countryMarket.everydayCostsByPopType(ptIndex, countryMarket.everydayCostsByPopType(ptIndex) + amount * countryMarket.goodPrices(goodIndex));
                     countryMarket.everydayBudgetCostsByPopType(ptIndex, countryMarket.everydayBudgetCostsByPopType(ptIndex) + amount * countryMarket.goodBudgetPrices(goodIndex));
                 }
@@ -69,9 +75,13 @@ public class NeedsCostsCalculationSystem {
                     if(!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    float amount = popTypeData.luxuryNeedsGoodAmounts(j);
+                    float amount = popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f);
                     countryMarket.luxuryCostsByPopType(ptIndex, countryMarket.luxuryCostsByPopType(ptIndex) + amount * countryMarket.goodPrices(goodIndex));
                     countryMarket.luxuryBudgetCostsByPopType(ptIndex, countryMarket.luxuryBudgetCostsByPopType(ptIndex) + amount * countryMarket.goodBudgetPrices(goodIndex));
+                }
+                float livingCost = countryMarket.lifeCostsByPopType(ptIndex) + WAGE_EVERYDAY_SHARE * countryMarket.everydayCostsByPopType(ptIndex);
+                if (revision && livingCost > countryMarket.wageCostsByPopType(ptIndex)) {
+                    countryMarket.wageCostsByPopType(ptIndex, livingCost);
                 }
             }
         }

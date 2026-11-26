@@ -17,7 +17,7 @@
             "bureaucrats": 0.12268,
             "capitalists": 0.03606,
             "clergymen": 0.01643,
-            "officers": 0.00001,
+            "officers": 1e-05,
             "slaves": 0.0,
             "soldiers": 0.0
         },
@@ -50,12 +50,11 @@
         },
         {
             "name": "steel_factory",
-            "size": 9,
-            "input_mode": "advanced"
+            "size": 9
         },
         {
             "name": "communication_factory",
-            "size": 9
+            "size": 6
         }
     ]
 }

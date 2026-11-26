@@ -33,10 +33,10 @@ public class DevelopmentIndexSystem {
 
     private void sumWorld(Iter iter) {
         World world = iter.stage();
-        if (!PopulationMobilityUtils.isMobilityDay(world, this.ecsConstants)) {
+        int day = world.obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
+        if (day != 0 && !PopulationMobilityUtils.isMobilityDay(world, this.ecsConstants)) {
             return;
         }
-        int day = world.obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
         if (day != this.worldDay) {
             this.worldDay = day;
             this.worldOutput = 0.0;
@@ -54,7 +54,9 @@ public class DevelopmentIndexSystem {
     }
 
     private void updateIndex(Iter iter) {
-        if (!PopulationMobilityUtils.isMobilityDay(iter.stage(), this.ecsConstants)) {
+        World world = iter.stage();
+        if (world.obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day() != 0
+            && !PopulationMobilityUtils.isMobilityDay(world, this.ecsConstants)) {
             return;
         }
         float[] civilianGoodCosts = this.ecsConstants.civilianGoodCosts();
@@ -80,6 +82,7 @@ public class DevelopmentIndexSystem {
             countryDevelopment.literacy(literacy);
             countryDevelopment.index(index);
             countryDevelopment.researchFactor(ResearchUtils.researchFactor(index));
+            countryDevelopment.householdAccess(ResearchUtils.householdAccess(index));
         }
     }
 

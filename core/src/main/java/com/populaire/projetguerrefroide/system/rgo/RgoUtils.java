@@ -10,7 +10,7 @@ import static com.populaire.projetguerrefroide.simulation.Constants.RURAL_WAGE_S
 public class RgoUtils {
 
     public static float wageBill(CountryMarketView countryMarket, int workerPopTypeIndex, float minWageFactor, int workers) {
-        float wagePerUnit = RURAL_WAGE_SHARE * (countryMarket.lifeCostsByPopType(workerPopTypeIndex) + 0.2f * countryMarket.everydayCostsByPopType(workerPopTypeIndex)) * (1f + minWageFactor);
+        float wagePerUnit = RURAL_WAGE_SHARE * countryMarket.wageCostsByPopType(workerPopTypeIndex) * (1f + minWageFactor);
         return wagePerUnit * workers / NEEDS_SCALING_FACTOR;
     }
 

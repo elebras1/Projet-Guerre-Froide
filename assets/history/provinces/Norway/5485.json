@@ -8,10 +8,10 @@
         "amount": 802105,
         "template": 58,
         "populations": {
-            "farmers": 0.35039,
+            "farmers": 0.34373,
             "labourers": 0.0,
-            "craftsmen": 0.44801,
-            "clerks": 0.10235,
+            "craftsmen": 0.45322,
+            "clerks": 0.1038,
             "aristocrats": 0.00423,
             "artisans": 0.0,
             "bureaucrats": 0.02224,
@@ -45,5 +45,15 @@
             "size": 8
         }
     ],
-    "terrain": "forest"
+    "terrain": "forest",
+    "economy_buildings": [
+        {
+            "name": "multimodal_transport",
+            "size": 1
+        },
+        {
+            "name": "communication_factory",
+            "size": 1
+        }
+    ]
 }

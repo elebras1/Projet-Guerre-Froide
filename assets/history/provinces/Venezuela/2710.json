@@ -17,7 +17,7 @@
             "bureaucrats": 0.12243,
             "capitalists": 0.03591,
             "clergymen": 0.02117,
-            "officers": 0.00005,
+            "officers": 5e-05,
             "slaves": 0.0,
             "soldiers": 0.00037
         },
@@ -38,11 +38,5 @@
             "size": 6
         }
     ],
-    "terrain": "jungle",
-    "economy_buildings": [
-        {
-            "name": "coal_powerplant",
-            "size": 1
-        }
-    ]
+    "terrain": "jungle"
 }

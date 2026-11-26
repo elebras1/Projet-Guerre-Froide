@@ -42,7 +42,7 @@ public class RGORevenueSystem {
 
     private void distribute(Iter iter) {
         long countryId = 0;
-        CountryMarketView countryMarket = null;
+        CountryMarketMutView countryMarket = null;
         CountryLaborPolicyView countryLaborPolicy = null;
 
         Field<Province> provinceField = iter.field(Province.class, 0);
@@ -67,6 +67,8 @@ public class RGORevenueSystem {
 
             float wageBill = wageBill(countryMarket, workerPopTypeIndex, countryLaborPolicy.minWageFactor(), resourceGathering.workerAmount());
             double inputs = this.dailyInputCost(resourceGathering, countryMarket);
+            countryMarket.goodRgoCosts(goodIndex, countryMarket.goodRgoCosts(goodIndex) + wageBill + inputs);
+            countryMarket.goodRgoOutputs(goodIndex, countryMarket.goodRgoOutputs(goodIndex) + resourceGathering.production());
             float wage = (float) Math.min(wageBill, Math.max(0.0, treasury - inputs));
             treasury -= wage;
             double profit = Math.max(0.0, treasury - RGO_TREASURY_BUFFER_DAYS * wageBill - inputs);

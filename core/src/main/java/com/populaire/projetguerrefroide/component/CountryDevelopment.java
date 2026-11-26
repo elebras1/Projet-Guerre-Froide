@@ -8,5 +8,6 @@ public record CountryDevelopment(
     float outputRatio,
     float outputPosition,
     float index,
-    float researchFactor) {
+    float researchFactor,
+    float householdAccess) {
 }

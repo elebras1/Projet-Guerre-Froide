@@ -45,9 +45,12 @@ public final class EconomyLoader {
                 EntityView good = this.ecsWorld.obtainEntityView(goodId);
                 good.add(this.ecsConstants.ressourceGoodTag());
                 good.set(new Color(this.context.parseColor(resourceGood.color())));
-                good.set(new Good((float) resourceGood.cost(), resourceGood.value().floatValue(), stockDecay(resourceGood), tariffCategory(resourceGood)));
+                good.set(new Good((float) resourceGood.cost(), resourceGood.value().floatValue(), stockDecay(resourceGood), stockDays(resourceGood), tariffCategory(resourceGood)));
                 if (Boolean.FALSE.equals(resourceGood.tradable())) {
                     good.add(this.ecsConstants.localGoodTag());
+                }
+                if (Boolean.TRUE.equals(resourceGood.network())) {
+                    good.add(this.ecsConstants.networkGoodTag());
                 }
                 this.context.goodIds()[goodIndex] = goodId;
                 goodIndex++;
@@ -59,9 +62,12 @@ public final class EconomyLoader {
                 EntityView good = this.ecsWorld.obtainEntityView(goodId);
                 good.add(this.ecsConstants.advancedGoodTag());
                 good.set(new Color(this.context.parseColor(advancedGood.color())));
-                good.set(new Good((float) advancedGood.cost(), 1, stockDecay(advancedGood), tariffCategory(advancedGood)));
+                good.set(new Good((float) advancedGood.cost(), 1, stockDecay(advancedGood), stockDays(advancedGood), tariffCategory(advancedGood)));
                 if (Boolean.FALSE.equals(advancedGood.tradable())) {
                     good.add(this.ecsConstants.localGoodTag());
+                }
+                if (Boolean.TRUE.equals(advancedGood.network())) {
+                    good.add(this.ecsConstants.networkGoodTag());
                 }
                 this.context.goodIds()[goodIndex] = goodId;
                 goodIndex++;
@@ -74,9 +80,12 @@ public final class EconomyLoader {
                 EntityView good = this.ecsWorld.obtainEntityView(goodId);
                 good.add(this.ecsConstants.serviceGoodTag());
                 good.set(new Color(this.context.parseColor(serviceGood.color())));
-                good.set(new Good((float) serviceGood.cost(), 1, stockDecay(serviceGood), tariffCategory(serviceGood)));
+                good.set(new Good((float) serviceGood.cost(), 1, stockDecay(serviceGood), stockDays(serviceGood), tariffCategory(serviceGood)));
                 if (Boolean.FALSE.equals(serviceGood.tradable())) {
                     good.add(this.ecsConstants.localGoodTag());
+                }
+                if (Boolean.TRUE.equals(serviceGood.network())) {
+                    good.add(this.ecsConstants.networkGoodTag());
                 }
                 this.context.goodIds()[goodIndex] = goodId;
                 goodIndex++;
@@ -89,9 +98,12 @@ public final class EconomyLoader {
                 EntityView good = this.ecsWorld.obtainEntityView(goodId);
                 good.add(this.ecsConstants.militaryGoodTag());
                 good.set(new Color(this.context.parseColor(militaryGood.color())));
-                good.set(new Good((float) militaryGood.cost(), 1, stockDecay(militaryGood), tariffCategory(militaryGood)));
+                good.set(new Good((float) militaryGood.cost(), 1, stockDecay(militaryGood), stockDays(militaryGood), tariffCategory(militaryGood)));
                 if (Boolean.FALSE.equals(militaryGood.tradable())) {
                     good.add(this.ecsConstants.localGoodTag());
+                }
+                if (Boolean.TRUE.equals(militaryGood.network())) {
+                    good.add(this.ecsConstants.networkGoodTag());
                 }
                 this.context.goodIds()[goodIndex] = goodId;
                 goodIndex++;
@@ -106,6 +118,10 @@ public final class EconomyLoader {
 
     private float stockDecay(GoodJson good) {
         return good.stockDecay() != null ? good.stockDecay().floatValue() : 0f;
+    }
+
+    private float stockDays(GoodJson good) {
+        return good.stockDays() != null ? good.stockDays().floatValue() : STOCK_TARGET_DAYS;
     }
 
     private int tariffCategory(GoodJson good) {

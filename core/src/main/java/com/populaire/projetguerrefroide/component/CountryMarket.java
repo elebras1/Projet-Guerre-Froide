@@ -11,12 +11,14 @@ public record CountryMarket(
     @FixedArray(length = GOOD_COUNT) float[] goodPrices,
     @FixedArray(length = GOOD_COUNT) float[] goodBudgetPrices,
     @FixedArray(length = GOOD_COUNT) float[] goodDemandAmounts,
+    @FixedArray(length = GOOD_COUNT) float[] goodDeferrableDemandAmounts,
     @FixedArray(length = GOOD_COUNT) double[] goodPopulationDemandAmounts,
     @FixedArray(length = GOOD_COUNT) float[] goodDemandSatisfactionRatios,
     @FixedArray(length = GOOD_COUNT) float[] goodStocks,
     @FixedArray(length = POP_TYPE_COUNT) float[] lifeCostsByPopType,
     @FixedArray(length = POP_TYPE_COUNT) float[] everydayCostsByPopType,
     @FixedArray(length = POP_TYPE_COUNT) float[] luxuryCostsByPopType,
+    @FixedArray(length = POP_TYPE_COUNT) float[] wageCostsByPopType,
     @FixedArray(length = POP_TYPE_COUNT) float[] lifeBudgetCostsByPopType,
     @FixedArray(length = POP_TYPE_COUNT) float[] everydayBudgetCostsByPopType,
     @FixedArray(length = POP_TYPE_COUNT) float[] luxuryBudgetCostsByPopType,
@@ -48,5 +50,9 @@ public record CountryMarket(
     @FixedArray(length = GOOD_COUNT) float[] goodImportShares,
     @FixedArray(length = GOOD_COUNT) float[] goodSalesAmounts,
     @FixedArray(length = GOOD_COUNT) float[] goodDeliveryRatios,
-    @FixedArray(length = GOOD_COUNT) double[] goodTradeWeights) {
+    @FixedArray(length = GOOD_COUNT) double[] goodTradeWeights,
+    @FixedArray(length = GOOD_COUNT) double[] goodNormalCosts,
+    @FixedArray(length = GOOD_COUNT) double[] goodFullOutputs,
+    @FixedArray(length = GOOD_COUNT) double[] goodRgoCosts,
+    @FixedArray(length = GOOD_COUNT) double[] goodRgoOutputs) {
 }

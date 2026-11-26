@@ -61,7 +61,7 @@ public class RGOEmploymentSystem {
                 workforceShare = activeShare(workerBaseShare, populationPolicy.workforceShareModifier());
                 countryMarket = country.getView(CountryMarket.class);
                 float inventory = countryMarket.goodStocks(goodIndex) - countryMarket.goodProducedAmounts(goodIndex);
-                stocksAboveTarget = inventory > STOCK_TARGET_DAYS * countryMarket.goodSalesAmounts(goodIndex);
+                stocksAboveTarget = inventory > this.ecsConstants.goodStockDays()[goodIndex] * countryMarket.goodSalesAmounts(goodIndex);
             }
             int activeWorkerAmount = activeWorkers(demographics.totalByPopType(workerIndex), workforceShare);
 

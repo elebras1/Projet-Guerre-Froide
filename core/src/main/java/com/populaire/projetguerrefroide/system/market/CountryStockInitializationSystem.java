@@ -7,7 +7,6 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
-import static com.populaire.projetguerrefroide.simulation.Constants.STOCK_TARGET_DAYS;
 
 public class CountryStockInitializationSystem {
     private final EcsConstants ecsConstants;
@@ -35,7 +34,7 @@ public class CountryStockInitializationSystem {
 
             for (int g = 0; g < countryMarket.goodStocksLength(); g++) {
                 if ((g < serviceGoodStartIndex || g >= serviceGoodEndIndex) && globalMarketData.goodAvailabilities(g)) {
-                    countryMarket.goodStocks(g, STOCK_TARGET_DAYS * countryMarket.goodProducedAmounts(g));
+                    countryMarket.goodStocks(g, this.ecsConstants.goodStockDays()[g] * countryMarket.goodProducedAmounts(g));
                 }
             }
         }
