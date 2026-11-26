@@ -22,6 +22,8 @@ final class EconomyDrawables {
     private final Drawable metalGreen;
     private final Drawable metalGrey;
     private final Drawable metalBlue;
+    private final Drawable lightGreen;
+    private final Drawable lightBlue;
 
     EconomyDrawables(UiBuilder ui, Catalog catalog) {
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
@@ -33,6 +35,8 @@ final class EconomyDrawables {
         this.metalGreen = economySkin.getDrawable(UiEconomySkin.Drawables.ECO_BOX_METAL_GREEN);
         this.metalGrey = economySkin.getDrawable(UiEconomySkin.Drawables.ECO_BOX_METAL_GREY);
         this.metalBlue = economySkin.getDrawable(UiEconomySkin.Drawables.ECO_BOX_METAL_BLUE);
+        this.lightGreen = economySkin.getDrawable(UiEconomySkin.Drawables.RESOURCE_LIGHT_GREEN);
+        this.lightBlue = economySkin.getDrawable(UiEconomySkin.Drawables.RESOURCE_LIGHT_BLUE);
         int buildingTypes = catalog.buildingTypes().size();
         this.buildings = new Drawable[buildingTypes];
         this.pinned = new Drawable[buildingTypes];
@@ -88,5 +92,13 @@ final class EconomyDrawables {
 
     Drawable metalBlue() {
         return this.metalBlue;
+    }
+
+    Drawable lightGreen() {
+        return this.lightGreen;
+    }
+
+    Drawable lightBlue() {
+        return this.lightBlue;
     }
 }

@@ -1,0 +1,125 @@
+package com.populaire.projetguerrefroide.simulation.request;
+
+import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.protocol.SimulationHeader;
+import com.populaire.projetguerrefroide.protocol.request.RequestParams;
+import com.populaire.projetguerrefroide.protocol.response.Columns;
+import com.populaire.projetguerrefroide.protocol.response.StateFinances;
+import com.populaire.projetguerrefroide.simulation.SimulationContext;
+import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.state.StateBudgetUtils;
+import io.github.elebras1.flecs.EntityView;
+import io.github.elebras1.flecs.Field;
+import io.github.elebras1.flecs.FlecsSystem;
+import io.github.elebras1.flecs.Iter;
+
+import static com.populaire.projetguerrefroide.simulation.Constants.CAPITALIST_OWNER;
+import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.STATE_OWNER;
+import static com.populaire.projetguerrefroide.simulation.Constants.WORKERS_OWNER;
+import static com.populaire.projetguerrefroide.system.state.IncomeTypeUtils.MILITARY_INCOME_TYPE;
+
+public final class StateFinancesHandler extends RequestHandler<StateFinances> {
+    private final FlecsSystem sitesSystem;
+    private long countryId;
+    private int siteCount;
+    private int[] siteTypes = new int[64];
+    private int[] siteRegions = new int[64];
+    private int[] siteDaysLeft = new int[64];
+    private int[] siteOrder = new int[64];
+
+    public StateFinancesHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
+        super(simulationContext, state, header);
+        this.sitesSystem = this.ecsWorld.system("StateFinancesSitesRequest")
+            .kind(0)
+            .with(ConstructionSite.class)
+            .iter(this::collectSites);
+    }
+
+    @Override
+    protected boolean fill(RequestParams params, StateFinances response) {
+        response.clear();
+        this.countryId = this.state.playerCountryId();
+        if (this.countryId == 0) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(this.countryId);
+        CountryMarketView market = country.getView(CountryMarket.class);
+        CountryStrategicStockView strategicStock = country.getView(CountryStrategicStock.class);
+        CountryMilitaryView military = country.getView(CountryMilitary.class);
+        CountryMaintenanceView maintenance = country.getView(CountryMaintenance.class);
+        CountryStateConsumptionView stateConsumption = country.getView(CountryStateConsumption.class);
+        CountryInvestmentView investment = country.getView(CountryInvestment.class);
+        CountryBudgetView budget = country.getView(CountryBudget.class);
+        CountryDemographicsView demographics = country.getView(CountryDemographics.class);
+        CountryBankView bank = country.getView(CountryBank.class);
+        CountryCentralBankView centralBank = country.getView(CountryCentralBank.class);
+
+        int[] incomeTypes = this.ecsConstants.incomeTypes();
+        int statePostIndex = this.ecsConstants.statePostIndex();
+        double militaryPay = 0.0;
+        double publicWages = 0.0;
+        for (int p = 0; p < POP_TYPE_COUNT; p++) {
+            double wages = StateBudgetUtils.scaledWageBase(demographics, p, statePostIndex, incomeTypes[p]) * budget.wageRatesByPopType(p);
+            if (incomeTypes[p] == MILITARY_INCOME_TYPE) {
+                militaryPay += wages;
+            } else {
+                publicWages += wages;
+            }
+        }
+
+        response.setIncome(market.taxRevenue(), market.tariffRevenue(), market.profitRevenue());
+        response.setFixedExpenses(strategicStock.spentToday() - strategicStock.earnedToday(), military.spentToday(), military.supplySatisfaction(),
+            militaryPay, maintenance.spentToday(), maintenance.satisfaction());
+        response.setPublicServices(publicWages, (double) budget.socialBudget() + budget.pensionBudget(), stateConsumption.spentToday(),
+            investment.spentToday(STATE_OWNER), market.enterpriseSupport(), budget.spendingRatio());
+        response.setFinances(market.treasury(), bank.loans(STATE_OWNER), centralBank.inflation(), budget.investableSurplus(),
+            investment.funds(CAPITALIST_OWNER) - investment.committed(CAPITALIST_OWNER), investment.funds(WORKERS_OWNER) - investment.committed(WORKERS_OWNER));
+
+        this.siteCount = 0;
+        this.sitesSystem.run();
+        this.sortSites();
+        for (int position = 0; position < this.siteCount; position++) {
+            int site = this.siteOrder[position];
+            response.addSite(this.siteTypes[site], this.siteRegions[site]);
+        }
+        return true;
+    }
+
+    private void collectSites(Iter iter) {
+        Field<ConstructionSite> siteField = iter.field(ConstructionSite.class, 0);
+        for (int i = 0; i < iter.count(); i++) {
+            ConstructionSiteView site = siteField.getMutView(i);
+            if (site.countryId() != this.countryId) {
+                continue;
+            }
+            int position = this.siteCount++;
+            this.fitSites(this.siteCount);
+            long regionId = this.ecsWorld.obtainEntityView(site.regionInstanceId()).<RegionInstanceView>getView(RegionInstance.class).regionId();
+            this.siteTypes[position] = this.catalog.buildingTypes().indexOf(site.buildingTypeId());
+            this.siteRegions[position] = this.catalog.regions().indexOf(regionId);
+            this.siteDaysLeft[position] = site.daysLeft();
+            this.siteOrder[position] = position;
+        }
+    }
+
+    private void sortSites() {
+        for (int i = 1; i < this.siteCount; i++) {
+            int site = this.siteOrder[i];
+            int daysLeft = this.siteDaysLeft[site];
+            int j = i - 1;
+            while (j >= 0 && this.siteDaysLeft[this.siteOrder[j]] > daysLeft) {
+                this.siteOrder[j + 1] = this.siteOrder[j];
+                j--;
+            }
+            this.siteOrder[j + 1] = site;
+        }
+    }
+
+    private void fitSites(int size) {
+        this.siteTypes = Columns.fit(this.siteTypes, size);
+        this.siteRegions = Columns.fit(this.siteRegions, size);
+        this.siteDaysLeft = Columns.fit(this.siteDaysLeft, size);
+        this.siteOrder = Columns.fit(this.siteOrder, size);
+    }
+}

@@ -19,6 +19,9 @@ public final class RequestService {
     private final PoliticalMapHandler politicalMap;
     private final MapModeColorsHandler mapModeColors;
     private final MapBuildingsHandler mapBuildings;
+    private final StateFinancesHandler stateFinances;
+    private final NationalMarketHandler nationalMarket;
+    private final BuildableBuildingsHandler buildableBuildings;
 
     public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         this.countryOverview = new CountryOverviewHandler(simulationContext, state, header);
@@ -31,6 +34,9 @@ public final class RequestService {
         this.politicalMap = new PoliticalMapHandler(simulationContext, state, header);
         this.mapModeColors = new MapModeColorsHandler(simulationContext, state, header);
         this.mapBuildings = new MapBuildingsHandler(simulationContext, state, header);
+        this.stateFinances = new StateFinancesHandler(simulationContext, state, header);
+        this.nationalMarket = new NationalMarketHandler(simulationContext, state, header);
+        this.buildableBuildings = new BuildableBuildingsHandler(simulationContext, state, header);
     }
 
     public void setCatalog(Catalog catalog) {
@@ -44,6 +50,9 @@ public final class RequestService {
         this.politicalMap.setCatalog(catalog);
         this.mapModeColors.setCatalog(catalog);
         this.mapBuildings.setCatalog(catalog);
+        this.stateFinances.setCatalog(catalog);
+        this.nationalMarket.setCatalog(catalog);
+        this.buildableBuildings.setCatalog(catalog);
     }
 
     public int serve(RequestBoard board, long publishedBatch) {
@@ -72,6 +81,9 @@ public final class RequestService {
             case POLITICAL_MAP -> this.politicalMap.serve((Request<PoliticalMap>) request);
             case MAP_MODE_COLORS -> this.mapModeColors.serve((Request<MapModeColors>) request);
             case MAP_BUILDINGS -> this.mapBuildings.serve((Request<MapBuildings>) request);
+            case STATE_FINANCES -> this.stateFinances.serve((Request<StateFinances>) request);
+            case NATIONAL_MARKET -> this.nationalMarket.serve((Request<NationalMarket>) request);
+            case BUILDABLE_BUILDINGS -> this.buildableBuildings.serve((Request<BuildableBuildings>) request);
         };
     }
 }

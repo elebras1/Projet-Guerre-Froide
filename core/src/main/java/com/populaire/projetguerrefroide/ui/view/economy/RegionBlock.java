@@ -62,7 +62,7 @@ public class RegionBlock extends UiWindow {
             this.entries.get(i).bind(regions, first + i);
         }
         for (int i = count; i < slots; i++) {
-            this.entries.get(i).bindEmpty();
+            this.entries.get(i).bindEmpty(regionIndex);
         }
         if (slots != this.shownSlots) {
             this.shownSlots = slots;

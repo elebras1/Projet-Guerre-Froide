@@ -6,9 +6,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.CharArray;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
+import com.populaire.projetguerrefroide.protocol.response.BuildableBuildings;
 import com.populaire.projetguerrefroide.protocol.response.BuildingDetails;
+import com.populaire.projetguerrefroide.protocol.response.NationalMarket;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
+import com.populaire.projetguerrefroide.protocol.response.StateFinances;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
@@ -21,6 +25,9 @@ import com.populaire.projetguerrefroide.ui.widget.UiList;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 public class EconomyPanel extends UiWindow {
+    public static final int BUDGET_TAB = 0;
+    public static final int FINANCES_TAB = 1;
+    public static final int TRADE_TAB = 2;
     private final Image bgMainshadow;
     private final Image bgEconomyTrade;
     private final Image economyPaper;
@@ -47,12 +54,19 @@ public class EconomyPanel extends UiWindow {
     private final FactoryBuild factoryBuild;
     private final EconomyDrawables drawables;
     private final boolean[] collapsedRegions;
+    private final UiCatalog uiCatalog;
+    private final TextFormat textFormat;
+    private final CharArray text;
     private UiWindow shownView;
+    private NationalMarket market;
 
     public EconomyPanel(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, EconomyPanelListener listener) {
         super(ui, 1120f, 768f);
         this.drawables = new EconomyDrawables(ui, uiCatalog.catalog());
         this.collapsedRegions = new boolean[uiCatalog.catalog().regions().size()];
+        this.uiCatalog = uiCatalog;
+        this.textFormat = textFormat;
+        this.text = new CharArray(16);
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
         Skin uiSkin = ui.skin(Skins.UI);
         this.bgMainshadow = ui.image(this, economySkin, UiEconomySkin.Drawables.ECONOMY_BG_SHADOW, -22f, -6f, UiAnchor.UPPER_LEFT);
@@ -66,8 +80,8 @@ public class EconomyPanel extends UiWindow {
         ui.buttonLabel(this.sliderCheckbox, "ECONOMY", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
         this.sliderCheckboxLabel = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 803f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.aiCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 900f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.aiCheckbox, "FOCUS", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.aiCheckboxLabel = ui.label(this, "FOCUS", FontsSkin.Styles.Label.JOCKEY_16_DARK, 893f, 75f, 80f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        ui.buttonLabel(this.aiCheckbox, "FINANCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
+        this.aiCheckboxLabel = ui.label(this, "FINANCES", FontsSkin.Styles.Label.JOCKEY_16_DARK, 893f, 75f, 80f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.resourceCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 978f, 70f, UiAnchor.UPPER_LEFT);
         ui.buttonLabel(this.resourceCheckbox, "RESOURCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
         this.resourceCheckboxLabel = ui.label(this, "TRADE", FontsSkin.Styles.Label.JOCKEY_16_DARK, 971f, 75f, 80f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
@@ -77,23 +91,23 @@ public class EconomyPanel extends UiWindow {
         this.workersButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_WORKFORCE_BTN, 662f, 78f, UiAnchor.UPPER_LEFT);
         this.emptyRegionCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_REGIONAL_TGL, 751f, 75f, UiAnchor.UPPER_LEFT);
         this.regionsListbox = ui.list(this, -210f, 108f, 980f, 450f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, rowUi -> new RegionBlock(rowUi, uiCatalog, textFormat, this.drawables, listener, this.collapsedRegions));
-        this.resourceView = ui.add(this, new EconomyResourceView(ui), 784f, 64f, UiAnchor.UPPER_LEFT);
+        this.resourceView = ui.add(this, new EconomyResourceView(ui, textFormat, this.drawables, this::showSelectedGood), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.resourceView.setVisible(false);
         this.resourceName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 811f, 105f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 830f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.sliderView = ui.add(this, new EconomySliderView(ui), 786f, 64f, UiAnchor.UPPER_LEFT);
+        this.sliderView = ui.add(this, new EconomySliderView(ui, textFormat), 786f, 64f, UiAnchor.UPPER_LEFT);
         this.sliderView.setVisible(false);
-        this.aiView = ui.add(this, new EconomyAiView(ui), 784f, 64f, UiAnchor.UPPER_LEFT);
+        this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.aiView.setVisible(false);
         this.factoryInfo = ui.add(this, new FactoryInfo(ui, uiCatalog, this.drawables, listener), 177f, 370f, UiAnchor.UPPER_LEFT);
         this.factoryInfo.setVisible(false);
-        this.factoryBuild = ui.add(this, new FactoryBuild(ui), -10f, 0f, UiAnchor.UPPER_LEFT);
+        this.factoryBuild = ui.add(this, new FactoryBuild(ui, uiCatalog, textFormat, this.drawables, listener), -10f, 0f, UiAnchor.UPPER_LEFT);
         this.factoryBuild.setVisible(false);
         this.economyPaper.setVisible(false);
         this.showView(this.sliderView);
-        ui.onClick(this.sliderCheckbox, () -> this.showView(this.sliderView));
-        ui.onClick(this.aiCheckbox, () -> this.showView(this.aiView));
-        ui.onClick(this.resourceCheckbox, () -> this.showView(this.resourceView));
+        ui.onClick(this.sliderCheckbox, () -> this.selectTab(BUDGET_TAB, this.sliderView, listener));
+        ui.onClick(this.aiCheckbox, () -> this.selectTab(FINANCES_TAB, this.aiView, listener));
+        ui.onClick(this.resourceCheckbox, () -> this.selectTab(TRADE_TAB, this.resourceView, listener));
         ui.onClick(this.dIButton, () -> listener.onSortRegions(SortType.DEVELOPPEMENT_INDEX));
         ui.onClick(this.populationButton, () -> listener.onSortRegions(SortType.POPULATION));
         ui.onClick(this.workersButton, () -> listener.onSortRegions(SortType.WORKFORCE));
@@ -106,6 +120,28 @@ public class EconomyPanel extends UiWindow {
         for (int position = 0; position < regionCount; position++) {
             this.regionsListbox.row(position).bind(regions, position);
         }
+    }
+
+    public void setFinances(StateFinances finances) {
+        this.sliderView.bind(finances);
+        this.aiView.bind(finances);
+    }
+
+    public void setMarket(NationalMarket market) {
+        this.market = market;
+        this.resourceView.bind(market);
+        this.showSelectedGood();
+    }
+
+    public void showBuild(BuildableBuildings buildings) {
+        this.factoryBuild.bind(buildings);
+        this.factoryBuild.setVisible(true);
+        this.regionsListbox.setVisible(false);
+    }
+
+    public void hideBuild() {
+        this.factoryBuild.setVisible(false);
+        this.regionsListbox.setVisible(true);
     }
 
     public void updateSelectedBuildingInfoBlock(BuildingDetails building) {
@@ -123,11 +159,24 @@ public class EconomyPanel extends UiWindow {
         this.factoryInfo.setVisible(false);
     }
 
+    private void selectTab(int tab, UiWindow view, EconomyPanelListener listener) {
+        this.showView(view);
+        listener.onEconomyTabSelected(tab);
+    }
+
     private void showView(UiWindow view) {
         if (this.shownView != null) {
             this.shownView.setVisible(false);
         }
         view.setVisible(true);
         this.shownView = view;
+        this.resourceName.setVisible(view == this.resourceView);
+        this.resourcePrice.setVisible(view == this.resourceView);
+    }
+
+    private void showSelectedGood() {
+        int position = this.resourceView.selectedPosition();
+        this.resourceName.setText(this.uiCatalog.goodName(this.market.goodIndex(position)));
+        this.resourcePrice.setText(this.textFormat.fixed(this.text, this.market.price(position), 2));
     }
 }

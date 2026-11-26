@@ -21,7 +21,11 @@ public final class CommandService {
     private final EconomyPipelines economyPipelines;
     private final SimulationState state;
     private final Query constructionSiteQuery;
+    private final Query regionInstanceQuery;
+    private final Query economyBuildingQuery;
     private int levelsQueued;
+    private long regionInstanceId;
+    private boolean typePresent;
 
     public CommandService(SimulationContext simulationContext, EconomyPipelines economyPipelines, SimulationState state) {
         this.ecsWorld = simulationContext.getEcsWorld();
@@ -29,11 +33,14 @@ public final class CommandService {
         this.economyPipelines = economyPipelines;
         this.state = state;
         this.constructionSiteQuery = this.ecsWorld.query().with(ConstructionSite.class).build();
+        this.regionInstanceQuery = this.ecsWorld.query().with(RegionInstance.class).build();
+        this.economyBuildingQuery = this.ecsWorld.query().with(Building.class).with(EconomyBuilding.class).build();
     }
 
     public boolean handle(GameCommand command) {
         return switch (command) {
             case ChoosePlayerCountryCommand choose -> this.choosePlayerCountry(choose.countryId());
+            case BuildBuildingCommand build -> this.buildBuilding(build.regionId(), build.buildingTypeId());
             case ExpandBuildingCommand expand -> this.expandBuilding(expand.buildingId());
             case SuspendBuildingCommand suspend -> this.suspendBuilding(suspend.buildingId());
             case ResumeBuildingCommand resume -> this.resumeBuilding(resume.buildingId());
@@ -94,6 +101,66 @@ public final class CommandService {
         Entity building = this.ecsWorld.obtainEntity(buildingId);
         building.destruct();
         return true;
+    }
+
+    private boolean buildBuilding(long regionId, long buildingTypeId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || !this.ecsWorld.isAlive(buildingTypeId) || !this.ecsWorld.obtainEntityView(buildingTypeId).has(EconomyBuildingType.class)) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(countryId);
+        if (country.<CountryProductionPolicyView>getView(CountryProductionPolicy.class).stateConstruction() <= 0f) {
+            return false;
+        }
+        long regionInstanceId = this.playerRegionInstance(regionId, countryId);
+        if (regionInstanceId == 0 || this.regionHasType(regionId, buildingTypeId)) {
+            return false;
+        }
+        ConstructionUtils.startSite(this.ecsWorld, this.ecsConstants, 0, buildingTypeId, regionInstanceId, countryId, this.ecsConstants.countryTag());
+        return true;
+    }
+
+    private long playerRegionInstance(long regionId, long countryId) {
+        this.regionInstanceId = 0;
+        this.regionInstanceQuery.iter(iter -> {
+            Field<RegionInstance> regionInstanceField = iter.field(RegionInstance.class, 0);
+            for (int i = 0; i < iter.count(); i++) {
+                RegionInstanceView regionInstance = regionInstanceField.getMutView(i);
+                if (regionInstance.regionId() == regionId && regionInstance.ownerId() == countryId) {
+                    this.regionInstanceId = iter.entity(i);
+                }
+            }
+        });
+        return this.regionInstanceId;
+    }
+
+    private boolean regionHasType(long regionId, long buildingTypeId) {
+        this.typePresent = false;
+        this.economyBuildingQuery.iter(iter -> {
+            Field<Building> buildingField = iter.field(Building.class, 0);
+            for (int i = 0; i < iter.count(); i++) {
+                BuildingView building = buildingField.getMutView(i);
+                long parentId = building.parentId();
+                if (parentId != 0 && this.inRegion(parentId, regionId) && this.ecsWorld.obtainEntityView(iter.entity(i)).target(Flecs.IsA, 0) == buildingTypeId) {
+                    this.typePresent = true;
+                }
+            }
+        });
+        this.constructionSiteQuery.iter(iter -> {
+            Field<ConstructionSite> siteField = iter.field(ConstructionSite.class, 0);
+            for (int i = 0; i < iter.count(); i++) {
+                ConstructionSiteView site = siteField.getMutView(i);
+                if (site.buildingId() == 0 && site.buildingTypeId() == buildingTypeId && this.inRegion(site.regionInstanceId(), regionId)) {
+                    this.typePresent = true;
+                }
+            }
+        });
+        return this.typePresent;
+    }
+
+    private boolean inRegion(long regionInstanceId, long regionId) {
+        EntityView regionInstance = this.ecsWorld.obtainEntityView(regionInstanceId);
+        return regionInstance.has(RegionInstance.class) && regionInstance.<RegionInstanceView>getView(RegionInstance.class).regionId() == regionId;
     }
 
     private boolean expandBuilding(long buildingId) {

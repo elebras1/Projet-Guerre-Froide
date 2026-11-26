@@ -36,6 +36,7 @@ public class UiWindow extends WidgetGroup {
                 return UiWindow.this.runShortcut(keycode);
             }
         };
+        this.setTransform(false);
         this.setTouchable(Touchable.childrenOnly);
         this.setSize(width, height);
     }

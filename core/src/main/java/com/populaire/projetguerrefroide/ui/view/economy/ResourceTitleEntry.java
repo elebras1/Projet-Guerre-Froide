@@ -15,4 +15,8 @@ public class ResourceTitleEntry extends UiWindow {
         // resource_title_bg : GFX_resource_title (sans asset PGF)
         this.resourceTitleText = ui.label(this, "GROUP_TITLE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 44f, 2f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
     }
+
+    void setTitle(String title) {
+        this.resourceTitleText.setText(title);
+    }
 }

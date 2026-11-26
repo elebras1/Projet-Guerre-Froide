@@ -31,6 +31,10 @@ military_satellites_factory;Military Satellites Factory;Usine de Satellites Mili
 armoured_vehicles_factory;Armoured Vehicles Factory;Usine de Véhicules Blindés;Panzerfahrzeugfabrik;Fabryka Pojazdów Opancerzonych;Fábrica de Vehículos Blindados;Fabbrica di Veicoli Corazzati;Pansarfordonsfabrik;Továrna na Obrněná Vozidla;Páncélozott Járműgyár;Gepantserde Voertuigenfabriek;Fábrica de Veículos Blindados;Завод Бронетехники;Panssariajoneuvotehdas;装甲车辆厂
 ships_factory;Ships Factory;Chantier Naval;Schiffswerft;Stocznia;Astillero;Cantiere Navale;Skeppsvarv;Loděnice;Hajógyár;Scheepswerf;Estaleiro;Судостроительный Завод;Telakka;造船厂
 aeroplanes_factory;Aeroplanes Factory;Usine Aéronautique;Flugzeugfabrik;Fabryka Samolotów;Fábrica de Aviones;Fabbrica di Aeroplani;Flygplansfabrik;Letecká Továrna;Repülőgépgyár;Vliegtuigfabriek;Fábrica de Aviões;Авиационный Завод;Lentokonetehdas;飞机制造厂
+canned_fish_factory;Fish Cannery;Conserverie de Poisson;Fischkonservenfabrik;Przetwórnia Ryb;Conservera de Pescado;Conservificio di Pesce;Fiskkonservfabrik;Konzervárna Ryb;Halkonzervgyár;Visconservenfabriek;Fábrica de Conservas de Peixe;Рыбоконсервный Завод;Kalasäilyketehdas;鱼罐头厂
+canned_meat_factory;Meat Cannery;Conserverie de Viande;Fleischkonservenfabrik;Przetwórnia Mięsa;Conservera de Carne;Conservificio di Carne;Köttkonservfabrik;Konzervárna Masa;Húskonzervgyár;Vleesconservenfabriek;Fábrica de Conservas de Carne;Мясоконсервный Завод;Lihasäilyketehdas;肉罐头厂
+canned_fruits_factory;Fruit Cannery;Conserverie de Fruits;Obstkonservenfabrik;Przetwórnia Owoców;Conservera de Frutas;Conservificio di Frutta;Fruktkonservfabrik;Konzervárna Ovoce;Gyümölcskonzervgyár;Fruitconservenfabriek;Fábrica de Conservas de Frutas;Плодоконсервный Завод;Hedelmäsäilyketehdas;水果罐头厂
+canned_vegetables_factory;Vegetable Cannery;Conserverie de Légumes;Gemüsekonservenfabrik;Przetwórnia Warzyw;Conservera de Verduras;Conservificio di Verdura;Grönsakskonservfabrik;Konzervárna Zeleniny;Zöldségkonzervgyár;Groenteconservenfabriek;Fábrica de Conservas de Legumes;Овощеконсервный Завод;Vihannessäilyketehdas;蔬菜罐头厂
 military_academy;Military Academy;Académie Militaire;Militärakademie;Akademia Wojskowa;Academia Militar;Accademia Militare;Militärakademi;Vojenská Akademie;Katonai Akadémia;Militaire Academie;Academia Militar;Военная Академия;Sotilasakatemia;军事学院
 nuclear_test_site;Nuclear Test Site;Site d'Essais Nucléaires;Atomtestgelände;Poligon Jądrowy;Sitio de Pruebas Nucleares;Sito di Test Nucleari;Kärnvapenprovplats;Jaderná Testovací Střelnice;Nukleáris Kísérleti Telep;Nucleair Testterrein;Local de Testes Nucleares;Ядерный Полигон;Ydinkoealue;核试验场
 rocket_test_site;Rocket Test Site;Site d'Essais de Fusées;Raketentestgelände;Poligon Rakietowy;Sitio de Pruebas de Cohetes;Sito di Test Missilistici;Raketprovplats;Raketová Testovací Střelnice;Rakétakísérleti Telep;Rakettestterrein;Local de Testes de Foguetes;Ракетный Полигон;Rakettikoealue;火箭试验场
@@ -87,6 +91,13 @@ weaponry;Weaponry;Armement;Waffen;Broń;Armamento;Armi;Vapen;Zbraně;Fegyverzet;
 refined_uranium;Refined Uranium;Uranium Enrichi;Angereichertes Uran;Wzbogacony Uran;Uranio Enriquecido;Uranio Arricchito;Anrikat Uran;Obohacený Uran;Dúsított Urán;Verrijkt Uranium;Urânio Enriquecido;Обогащенный Уран;Rikastettu Uraani;浓缩铀
 military_satellites;Military Satellites;Satellites Militaires;Militärsatelliten;Satelity Wojskowe;Satélites Militares;Satelliti Militari;Militära Satelliter;Vojenské Družice;Katonai Műholdak;Militaire Satellieten;Satélites Militares;Военные Спутники;Sotilassatelliitit;军用卫星
 armoured_vehicles;Armoured Vehicles;Véhicules Blindés;Panzerfahrzeuge;Pojazdy Opancerzone;Vehículos Blindados;Veicoli Corazzati;Pansarfordon;Obrněná Vozidla;Páncélozott Járművek;Gepantserde Voertuigen;Veículos Blindados;Бронетехника;Panssariajoneuvot;装甲车辆
+fish;Fish;Poisson;Fisch;Ryby;Pescado;Pesce;Fisk;Ryby;Hal;Vis;Peixe;Рыба;Kala;鱼类
+grain;Grain;Céréales;Getreide;Zboże;Cereales;Cereali;Spannmål;Obilí;Gabona;Graan;Cereais;Зерно;Vilja;谷物
+fruits;Fruits;Fruits;Obst;Owoce;Frutas;Frutta;Frukt;Ovoce;Gyümölcs;Fruit;Frutas;Фрукты;Hedelmät;水果
+meat;Meat;Viande;Fleisch;Mięso;Carne;Carne;Kött;Maso;Hús;Vlees;Carne;Мясо;Liha;肉类
+gas;Natural Gas;Gaz naturel;Erdgas;Gaz ziemny;Gas natural;Gas naturale;Naturgas;Zemní plyn;Földgáz;Aardgas;Gás natural;Природный газ;Maakaasu;天然气
+precious_metals;Precious Metals;Métaux précieux;Edelmetalle;Metale szlachetne;Metales preciosos;Metalli preziosi;Ädelmetaller;Drahé kovy;Nemesfémek;Edelmetalen;Metais preciosos;Драгоценные металлы;Jalometallit;贵金属
+canned_food;Canned Food;Conserves;Konserven;Konserwy;Conservas;Cibo in scatola;Konserver;Konzervy;Konzervek;Conserven;Enlatados;Консервы;Säilykkeet;罐头食品
 INPUT;Input;Entrée;Eingang;Wejście;Entrada;Ingresso;Indata;Vstup;Bemenet;Invoer;Entrada;Вход;Syöte;输入
 OUTPUT;Output;Sortie;Ausgang;Wyjście;Salida;Uscita;Utdata;Výstup;Kimenet;Uitvoer;Saída;Выход;Tuotos;输出
 EXPAND;Expand;Agrandir;Erweitern;Rozbuduj;Ampliar;Espandi;Expandera;Rozšířit;Bővítés;Uitbreiden;Expandir;Расширить;Laajenna;扩建
@@ -97,5 +108,48 @@ SPECIAL_BUILDING_LEVEL;Level;Niveau;Stufe;Poziom;Nivel;Livello;Nivå;Úroveň;Sz
 SPECIAL_BUILDING_STAFF;Staff;Personnel;Personal;Personel;Personal;Personale;Personal;Personál;Személyzet;Personeel;Pessoal;Персонал;Henkilöstö;人员
 SPECIAL_BUILDING_EFFECTIVE_LEVEL;Effective level;Niveau effectif;Effektive Stufe;Poziom efektywny;Nivel efectivo;Livello effettivo;Effektiv nivå;Efektivní úroveň;Tényleges szint;Effectief niveau;Nível efetivo;Эффективный уровень;Tehollinen taso;有效等级
 SPECIAL_BUILDING_CAPACITY;Storage capacity;Capacité de stockage;Lagerkapazität;Pojemność magazynu;Capacidad de almacenamiento;Capacità di stoccaggio;Lagerkapacitet;Skladovací kapacita;Tárolókapacitás;Opslagcapaciteit;Capacidade de armazenamento;Ёмкость хранилища;Varastokapasiteetti;储存容量
-FOCUS;Focus;Priorités;Schwerpunkt;Priorytety;Prioridades;Priorità;Fokus;Priority;Fókusz;Focus;Prioridades;Приоритеты;Painopiste;重点
+FINANCES;Finances;Finances;Finanzen;Finanse;Finanzas;Finanze;Finanser;Finance;Pénzügyek;Financiën;Finanças;Финансы;Talous;财政
 TRADE;Trade;Commerce;Handel;Handel;Comercio;Commercio;Handel;Obchod;Kereskedelem;Handel;Comércio;Торговля;Kauppa;贸易
+DAILY_INCOME;DAILY INCOME;RECETTES DU JOUR;TAGESEINNAHMEN;DOCHODY DZIENNE;INGRESOS DIARIOS;ENTRATE DEL GIORNO;DAGLIGA INKOMSTER;DENNÍ PŘÍJMY;NAPI BEVÉTEL;DAGINKOMSTEN;RECEITAS DIÁRIAS;ДОХОДЫ ЗА ДЕНЬ;PÄIVÄN TULOT;每日收入
+BUDGET_TAXES;Taxes;Impôts;Steuern;Podatki;Impuestos;Imposte;Skatter;Daně;Adók;Belastingen;Impostos;Налоги;Verot;税收
+BUDGET_TARIFFS;Tariffs;Droits de douane;Zölle;Cła;Aranceles;Dazi;Tullar;Cla;Vámok;Invoerrechten;Tarifas;Пошлины;Tullit;关税
+BUDGET_STATE_PROFITS;State enterprises;Entreprises publiques;Staatsbetriebe;Firmy państwowe;Empresas públicas;Imprese pubbliche;Statliga företag;Státní podniky;Állami vállalatok;Staatsbedrijven;Empresas estatais;Госпредприятия;Valtionyhtiöt;国有企业
+FIXED_EXPENSES;FIXED EXPENSES;DÉPENSES FIXES;FIXKOSTEN;WYDATKI STAŁE;GASTOS FIJOS;SPESE FISSE;FASTA UTGIFTER;PEVNÉ VÝDAJE;FIX KIADÁSOK;VASTE UITGAVEN;DESPESAS FIXAS;ПОСТОЯННЫЕ РАСХОДЫ;KIINTEÄT MENOT;固定支出
+NAT_STOCKPILE_LABEL;Strategic stockpile;Stock stratégique;Strategische Reserve;Rezerwy strategiczne;Reserva estratégica;Riserva strategica;Strategiskt lager;Strategické zásoby;Stratégiai készlet;Strategische voorraad;Reserva estratégica;Стратег. запасы;Strateginen varasto;战略储备
+MILITARY_UPKEEP;Military pay;Solde militaire;Wehrsold;Żołd;Paga militar;Paga militare;Militär lön;Žold;Katonai zsold;Soldij;Soldo militar;Жалованье армии;Sotilaspalkat;军饷
+BUDGET_MAINTENANCE;Maintenance;Entretien;Instandhaltung;Utrzymanie;Mantenimiento;Manutenzione;Underhåll;Údržba;Karbantartás;Onderhoud;Manutenção;Содержание;Kunnossapito;维护
+BUDGET;PUBLIC SERVICES;SERVICES PUBLICS;STAATSAUSGABEN;USŁUGI PUBLICZNE;SERVICIOS PÚBLICOS;SERVIZI PUBBLICI;OFFENTLIG SERVICE;VEŘEJNÉ SLUŽBY;KÖZSZOLGÁLTATÁS;OVERHEIDSDIENSTEN;SERVIÇOS PÚBLICOS;ГОССЛУЖБЫ;JULKISET PALVELUT;公共服务
+BUDGET_FUNDED;Funded:;Financé :;Finanziert:;Sfinansowane:;Financiado:;Finanziato:;Finansierat:;Financováno:;Finanszírozva:;Gefinancierd:;Financiado:;Финансирование:;Rahoitettu:;资金到位：
+BUDGET_PUBLIC_WAGES;Public wages;Salaires publics;Öffentliche Löhne;Płace publiczne;Salarios públicos;Salari pubblici;Offentliga löner;Veřejné mzdy;Közszféra bérei;Overheidslonen;Salários públicos;Госзарплаты;Julkiset palkat;公职薪资
+BUDGET_SOCIAL_PROTECTION;Social protection;Protection sociale;Sozialschutz;Ochrona socjalna;Protección social;Protezione sociale;Socialt skydd;Sociální ochrana;Szociális védelem;Sociale zekerheid;Proteção social;Соцзащита;Sosiaaliturva;社会保障
+BUDGET_STATE_CONSUMPTION;State purchases;Achats de l'État;Staatskäufe;Zakupy państwa;Compras del Estado;Acquisti statali;Statliga inköp;Státní nákupy;Állami beszerzés;Overheidsaankopen;Compras do Estado;Госзакупки;Valtion hankinnat;政府采购
+BUDGET_PUBLIC_INVESTMENT;Public investment;Investissement;Investitionen;Inwestycje;Inversión pública;Investimenti;Investeringar;Investice;Beruházások;Investeringen;Investimento;Госинвестиции;Investoinnit;公共投资
+BUDGET_ENTERPRISE_SUPPORT;Subsidies;Subventions;Subventionen;Dotacje;Subvenciones;Sussidi;Subventioner;Dotace;Támogatások;Subsidies;Subsídios;Субсидии;Tuet;补贴
+BALANCE;BALANCE;SOLDE;SALDO;SALDO;SALDO;SALDO;SALDO;SALDO;EGYENLEG;SALDO;SALDO;САЛЬДО;SALDO;余额
+INVESTMENTS_LABEL;INVESTMENTS;INVESTISSEMENTS;INVESTITIONEN;INWESTYCJE;INVERSIONES;INVESTIMENTI;INVESTERINGAR;INVESTICE;BERUHÁZÁSOK;INVESTERINGEN;INVESTIMENTOS;ИНВЕСТИЦИИ;INVESTOINNIT;投资
+INVESTMENT_STATE_FUND;State funds;Fonds de l'État;Staatsmittel;Fundusze państwa;Fondos del Estado;Fondi statali;Statliga medel;Státní fondy;Állami alapok;Staatsmiddelen;Fundos do Estado;Госсредства;Valtion varat;国家资金
+INVESTMENT_PRIVATE_FUND;Private funds;Fonds privés;Privatmittel;Fundusze prywatne;Fondos privados;Fondi privati;Privata medel;Soukromé fondy;Magánalapok;Privémiddelen;Fundos privados;Частные средства;Yksityiset varat;私人资金
+INVESTMENT_WORKERS_FUND;Workers' funds;Fonds ouvriers;Arbeitermittel;Fundusze robotnicze;Fondos obreros;Fondi operai;Arbetarmedel;Dělnické fondy;Munkásalapok;Arbeidersmiddelen;Fundos operários;Средства рабочих;Työläisten varat;工人资金
+CONSTRUCTION_SITES;Construction sites;Chantiers;Baustellen;Budowy;Obras;Cantieri;Byggen;Stavby;Építkezések;Bouwplaatsen;Obras;Стройки;Työmaat;在建工程
+PUBLIC_FINANCES;PUBLIC FINANCES;FINANCES PUBLIQUES;STAATSFINANZEN;FINANSE PUBLICZNE;FINANZAS PÚBLICAS;FINANZE PUBBLICHE;STATSFINANSER;VEŘEJNÉ FINANCE;ÁLLAMPÉNZÜGYEK;OVERHEIDSFINANCIËN;FINANÇAS PÚBLICAS;ГОСФИНАНСЫ;JULKINEN TALOUS;公共财政
+PUBLIC_DEBT;Public debt;Dette publique;Staatsschulden;Dług publiczny;Deuda pública;Debito pubblico;Statsskuld;Státní dluh;Államadósság;Staatsschuld;Dívida pública;Госдолг;Valtionvelka;公共债务
+INFLATION;Inflation;Inflation;Inflation;Inflacja;Inflación;Inflazione;Inflation;Inflace;Infláció;Inflatie;Inflação;Инфляция;Inflaatio;通货膨胀
+TREASURY;TREASURY;TRÉSORERIE;STAATSKASSE;SKARBIEC;TESORERÍA;TESORERIA;STATSKASSA;POKLADNA;KINCSTÁR;SCHATKIST;TESOURO;КАЗНА;VALTIONKASSA;国库
+RGO_MECHANIZATION;Mechanisation;Mécanisation;Mechanisierung;Mechanizacja;Mecanización;Meccanizzazione;Mekanisering;Mechanizace;Gépesítés;Mechanisatie;Mecanização;Механизация;Koneellistaminen;机械化
+TRADE_MARKET;National market;Marché national;Binnenmarkt;Rynek krajowy;Mercado nacional;Mercato nazionale;Inhemsk marknad;Domácí trh;Belföldi piac;Binnenlandse markt;Mercado nacional;Внутренний рынок;Kotimarkkinat;国内市场
+GOODS_RESOURCES;Raw materials;Matières premières;Rohstoffe;Surowce;Materias primas;Materie prime;Råvaror;Suroviny;Nyersanyagok;Grondstoffen;Matérias-primas;Сырьё;Raaka-aineet;原材料
+GOODS_ADVANCED;Manufactured goods;Produits manufacturés;Industriegüter;Wyroby przemysłowe;Manufacturas;Manufatti;Industrivaror;Průmyslové zboží;Iparcikkek;Industriegoederen;Manufaturados;Промтовары;Teollisuustuotteet;工业品
+GOODS_SERVICES;Services;Services;Dienstleistungen;Usługi;Servicios;Servizi;Tjänster;Služby;Szolgáltatások;Diensten;Serviços;Услуги;Palvelut;服务
+GOODS_MILITARY;Military goods;Biens militaires;Rüstungsgüter;Sprzęt wojskowy;Bienes militares;Beni militari;Militära varor;Vojenský materiál;Hadianyag;Militaire goederen;Bens militares;Военные товары;Sotilastarvikkeet;军用物资
+MARKET_PRODUCTION;Production;Production;Produktion;Produkcja;Producción;Produzione;Produktion;Výroba;Termelés;Productie;Produção;Производство;Tuotanto;产量
+MARKET_IMPORTS;Imports;Importations;Importe;Import;Importaciones;Importazioni;Import;Dovoz;Import;Invoer;Importações;Импорт;Tuonti;进口
+MARKET_EXPORTS;Exports;Exportations;Exporte;Eksport;Exportaciones;Esportazioni;Export;Vývoz;Export;Uitvoer;Exportações;Экспорт;Vienti;出口
+MARKET_DEMAND;Demand;Demande;Nachfrage;Popyt;Demanda;Domanda;Efterfrågan;Poptávka;Kereslet;Vraag;Procura;Спрос;Kysyntä;需求
+MARKET_STOCK;Stock;Stocks;Lager;Zapasy;Existencias;Scorte;Lager;Zásoby;Készlet;Voorraad;Estoque;Запасы;Varasto;库存
+MARKET_BASE_PRICE;Base price;Prix de base;Grundpreis;Cena bazowa;Precio base;Prezzo base;Baspris;Základní cena;Alapár;Basisprijs;Preço base;Базовая цена;Perushinta;基准价格
+NEW_BUILDING;New building;Nouveau bâtiment;Neues Gebäude;Nowy budynek;Nuevo edificio;Nuovo edificio;Ny byggnad;Nová budova;Új épület;Nieuw gebouw;Novo edifício;Новое здание;Uusi rakennus;新建筑
+NEW_BUILDING_FORBIDDEN;State construction forbidden by law;Construction publique interdite par la loi;Staatlicher Bau gesetzlich verboten;Budowa państwowa zakazana prawem;Construcción estatal prohibida por ley;Costruzione statale vietata dalla legge;Statligt byggande förbjudet enligt lag;Státní výstavba zakázána zákonem;Állami építkezés törvényileg tiltott;Staatsbouw wettelijk verboden;Construção estatal proibida por lei;Госстроительство запрещено законом;Valtion rakentaminen laissa kielletty;法律禁止国家建设
+NAME;Name;Nom;Name;Nazwa;Nombre;Nome;Namn;Název;Név;Naam;Nome;Название;Nimi;名称
+WORKFORCE_BUTTON;Workforce;Main-d'œuvre;Arbeitskräfte;Siła robocza;Mano de obra;Manodopera;Arbetskraft;Pracovníci;Munkaerő;Arbeidskrachten;Mão de obra;Рабочие;Työvoima;劳动力
+CONSTRUCTION_COST;Cost;Coût;Kosten;Koszt;Coste;Costo;Kostnad;Cena;Költség;Kosten;Custo;Стоимость;Hinta;成本
+CONSTRUCTION_TIME;Days;Jours;Tage;Dni;Días;Giorni;Dagar;Dny;Napok;Dagen;Dias;Дни;Päivät;天数

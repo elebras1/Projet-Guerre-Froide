@@ -48,6 +48,10 @@ public class ConstructionUtils {
         return cost;
     }
 
+    public static int duration(int time, CountryProductionPolicyView productionPolicy) {
+        return Math.max(1, (int) (time * (1f - productionPolicy.constructionSpeed())));
+    }
+
     public static void startSite(World world, EcsConstants ecsConstants, long buildingId, long buildingTypeId, long regionInstanceId, long countryId, long ownerTagId) {
         EntityView buildingType = world.obtainEntityView(buildingTypeId);
         int time;
@@ -77,8 +81,7 @@ public class ConstructionUtils {
         }
 
         EntityView country = world.obtainEntityView(countryId);
-        CountryProductionPolicyView productionPolicy = country.getView(CountryProductionPolicy.class);
-        int duration = Math.max(1, (int) (time * (1f - productionPolicy.constructionSpeed())));
+        int duration = duration(time, country.getView(CountryProductionPolicy.class));
         CountryMarketView countryMarket = country.getView(CountryMarket.class);
         double committedCost = levelCost(world, buildingTypeId, countryMarket);
         CountryInvestmentMutView countryInvestment = country.getMutView(CountryInvestment.class);
@@ -110,7 +113,7 @@ public class ConstructionUtils {
             committedCost += (double) goodAmounts[k] * countryMarket.goodBudgetPrices(costGoods[k]);
         }
         CountryProductionPolicyView productionPolicy = country.getView(CountryProductionPolicy.class);
-        int duration = Math.max(1, (int) (RGO_MECHANIZATION_DAYS * (1f - productionPolicy.constructionSpeed())));
+        int duration = duration(RGO_MECHANIZATION_DAYS, productionPolicy);
         CountryInvestmentMutView countryInvestment = country.getMutView(CountryInvestment.class);
         int owner = ownerIndex(ownerTagId, ecsConstants);
         countryInvestment.committed(owner, countryInvestment.committed(owner) + committedCost);

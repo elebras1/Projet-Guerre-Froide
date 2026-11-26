@@ -1,10 +1,15 @@
 package com.populaire.projetguerrefroide.ui.view.economy;
 
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.CharArray;
+import com.populaire.projetguerrefroide.protocol.response.NationalMarket;
+import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiEconomySkin;
@@ -12,6 +17,8 @@ import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiSkin;
 import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
+
+import java.util.function.IntConsumer;
 
 public class ResourceEntry extends UiWindow {
     private final Button resourceBg;
@@ -21,9 +28,17 @@ public class ResourceEntry extends UiWindow {
     private final Label basePrice;
     private final Label currentPrice;
     private final Label availableNumber;
+    private final TextFormat textFormat;
+    private final EconomyDrawables drawables;
+    private final CharArray text;
+    private int goodIndex;
 
-    public ResourceEntry(UiBuilder ui) {
+    public ResourceEntry(UiBuilder ui, TextFormat textFormat, EconomyDrawables drawables, IntConsumer onSelect) {
         super(ui, 231f, 48f);
+        this.textFormat = textFormat;
+        this.drawables = drawables;
+        this.text = new CharArray(16);
+        this.goodIndex = -1;
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
         Skin uiSkin = ui.skin(Skins.UI);
         this.resourceBg = ui.flatButton(this, economySkin, UiEconomySkin.Drawables.ECONOMY_GOODS_BG, 37f, -3f, UiAnchor.UPPER_LEFT);
@@ -34,5 +49,28 @@ public class ResourceEntry extends UiWindow {
         this.basePrice = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 188f, 6f, 58f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.currentPrice = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 188f, 6f, 58f, 28f, Align.topRight, UiAnchor.UPPER_LEFT);
         this.availableNumber = ui.label(this, "000", FontsSkin.Styles.Label.ARIAL12, 188f, 27f, 63f, 28f, Align.topRight, UiAnchor.UPPER_LEFT);
+        this.basePrice.setVisible(false);
+        this.resourceIcon.setTouchable(Touchable.disabled);
+        ui.onClick(this.resourceBg, () -> onSelect.accept(this.goodIndex));
+    }
+
+    void bind(NationalMarket market, int position) {
+        int goodIndex = market.goodIndex(position);
+        if (goodIndex != this.goodIndex) {
+            this.goodIndex = goodIndex;
+            Drawable good = this.drawables.good(goodIndex);
+            this.resourceIcon.setDrawable(good);
+        }
+        this.supplyNumber.setText(amount(this.textFormat, this.text, market.production(position)));
+        this.demandNumber.setText(amount(this.textFormat, this.text, market.demand(position)));
+        this.currentPrice.setText(this.textFormat.fixed(this.text, market.price(position), 2));
+        this.availableNumber.setText(amount(this.textFormat, this.text, market.stock(position)));
+    }
+
+    static CharArray amount(TextFormat textFormat, CharArray text, float value) {
+        if (Math.abs(value) >= 1000f) {
+            return textFormat.compact(text, Math.round(value));
+        }
+        return textFormat.fixed(text, value, 1);
     }
 }

@@ -112,6 +112,15 @@ public final class UiCatalog {
     }
 
     public String buildingTypeName(int buildingTypeIndex) {
-        return buildingTypeIndex >= 0 ? this.localisation.get(this.catalog.buildingTypes().nameId(buildingTypeIndex)) : null;
+        if (buildingTypeIndex < 0) {
+            return null;
+        }
+        String nameId = this.catalog.buildingTypes().nameId(buildingTypeIndex);
+        return this.localisation.getOrDefault(nameId, nameId);
+    }
+
+    public String goodName(int goodIndex) {
+        String nameId = this.catalog.goods().nameId(goodIndex);
+        return this.localisation.getOrDefault(nameId, nameId);
     }
 }

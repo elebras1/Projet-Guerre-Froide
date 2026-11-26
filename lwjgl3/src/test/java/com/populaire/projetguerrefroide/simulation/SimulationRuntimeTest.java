@@ -4,6 +4,7 @@ import com.populaire.projetguerrefroide.TestGdxFiles;
 import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.LoadingStage;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
+import com.populaire.projetguerrefroide.protocol.command.BuildBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.ChoosePlayerCountryCommand;
 import com.populaire.projetguerrefroide.protocol.command.ExpandBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.SuspendBuildingCommand;
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -74,7 +76,10 @@ public class SimulationRuntimeTest {
             this.request(board, RequestKind.BUILDING_DETAILS, new BuildingDetails(), new BuildingDetails(), -1, buildingId, 0),
             this.request(board, RequestKind.POLITICAL_MAP, new PoliticalMap(), new PoliticalMap(), -1, 0, 0),
             this.request(board, RequestKind.MAP_MODE_COLORS, new MapModeColors(), new MapModeColors(), -1, 0, MapMode.POPULATION.ordinal()),
-            this.request(board, RequestKind.MAP_BUILDINGS, new MapBuildings(), new MapBuildings(), -1, 0, 0));
+            this.request(board, RequestKind.MAP_BUILDINGS, new MapBuildings(), new MapBuildings(), -1, 0, 0),
+            this.request(board, RequestKind.STATE_FINANCES, new StateFinances(), new StateFinances(), -1, 0, 0),
+            this.request(board, RequestKind.NATIONAL_MARKET, new NationalMarket(), new NationalMarket(), -1, 0, 0),
+            this.request(board, RequestKind.BUILDABLE_BUILDINGS, new BuildableBuildings(), new BuildableBuildings(), regions.response().regionIndex(0), 0, 0));
 
         com.sun.management.ThreadMXBean threads = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
         StringBuilder report = new StringBuilder("Bytes allocated per served request (after warm-up):");
@@ -96,6 +101,61 @@ public class SimulationRuntimeTest {
         runtime.shutdown();
         assertEquals(LoadingStage.CLOSED, runtime.loadingStage());
         assertTrue(worst < MAX_BYTES_PER_REQUEST, report.toString());
+    }
+
+    @Test
+    public void economyPanelPagesServeThePlayerCountry() {
+        FakeClock clock = new FakeClock();
+        SimulationRuntime runtime = SimulationRuntime.inline(START_DATE, false, clock::now);
+        runtime.start();
+        Catalog catalog = runtime.catalog();
+        int playerIndex = this.countryIndex(catalog, PLAYER_COUNTRY);
+        runtime.send(new ChoosePlayerCountryCommand(catalog.countries().entityId(playerIndex)));
+        runtime.pump();
+        runtime.requestSpeed(5);
+        runtime.requestPaused(false);
+        while (runtime.header().tick() < 3) {
+            clock.advance(NANOS_PER_TICK_AT_MAX_SPEED);
+            runtime.pump();
+        }
+        runtime.requestPaused(true);
+        runtime.pump();
+
+        RequestBoard board = runtime.requests();
+        Request<RegionsBuildings> regions = board.register(new Request<>(RequestKind.REGIONS_BUILDINGS, new RegionsBuildings(), new RegionsBuildings()));
+        Request<StateFinances> finances = this.request(board, RequestKind.STATE_FINANCES, new StateFinances(), new StateFinances(), -1, 0, 0);
+        Request<NationalMarket> market = this.request(board, RequestKind.NATIONAL_MARKET, new NationalMarket(), new NationalMarket(), -1, 0, 0);
+        this.serve(runtime, regions);
+        this.serve(runtime, finances);
+        this.serve(runtime, market);
+        StateFinances budget = finances.response();
+        System.out.printf("%s day 3: income %.0f (taxes %.0f, tariffs %.0f, profits %.0f), fixed %.0f, services %.0f, balance %.0f, treasury %.0f, debt %.0f, inflation %.4f, sites %d%n",
+            PLAYER_COUNTRY, budget.income(), budget.taxes(), budget.tariffs(), budget.stateProfits(), budget.fixedExpenses(), budget.publicServices(),
+            budget.balance(), budget.treasury(), budget.publicDebt(), budget.inflation(), budget.siteCount());
+        assertTrue(budget.found());
+        assertTrue(budget.income() > 0.0);
+        assertEquals(catalog.goods().size(), market.response().count());
+
+        int regionIndex = regions.response().regionIndex(0);
+        Request<BuildableBuildings> buildable = this.request(board, RequestKind.BUILDABLE_BUILDINGS, new BuildableBuildings(), new BuildableBuildings(), regionIndex, 0, 0);
+        this.serve(runtime, buildable);
+        BuildableBuildings choices = buildable.response();
+        assertTrue(choices.found());
+        assertTrue(choices.count() > 0);
+        int buildingType = choices.buildingType(0);
+        runtime.send(new BuildBuildingCommand(catalog.regions().entityId(regionIndex), catalog.buildingTypes().entityId(buildingType)));
+        runtime.pump();
+        assertEquals(choices.allowed(), runtime.journal().entries().getLast().accepted());
+        this.serve(runtime, buildable);
+        boolean stillOffered = false;
+        for (int building = 0; building < buildable.response().count(); building++) {
+            stillOffered |= buildable.response().buildingType(building) == buildingType;
+        }
+        assertEquals(!choices.allowed(), stillOffered);
+        runtime.send(new BuildBuildingCommand(catalog.regions().entityId(regionIndex), catalog.buildingTypes().entityId(buildingType)));
+        runtime.pump();
+        assertFalse(runtime.journal().entries().getLast().accepted());
+        runtime.shutdown();
     }
 
     private <R extends Response> Request<R> request(RequestBoard board, RequestKind kind, R first, R second, int index, long id, int option) {

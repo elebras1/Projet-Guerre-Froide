@@ -11,6 +11,7 @@ public class OverlappingBox extends WidgetGroup {
     public OverlappingBox(float width, float height, float spacing, boolean alignRight) {
         this.spacing = spacing;
         this.alignRight = alignRight;
+        this.setTransform(false);
         this.setSize(width, height);
     }
 

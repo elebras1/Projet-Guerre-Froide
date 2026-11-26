@@ -12,6 +12,8 @@ public final class UiState {
     private boolean economyPanelOpen;
     private boolean countryRankingOpen;
     private SortType regionSort = SortType.DEFAULT;
+    private int economyTab;
+    private int buildRegion = -1;
     private MapMode mapMode = MapMode.POLITICAL;
     private int requestedSpeed = 1;
     private boolean requestedPaused = true;
@@ -98,6 +100,28 @@ public final class UiState {
     public void regionSort(SortType sortType) {
         if (this.regionSort != sortType) {
             this.regionSort = sortType;
+            this.changed();
+        }
+    }
+
+    public int economyTab() {
+        return this.economyTab;
+    }
+
+    public void economyTab(int tab) {
+        if (this.economyTab != tab) {
+            this.economyTab = tab;
+            this.changed();
+        }
+    }
+
+    public int buildRegion() {
+        return this.buildRegion;
+    }
+
+    public void buildRegion(int regionIndex) {
+        if (this.buildRegion != regionIndex) {
+            this.buildRegion = regionIndex;
             this.changed();
         }
     }

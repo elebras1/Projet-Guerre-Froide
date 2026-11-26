@@ -4,7 +4,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Scaling;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiEconomySkin;
@@ -26,5 +28,16 @@ public class DomesticPanelSlider extends UiWindow {
         this.title = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 10f, -6f, 160f, 20f, Align.topLeft, UiAnchor.UPPER_LEFT);
         // need_progress : slider_need_progress (sprite absent des .gfx EvW)
         this.actualSlider = ui.slider(this, 8f, 4f, 201f, 16f, UiAnchor.UPPER_LEFT, 0f, 100f, 0.001f, 0f);
+        this.actualSlider.setVisible(false);
+    }
+
+    void setService(Drawable icon, String title) {
+        this.sliderIconButton.setDrawable(icon);
+        this.sliderIconButton.setScaling(Scaling.fit);
+        this.title.setText(title);
+    }
+
+    void setValue(CharSequence value) {
+        this.value.setText(value);
     }
 }

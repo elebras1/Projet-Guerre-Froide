@@ -32,6 +32,7 @@ public class FactoryEntry extends UiWindow {
     private final EconomyDrawables drawables;
     private final CharArray text;
     private long buildingId;
+    private int emptyRegionIndex;
 
     public FactoryEntry(UiBuilder ui, TextFormat textFormat, EconomyDrawables drawables, EconomyPanelListener listener) {
         super(ui, 118f, 124f);
@@ -59,6 +60,8 @@ public class FactoryEntry extends UiWindow {
         ui.onClick(this.factoryCheckbox, () -> {
             if (this.buildingId != 0) {
                 listener.onBuildingClicked(this.buildingId);
+            } else {
+                listener.onEmptySlotClicked(this.emptyRegionIndex);
             }
         });
     }
@@ -91,8 +94,9 @@ public class FactoryEntry extends UiWindow {
         this.levelText.setText(this.text);
     }
 
-    void bindEmpty() {
+    void bindEmpty(int regionIndex) {
         this.buildingId = 0;
+        this.emptyRegionIndex = regionIndex;
         this.setBox(this.drawables.emptySlot());
         this.buildingImage.setVisible(false);
         this.factoryColorbar.setVisible(false);
