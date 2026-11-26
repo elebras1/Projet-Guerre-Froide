@@ -65,7 +65,7 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
         this.stage = new WgCustomStage(new WgScreenViewport(), skinUi, skinFlags);
         TextFormat textFormat = new TextFormat(uiContext.getLocalisation());
         this.hudPresenter = new HudPresenter(session, uiContext, screenManager, textFormat, lobbySetup);
-        this.mainMenuInGamePresenter = new MainMenuInGamePresenter(uiContext, uiResources, this, screenManager);
+        this.mainMenuInGamePresenter = new MainMenuInGamePresenter(uiContext, uiResources, this, screenManager, session.uiCatalog(), () -> session.mapView().ownerOf(session.uiState().selectedProvince()));
         this.tooltipPresenter = new TooltipPresenter(session, uiContext, skinUi, skinFlags);
         this.initializeDebug();
 

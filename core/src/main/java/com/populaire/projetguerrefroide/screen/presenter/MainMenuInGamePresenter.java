@@ -1,14 +1,19 @@
 package com.populaire.projetguerrefroide.screen.presenter;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.populaire.projetguerrefroide.configuration.Settings;
 import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.ScreenManager;
+import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
 import com.populaire.projetguerrefroide.ui.UiResources;
+import com.populaire.projetguerrefroide.ui.skin.SkinNames.FlagsSkin;
+import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.view.dialog.DefaultConfirm;
 import com.populaire.projetguerrefroide.ui.view.dialog.DefaultPopup;
 import com.populaire.projetguerrefroide.ui.view.dialog.PopupListener;
@@ -19,11 +24,17 @@ import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
+import java.util.function.IntSupplier;
+
 public class MainMenuInGamePresenter implements Presenter, InGameMenuListener, PopupListener {
     private final UiContext uiContext;
     private final UiResources uiResources;
     private final GameFlowHandler gameFlowHandler;
     private final ScreenManager screenManager;
+    private final UiCatalog uiCatalog;
+    private final IntSupplier shownCountry;
+    private final TextureRegion easternBlocFlag;
+    private final TextureRegion westernBlocFlag;
     private UiBuilder ui;
     private Stage stage;
     private Table rootTable;
@@ -34,11 +45,16 @@ public class MainMenuInGamePresenter implements Presenter, InGameMenuListener, P
     private UiWindow currentPopup;
     private Runnable popupAction;
 
-    public MainMenuInGamePresenter(UiContext uiContext, UiResources uiResources, GameFlowHandler gameFlowHandler, ScreenManager screenManager) {
+    public MainMenuInGamePresenter(UiContext uiContext, UiResources uiResources, GameFlowHandler gameFlowHandler, ScreenManager screenManager, UiCatalog uiCatalog, IntSupplier shownCountry) {
         this.uiContext = uiContext;
         this.uiResources = uiResources;
         this.gameFlowHandler = gameFlowHandler;
         this.screenManager = screenManager;
+        this.uiCatalog = uiCatalog;
+        this.shownCountry = shownCountry;
+        Skin flags = uiContext.getAssetManager().get(Skins.FLAGS);
+        this.easternBlocFlag = flags.getRegion(FlagsSkin.Drawables.XWP);
+        this.westernBlocFlag = flags.getRegion(FlagsSkin.Drawables.XNA);
     }
 
     @Override
@@ -103,7 +119,7 @@ public class MainMenuInGamePresenter implements Presenter, InGameMenuListener, P
 
     @Override
     public void onSaveClicked(String fileName) {
-        this.showPopup(new DefaultPopup(this.ui, false, "SAVE_GAME", "SAVE_UNAVAILABLE", null, null, this), null);
+        this.showPopup(new DefaultPopup(this.ui, false, "SAVE_GAME", "SAVE_UNAVAILABLE", this.leftFlag(), this.rightFlag(), this), null);
     }
 
     @Override
@@ -133,7 +149,17 @@ public class MainMenuInGamePresenter implements Presenter, InGameMenuListener, P
     }
 
     private void showConfirm(String titleKey, String descriptionKey, Runnable action) {
-        this.showPopup(new DefaultConfirm(this.ui, titleKey, descriptionKey, null, null, this), action);
+        this.showPopup(new DefaultConfirm(this.ui, titleKey, descriptionKey, this.leftFlag(), this.rightFlag(), this), action);
+    }
+
+    private TextureRegion leftFlag() {
+        int country = this.shownCountry.getAsInt();
+        return country >= 0 ? this.uiCatalog.flag(country) : this.easternBlocFlag;
+    }
+
+    private TextureRegion rightFlag() {
+        int country = this.shownCountry.getAsInt();
+        return country >= 0 ? this.uiCatalog.flag(country) : this.westernBlocFlag;
     }
 
     private void showPopup(UiWindow popup, Runnable action) {

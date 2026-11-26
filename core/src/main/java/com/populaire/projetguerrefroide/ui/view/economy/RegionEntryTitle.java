@@ -48,8 +48,7 @@ public class RegionEntryTitle extends UiWindow {
         text.clear();
         this.dINumber.setText(text.append(regions.regionDevelopmentIndex(position)).append('%'));
         this.populationNumber.setText(textFormat.compact(text, regions.regionPopulation(position)));
-        text.clear();
-        this.workersNumber.setText(text.append(regions.regionWorkers(position)).append(" (").append(regions.regionWorkerRatio(position)).append("%)"));
+        this.workersNumber.setText(textFormat.compact(text, regions.regionWorkers(position)).append(" (").append(regions.regionWorkerRatio(position)).append("%)"));
     }
 
     void setCollapsed(boolean collapsed) {

@@ -52,14 +52,20 @@ public class RegionBlock extends UiWindow {
             this.shownSlots = -1;
         }
         this.title.bind(regions, position, this.textFormat, this.text);
-        int count = regions.regionBuildingCount(position);
+        int buildings = regions.regionBuildingCount(position);
+        int sites = regions.regionSiteCount(position);
+        int count = buildings + sites;
         int slots = count == 0 ? FACTORIES_PER_ROW : (count + FACTORIES_PER_ROW - 1) / FACTORIES_PER_ROW * FACTORIES_PER_ROW;
         while (this.entries.size() < slots) {
             this.entries.add(new FactoryEntry(this.ui, this.textFormat, this.drawables, this.listener));
         }
         int first = regions.regionBuildingStart(position);
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < buildings; i++) {
             this.entries.get(i).bind(regions, first + i);
+        }
+        int firstSite = regions.regionSiteStart(position);
+        for (int i = 0; i < sites; i++) {
+            this.entries.get(buildings + i).bindSite(regions, firstSite + i);
         }
         for (int i = count; i < slots; i++) {
             this.entries.get(i).bindEmpty(regionIndex);

@@ -28,11 +28,13 @@ public class FactoryEntry extends UiWindow {
     private final UiList<FactoryLvlMember> factoryLvlListbox;
     private final Image buildingImage;
     private final Label levelText;
+    private final Image constructionProgress;
     private final TextFormat textFormat;
     private final EconomyDrawables drawables;
     private final CharArray text;
     private long buildingId;
     private int emptyRegionIndex;
+    private boolean site;
 
     public FactoryEntry(UiBuilder ui, TextFormat textFormat, EconomyDrawables drawables, EconomyPanelListener listener) {
         super(ui, 118f, 124f);
@@ -46,7 +48,7 @@ public class FactoryEntry extends UiWindow {
         this.suspendedIcon = ui.image(this, economySkin, UiEconomySkin.Drawables.ECONMY_SUSPENDED_ICON1, 73f, 15f, UiAnchor.UPPER_LEFT);
         this.productionNumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 80f, 71f, 120f, 30f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
         // construction_progress : GFX_building_construction_progress (sprite absent des .gfx EvW)
-        this.constructionProgressOverlay = ui.image(this, economySkin, UiEconomySkin.Drawables.ECO_BUILD_PROGRESS_OVERLAY, 130f, 75f, UiAnchor.UPPER_LEFT);
+        this.constructionProgressOverlay = ui.image(this, economySkin, UiEconomySkin.Drawables.ECO_BUILD_PROGRESS_OVERLAY, 46f, 74f, UiAnchor.UPPER_LEFT);
         // income_val_icon : GFX_eco_arrow_multiframe (sans asset PGF)
         this.buildProgressText = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12_BOLD, 40f, 72f, 120f, 30f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.factoryLvlListbox = ui.list(this, 31f, 94f, 108f, 18f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, FactoryLvlMember::new);
@@ -57,10 +59,15 @@ public class FactoryEntry extends UiWindow {
         this.factoryColorbar.setTouchable(Touchable.disabled);
         this.suspendedIcon.setTouchable(Touchable.disabled);
         this.levelText = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_TIGHT, 43f, 94f, 108f, 18f, Align.top, UiAnchor.UPPER_LEFT);
+        this.constructionProgress = ui.image(this, economySkin, UiEconomySkin.Drawables.ECO_BUILD_PROGRESS_BAR, 48f, 76f, UiAnchor.UPPER_LEFT);
+        this.constructionProgress.setTouchable(Touchable.disabled);
+        this.constructionProgressOverlay.setTouchable(Touchable.disabled);
+        this.constructionProgress.setVisible(false);
+        this.constructionProgress.setZIndex(this.constructionProgressOverlay.getZIndex());
         ui.onClick(this.factoryCheckbox, () -> {
             if (this.buildingId != 0) {
                 listener.onBuildingClicked(this.buildingId);
-            } else {
+            } else if (!this.site) {
                 listener.onEmptySlotClicked(this.emptyRegionIndex);
             }
         });
@@ -68,18 +75,9 @@ public class FactoryEntry extends UiWindow {
 
     void bind(RegionsBuildings regions, int building) {
         this.buildingId = regions.buildingId(building);
-        int type = regions.buildingType(building);
-        this.setBox(this.drawables.box());
-        Drawable picture = this.drawables.building(type);
-        if (this.buildingImage.getDrawable() != picture) {
-            this.buildingImage.setDrawable(picture);
-        }
-        this.buildingImage.setVisible(true);
-        Drawable colorBar = this.drawables.colorBar(type);
-        this.factoryColorbar.setVisible(colorBar != null);
-        if (colorBar != null && this.factoryColorbar.getDrawable() != colorBar) {
-            this.factoryColorbar.setDrawable(colorBar);
-        }
+        this.site = false;
+        this.showBuilding(regions.buildingType(building));
+        this.showConstruction(false);
         this.suspendedIcon.setVisible(regions.buildingSuspended(building));
         this.productionNumber.setVisible(true);
         this.productionNumber.setText(this.textFormat.fixed(this.text, regions.buildingProduction(building), 4));
@@ -94,15 +92,51 @@ public class FactoryEntry extends UiWindow {
         this.levelText.setText(this.text);
     }
 
+    void bindSite(RegionsBuildings regions, int site) {
+        this.buildingId = 0;
+        this.site = true;
+        this.showBuilding(regions.siteType(site));
+        this.showConstruction(true);
+        float progress = regions.siteProgress(site);
+        this.constructionProgress.setWidth(this.constructionProgress.getPrefWidth() * progress);
+        this.text.clear();
+        this.buildProgressText.setText(this.text.append(Math.round(progress * 100f)).append('%'));
+        this.suspendedIcon.setVisible(false);
+        this.productionNumber.setVisible(false);
+        this.levelText.setVisible(false);
+    }
+
     void bindEmpty(int regionIndex) {
         this.buildingId = 0;
+        this.site = false;
         this.emptyRegionIndex = regionIndex;
+        this.showConstruction(false);
         this.setBox(this.drawables.emptySlot());
         this.buildingImage.setVisible(false);
         this.factoryColorbar.setVisible(false);
         this.suspendedIcon.setVisible(false);
         this.productionNumber.setVisible(false);
         this.levelText.setVisible(false);
+    }
+
+    private void showBuilding(int type) {
+        this.setBox(this.drawables.box());
+        Drawable picture = this.drawables.building(type);
+        if (this.buildingImage.getDrawable() != picture) {
+            this.buildingImage.setDrawable(picture);
+        }
+        this.buildingImage.setVisible(true);
+        Drawable colorBar = this.drawables.colorBar(type);
+        this.factoryColorbar.setVisible(colorBar != null);
+        if (colorBar != null && this.factoryColorbar.getDrawable() != colorBar) {
+            this.factoryColorbar.setDrawable(colorBar);
+        }
+    }
+
+    private void showConstruction(boolean visible) {
+        this.constructionProgress.setVisible(visible);
+        this.constructionProgressOverlay.setVisible(visible);
+        this.buildProgressText.setVisible(visible);
     }
 
     private void setBox(Drawable box) {

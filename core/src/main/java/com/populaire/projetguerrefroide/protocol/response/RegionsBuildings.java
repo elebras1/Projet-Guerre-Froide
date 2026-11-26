@@ -10,6 +10,8 @@ public final class RegionsBuildings extends Response {
     private int[] regionDevelopmentIndexes = new int[32];
     private int[] regionBuildingStarts = new int[32];
     private int[] regionBuildingCounts = new int[32];
+    private int[] regionSiteStarts = new int[32];
+    private int[] regionSiteCounts = new int[32];
     private int regionCount;
     private long[] buildingIds = new long[256];
     private int[] buildingTypes = new int[256];
@@ -20,10 +22,14 @@ public final class RegionsBuildings extends Response {
     private int[] buildingLevelsQueued = new int[256];
     private boolean[] buildingSuspended = new boolean[256];
     private int buildingCount;
+    private int[] siteTypes = new int[64];
+    private float[] siteProgresses = new float[64];
+    private int siteCount;
 
     public void clear() {
         this.regionCount = 0;
         this.buildingCount = 0;
+        this.siteCount = 0;
     }
 
     public void addRegion(int regionIndex, int population, int workers, int workerRatio, int developmentIndex) {
@@ -35,6 +41,8 @@ public final class RegionsBuildings extends Response {
         this.regionDevelopmentIndexes = Columns.fit(this.regionDevelopmentIndexes, size);
         this.regionBuildingStarts = Columns.fit(this.regionBuildingStarts, size);
         this.regionBuildingCounts = Columns.fit(this.regionBuildingCounts, size);
+        this.regionSiteStarts = Columns.fit(this.regionSiteStarts, size);
+        this.regionSiteCounts = Columns.fit(this.regionSiteCounts, size);
         this.regionIndexes[this.regionCount] = regionIndex;
         this.regionPopulations[this.regionCount] = population;
         this.regionWorkers[this.regionCount] = workers;
@@ -42,7 +50,19 @@ public final class RegionsBuildings extends Response {
         this.regionDevelopmentIndexes[this.regionCount] = developmentIndex;
         this.regionBuildingStarts[this.regionCount] = this.buildingCount;
         this.regionBuildingCounts[this.regionCount] = 0;
+        this.regionSiteStarts[this.regionCount] = this.siteCount;
+        this.regionSiteCounts[this.regionCount] = 0;
         this.regionCount++;
+    }
+
+    public void addSite(int buildingTypeIndex, float progress) {
+        int size = this.siteCount + 1;
+        this.siteTypes = Columns.fit(this.siteTypes, size);
+        this.siteProgresses = Columns.fit(this.siteProgresses, size);
+        this.siteTypes[this.siteCount] = buildingTypeIndex;
+        this.siteProgresses[this.siteCount] = progress;
+        this.siteCount++;
+        this.regionSiteCounts[this.regionCount - 1]++;
     }
 
     public void addBuilding(long buildingId, int buildingTypeIndex, int size, int maxLevel, int workers, float production, int levelsQueued, boolean suspended) {
@@ -97,6 +117,22 @@ public final class RegionsBuildings extends Response {
 
     public int regionBuildingCount(int region) {
         return this.regionBuildingCounts[region];
+    }
+
+    public int regionSiteStart(int region) {
+        return this.regionSiteStarts[region];
+    }
+
+    public int regionSiteCount(int region) {
+        return this.regionSiteCounts[region];
+    }
+
+    public int siteType(int site) {
+        return this.siteTypes[site];
+    }
+
+    public float siteProgress(int site) {
+        return this.siteProgresses[site];
     }
 
     public int buildingCount() {

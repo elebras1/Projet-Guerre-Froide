@@ -14,6 +14,4 @@ public interface EconomyPanelListener {
     void onEmptySlotClicked(int regionIndex);
     void onBuildBuildingClicked(int regionIndex, int buildingTypeIndex);
     void onCloseBuildClicked();
-    void updateHoverTooltip(String content);
-    void hideUiTooltip();
 }

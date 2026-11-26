@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.protocol.response.Columns;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Flecs;
@@ -41,6 +42,11 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     private float[] buildingProductions = new float[512];
     private boolean[] buildingSuspended = new boolean[512];
     private int[] buildingOrder = new int[512];
+    private int siteCount;
+    private int[] siteRegionSlots = new int[64];
+    private int[] siteTypes = new int[64];
+    private float[] siteProgresses = new float[64];
+    private CountryProductionPolicyView productionPolicy;
 
     public RegionsBuildingsHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
@@ -72,8 +78,10 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         this.regionSlots.clear();
         this.regionCount = 0;
         this.buildingCount = 0;
-        this.constructionSitesSystem.run();
+        this.siteCount = 0;
+        this.productionPolicy = this.ecsWorld.obtainEntityView(this.countryId).getView(CountryProductionPolicy.class);
         this.provincesSystem.run();
+        this.constructionSitesSystem.run();
         this.buildingsSystem.run();
 
         for (int slot = 0; slot < this.regionCount; slot++) {
@@ -119,6 +127,11 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
                 long buildingId = this.buildingIds[building];
                 response.addBuilding(buildingId, this.buildingTypes[building], this.buildingSizes[building], this.buildingMaxLevels[building], this.buildingWorkers[building], this.buildingProductions[building], this.levelsQueued.get(buildingId), this.buildingSuspended[building]);
             }
+            for (int site = 0; site < this.siteCount; site++) {
+                if (this.siteRegionSlots[site] == slot) {
+                    response.addSite(this.siteTypes[site], this.siteProgresses[site]);
+                }
+            }
         }
         return true;
     }
@@ -127,8 +140,43 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         Field<ConstructionSite> siteField = iter.field(ConstructionSite.class, 0);
         for (int i = 0; i < iter.count(); i++) {
             ConstructionSiteView site = siteField.getMutView(i);
-            this.levelsQueued.getAndIncrement(site.buildingId(), 0, 1);
+            if (site.buildingId() != 0) {
+                this.levelsQueued.getAndIncrement(site.buildingId(), 0, 1);
+            } else if (site.countryId() == this.countryId) {
+                this.collectNewBuildingSite(site);
+            }
         }
+    }
+
+    private void collectNewBuildingSite(ConstructionSiteView site) {
+        int type = this.catalog.buildingTypes().indexOf(site.buildingTypeId());
+        if (type < 0 || this.catalog.buildingTypeKind(type) != Catalog.ECONOMY_BUILDING) {
+            return;
+        }
+        long regionId = this.ecsWorld.obtainEntityView(site.regionInstanceId()).<RegionInstanceView>getView(RegionInstance.class).regionId();
+        int slot = this.regionSlots.get(regionId);
+        if (slot < 0) {
+            return;
+        }
+        EconomyBuildingTypeView buildingType = this.ecsWorld.obtainEntityView(site.buildingTypeId()).getView(EconomyBuildingType.class);
+        float goodsTotal = 0f;
+        float goodsLeft = 0f;
+        for (int k = 0; k < site.goodIndexesLength(); k++) {
+            if (site.goodIndexes(k) < 0) {
+                break;
+            }
+            goodsTotal += buildingType.goodCostAmounts(k);
+            goodsLeft += site.goodsLeft(k);
+        }
+        float timeProgress = 1f - (float) site.daysLeft() / ConstructionUtils.duration(buildingType.time(), this.productionPolicy);
+        float goodsProgress = goodsTotal > 0f ? 1f - goodsLeft / goodsTotal : 1f;
+        int position = this.siteCount++;
+        this.siteRegionSlots = Columns.fit(this.siteRegionSlots, this.siteCount);
+        this.siteTypes = Columns.fit(this.siteTypes, this.siteCount);
+        this.siteProgresses = Columns.fit(this.siteProgresses, this.siteCount);
+        this.siteRegionSlots[position] = slot;
+        this.siteTypes[position] = type;
+        this.siteProgresses[position] = Math.clamp(Math.min(timeProgress, goodsProgress), 0f, 1f);
     }
 
     private void collectRegions(Iter iter) {

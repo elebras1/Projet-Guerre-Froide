@@ -15,7 +15,6 @@ import com.populaire.projetguerrefroide.protocol.response.BuildingDetails;
 import com.populaire.projetguerrefroide.protocol.response.NationalMarket;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.protocol.response.StateFinances;
-import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiContext;
 import com.populaire.projetguerrefroide.ui.UiState;
@@ -29,16 +28,14 @@ import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 public class EconomyPanelPresenter extends RequestingPresenter implements EconomyPanelListener {
     private final UiContext uiContext;
-    private final GameFlowHandler gameFlowHandler;
     private final TextFormat textFormat;
     private EconomyPanel economyPanel;
     private RequestWatch<RegionsBuildings> regionsWatch;
     private boolean opening;
 
-    public EconomyPanelPresenter(GameSession session, UiContext uiContext, GameFlowHandler gameFlowHandler, TextFormat textFormat) {
+    public EconomyPanelPresenter(GameSession session, UiContext uiContext, TextFormat textFormat) {
         super(session);
         this.uiContext = uiContext;
-        this.gameFlowHandler = gameFlowHandler;
         this.textFormat = textFormat;
     }
 
@@ -123,7 +120,6 @@ public class EconomyPanelPresenter extends RequestingPresenter implements Econom
     private void closeBuild() {
         this.session.uiState().buildRegion(-1);
         this.economyPanel.hideBuild();
-        this.gameFlowHandler.hideTooltip();
     }
 
     @Override
@@ -156,16 +152,6 @@ public class EconomyPanelPresenter extends RequestingPresenter implements Econom
     @Override
     public void onCloseBuildClicked() {
         this.closeBuild();
-    }
-
-    @Override
-    public void updateHoverTooltip(String content) {
-        this.gameFlowHandler.showTooltip(content);
-    }
-
-    @Override
-    public void hideUiTooltip() {
-        this.gameFlowHandler.hideTooltip();
     }
 
     @Override

@@ -75,11 +75,11 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.stage = new WgCustomStage(new WgScreenViewport(), skinUi, skinFlags);
         TextFormat textFormat = new TextFormat(uiContext.getLocalisation());
 
-        this.mainMenuInGamePresenter = new MainMenuInGamePresenter(uiContext, uiResources, this, screenManager);
+        this.mainMenuInGamePresenter = new MainMenuInGamePresenter(uiContext, uiResources, this, screenManager, session.uiCatalog(), session.uiState()::playerCountry);
         this.topBarPresenter = new TopBarPresenter(session, this.uiContext, this, textFormat);
         this.provincePanelPresenter = new ProvincePanelPresenter(session, this.uiContext, this, textFormat);
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
-        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, this, textFormat);
+        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.initializeDebug();

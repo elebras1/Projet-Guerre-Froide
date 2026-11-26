@@ -107,7 +107,7 @@ public class FactoryBuild extends UiWindow {
         }
         this.newFactoryListbox.setRowCount(count);
         for (int position = 0; position < count; position++) {
-            this.newFactoryListbox.row(position).bind(this.buildings, this.order[position]);
+            this.newFactoryListbox.row(position).bind(this.buildings, this.order[position], position % 2 == 1);
         }
     }
 
