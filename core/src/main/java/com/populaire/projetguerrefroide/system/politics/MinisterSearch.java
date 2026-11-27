@@ -14,6 +14,7 @@ public final class MinisterSearch {
     private long countryId;
     private long ideologyId;
     private int today;
+    private long excludedId;
     private long bestId;
     private float bestLoyalty;
     private int bestStart;
@@ -22,8 +23,9 @@ public final class MinisterSearch {
         this.ministerQuery = ecsWorld.query().with(Minister.class).build();
     }
 
-    public long availableMinister(long countryId, long ideologyId, int today) {
+    public long availableMinister(long countryId, long ideologyId, int today, long excludedId) {
         this.countryId = countryId;
+        this.excludedId = excludedId;
         this.ideologyId = ideologyId;
         this.today = today;
         this.bestId = 0;
@@ -38,7 +40,7 @@ public final class MinisterSearch {
         for (int i = 0; i < iter.count(); i++) {
             MinisterView minister = ministerField.getMutView(i);
             if (minister.countryId() != this.countryId || minister.ideologyId() != this.ideologyId
-                || minister.startDate() > this.today || minister.deathDate() <= this.today) {
+                || minister.startDate() > this.today || minister.deathDate() <= this.today || iter.entity(i) == this.excludedId) {
                 continue;
             }
             if (minister.loyalty() > this.bestLoyalty || (minister.loyalty() == this.bestLoyalty && minister.startDate() < this.bestStart)) {

@@ -30,14 +30,14 @@ public class LeaderSuccessionSystem {
             CountryMutView country = countryField.getMutView(i);
             long headOfStateId = country.headOfStateId();
             long headOfGovernmentId = country.headOfGovernmentId();
-            long newHeadOfGovernmentId = this.successor(world, iter.entity(i), headOfGovernmentId, today);
+            long newHeadOfGovernmentId = this.successor(world, iter.entity(i), headOfGovernmentId, today, headOfStateId == headOfGovernmentId ? 0 : headOfStateId);
             if (newHeadOfGovernmentId != headOfGovernmentId) {
                 country.headOfGovernmentId(newHeadOfGovernmentId);
             }
             if (headOfStateId == headOfGovernmentId) {
                 country.headOfStateId(newHeadOfGovernmentId);
             } else {
-                long newHeadOfStateId = this.successor(world, iter.entity(i), headOfStateId, today);
+                long newHeadOfStateId = this.successor(world, iter.entity(i), headOfStateId, today, newHeadOfGovernmentId);
                 if (newHeadOfStateId != headOfStateId) {
                     country.headOfStateId(newHeadOfStateId);
                 }
@@ -45,7 +45,7 @@ public class LeaderSuccessionSystem {
         }
     }
 
-    private long successor(World world, long countryId, long leaderId, int today) {
+    private long successor(World world, long countryId, long leaderId, int today, long excludedId) {
         if (leaderId == 0) {
             return 0;
         }
@@ -53,6 +53,6 @@ public class LeaderSuccessionSystem {
         if (minister.deathDate() > today) {
             return leaderId;
         }
-        return this.ministerSearch.availableMinister(countryId, minister.ideologyId(), today);
+        return this.ministerSearch.availableMinister(countryId, minister.ideologyId(), today, excludedId);
     }
 }

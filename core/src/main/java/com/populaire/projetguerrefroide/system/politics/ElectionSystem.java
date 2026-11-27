@@ -50,7 +50,8 @@ public class ElectionSystem {
                 continue;
             }
             country.ideologyId(winnerId);
-            long leaderId = this.ministerSearch.availableMinister(iter.entity(i), winnerId, today);
+            long excludedId = mechanism.headOfState() ? (mechanism.headOfGovernment() ? 0 : country.headOfGovernmentId()) : country.headOfStateId();
+            long leaderId = this.ministerSearch.availableMinister(iter.entity(i), winnerId, today, excludedId);
             if (mechanism.headOfGovernment()) {
                 country.headOfGovernmentId(leaderId);
             }
