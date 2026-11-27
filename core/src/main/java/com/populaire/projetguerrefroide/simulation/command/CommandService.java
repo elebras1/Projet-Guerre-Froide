@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.simulation.command;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.*;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
+import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
@@ -15,6 +16,8 @@ import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.LAW_GROUP_COUNT;
+
 public final class CommandService {
     private final World ecsWorld;
     private final EcsConstants ecsConstants;
@@ -26,6 +29,7 @@ public final class CommandService {
     private int levelsQueued;
     private long regionInstanceId;
     private boolean typePresent;
+    private final long[] lawIds = new long[LAW_GROUP_COUNT];
 
     public CommandService(SimulationContext simulationContext, EconomyPipelines economyPipelines, SimulationState state) {
         this.ecsWorld = simulationContext.getEcsWorld();
@@ -45,7 +49,37 @@ public final class CommandService {
             case SuspendBuildingCommand suspend -> this.suspendBuilding(suspend.buildingId());
             case ResumeBuildingCommand resume -> this.resumeBuilding(resume.buildingId());
             case DemolishBuildingCommand demolish -> this.demolishBuilding(demolish.buildingId());
+            case EnactLawCommand enact -> this.enactLaw(enact.lawId());
         };
+    }
+
+    private boolean enactLaw(long lawId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || lawId == 0 || !this.ecsWorld.isAlive(lawId) || !this.ecsWorld.obtainEntityView(lawId).has(Law.class)) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(countryId);
+        CountryPoliticsMutView politics = country.getMutView(CountryPolitics.class);
+        if (politics.enactingLawId() != 0) {
+            return false;
+        }
+        LawView law = this.ecsWorld.obtainEntityView(lawId).getView(Law.class);
+        EntityView lawGroup = this.ecsWorld.obtainEntityView(law.lawGroupId());
+        LawGroupView group = lawGroup.getView(LawGroup.class);
+        CountryView countryData = country.getView(Country.class);
+        if (countryData.activeLawIds(group.index()) == lawId || !PoliticsUtils.technologiesAcquired(country, law)) {
+            return false;
+        }
+        for (int l = 0; l < LAW_GROUP_COUNT; l++) {
+            this.lawIds[l] = countryData.activeLawIds(l);
+        }
+        this.lawIds[group.index()] = lawId;
+        if (PoliticsUtils.compatibleGovernment(this.ecsWorld, this.ecsConstants, countryData.governmentId(), countryData.ideologyId(), this.lawIds) == 0) {
+            return false;
+        }
+        politics.enactingLawId(lawId);
+        politics.enactmentEndDay(PoliticsUtils.today(this.ecsWorld, this.ecsConstants) + group.enactmentDuration());
+        return true;
     }
 
     private boolean choosePlayerCountry(long countryId) {

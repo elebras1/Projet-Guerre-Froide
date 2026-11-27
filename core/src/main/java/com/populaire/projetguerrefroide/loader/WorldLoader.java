@@ -49,6 +49,7 @@ public final class WorldLoader {
         Borders borders = map.loadBorders(this.worldDao.readProvincesBitmap(), provinces);
         Map<String, CountryHistoryJson> countriesHistory = this.worldDao.readCountriesHistory();
         technology.loadTechnologies(this.worldDao.readTechnologies());
+        politics.resolveLawReferences();
         country.loadCountriesHistory(countriesHistory);
         map.loadContinents(this.worldDao.readContinents());
         map.loadAdjacencies(this.worldDao.readAdjacencies());

@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.system.building.*;
 import com.populaire.projetguerrefroide.system.construction.*;
 import com.populaire.projetguerrefroide.system.market.*;
 import com.populaire.projetguerrefroide.system.military.*;
+import com.populaire.projetguerrefroide.system.politics.*;
 import com.populaire.projetguerrefroide.system.population.*;
 import com.populaire.projetguerrefroide.system.region.*;
 import com.populaire.projetguerrefroide.system.rgo.*;
@@ -178,6 +179,7 @@ public class EconomyPipelines {
         long phaseUtilization = ecsWorld.entity("PhaseUtilization");
         long phaseLabourMarket = ecsWorld.entity("PhaseLabourMarket");
         long phasePromotion = ecsWorld.entity("PhasePromotion");
+        long phasePolitics = ecsWorld.entity("PhasePolitics");
         long phaseCalendar = ecsWorld.entity("PhaseCalendar");
 
         this.initPipeline = ecsWorld.pipeline("InitEconomyPipeline")
@@ -247,6 +249,7 @@ public class EconomyPipelines {
             .with(phaseIncome).or()
             .with(phasePromotion).or()
             .with(phaseState).or()
+            .with(phasePolitics).or()
             .with(phaseCalendar)
             .build();
 
@@ -260,6 +263,7 @@ public class EconomyPipelines {
         this.demographicsRegionInstanceSpreadSystem = new DemographicsRegionInstanceSpreadSystem(ecsWorld, phaseSpread);
         this.lawEffectInitializationSystem = new LawEffectInitializationSystem(ecsWorld, phaseInit);
         this.technologyEffectInitializationSystem = new TechnologyEffectInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
+        new PoliticsInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
         this.rgoMechanizationInitializationSystem = new RGOMechanizationInitializationSystem(ecsWorld, phaseInit);
         this.rgoModeInitializationSystem = new RGOModeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit, true);
         this.economyBuildingOwnerInitializationSystem = new EconomyBuildingOwnerInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
@@ -372,6 +376,15 @@ public class EconomyPipelines {
         this.economyBuildingRecipeSystem = new EconomyBuildingRecipeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.rgoModeSystem = new RGOModeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState, false);
         this.stateDepositSystem = new StateDepositSystem(ecsWorld, phaseState);
+        new PoliticsResetSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new PopulationConsciousnessSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new PopulationMilitancySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new PopulationIdeologySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new PopulationPoliticsSpreadSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new CountryPoliticsSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new LawEnactmentSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new ElectionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new LeaderSuccessionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         this.economyCalendarSystem = new EconomyCalendarSystem(ecsWorld, phaseCalendar);
     }
 

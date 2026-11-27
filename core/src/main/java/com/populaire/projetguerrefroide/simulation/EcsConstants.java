@@ -7,6 +7,10 @@ import com.populaire.projetguerrefroide.component.GlobalGood;
 import com.populaire.projetguerrefroide.component.GlobalGoodView;
 import com.populaire.projetguerrefroide.component.GlobalPopulationType;
 import com.populaire.projetguerrefroide.component.Good;
+import com.populaire.projetguerrefroide.component.GovernmentPolicy;
+import com.populaire.projetguerrefroide.component.GovernmentPolicyView;
+import com.populaire.projetguerrefroide.component.Ideology;
+import com.populaire.projetguerrefroide.component.IdeologyView;
 import com.populaire.projetguerrefroide.component.GoodView;
 import com.populaire.projetguerrefroide.component.GlobalPopulationTypeView;
 import com.populaire.projetguerrefroide.component.Modifiers;
@@ -30,6 +34,8 @@ import io.github.elebras1.flecs.World;
 import java.util.Arrays;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.GOVERNMENT_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.IDEOLOGY_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_MODIFIERS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODE_INPUTS;
@@ -155,6 +161,14 @@ public class EcsConstants {
     private final int[] mechanizationCostGoods = new int[RGO_MECHANIZATION_COST_GOODS.length];
     private final int[] mechanizationUpkeepGoods = new int[RGO_MECHANIZATION_UPKEEP_GOODS.length];
     private int technologyCount;
+    private final long[] ideologyIds = new long[IDEOLOGY_COUNT];
+    private final boolean[] radicalIdeologies = new boolean[IDEOLOGY_COUNT];
+    private final boolean[][] naturalIdeologies = new boolean[POP_TYPE_COUNT][IDEOLOGY_COUNT];
+    private final int[] naturalIdeologyCounts = new int[POP_TYPE_COUNT];
+    private final int[] popTypeStrata = new int[POP_TYPE_COUNT];
+    private final boolean[] religiousPopTypes = new boolean[POP_TYPE_COUNT];
+    private final long[] governmentIds = new long[GOVERNMENT_COUNT];
+    private int governmentCount;
     private final float[] goodStockDecays;
     private final float[] goodStockDays;
     private final boolean[] localGoods;
@@ -265,6 +279,15 @@ public class EcsConstants {
             this.wageEarnerPopTypes[p] = populationTypeEntity.has(this.wageEarnerTag);
             this.incomeTaxExemptPopTypes[p] = populationTypeEntity.has(this.incomeTaxExemptTag);
             this.conscriptPopTypes[p] = populationTypeEntity.has(this.conscriptTag);
+            this.popTypeStrata[p] = populationType.strata();
+            this.religiousPopTypes[p] = populationTypeEntity.has(this.religiousTag);
+            this.naturalIdeologyCounts[p] = 0;
+            for (int i = 0; i < IDEOLOGY_COUNT; i++) {
+                this.naturalIdeologies[p][i] = populationType.naturalIdeologies(i);
+                if (this.naturalIdeologies[p][i]) {
+                    this.naturalIdeologyCounts[p]++;
+                }
+            }
         }
         GlobalGoodView globalGoodData = ecsWorld.obtainEntityView(this.globalGood).getView(GlobalGood.class);
         for (int g = 0; g < GOOD_COUNT; g++) {
@@ -280,6 +303,7 @@ public class EcsConstants {
         }
         this.resolveTechnologies(ecsWorld);
         this.resolveRgoModes(ecsWorld);
+        this.resolvePolitics(ecsWorld);
         for (int k = 0; k < RGO_MECHANIZATION_COST_GOODS.length; k++) {
             this.mechanizationCostGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_COST_GOODS[k]);
         }
@@ -287,6 +311,63 @@ public class EcsConstants {
             this.mechanizationUpkeepGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_UPKEEP_GOODS[k]);
         }
         this.globalsResolved = true;
+    }
+
+    private void resolvePolitics(World ecsWorld) {
+        Query ideologyQuery = ecsWorld.query().with(Ideology.class).build();
+        ideologyQuery.each(ideologyId -> {
+            IdeologyView ideology = ecsWorld.obtainEntityView(ideologyId).getView(Ideology.class);
+            this.ideologyIds[ideology.index()] = ideologyId;
+            this.radicalIdeologies[ideology.index()] = ideology.radical();
+        });
+        Query governmentQuery = ecsWorld.query().with(GovernmentPolicy.class).build();
+        this.governmentCount = 0;
+        governmentQuery.each(governmentId -> {
+            GovernmentPolicyView government = ecsWorld.obtainEntityView(governmentId).getView(GovernmentPolicy.class);
+            this.governmentIds[government.index()] = governmentId;
+            this.governmentCount = Math.max(this.governmentCount, government.index() + 1);
+        });
+    }
+
+    public long[] ideologyIds() {
+        return this.ideologyIds;
+    }
+
+    public int ideologyIndex(long ideologyId) {
+        for (int i = 0; i < IDEOLOGY_COUNT; i++) {
+            if (this.ideologyIds[i] == ideologyId) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public boolean[] radicalIdeologies() {
+        return this.radicalIdeologies;
+    }
+
+    public boolean[][] naturalIdeologies() {
+        return this.naturalIdeologies;
+    }
+
+    public int[] naturalIdeologyCounts() {
+        return this.naturalIdeologyCounts;
+    }
+
+    public int[] popTypeStrata() {
+        return this.popTypeStrata;
+    }
+
+    public boolean[] religiousPopTypes() {
+        return this.religiousPopTypes;
+    }
+
+    public long[] governmentIds() {
+        return this.governmentIds;
+    }
+
+    public int governmentCount() {
+        return this.governmentCount;
     }
 
     private void resolveTechnologies(World ecsWorld) {

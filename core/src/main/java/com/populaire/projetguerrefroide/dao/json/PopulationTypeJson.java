@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.dao.json;
 import com.dslplatform.json.CompiledJson;
 import com.dslplatform.json.JsonAttribute;
 
+import java.util.List;
 import java.util.Map;
 
 @CompiledJson(onUnknown = CompiledJson.Behavior.IGNORE)
@@ -19,5 +20,6 @@ public record PopulationTypeJson(
     @JsonAttribute(name = "workforce_share") Double workforceShare,
     @JsonAttribute(name = "wage_earner") Boolean wageEarner,
     @JsonAttribute(name = "income_tax") Boolean incomeTax,
-    @JsonAttribute(name = "conscript") Boolean conscript) {
+    @JsonAttribute(name = "conscript") Boolean conscript,
+    List<String> ideologies) {
 }

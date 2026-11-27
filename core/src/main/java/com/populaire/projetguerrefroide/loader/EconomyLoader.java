@@ -30,7 +30,7 @@ public final class EconomyLoader {
     public void createGlobalMarket(LocalDate startDate) {
         long calendarId = this.ecsWorld.entity("economy_calendar");
         float startYear = startDate.getYear() + (startDate.getDayOfYear() - 1) / DAYS_PER_YEAR;
-        this.ecsWorld.obtainEntity(calendarId).set(new EconomyCalendar(0, startYear));
+        this.ecsWorld.obtainEntity(calendarId).set(new EconomyCalendar(0, startYear, (int) startDate.toEpochDay()));
         long globalMarketId = this.ecsWorld.entity("global_market");
         this.ecsWorld.obtainEntity(globalMarketId).set(new GlobalMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new boolean[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT]));
     }
@@ -260,7 +260,13 @@ public final class EconomyLoader {
             this.context.fillGoods(populationTypeJson.luxuryNeeds(), luxuryNeedsGoodIndexes, luxuryNeedsGoodIds, luxuryNeedsGoodAmounts);
 
             int strata = StrataUtils.getStrata(populationTypeJson.strata());
-            populationType.set(new PopulationType(lifeNeedsGoodIndexes, lifeNeedsGoodIds, lifeNeedsGoodAmounts, everydayNeedsGoodIndexes, everydayNeedsGoodIds, everydayNeedsGoodAmounts, luxuryNeedsGoodIndexes, luxuryNeedsGoodIds, luxuryNeedsGoodAmounts, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], strata, incomeType, index));
+            boolean[] naturalIdeologies = new boolean[IDEOLOGY_COUNT];
+            if (populationTypeJson.ideologies() != null) {
+                for (String ideologyName : populationTypeJson.ideologies()) {
+                    naturalIdeologies[this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(ideologyName)).<IdeologyView>getView(Ideology.class).index()] = true;
+                }
+            }
+            populationType.set(new PopulationType(lifeNeedsGoodIndexes, lifeNeedsGoodIds, lifeNeedsGoodAmounts, everydayNeedsGoodIndexes, everydayNeedsGoodIds, everydayNeedsGoodAmounts, luxuryNeedsGoodIndexes, luxuryNeedsGoodIds, luxuryNeedsGoodAmounts, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], naturalIdeologies, strata, incomeType, index));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

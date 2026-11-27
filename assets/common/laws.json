@@ -106,6 +106,12 @@
       "laws": {
         "autocracy": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "bureaucrats": 1,
+            "clergymen": 1,
+            "officers": 1
+          },
           "modifiers": {
             "tax_rich": -0.15,
             "suppression": 0.2,
@@ -125,6 +131,10 @@
         },
         "technocracy": {
           "requirements": ["technocratic_administration"],
+          "political_weight": {
+            "bureaucrats": 1,
+            "clerks": 1
+          },
           "modifiers": {
             "education_efficiency": 0.2,
             "administrative_efficiency": 0.1,
@@ -138,6 +148,10 @@
         },
         "oligarchy": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "capitalists": 1
+          },
           "modifiers": {
             "tax_rich": -0.1,
             "aristocrat_profit_share": 0.15,
@@ -155,6 +169,9 @@
         },
         "landed_voting": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1
+          },
           "modifiers": {
             "aristocrat_profit_share": 0.1,
             "class_rigidity": 0.1,
@@ -170,6 +187,10 @@
         },
         "wealth_voting": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "capitalists": 1
+          },
           "modifiers": {
             "tax_middle": -0.05,
             "capitalist_profit_share": 0.1,
@@ -186,6 +207,15 @@
         },
         "census_suffrage": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "artisans": 1,
+            "bureaucrats": 1,
+            "capitalists": 1,
+            "clergymen": 1,
+            "clerks": 1,
+            "officers": 1
+          },
           "modifiers": {
             "political_consciousness": 0.1,
             "social_mobility": 0.05
@@ -202,6 +232,19 @@
         },
         "universal_suffrage": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "artisans": 1,
+            "bureaucrats": 1,
+            "capitalists": 1,
+            "clergymen": 1,
+            "clerks": 1,
+            "craftsmen": 1,
+            "farmers": 1,
+            "labourers": 1,
+            "officers": 1,
+            "soldiers": 1
+          },
           "modifiers": {
             "worker_profit_share": 0.05,
             "political_consciousness": 0.15,
@@ -220,6 +263,20 @@
         },
         "single_party_state": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "artisans": 1,
+            "bureaucrats": 1,
+            "capitalists": 1,
+            "clergymen": 1,
+            "clerks": 1,
+            "craftsmen": 1,
+            "farmers": 1,
+            "labourers": 1,
+            "officers": 1,
+            "soldiers": 1
+          },
+          "party_members": true,
           "modifiers": {
             "military_spending": 0.2,
             "construction_speed": 0.1,
@@ -238,6 +295,19 @@
         },
         "anarchy": {
           "requirements": [],
+          "political_weight": {
+            "aristocrats": 1,
+            "artisans": 1,
+            "bureaucrats": 1,
+            "capitalists": 1,
+            "clergymen": 1,
+            "clerks": 1,
+            "craftsmen": 1,
+            "farmers": 1,
+            "labourers": 1,
+            "officers": 1,
+            "soldiers": 1
+          },
           "modifiers": {
             "tax_poor": -0.5,
             "tax_middle": -0.5,

@@ -33,8 +33,8 @@ public class DemographicsPopulationSpreadSystem {
 
             provinceDemographics.totalPopulation(provinceDemographics.totalPopulation() + population.amount());
             provinceDemographics.totalEmployment(provinceDemographics.totalEmployment() + population.employment());
-            provinceDemographics.consciousness(provinceDemographics.consciousness() + population.consciousness());
-            provinceDemographics.militancy(provinceDemographics.militancy() + population.militancy());
+            provinceDemographics.consciousness(provinceDemographics.consciousness() + population.consciousness() * population.amount());
+            provinceDemographics.militancy(provinceDemographics.militancy() + population.militancy() * population.amount());
             provinceDemographics.literacy(provinceDemographics.literacy() + population.literacy() * population.amount());
             provinceDemographics.lifeNeedsSatisfaction(provinceDemographics.lifeNeedsSatisfaction() + population.lifeNeedsSatisfaction());
             provinceDemographics.everydayNeedsSatisfaction(provinceDemographics.everydayNeedsSatisfaction() + population.everydayNeedsSatisfaction());
@@ -43,8 +43,8 @@ public class DemographicsPopulationSpreadSystem {
 
             provinceDemographics.totalByPopType(popTypeIndex, provinceDemographics.totalByPopType(popTypeIndex) + population.amount());
             provinceDemographics.employmentByPopType(popTypeIndex, provinceDemographics.employmentByPopType(popTypeIndex) + population.employment());
-            provinceDemographics.consciousnessByPopType(popTypeIndex, provinceDemographics.consciousnessByPopType(popTypeIndex) + population.consciousness());
-            provinceDemographics.militancyByPopType(popTypeIndex, provinceDemographics.militancyByPopType(popTypeIndex) + population.militancy());
+            provinceDemographics.consciousnessByPopType(popTypeIndex, provinceDemographics.consciousnessByPopType(popTypeIndex) + population.consciousness() * population.amount());
+            provinceDemographics.militancyByPopType(popTypeIndex, provinceDemographics.militancyByPopType(popTypeIndex) + population.militancy() * population.amount());
             provinceDemographics.literacyByPopType(popTypeIndex, provinceDemographics.literacyByPopType(popTypeIndex) + population.literacy() * population.amount());
             provinceDemographics.savingsByPopType(popTypeIndex, provinceDemographics.savingsByPopType(popTypeIndex) + population.savings());
             provinceDemographics.lifeNeedsSatisfactionByPopType(popTypeIndex, provinceDemographics.lifeNeedsSatisfactionByPopType(popTypeIndex) + population.lifeNeedsSatisfaction());

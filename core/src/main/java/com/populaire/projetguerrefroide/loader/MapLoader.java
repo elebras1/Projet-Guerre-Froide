@@ -148,12 +148,14 @@ public final class MapLoader {
             EntityView pop = this.ecsWorld.obtainEntityView(popId);
             pop.isA(typeId);
             pop.set(new Population(countryId, provinceId, 0, amount, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
+            pop.set(new PopulationIdeology(new float[IDEOLOGY_COUNT]));
         }
         for (long typeId : this.context.populationTypeIds()) {
             if (typeId != 0 && !distribution.containsKey(this.ecsWorld.obtainEntity(typeId).name())) {
                 EntityView pop = this.ecsWorld.obtainEntityView(this.ecsWorld.entity());
                 pop.isA(typeId);
                 pop.set(new Population(countryId, provinceId, 0, 0, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
+                pop.set(new PopulationIdeology(new float[IDEOLOGY_COUNT]));
             }
         }
         return popsAmount;

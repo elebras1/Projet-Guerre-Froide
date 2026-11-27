@@ -22,5 +22,9 @@ public record CountryHistoryJson(
     @JsonAttribute(name = "air_wings") List<AirWingJson> airWings,
     Double literacy,
     List<String> technologies,
-    @JsonAttribute(name = "rgo_modes") List<String> rgoModes) {
+    @JsonAttribute(name = "rgo_modes") List<String> rgoModes,
+    Map<String, Double> popularity,
+    @JsonAttribute(name = "national_unity") Double nationalUnity,
+    @JsonAttribute(name = "next_election") String nextElection,
+    @JsonAttribute(name = "election_term") Long electionTerm) {
 }

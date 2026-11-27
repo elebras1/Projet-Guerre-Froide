@@ -9,5 +9,6 @@ import static com.populaire.projetguerrefroide.simulation.Constants.*;
 public record GovernmentPolicy(
     @FixedArray(length = MAX_GOVERNMENT_ASSOCIATED_IDEOLOGIES) long[] associatedIdeologieIds,
     @FixedArray(length = LAW_COUNT) long[] supportedLawGroupIds,
-    @FixedArray(length = LAW_COUNT) long[] supportedLawIds) {
+    @FixedArray(length = LAW_COUNT) long[] supportedLawIds,
+    int index) {
 }

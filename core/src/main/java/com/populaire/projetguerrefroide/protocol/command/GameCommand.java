@@ -1,4 +1,4 @@
 package com.populaire.projetguerrefroide.protocol.command;
 
-public sealed interface GameCommand permits ChoosePlayerCountryCommand, BuildBuildingCommand, ExpandBuildingCommand, SuspendBuildingCommand, ResumeBuildingCommand, DemolishBuildingCommand {
+public sealed interface GameCommand permits ChoosePlayerCountryCommand, BuildBuildingCommand, ExpandBuildingCommand, SuspendBuildingCommand, ResumeBuildingCommand, DemolishBuildingCommand, EnactLawCommand {
 }

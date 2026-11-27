@@ -15,6 +15,7 @@ public final class PoliticsLoader {
     private final WorldLoadingContext context;
     private final World ecsWorld;
     private final EcsConstants ecsConstants;
+    private LawsJson laws;
 
     public PoliticsLoader(WorldLoadingContext context) {
         this.context = context;
@@ -24,6 +25,7 @@ public final class PoliticsLoader {
 
     public void loadIdeologies(Map<String, IdeologyJson> ideologies) {
         try {
+            int index = 0;
             for(var ideologyEntry : ideologies.entrySet()) {
                 String ideologyName = ideologyEntry.getKey();
                 IdeologyJson ideology = ideologyEntry.getValue();
@@ -32,7 +34,8 @@ public final class PoliticsLoader {
 
                 long ideologyEntityId = this.ecsWorld.entity(ideologyName);
                 EntityView ideologyEntity = this.ecsWorld.obtainEntityView(ideologyEntityId);
-                ideologyEntity.set(new Ideology(color, factionDriftingSpeed));
+                ideologyEntity.set(new Ideology(color, factionDriftingSpeed, index, Boolean.TRUE.equals(ideology.radical())));
+                index++;
             }
         } catch (Exception exception) {
             throw new RuntimeException(exception);
@@ -41,6 +44,7 @@ public final class PoliticsLoader {
 
     public void loadLaws(LawsJson laws) {
         try {
+            this.laws = laws;
             int baseEnactmentDaysLaw = (int) laws.baseEnactmentDays();
             int lawGroupIndex = 0;
             for(var lawGroupEntry : laws.groups().entrySet()) {
@@ -82,11 +86,13 @@ public final class PoliticsLoader {
 
                     long[] supportIdeologieIds = new long[MAX_LAW_IDEOLOGIES];
                     long[] opponentIdeologieIds = new long[MAX_LAW_IDEOLOGIES];
+                    float[] ideologyPositions = new float[IDEOLOGY_COUNT];
                     int indexSupporters = 0;
                     int indexOpponents = 0;
                     for(var interestIdeologyEntry : law.interestIdeologies().entrySet()) {
                         long ideologyId = this.ecsWorld.lookup(interestIdeologyEntry.getKey());
                         long value = interestIdeologyEntry.getValue();
+                        ideologyPositions[this.ecsWorld.obtainEntityView(ideologyId).<IdeologyView>getView(Ideology.class).index()] = Math.signum(value);
                         if(value > 0) {
                             supportIdeologieIds[indexSupporters] = ideologyId;
                             indexSupporters++;
@@ -95,7 +101,10 @@ public final class PoliticsLoader {
                             indexOpponents++;
                         }
                     }
-                    lawEntity.set(new Law(lawGroupId, supportIdeologieIds, opponentIdeologieIds));
+                    int[] requiredTechnologyIndexes = new int[MAX_LAW_REQUIREMENTS];
+                    Arrays.fill(requiredTechnologyIndexes, -1);
+                    lawEntity.set(new Law(lawGroupId, supportIdeologieIds, opponentIdeologieIds, ideologyPositions, requiredTechnologyIndexes,
+                        new float[POP_TYPE_COUNT], law.politicalWeight() != null, Boolean.TRUE.equals(law.partyMembers())));
                 }
                 lawGroupIndex++;
             }
@@ -104,9 +113,32 @@ public final class PoliticsLoader {
         }
     }
 
+    public void resolveLawReferences() {
+        for (LawGroupJson lawGroupJson : this.laws.groups().values()) {
+            for (var lawEntry : lawGroupJson.laws().entrySet()) {
+                LawJson lawJson = lawEntry.getValue();
+                LawMutView law = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(lawEntry.getKey())).getMutView(Law.class);
+                if (lawJson.requirements() != null) {
+                    int r = 0;
+                    for (String technologyName : lawJson.requirements()) {
+                        TechnologyView technology = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(technologyName)).getView(Technology.class);
+                        law.requiredTechnologyIndexes(r, technology.index());
+                        r++;
+                    }
+                }
+                if (lawJson.politicalWeight() != null) {
+                    for (var weightEntry : lawJson.politicalWeight().entrySet()) {
+                        PopulationTypeView populationType = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(weightEntry.getKey())).getView(PopulationType.class);
+                        law.politicalWeights(populationType.index(), weightEntry.getValue().floatValue());
+                    }
+                }
+            }
+        }
+    }
+
     public void loadGovernments(Map<String, GovernmentJson> governments) {
         try {
-
+            int governmentIndex = 0;
             for(var governmentEntry : governments.entrySet()) {
                 String governmentName = governmentEntry.getKey();
                 GovernmentJson government = governmentEntry.getValue();
@@ -139,7 +171,8 @@ public final class PoliticsLoader {
                     }
                 }
 
-                governmentEntity.set(new GovernmentPolicy(associatedIdeologieIds, supportedLawGroupIds, supportedLawIds));
+                governmentEntity.set(new GovernmentPolicy(associatedIdeologieIds, supportedLawGroupIds, supportedLawIds, governmentIndex));
+                governmentIndex++;
             }
         } catch (Exception exception) {
             throw new RuntimeException(exception);

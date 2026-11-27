@@ -3,5 +3,5 @@ package com.populaire.projetguerrefroide.component;
 import io.github.elebras1.flecs.annotation.Component;
 
 @Component
-public record EconomyCalendar(int day, float startYear) {
+public record EconomyCalendar(int day, float startYear, int startEpochDay) {
 }

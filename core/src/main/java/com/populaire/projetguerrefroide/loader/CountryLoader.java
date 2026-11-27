@@ -59,6 +59,31 @@ public final class CountryLoader {
         }
     }
 
+    private CountryPolitics politics(CountryHistoryJson countryHistory, long governmentId) {
+        float[] startPopularity = new float[IDEOLOGY_COUNT];
+        float total = 0f;
+        for (var popularityEntry : countryHistory.popularity().entrySet()) {
+            int index = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(popularityEntry.getKey())).<IdeologyView>getView(Ideology.class).index();
+            startPopularity[index] = popularityEntry.getValue().floatValue();
+            total += startPopularity[index];
+        }
+        for (int i = 0; i < IDEOLOGY_COUNT; i++) {
+            startPopularity[i] = total > 0f ? startPopularity[i] / total : 0f;
+        }
+        float nationalUnity = countryHistory.nationalUnity() != null ? countryHistory.nationalUnity().floatValue() : MAX_NATIONAL_UNITY;
+        int nextElectionDay = 0;
+        int electionTerm = 0;
+        EntityView government = this.ecsWorld.obtainEntityView(governmentId);
+        if (government.has(ElectoralMechanism.class)) {
+            electionTerm = countryHistory.electionTerm() != null ? countryHistory.electionTerm().intValue() : government.<ElectoralMechanismView>getView(ElectoralMechanism.class).duration();
+            if (countryHistory.nextElection() != null) {
+                nextElectionDay = (int) LocalDate.parse(countryHistory.nextElection(), this.context.dateFormatter()).toEpochDay();
+            }
+        }
+        return new CountryPolitics(startPopularity, startPopularity.clone(), new float[IDEOLOGY_COUNT], new float[IDEOLOGY_COUNT], nationalUnity, 0f, 0f,
+            0d, 0d, 0d, 0, 0, 0, 0f, 0, false, 0, nextElectionDay, electionTerm, 0);
+    }
+
     public void loadRelations(RelationsJson relations) {
         try {
             for(RelationJson relation : relations.relation()) {
@@ -110,6 +135,7 @@ public final class CountryLoader {
             if(countryHistory.headOfState() != null && countryHistory.headOfGovernment() != null) {
                 ministerHeadOfStateEntityId = this.ecsWorld.lookup(countryHistory.headOfState());
                 ministerHeadOfGovernmentEntityId = this.ecsWorld.lookup(countryHistory.headOfGovernment());
+                ideologyId = this.ecsWorld.obtainEntityView(ministerHeadOfGovernmentEntityId).<MinisterView>getView(Minister.class).ideologyId();
             }
 
             long[] lawIds = new long[LAW_GROUP_COUNT];
@@ -160,12 +186,14 @@ public final class CountryLoader {
             country.set(new CountryPublicWorks(0f, 0, 0d));
             country.set(new CountryMilitary(new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
             country.set(new CountryTradePolicy(0f, 0f, new float[TARIFF_CATEGORY_COUNT], new float[TARIFF_CATEGORY_COUNT]));
-            country.set(new CountryProfitDistributionPolicy(0.7f, 0.3f, 0.75f, 0.7f));
+            country.set(new CountryProfitDistributionPolicy(BASE_CAPITALIST_PROFIT_SHARE, BASE_WORKER_PROFIT_SHARE, BASE_ARISTOCRAT_PROFIT_SHARE, BASE_STATE_PROFIT_SHARE));
             country.set(new CountryLaborPolicy(0f, false, 0f));
             country.set(new CountryProductionPolicy(0f, 0f, 0f, 0f, 0.2f, 0f, 0f, 0f));
-            country.set(new CountryPopulationPolicy(0f, 0f, 0f, countryHistory.workforceShare() != null ? countryHistory.workforceShare().floatValue() : 0f));
+            float workforceShare = countryHistory.workforceShare() != null ? countryHistory.workforceShare().floatValue() : 0f;
+            country.set(new CountryPopulationPolicy(0f, 0f, 0f, workforceShare, workforceShare));
             country.set(new CountryPoliticalPolicy(0f, 0f, 0f, 0f, 0f, 0f));
             country.set(new CountryCulturePolicy(0f, 0f, 0f, 0f));
+            country.set(this.politics(countryHistory, governmentId));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

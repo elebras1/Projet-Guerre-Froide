@@ -10,6 +10,11 @@ import com.populaire.projetguerrefroide.component.Building;
 import com.populaire.projetguerrefroide.component.BuildingView;
 import com.populaire.projetguerrefroide.component.DevelopmentBuilding;
 import com.populaire.projetguerrefroide.component.Country;
+import com.populaire.projetguerrefroide.component.CountryPolitics;
+import com.populaire.projetguerrefroide.component.CountryPoliticsView;
+import com.populaire.projetguerrefroide.component.CountryView;
+import com.populaire.projetguerrefroide.component.Minister;
+import com.populaire.projetguerrefroide.component.MinisterView;
 import com.populaire.projetguerrefroide.component.CountryBank;
 import com.populaire.projetguerrefroide.component.CountryCentralBank;
 import com.populaire.projetguerrefroide.component.CountryCentralBankView;
@@ -117,6 +122,7 @@ import com.populaire.projetguerrefroide.system.population.EmploymentUtils;
 import com.populaire.projetguerrefroide.system.artisan.ArtisanUtils;
 import static com.populaire.projetguerrefroide.simulation.Constants.CAPITALIST_OWNER;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.IDEOLOGY_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.NEEDS_SCALING_FACTOR;
 import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.SPENDING_RATES_BY_STRATA;
@@ -613,6 +619,37 @@ public class SimulationRecorder implements AutoCloseable {
         }
     }
 
+    private void recordPolitics(int year, String date) {
+        long[] ideologyIds = this.ecsConstants.ideologyIds();
+        for (int c = 0; c < this.countryNames.size(); c++) {
+            String country = this.countryNames.get(c);
+            EntityView countryEntity = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(country));
+            CountryView countryData = countryEntity.getView(Country.class);
+            CountryPoliticsView politics = countryEntity.getView(CountryPolitics.class);
+            String government = this.ecsWorld.obtainEntity(countryData.governmentId()).name();
+            String ideology = this.ecsWorld.obtainEntity(countryData.ideologyId()).name();
+            String headOfGovernment = countryData.headOfGovernmentId() != 0
+                ? this.ecsWorld.obtainEntityView(countryData.headOfGovernmentId()).<MinisterView>getView(Minister.class).name().replace(',', ' ') : "";
+            Object[] row = new Object[11 + 2 * IDEOLOGY_COUNT];
+            row[0] = year;
+            row[1] = date;
+            row[2] = country;
+            row[3] = government;
+            row[4] = ideology;
+            row[5] = headOfGovernment;
+            row[6] = politics.militancy();
+            row[7] = politics.consciousness();
+            row[8] = politics.nationalUnity();
+            row[9] = politics.lastElectionDay() != 0 ? java.time.LocalDate.ofEpochDay(politics.lastElectionDay()).toString() : "";
+            row[10] = politics.nextElectionDay() != 0 ? java.time.LocalDate.ofEpochDay(politics.nextElectionDay()).toString() : "";
+            for (int k = 0; k < IDEOLOGY_COUNT; k++) {
+                row[11 + k] = politics.popularity(k);
+                row[11 + IDEOLOGY_COUNT + k] = politics.lastVotes(k);
+            }
+            this.writer("country/politics.csv").row(row);
+        }
+    }
+
     private void readBuildingTypes() {
         Query query = this.ecsWorld.query().with(EconomyBuildingType.class).self().with(Flecs.Prefab).build();
         List<Long> ids = new ArrayList<>();
@@ -667,6 +704,15 @@ public class SimulationRecorder implements AutoCloseable {
         this.writer("world/market.csv").header("tick", "date", "good", "production", "demand", "price", "stock", "trade_weight", "foreign_demand", "delivered_weight");
 
         this.writer("country/market.csv").header("tick", "date", "country", "good", "price", "demand", "satisfaction", "stock", "produced", "consumed", "import_need", "imported", "exported", "lost");
+        String[] politicsHeader = new String[11 + 2 * IDEOLOGY_COUNT];
+        String[] base = {"year", "date", "country", "government", "ideology", "head_of_government", "militancy", "consciousness", "national_unity", "last_election", "next_election"};
+        System.arraycopy(base, 0, politicsHeader, 0, base.length);
+        for (int k = 0; k < IDEOLOGY_COUNT; k++) {
+            String name = this.ecsWorld.obtainEntity(this.ecsConstants.ideologyIds()[k]).name();
+            politicsHeader[11 + k] = "popularity_" + name;
+            politicsHeader[11 + IDEOLOGY_COUNT + k] = "votes_" + name;
+        }
+        this.writer("country/politics.csv").header(politicsHeader);
         this.writer("country/poor_life.csv").header("year", "date", "country", "adults", "poor_life");
         this.writer("country/development.csv").header("year", "date", "country", "output_ratio", "output_position", "literacy", "index", "research_factor",
             "research_efficiency", "acquired_production", "acquired_military", "acquired_society");
@@ -923,6 +969,7 @@ public class SimulationRecorder implements AutoCloseable {
     private void recordYear(int tick, String date) {
         int year = (tick + 1) / DAYS_PER_YEAR;
         this.recordTechnology(year, date);
+        this.recordPolitics(year, date);
         this.recordRecipes(year, date);
         this.recordMechanization(year, date);
         this.recordFamily(year, date);

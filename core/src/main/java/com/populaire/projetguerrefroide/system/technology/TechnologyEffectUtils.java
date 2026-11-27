@@ -10,11 +10,7 @@ public final class TechnologyEffectUtils {
     }
 
     public static void applyTechnology(EcsConstants ecsConstants, EntityView country, int technology) {
-        int[] modifiers = ecsConstants.technologyModifiers()[technology];
-        float[] values = ecsConstants.technologyModifierValues()[technology];
-        for (int m = 0; m < modifiers.length; m++) {
-            applyModifier(country, PolicyModifier.of(modifiers[m]), values[m]);
-        }
+        applyPolicyModifiers(ecsConstants, country, technology);
         CountryProductionTechnologyMutView production = country.getMutView(CountryProductionTechnology.class);
         int[] rgoGoods = ecsConstants.technologyRgoGoods()[technology];
         float[] rgoProductivities = ecsConstants.technologyRgoProductivities()[technology];
@@ -36,6 +32,25 @@ public final class TechnologyEffectUtils {
         }
         for (int mode : ecsConstants.technologyRgoModes()[technology]) {
             production.rgoModes(mode, true);
+        }
+    }
+
+    public static void applyAcquiredPolicies(EcsConstants ecsConstants, EntityView country) {
+        CountryTechnologyView countryTechnology = country.getMutView(CountryTechnology.class);
+        int technologyCount = ecsConstants.technologyCount();
+        for (int t = 0; t < technologyCount; t++) {
+            if (countryTechnology.acquired(t)) {
+                applyPolicyModifiers(ecsConstants, country, t);
+            }
+        }
+        clampPolicies(country);
+    }
+
+    private static void applyPolicyModifiers(EcsConstants ecsConstants, EntityView country, int technology) {
+        int[] modifiers = ecsConstants.technologyModifiers()[technology];
+        float[] values = ecsConstants.technologyModifierValues()[technology];
+        for (int m = 0; m < modifiers.length; m++) {
+            applyModifier(country, PolicyModifier.of(modifiers[m]), values[m]);
         }
     }
 

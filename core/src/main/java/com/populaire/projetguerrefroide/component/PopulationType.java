@@ -18,6 +18,7 @@ public record PopulationType(
     @FixedArray(length = MAX_LUXURY_DEMAND_GOODS) float[] luxuryNeedsGoodAmounts,
     @FixedArray(length = POP_TYPE_COUNT) float[] promotionWeights,
     @FixedArray(length = POP_TYPE_COUNT) float[] demotionWeights,
+    @FixedArray(length = IDEOLOGY_COUNT) boolean[] naturalIdeologies,
     int strata,
     int incomeType,
     int index) {
