@@ -6,8 +6,10 @@ import com.populaire.projetguerrefroide.protocol.LoadingStage;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
 import com.populaire.projetguerrefroide.protocol.command.BuildBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.ChoosePlayerCountryCommand;
+import com.populaire.projetguerrefroide.protocol.command.EnactLawCommand;
 import com.populaire.projetguerrefroide.protocol.command.ExpandBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.SuspendBuildingCommand;
+import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.protocol.request.Request;
 import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
@@ -155,6 +157,109 @@ public class SimulationRuntimeTest {
         runtime.send(new BuildBuildingCommand(catalog.regions().entityId(regionIndex), catalog.buildingTypes().entityId(buildingType)));
         runtime.pump();
         assertFalse(runtime.journal().entries().getLast().accepted());
+        runtime.shutdown();
+    }
+
+    @Test
+    public void politicsPanelServesThePlayerCountry() {
+        FakeClock clock = new FakeClock();
+        SimulationRuntime runtime = SimulationRuntime.inline(START_DATE, false, clock::now);
+        runtime.start();
+        Catalog catalog = runtime.catalog();
+        int playerIndex = this.countryIndex(catalog, PLAYER_COUNTRY);
+        runtime.send(new ChoosePlayerCountryCommand(catalog.countries().entityId(playerIndex)));
+        runtime.pump();
+        runtime.requestSpeed(5);
+        runtime.requestPaused(false);
+        while (runtime.header().tick() < 3) {
+            clock.advance(NANOS_PER_TICK_AT_MAX_SPEED);
+            runtime.pump();
+        }
+        runtime.requestPaused(true);
+        runtime.pump();
+        int tradePolicy = -1;
+        for (int g = 0; g < catalog.lawGroups().size(); g++) {
+            if (catalog.lawGroups().nameId(g).equals("trade_policy")) {
+                tradePolicy = g;
+            }
+        }
+        RequestBoard board = runtime.requests();
+        Request<PoliticsDetails> politics = this.request(board, RequestKind.POLITICS_DETAILS, new PoliticsDetails(), new PoliticsDetails(), tradePolicy, 0, 0);
+        this.serve(runtime, politics);
+        PoliticsDetails details = politics.response();
+        assertTrue(details.found());
+        assertEquals(playerIndex, details.countryIndex());
+        assertEquals(catalog.ideologies().size(), details.ideologyCount());
+        float total = 0f;
+        for (int i = 0; i < details.ideologyCount(); i++) {
+            total += details.popularity(i);
+        }
+        assertEquals(1f, total, 0.01f);
+        assertEquals("social_liberal_idolg", catalog.ideologies().nameId(details.rulingIdeologyIndex()));
+        assertEquals("Harry S. Truman", catalog.ministers().nameId(details.headOfGovernmentIndex()));
+        assertEquals(LocalDate.of(1948, 11, 2).toEpochDay(), details.nextElectionDay());
+        int enactable = -1;
+        for (int position = 0; position < details.groupLawCount(); position++) {
+            assertEquals(tradePolicy, catalog.lawGroupIndex(details.groupLawIndex(position)));
+            if (details.groupLawIndex(position) == details.activeLawIndex(tradePolicy)) {
+                assertEquals(PoliticsDetails.LAW_ACTIVE, details.groupLawState(position));
+            } else if (details.groupLawState(position) == PoliticsDetails.LAW_ENACTABLE && enactable < 0) {
+                enactable = details.groupLawIndex(position);
+            }
+        }
+        assertTrue(enactable >= 0);
+        runtime.send(new EnactLawCommand(catalog.laws().entityId(enactable)));
+        runtime.pump();
+        assertTrue(runtime.journal().entries().getLast().accepted());
+        this.serve(runtime, politics);
+        assertEquals(enactable, politics.response().enactingLawIndex());
+        for (int position = 0; position < politics.response().groupLawCount(); position++) {
+            int state = politics.response().groupLawState(position);
+            assertFalse(state == PoliticsDetails.LAW_ENACTABLE);
+            assertTrue(politics.response().groupLawSupportFor(position) + politics.response().groupLawSupportAgainst(position) <= 1.0001f);
+        }
+        assertEquals(enactable, politics.response().enactingLawIndex());
+        assertTrue(politics.response().enactingSupportFor() > 0f || politics.response().enactingSupportAgainst() > 0f);
+        for (int group = 0; group < catalog.lawGroups().size(); group++) {
+            Request<PoliticsDetails> groupLaws = this.request(board, RequestKind.POLITICS_DETAILS, new PoliticsDetails(), new PoliticsDetails(), group, 0, 0);
+            this.serve(runtime, groupLaws);
+            PoliticsDetails laws = groupLaws.response();
+            assertEquals(group, laws.selectedLawGroupIndex());
+            for (int position = 0; position < laws.groupLawCount(); position++) {
+                int lawIndex = laws.groupLawIndex(position);
+                if (laws.groupLawState(position) == PoliticsDetails.LAW_MISSING_TECHNOLOGY) {
+                    boolean missing = false;
+                    for (int r = 0; r < catalog.lawTable().requirementCount(lawIndex); r++) {
+                        missing |= laws.groupLawRequirementMissing(position, r);
+                    }
+                    assertTrue(missing, catalog.laws().nameId(lawIndex));
+                }
+                if (laws.groupLawState(position) == PoliticsDetails.LAW_INCOMPATIBLE && laws.groupLawGovernmentIndex(position) >= 0) {
+                    assertTrue(laws.groupLawConflictCount(position) > 0, catalog.laws().nameId(lawIndex));
+                }
+            }
+        }
+        int start = runtime.header().tick();
+        runtime.requestPaused(false);
+        while (runtime.header().tick() < start + 130) {
+            clock.advance(NANOS_PER_TICK_AT_MAX_SPEED);
+            runtime.pump();
+        }
+        runtime.requestPaused(true);
+        runtime.pump();
+        this.serve(runtime, politics);
+        assertEquals(-1, politics.response().enactingLawIndex());
+        assertEquals(enactable, politics.response().lastEnactedLawIndex());
+        assertTrue(politics.response().lastEnactmentDay() != 0);
+        boolean notified = false;
+        while (runtime.events().poll()) {
+            if (runtime.events().kind() == EventKind.LAW_ENACTED || runtime.events().kind() == EventKind.LAW_REJECTED) {
+                assertEquals(catalog.laws().entityId(enactable), runtime.events().first());
+                assertEquals(politics.response().lastEnactmentPassed(), runtime.events().kind() == EventKind.LAW_ENACTED);
+                notified = true;
+            }
+        }
+        assertTrue(notified);
         runtime.shutdown();
     }
 

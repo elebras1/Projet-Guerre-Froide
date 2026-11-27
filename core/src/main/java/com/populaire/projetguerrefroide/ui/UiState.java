@@ -11,6 +11,8 @@ public final class UiState {
     private boolean provincePanelOpen;
     private boolean economyPanelOpen;
     private boolean countryRankingOpen;
+    private boolean politicsPanelOpen;
+    private int lawGroup = -1;
     private SortType regionSort = SortType.DEFAULT;
     private int economyTab;
     private int buildRegion = -1;
@@ -78,6 +80,28 @@ public final class UiState {
     public void economyPanelOpen(boolean open) {
         if (this.economyPanelOpen != open) {
             this.economyPanelOpen = open;
+            this.changed();
+        }
+    }
+
+    public boolean politicsPanelOpen() {
+        return this.politicsPanelOpen;
+    }
+
+    public void politicsPanelOpen(boolean open) {
+        if (this.politicsPanelOpen != open) {
+            this.politicsPanelOpen = open;
+            this.changed();
+        }
+    }
+
+    public int lawGroup() {
+        return this.lawGroup;
+    }
+
+    public void lawGroup(int lawGroupIndex) {
+        if (this.lawGroup != lawGroupIndex) {
+            this.lawGroup = lawGroupIndex;
             this.changed();
         }
     }

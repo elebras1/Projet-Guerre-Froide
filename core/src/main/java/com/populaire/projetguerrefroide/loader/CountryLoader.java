@@ -81,7 +81,7 @@ public final class CountryLoader {
             }
         }
         return new CountryPolitics(startPopularity, startPopularity.clone(), new float[IDEOLOGY_COUNT], new float[IDEOLOGY_COUNT], nationalUnity, 0f, 0f,
-            0d, 0d, 0d, 0, 0, 0, 0f, 0, false, 0, nextElectionDay, electionTerm, 0);
+            0d, 0d, 0d, 0, 0, 0, 0f, 0, false, 0, 0f, 0, nextElectionDay, electionTerm, 0);
     }
 
     public void loadRelations(RelationsJson relations) {

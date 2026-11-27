@@ -23,6 +23,8 @@ public record CountryPolitics(
     float lawSupport,
     long lastEnactedLawId,
     boolean lastEnactmentPassed,
+    int lastEnactmentDay,
+    float lastEnactmentSupport,
     long pendingOppositionLawId,
     int nextElectionDay,
     int electionTerm,

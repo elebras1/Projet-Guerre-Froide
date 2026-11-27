@@ -63,6 +63,19 @@ public final class PoliticsUtils {
         return true;
     }
 
+    public static boolean allows(GovernmentPolicyView government, long lawGroupId, long lawId) {
+        boolean constrained = false;
+        for (int j = 0; j < government.supportedLawGroupIdsLength(); j++) {
+            if (government.supportedLawGroupIds(j) == lawGroupId) {
+                if (government.supportedLawIds(j) == lawId) {
+                    return true;
+                }
+                constrained = true;
+            }
+        }
+        return !constrained;
+    }
+
     public static long compatibleGovernment(World world, EcsConstants ecsConstants, long currentGovernmentId, long rulingIdeologyId, long[] lawIds) {
         if (compatible(world, currentGovernmentId, lawIds)) {
             return currentGovernmentId;

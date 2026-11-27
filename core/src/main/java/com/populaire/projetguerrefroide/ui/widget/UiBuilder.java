@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.ui.widget;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -18,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.populaire.projetguerrefroide.audio.AudioContext;
 import com.populaire.projetguerrefroide.ui.UiContext;
@@ -66,6 +68,16 @@ public class UiBuilder {
         Image image = new Image(new NinePatchDrawable(new NinePatch(skin.getRegion(region), corner, corner, corner, corner)));
         image.setSize(width, height);
         return this.add(parent, image, x, y, anchor);
+    }
+
+    public Image ninePatch(Group parent, Skin skin, String region, int left, int right, int top, int bottom, float x, float y, float width, float height, UiAnchor anchor) {
+        Image image = new Image(new NinePatchDrawable(new NinePatch(skin.getRegion(region), left, right, top, bottom)));
+        image.setSize(width, height);
+        return this.add(parent, image, x, y, anchor);
+    }
+
+    public Image regionImage(Group parent, Skin skin, String region, int regionX, int regionY, int regionWidth, int regionHeight, float x, float y, UiAnchor anchor) {
+        return this.add(parent, new Image(new TextureRegionDrawable(new TextureRegion(skin.getRegion(region), regionX, regionY, regionWidth, regionHeight))), x, y, anchor);
     }
 
     public Button button(Group parent, Skin skin, String style, float x, float y, UiAnchor anchor) {

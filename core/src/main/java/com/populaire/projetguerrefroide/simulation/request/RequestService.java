@@ -22,6 +22,7 @@ public final class RequestService {
     private final StateFinancesHandler stateFinances;
     private final NationalMarketHandler nationalMarket;
     private final BuildableBuildingsHandler buildableBuildings;
+    private final PoliticsDetailsHandler politicsDetails;
 
     public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         this.countryOverview = new CountryOverviewHandler(simulationContext, state, header);
@@ -37,6 +38,7 @@ public final class RequestService {
         this.stateFinances = new StateFinancesHandler(simulationContext, state, header);
         this.nationalMarket = new NationalMarketHandler(simulationContext, state, header);
         this.buildableBuildings = new BuildableBuildingsHandler(simulationContext, state, header);
+        this.politicsDetails = new PoliticsDetailsHandler(simulationContext, state, header);
     }
 
     public void setCatalog(Catalog catalog) {
@@ -53,6 +55,7 @@ public final class RequestService {
         this.stateFinances.setCatalog(catalog);
         this.nationalMarket.setCatalog(catalog);
         this.buildableBuildings.setCatalog(catalog);
+        this.politicsDetails.setCatalog(catalog);
     }
 
     public int serve(RequestBoard board, long publishedBatch) {
@@ -84,6 +87,7 @@ public final class RequestService {
             case STATE_FINANCES -> this.stateFinances.serve((Request<StateFinances>) request);
             case NATIONAL_MARKET -> this.nationalMarket.serve((Request<NationalMarket>) request);
             case BUILDABLE_BUILDINGS -> this.buildableBuildings.serve((Request<BuildableBuildings>) request);
+            case POLITICS_DETAILS -> this.politicsDetails.serve((Request<PoliticsDetails>) request);
         };
     }
 }

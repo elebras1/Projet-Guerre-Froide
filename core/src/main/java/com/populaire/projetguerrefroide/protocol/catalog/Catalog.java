@@ -16,9 +16,13 @@ public final class Catalog {
     private final NamedTable governments;
     private final NamedTable ministers;
     private final String[] ministerImages;
+    private final NamedTable ideologies;
+    private final NamedTable lawGroups;
+    private final NamedTable laws;
+    private final LawTable lawTable;
     private final int[] borderPixels;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, int[] borderPixels) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, int[] borderPixels) {
         this.provinces = provinces;
         this.regions = regions;
         this.countries = countries;
@@ -31,6 +35,10 @@ public final class Catalog {
         this.governments = governments;
         this.ministers = ministers;
         this.ministerImages = ministerImages;
+        this.ideologies = ideologies;
+        this.lawGroups = lawGroups;
+        this.laws = laws;
+        this.lawTable = lawTable;
         this.borderPixels = borderPixels;
     }
 
@@ -80,6 +88,26 @@ public final class Catalog {
 
     public String ministerImage(int ministerIndex) {
         return this.ministerImages[ministerIndex];
+    }
+
+    public NamedTable ideologies() {
+        return this.ideologies;
+    }
+
+    public NamedTable lawGroups() {
+        return this.lawGroups;
+    }
+
+    public NamedTable laws() {
+        return this.laws;
+    }
+
+    public int lawGroupIndex(int lawIndex) {
+        return this.lawTable.groupIndex(lawIndex);
+    }
+
+    public LawTable lawTable() {
+        return this.lawTable;
     }
 
     public int[] borderPixels() {

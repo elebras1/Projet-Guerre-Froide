@@ -19,6 +19,8 @@ public final class GameSession implements Disposable {
     private final UiContext uiContext;
     private final UiState uiState;
     private final ObjectList<Long> pendingBuildingLevelUps;
+    private final ObjectList<LawResult> pendingLawResults;
+    private int rejectedCommands;
     private UiCatalog uiCatalog;
     private MapView mapView;
     private boolean disposed;
@@ -28,6 +30,7 @@ public final class GameSession implements Disposable {
         this.uiContext = uiContext;
         this.uiState = new UiState();
         this.pendingBuildingLevelUps = new ObjectList<>();
+        this.pendingLawResults = new ObjectList<>();
     }
 
     public LoadingStage loadingStage() {
@@ -55,16 +58,28 @@ public final class GameSession implements Disposable {
         EventRing events = this.channel.events();
         while (events.poll()) {
             this.uiState.version();
-            if (events.kind() == EventKind.COMMAND_REJECTED) {
+            EventKind kind = events.kind();
+            if (kind == EventKind.COMMAND_REJECTED) {
+                this.rejectedCommands++;
                 this.uiContext.getAudioContext().playError();
-            } else if (events.kind() == EventKind.BUILDING_LEVEL_UP) {
+            } else if (kind == EventKind.BUILDING_LEVEL_UP) {
                 this.pendingBuildingLevelUps.add(events.first());
+            } else if (kind == EventKind.LAW_ENACTED || kind == EventKind.LAW_REJECTED) {
+                this.pendingLawResults.add(new LawResult(events.first(), kind == EventKind.LAW_ENACTED, (float) events.value()));
             }
         }
     }
 
     public ObjectList<Long> pendingBuildingLevelUps() {
         return this.pendingBuildingLevelUps;
+    }
+
+    public ObjectList<LawResult> pendingLawResults() {
+        return this.pendingLawResults;
+    }
+
+    public int rejectedCommands() {
+        return this.rejectedCommands;
     }
 
     public void endFrame() {
@@ -112,5 +127,8 @@ public final class GameSession implements Disposable {
             this.mapView.dispose();
         }
         this.channel.shutdown();
+    }
+
+    public record LawResult(long lawId, boolean passed, float support) {
     }
 }

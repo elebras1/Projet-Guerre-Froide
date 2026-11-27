@@ -41,6 +41,8 @@ public class LawEnactmentSystem {
             politics.enactingLawId(0);
             politics.lastEnactedLawId(lawId);
             politics.lastEnactmentPassed(passed);
+            politics.lastEnactmentDay(today);
+            politics.lastEnactmentSupport(politics.lawSupport());
             if (passed) {
                 politics.pendingOppositionLawId(lawId);
                 PoliticsUtils.enact(world, this.ecsConstants, iter.entity(i), lawId, this.lawIds);

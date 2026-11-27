@@ -8,6 +8,7 @@ public interface TopBarListener {
     int onTogglePause();
 
     void onEconomyClicked();
+    void onPoliticsClicked();
 
     void onStatisticsClicked();
 

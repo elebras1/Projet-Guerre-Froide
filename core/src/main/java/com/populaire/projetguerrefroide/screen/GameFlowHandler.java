@@ -6,6 +6,7 @@ public interface GameFlowHandler {
     void setInputEnabled(boolean enabled);
     void toggleEconomyPanel();
     void toggleCountryRankingPanel();
+    void togglePoliticsPanel();
     void showTooltip(String content);
     void hideTooltip();
     void moveCameraTo(int x, int y);

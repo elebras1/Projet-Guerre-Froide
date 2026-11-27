@@ -45,6 +45,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final TooltipPresenter tooltipPresenter;
     private final EconomyPanelPresenter economyPanelPresenter;
     private final CountryRankingPresenter countryRankingPresenter;
+    private final PoliticsPanelPresenter politicsPanelPresenter;
     private final MenuMapPresenter menuMapPresenter;
     private final List<Presenter> presenters;
     private final Stage stage;
@@ -81,6 +82,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
         this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
+        this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.initializeDebug();
 
@@ -89,12 +91,14 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.provincePanelPresenter.initialize(this.stage);
         this.tooltipPresenter.initialize(this.stage);
         this.economyPanelPresenter.initialize(this.stage);
+        this.politicsPanelPresenter.initialize(this.stage);
         this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
         this.presenters.add(this.topBarPresenter);
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
         this.presenters.add(this.economyPanelPresenter);
+        this.presenters.add(this.politicsPanelPresenter);
         this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
         this.multiplexer.addProcessor(this.stage);
@@ -258,13 +262,22 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     @Override
     public void toggleEconomyPanel() {
         this.countryRankingPresenter.close();
+        this.politicsPanelPresenter.close();
         this.economyPanelPresenter.open();
     }
 
     @Override
     public void toggleCountryRankingPanel() {
         this.economyPanelPresenter.close();
+        this.politicsPanelPresenter.close();
         this.countryRankingPresenter.toggle();
+    }
+
+    @Override
+    public void togglePoliticsPanel() {
+        this.economyPanelPresenter.close();
+        this.countryRankingPresenter.close();
+        this.politicsPanelPresenter.open();
     }
 
     private void setAllStageTouchable(boolean touchable) {

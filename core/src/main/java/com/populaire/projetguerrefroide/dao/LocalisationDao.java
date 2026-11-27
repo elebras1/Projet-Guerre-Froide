@@ -19,5 +19,7 @@ public interface LocalisationDao {
     Map<String, String> readLedger();
     Map<String , String> readEconomy();
     Map<String, String> readOrganisations();
+
+    Map<String, String> readTechnology();
     Map<String, String> readCredits();
 }

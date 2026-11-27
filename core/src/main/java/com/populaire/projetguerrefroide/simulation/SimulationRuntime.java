@@ -14,6 +14,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.simulation.request.RequestService;
 import com.populaire.projetguerrefroide.simulation.event.BuildingLevelUpNotificationSystem;
+import com.populaire.projetguerrefroide.simulation.event.LawEnactmentNotifier;
 import com.populaire.projetguerrefroide.simulation.catalog.CatalogBuilder;
 import com.populaire.projetguerrefroide.simulation.command.CommandJournal;
 import com.populaire.projetguerrefroide.simulation.command.CommandService;
@@ -40,6 +41,7 @@ public final class SimulationRuntime implements SimulationChannel {
     private final SimulationHeader header;
     private final RequestBoard board;
     private final EventRing events;
+    private final LawEnactmentNotifier lawEnactmentNotifier;
     private final ArrayBlockingQueue<GameCommand> inbox;
     private final AtomicInteger requestedSpeed;
     private final AtomicBoolean requestedPaused;
@@ -64,6 +66,7 @@ public final class SimulationRuntime implements SimulationChannel {
         this.header = new SimulationHeader(startDate.toEpochDay());
         this.board = new RequestBoard(this::wake);
         this.events = new EventRing(EVENT_CAPACITY);
+        this.lawEnactmentNotifier = new LawEnactmentNotifier(this.events);
         this.inbox = new ArrayBlockingQueue<>(INBOX_CAPACITY);
         this.requestedSpeed = new AtomicInteger(SimulationClock.MIN_SPEED);
         this.requestedPaused = new AtomicBoolean(true);
@@ -256,6 +259,7 @@ public final class SimulationRuntime implements SimulationChannel {
         this.requestService.serve(this.board, publishedBatch);
         if (this.state.economyInitialized() && this.clock.tickDue(now)) {
             this.economyPipelines.advanceDay();
+            this.lawEnactmentNotifier.check(this.ecsWorld, this.state.playerCountryId());
             this.clock.ticked(now, this.nanoTime.getAsLong());
             this.header.publishTick(this.clock.tick());
         }

@@ -54,6 +54,24 @@ public final class TextFormat {
         return appendDecimal(out, value, decimals, this.decimalSeparator);
     }
 
+    public CharArray appendPercent(CharArray out, double fraction, int decimals) {
+        return this.appendFixed(out, fraction * 100.0, decimals).append('%');
+    }
+
+    public CharArray appendSignedPercent(CharArray out, double fraction) {
+        double percent = fraction * 100.0;
+        int decimals = Math.abs(percent - Math.rint(percent)) < 1e-4 ? 0 : Math.abs(percent * 10.0 - Math.rint(percent * 10.0)) < 1e-3 ? 1 : 2;
+        return this.appendSignedPercent(out, fraction, decimals);
+    }
+
+    public CharArray appendSignedPercent(CharArray out, double fraction, int decimals) {
+        double percent = fraction * 100.0;
+        if (percent >= 0.5 / POWERS_OF_TEN[decimals]) {
+            out.append('+');
+        }
+        return this.appendFixed(out, percent, decimals).append('%');
+    }
+
     public static CharArray appendDecimal(CharArray out, double value, int decimals, char separator) {
         if (Double.isNaN(value)) {
             return out.append("NaN");

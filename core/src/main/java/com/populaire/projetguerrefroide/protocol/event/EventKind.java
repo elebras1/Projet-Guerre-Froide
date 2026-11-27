@@ -2,7 +2,9 @@ package com.populaire.projetguerrefroide.protocol.event;
 
 public enum EventKind {
     BUILDING_LEVEL_UP,
-    COMMAND_REJECTED;
+    COMMAND_REJECTED,
+    LAW_ENACTED,
+    LAW_REJECTED;
 
     private static final EventKind[] VALUES = values();
 

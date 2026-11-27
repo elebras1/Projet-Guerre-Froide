@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.screen.presenter;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.utils.CharArray;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
@@ -13,6 +14,7 @@ import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
+import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.request.RequestWatch;
 import com.populaire.projetguerrefroide.ui.view.gotobox.GotoWindow;
 import com.populaire.projetguerrefroide.ui.view.gotobox.ProvinceGotoEntry;
@@ -37,6 +39,8 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
     private final IntList gotoProvinces;
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<Message> messages;
+    private final TextFormat textFormat;
+    private final CharArray lawText = new CharArray(96);
 
     private record Message(MessageCategory category, String text) {
     }
@@ -48,6 +52,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
         this.gotoProvinces = new IntList();
         this.pendingBuildingLevelUps = new ObjectList<>();
         this.messages = new ObjectList<>();
+        this.textFormat = new TextFormat(uiContext.getLocalisation());
     }
 
     @Override
@@ -73,6 +78,24 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             }
             levelUps.clear();
             this.regionsWatch.invalidate();
+        }
+        ObjectList<GameSession.LawResult> lawResults = this.session.pendingLawResults();
+        if (!lawResults.isEmpty()) {
+            UiCatalog catalog = this.session.uiCatalog();
+            for (int i = 0; i < lawResults.size(); i++) {
+                GameSession.LawResult result = lawResults.get(i);
+                int lawIndex = catalog.catalog().laws().indexOf(result.lawId());
+                String law = lawIndex >= 0 ? catalog.localized(catalog.catalog().laws().nameId(lawIndex)) : "";
+                String key = result.passed() ? "LOG_LAW_ENACTED" : "LOG_LAW_REJECTED";
+                CharArray text = this.lawText;
+                text.clear();
+                text.append(this.uiContext.getLocalisation().getOrDefault(key, key)).append(' ').append(law).append(" (")
+                    .append(this.uiContext.getLocalisation().getOrDefault("LAW_NET_SUPPORT", "LAW_NET_SUPPORT")).append(' ');
+                this.textFormat.appendSignedPercent(text, result.support(), 0).append(')');
+                this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
+            }
+            lawResults.clear();
+            this.refreshMessages();
         }
     }
 

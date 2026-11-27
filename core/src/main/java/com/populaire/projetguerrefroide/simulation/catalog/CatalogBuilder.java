@@ -1,13 +1,15 @@
 package com.populaire.projetguerrefroide.simulation.catalog;
 
+import com.github.tommyettinger.ds.BooleanList;
+import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.IntLongMap;
-import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.ObjectIntMap;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.loader.WorldData;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
+import com.populaire.projetguerrefroide.protocol.catalog.LawTable;
 import com.populaire.projetguerrefroide.protocol.catalog.NamedTable;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.util.ColorUtils;
@@ -43,8 +45,13 @@ public final class CatalogBuilder {
         NamedTable governments = this.buildGovernments();
         ObjectList<String> ministerImages = new ObjectList<>();
         NamedTable ministers = this.buildMinisters(ministerImages);
+        NamedTable ideologies = this.buildIdeologies();
+        NamedTable lawGroups = this.buildLawGroups();
+        IntList lawGroupIndexes = new IntList();
+        NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
+        LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), worldData.borders().pixels());
+        return new Catalog(provinces, regions, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, worldData.borders().pixels());
     }
 
     private NamedTable buildTagged(long tag, boolean deterministicColor) {
@@ -108,17 +115,114 @@ public final class CatalogBuilder {
     }
 
     private NamedTable buildGovernments() {
-        NamedTable.Builder builder = new NamedTable.Builder();
-        LongIntMap seen = new LongIntMap();
-        Query query = this.ecsWorld.query().with(Country.class).build();
-        query.each(countryId -> {
-            long governmentId = this.ecsWorld.obtainEntityView(countryId).<CountryMutView>getMutView(Country.class).governmentId();
-            if (governmentId != 0 && !seen.containsKey(governmentId)) {
-                seen.put(governmentId, builder.size());
-                builder.add(governmentId, this.ecsWorld.obtainEntityView(governmentId).name(), 0);
-            }
+        Query query = this.ecsWorld.query().with(GovernmentPolicy.class).build();
+        long[] ids = new long[query.count()];
+        query.each(governmentId -> ids[this.ecsWorld.obtainEntityView(governmentId).<GovernmentPolicyView>getView(GovernmentPolicy.class).index()] = governmentId);
+        query.destruct();
+        return this.buildIndexed(ids, null);
+    }
+
+    private NamedTable buildIdeologies() {
+        Query query = this.ecsWorld.query().with(Ideology.class).build();
+        long[] ids = new long[query.count()];
+        int[] colors = new int[ids.length];
+        query.each(ideologyId -> {
+            IdeologyView ideology = this.ecsWorld.obtainEntityView(ideologyId).getView(Ideology.class);
+            ids[ideology.index()] = ideologyId;
+            colors[ideology.index()] = ideology.color();
         });
         query.destruct();
+        return this.buildIndexed(ids, colors);
+    }
+
+    private NamedTable buildLawGroups() {
+        Query query = this.ecsWorld.query().with(LawGroup.class).build();
+        long[] ids = new long[query.count()];
+        query.each(lawGroupId -> ids[this.ecsWorld.obtainEntityView(lawGroupId).<LawGroupView>getView(LawGroup.class).index()] = lawGroupId);
+        query.destruct();
+        return this.buildIndexed(ids, null);
+    }
+
+    private NamedTable buildLaws(NamedTable lawGroups, IntList lawGroupIndexes) {
+        NamedTable.Builder builder = new NamedTable.Builder();
+        for (int group = 0; group < lawGroups.size(); group++) {
+            long lawGroupId = lawGroups.entityId(group);
+            int groupIndex = group;
+            Query query = this.ecsWorld.query().with(Law.class).build();
+            query.each(lawId -> {
+                if (this.ecsWorld.obtainEntityView(lawId).<LawView>getView(Law.class).lawGroupId() == lawGroupId) {
+                    builder.add(lawId, this.ecsWorld.obtainEntityView(lawId).name(), 0);
+                    lawGroupIndexes.add(groupIndex);
+                }
+            });
+            query.destruct();
+        }
+        return builder.build();
+    }
+
+    private LawTable buildLawTable(NamedTable lawGroups, NamedTable laws, int[] groupIndexes, int ideologyCount) {
+        int[] groupEnactmentDays = new int[lawGroups.size()];
+        for (int group = 0; group < groupEnactmentDays.length; group++) {
+            groupEnactmentDays[group] = this.ecsWorld.obtainEntityView(lawGroups.entityId(group)).<LawGroupView>getView(LawGroup.class).enactmentDuration();
+        }
+        Query technologyQuery = this.ecsWorld.query().with(Technology.class).build();
+        String[] technologyNames = new String[technologyQuery.count()];
+        technologyQuery.each(technologyId -> {
+            EntityView technology = this.ecsWorld.obtainEntityView(technologyId);
+            technologyNames[technology.<TechnologyView>getView(Technology.class).index()] = technology.name();
+        });
+        technologyQuery.destruct();
+        int lawCount = laws.size();
+        float[][] positions = new float[lawCount][ideologyCount];
+        String[][] requirementNameIds = new String[lawCount][];
+        String[][] modifierNameIds = new String[lawCount][];
+        float[][] modifierValues = new float[lawCount][];
+        boolean[][] modifierOverrides = new boolean[lawCount][];
+        ObjectList<String> requirements = new ObjectList<>();
+        ObjectList<String> names = new ObjectList<>();
+        FloatList values = new FloatList();
+        BooleanList overrides = new BooleanList();
+        for (int lawIndex = 0; lawIndex < lawCount; lawIndex++) {
+            EntityView lawEntity = this.ecsWorld.obtainEntityView(laws.entityId(lawIndex));
+            LawView law = lawEntity.getView(Law.class);
+            for (int k = 0; k < ideologyCount; k++) {
+                positions[lawIndex][k] = law.ideologyPositions(k);
+            }
+            requirements.clear();
+            for (int r = 0; r < law.requiredTechnologyIndexesLength(); r++) {
+                int technologyIndex = law.requiredTechnologyIndexes(r);
+                if (technologyIndex >= 0) {
+                    requirements.add(technologyNames[technologyIndex]);
+                }
+            }
+            requirementNameIds[lawIndex] = requirements.toArray(new String[0]);
+            names.clear();
+            values.clear();
+            overrides.clear();
+            ModifiersView modifiers = lawEntity.getView(Modifiers.class);
+            for (int m = 0; m < modifiers.tagIdsLength() && modifiers.tagIds(m) > 0; m++) {
+                names.add(this.ecsWorld.obtainEntityView(modifiers.tagIds(m)).name());
+                values.add(modifiers.values(m));
+                overrides.add(false);
+            }
+            OverridesView lawOverrides = lawEntity.getView(Overrides.class);
+            for (int m = 0; m < lawOverrides.tagIdsLength() && lawOverrides.tagIds(m) > 0; m++) {
+                names.add(this.ecsWorld.obtainEntityView(lawOverrides.tagIds(m)).name());
+                values.add(lawOverrides.values(m));
+                overrides.add(true);
+            }
+            modifierNameIds[lawIndex] = names.toArray(new String[0]);
+            modifierValues[lawIndex] = values.toArray();
+            modifierOverrides[lawIndex] = overrides.toArray();
+        }
+        return new LawTable(groupIndexes, groupEnactmentDays, positions, requirementNameIds, modifierNameIds, modifierValues, modifierOverrides);
+    }
+
+    private NamedTable buildIndexed(long[] ids, int[] colors) {
+        NamedTable.Builder builder = new NamedTable.Builder();
+        for (int index = 0; index < ids.length; index++) {
+            builder.add(ids[index], this.ecsWorld.obtainEntityView(ids[index]).name(), colors != null ? colors[index] : 0);
+        }
         return builder.build();
     }
 

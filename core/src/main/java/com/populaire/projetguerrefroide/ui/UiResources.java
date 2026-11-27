@@ -89,6 +89,7 @@ public class UiResources {
         assetManager.load(Skins.UI_MINIMAP, Skin.class);
         assetManager.load(Skins.UI_PROVINCE, Skin.class);
         assetManager.load(Skins.UI_ECONOMY, Skin.class);
+        assetManager.load(Skins.UI_POLITICS, Skin.class);
         assetManager.load(Skins.UI_LEDGER, Skin.class);
         assetManager.load(Skins.UI_GOTO, Skin.class);
         assetManager.load(Skins.UI_MISSION, Skin.class);
@@ -131,6 +132,7 @@ public class UiResources {
         uiContext.putAllLocalisation(this.localisationDao.readLedger());
         uiContext.putAllLocalisation(this.localisationDao.readEconomy());
         uiContext.putAllLocalisation(this.localisationDao.readOrganisations());
+        uiContext.putAllLocalisation(this.localisationDao.readTechnology());
     }
 
     private void setLanguage(UiContext uiContext) {
