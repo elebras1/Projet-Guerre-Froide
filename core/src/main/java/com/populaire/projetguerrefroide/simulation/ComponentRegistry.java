@@ -88,5 +88,11 @@ public final class ComponentRegistry {
         ecsWorld.component(AirWing.class);
         ecsWorld.component(PopulationIdeology.class);
         ecsWorld.component(CountryPolitics.class);
+        ecsWorld.component(CountryDiplomacy.class);
+        ecsWorld.component(EventModifier.class);
+        ecsWorld.component(PendingEvent.class);
+        ecsWorld.component(EventType.class);
+        ecsWorld.component(DecisionType.class);
+        ecsWorld.component(EventSettings.class);
     }
 }

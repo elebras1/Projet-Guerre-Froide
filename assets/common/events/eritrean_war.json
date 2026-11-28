@@ -1,0 +1,804 @@
+{
+  "events": {
+    "186000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME186000",
+      "desc": "EVTDESC186000",
+      "picture": "Eritrea",
+      "options": [
+        {
+          "name": "EVTOPTA186000",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 50
+              }
+            },
+            {
+              "release": "ERI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB186000",
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 25
+              }
+            },
+            {
+              "release_vassal": "ERI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC186000",
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 10
+            },
+            {
+              "influence": 5
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        }
+      ]
+    },
+    "186001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "release_eritrea_ETH_done"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ERI"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "ideology": "fascistic_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "paternal_auto_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "left_wing_radical_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "any": [
+                        {
+                          "ideology": "maoist_idolg"
+                        },
+                        {
+                          "ideology": "communist_idolg"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3650
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186001",
+      "desc": "EVTDESC186001",
+      "picture": "1988_Eritrean_fighters_3",
+      "options": [
+        {
+          "name": "EVTOPTA186001",
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 50
+              }
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB186001",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 25
+              }
+            },
+            {
+              "release_vassal": "ERI"
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        },
+        {
+          "name": "EVTOPTC186001",
+          "effects": [
+            {
+              "militancy": -0.3
+            },
+            {
+              "influence": -5
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -25
+              }
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            },
+            {
+              "set_global_flag": "ERI_independencewar"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "186002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "release_eritrea_ETH_done"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "ETH_ERI_independence"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ERI"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "ideology": "fascistic_idolg"
+              },
+              {
+                "ideology": "paternal_auto_idolg"
+              },
+              {
+                "ideology": "left_wing_radical_idolg"
+              },
+              {
+                "any": [
+                  {
+                    "ideology": "maoist_idolg"
+                  },
+                  {
+                    "ideology": "communist_idolg"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3650
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186002",
+      "desc": "EVTDESC186002",
+      "picture": "1988_Eritrean_fighters_3",
+      "options": [
+        {
+          "name": "EVTOPTA186002",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "influence": -5
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 50
+              }
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB186002",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 25
+              }
+            },
+            {
+              "release_vassal": "ERI"
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC186002",
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -25
+              }
+            },
+            {
+              "set_country_flag": "ETH_ERI_independence"
+            },
+            {
+              "set_global_flag": "ERI_independencewar"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          },
+          "historical": true
+        }
+      ]
+    },
+    "186003": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "has_global_flag": "ERI_independencewar"
+          },
+          {
+            "not": {
+              "exists": "ERI"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 180
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186003",
+      "desc": "EVTDESC186003",
+      "picture": "1988_Eritrean_fighters",
+      "options": [
+        {
+          "name": "EVTOPTA186003",
+          "effects": [
+            {
+              "militancy": 0.3
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "popularity": -2
+            }
+          ]
+        }
+      ]
+    },
+    "186004": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "has_global_flag": "ERI_independencewar"
+          },
+          {
+            "not": {
+              "exists": "ERI"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186004",
+      "desc": "EVTDESC186004",
+      "picture": "1988_Eritrean_fighters_2",
+      "options": [
+        {
+          "name": "EVTOPTA186004",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "popularity": -5
+            },
+            {
+              "influence": -1
+            }
+          ]
+        }
+      ]
+    },
+    "186005": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "has_global_flag": "ERI_independencewar"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "ERI"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "ideology": "fascistic_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "paternal_auto_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "left_wing_radical_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "any": [
+                        {
+                          "ideology": "maoist_idolg"
+                        },
+                        {
+                          "ideology": "communist_idolg"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3650
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186005",
+      "desc": "EVTDESC186005",
+      "picture": "1988_Eritrean_fighters_4",
+      "options": [
+        {
+          "name": "EVTOPTA186005",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "popularity": -5
+            },
+            {
+              "influence": -10
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": []
+              }
+            },
+            {
+              "war": "ERI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB186005",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "popularity": 5
+            },
+            {
+              "influence": 15
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": []
+              }
+            },
+            {
+              "clr_global_flag": "ERI_independencewar"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "186006": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "country_scope": {
+              "tag": "ETH",
+              "condition": {
+                "owns": 8073
+              }
+            }
+          },
+          {
+            "has_global_flag": "ERI_independencewar"
+          },
+          {
+            "not": {
+              "exists": "ERI"
+            }
+          },
+          {
+            "any": [
+              {
+                "ideology": "fascistic_idolg"
+              },
+              {
+                "ideology": "paternal_auto_idolg"
+              },
+              {
+                "ideology": "left_wing_radical_idolg"
+              },
+              {
+                "any": [
+                  {
+                    "ideology": "maoist_idolg"
+                  },
+                  {
+                    "ideology": "communist_idolg"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3650
+      },
+      "window": {
+        "earliest": "1961-09-01",
+        "latest": "1991-05-24"
+      },
+      "title": "EVTNAME186006",
+      "desc": "EVTDESC186006",
+      "picture": "Eritrea",
+      "options": [
+        {
+          "name": "EVTOPTA186006",
+          "effects": [
+            {
+              "militancy": -1.0
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "popularity": 5
+            },
+            {
+              "influence": 5
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": []
+              }
+            },
+            {
+              "war": "ERI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB186006",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "influence": -5
+            },
+            {
+              "release": "ERI"
+            },
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": []
+              }
+            },
+            {
+              "clr_global_flag": "ERI_independencewar"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "release_eritrea_ETH": {
+      "category": "international",
+      "picture": "Eritrea",
+      "potential": {
+        "all": [
+          {
+            "tag": "ETH"
+          },
+          {
+            "owns": 7989
+          },
+          {
+            "owns": 7990
+          },
+          {
+            "owns": 7991
+          },
+          {
+            "owns": 8072
+          },
+          {
+            "owns": 8073
+          },
+          {
+            "not": {
+              "has_country_flag": "release_eritrea_ETH_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "exists": "ERI"
+            }
+          },
+          {
+            "not": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "not": {
+              "government": "absolute_monarchy_gov"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ETH",
+            "effects": [
+              {
+                "country_event": 186000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "release_eritrea_ETH_done"
+        }
+      ]
+    }
+  }
+}

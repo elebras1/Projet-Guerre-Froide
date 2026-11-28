@@ -1,0 +1,3357 @@
+{
+  "events": {
+    "2071": {
+      "is_triggered_only": true,
+      "title": "EVTNAME2071",
+      "desc": "EVTDESC2071",
+      "picture": "propaganda_poster_anti-capitalism",
+      "options": [
+        {
+          "name": "EVTOPTA2071",
+          "effects": [
+            {
+              "clr_country_flag": "propaganda_campaign_start"
+            },
+            {
+              "set_country_flag": "propaganda_campaign"
+            },
+            {
+              "add_country_modifier": {
+                "name": "propaganda_campaign_outwards",
+                "duration": 182
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2071",
+          "effects": [
+            {
+              "clr_country_flag": "propaganda_campaign_start"
+            },
+            {
+              "set_country_flag": "propaganda_campaign"
+            },
+            {
+              "add_country_modifier": {
+                "name": "propaganda_campaign_inwards",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2106": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "not": {
+              "ideology": "market_liberal_idolg"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1200,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "ideology": "fascistic_idolg"
+            }
+          },
+          {
+            "factor": 0.67,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "interventionism"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2106",
+      "desc": "EVTDESC2106",
+      "picture": "propaganda_poster_industry",
+      "options": [
+        {
+          "name": "EVTOPTA2106",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_industry_triumphs",
+                "duration": 182
+              }
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "2072": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "not": {
+              "ideology": "market_liberal_idolg"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1200,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "ideology": "communist_idolg"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "ideology": "fascistic_idolg"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "interventionism"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2072",
+      "desc": "EVTDESC2072",
+      "picture": "propaganda_poster_factory_worker",
+      "options": [
+        {
+          "name": "EVTOPTA2072",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_industrial_efficiency",
+                "duration": 91
+              }
+            },
+            {
+              "national_unity": 2
+            }
+          ]
+        }
+      ]
+    },
+    "2073": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "not": {
+              "ideology": "market_liberal_idolg"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1200,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "agrarianism"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2073",
+      "desc": "EVTDESC2073",
+      "picture": "propaganda_poster_agriculture",
+      "options": [
+        {
+          "name": "EVTOPTA2073",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_agricultural_efficiency",
+                "duration": 91
+              }
+            },
+            {
+              "national_unity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2074": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "not": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1200,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "ideology": "market_liberal_idolg"
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "social_democrat_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2074",
+      "desc": "EVTDESC2074",
+      "picture": "propaganda_poster_entrepreneur",
+      "options": [
+        {
+          "name": "EVTOPTA2073",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_capitalist_efficiency",
+                "duration": 91
+              }
+            },
+            {
+              "national_unity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2075": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "ideology": "paternal_auto_idolg"
+              },
+              {
+                "ideology": "fascistic_idolg"
+              },
+              {
+                "ideology": "social_cons_idolg"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1200,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "ideology": "fascistic_idolg"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "agrarianism"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2075",
+      "desc": "EVTDESC2075",
+      "picture": "propaganda_housewife",
+      "options": [
+        {
+          "name": "EVTOPTA2075",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_homemaker_efficiency",
+                "duration": 91
+              }
+            },
+            {
+              "national_unity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2076": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2076",
+      "desc": "EVTDESC2076",
+      "picture": "propaganda_radio",
+      "options": [
+        {
+          "name": "EVTOPTA2076",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 20,
+                  "effects": []
+                },
+                {
+                  "chance": 20,
+                  "effects": [
+                    {
+                      "national_unity": 1
+                    }
+                  ]
+                },
+                {
+                  "chance": 20,
+                  "effects": [
+                    {
+                      "national_unity": 2
+                    }
+                  ]
+                },
+                {
+                  "chance": 20,
+                  "effects": [
+                    {
+                      "popularity": 1
+                    }
+                  ]
+                },
+                {
+                  "chance": 20,
+                  "effects": [
+                    {
+                      "popularity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2077": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2077",
+      "desc": "EVTDESC2077",
+      "picture": "propaganda_movie",
+      "options": [
+        {
+          "name": "EVTOPTA2077",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_films_toured_nationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2078": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2078",
+      "desc": "EVTDESC2078",
+      "picture": "propaganda_movie_festival",
+      "options": [
+        {
+          "name": "EVTOPTA2078",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_films_toured_internationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2079": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2079",
+      "desc": "EVTDESC2079",
+      "picture": "1959_propaganda_innovation_showcase",
+      "options": [
+        {
+          "name": "EVTOPTA2079",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_innovation_toured_nationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2080": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2080",
+      "desc": "EVTDESC2080",
+      "picture": "1959_propaganda_innovation_showcase",
+      "options": [
+        {
+          "name": "EVTOPTA2080",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_innovation_toured_internationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2081": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 1460,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2081",
+      "desc": "EVTDESC2081",
+      "picture": "1958_DDR_parteitag_SED",
+      "options": [
+        {
+          "name": "EVTOPTA2081",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_lectures",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2082": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2082",
+      "desc": "EVTDESC2082",
+      "picture": "1960_Castro_speech",
+      "options": [
+        {
+          "name": "EVTOPTA2082",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_town_meetings",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2083": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2083",
+      "desc": "EVTDESC2083",
+      "picture": "1976_street_Moscow",
+      "options": [
+        {
+          "name": "EVTOPTA2083",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 10,
+                  "effects": []
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_1",
+                        "duration": 91
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_1",
+                        "duration": 182
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_1",
+                        "duration": 274
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2083",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 10,
+                  "effects": []
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_2",
+                        "duration": 91
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_2",
+                        "duration": 182
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_2",
+                        "duration": 274
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC2083",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 10,
+                  "effects": []
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_3",
+                        "duration": 91
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_3",
+                        "duration": 182
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "add_country_modifier": {
+                        "name": "propaganda_posters_3",
+                        "duration": 274
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2084": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2084",
+      "desc": "EVTDESC2084",
+      "picture": "Radio_Moscow",
+      "options": [
+        {
+          "name": "EVTOPTA2084",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_radio_stations_promoted",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2085": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2085",
+      "desc": "EVTDESC2085",
+      "picture": "Soviet_Radio_jsmming_VGDSh_dipoles",
+      "options": [
+        {
+          "name": "EVTOPTA2085",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_radio_stations_blocked",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2086": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2086",
+      "desc": "EVTDESC2086",
+      "picture": "1945_Soviet_art",
+      "options": [
+        {
+          "name": "EVTOPTA2086",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_art_toured_internationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2087": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "paternal_auto_idolg"
+                },
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "ideology": "fascistic_idolg"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2087",
+      "desc": "EVTDESC2087",
+      "picture": "1965_Soviet_dance_performance",
+      "options": [
+        {
+          "name": "EVTOPTA2087",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_culture_toured_internationally",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2088": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "not": {
+                  "ideology": "market_liberal_idolg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "interventionism"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "planned_economy"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2088",
+      "desc": "EVTDESC2088",
+      "picture": "1970_Soviet_doctor_Iraq",
+      "options": [
+        {
+          "name": "EVTOPTA2088",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_doctors_sent_overseas",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2089": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "theocracy_gov"
+              },
+              {
+                "government": "authoritarian_gov"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1095,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2089",
+      "desc": "EVTDESC2089",
+      "picture": "1975_Green_Book",
+      "options": [
+        {
+          "name": "EVTOPTA2089",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "influence": 20
+            },
+            {
+              "popularity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2090": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2090",
+      "desc": "EVTDESC2090",
+      "picture": "Communist_school_books",
+      "options": [
+        {
+          "name": "EVTOPTA2090",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_school_textbooks",
+                "duration": 730
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2091": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "theocracy_gov"
+              },
+              {
+                "government": "authoritarian_gov"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2091",
+      "desc": "EVTDESC2091",
+      "picture": "1951_Eva_Juan_Peron",
+      "options": [
+        {
+          "name": "EVTOPTA2091",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_leader_achievements",
+                "duration": 730
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2092": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "theocracy_gov"
+              },
+              {
+                "government": "authoritarian_gov"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2092",
+      "desc": "EVTDESC2092",
+      "picture": "2010_statue_unveiled",
+      "options": [
+        {
+          "name": "EVTOPTA2092",
+          "effects": [
+            {
+              "influence": 15
+            }
+          ]
+        }
+      ]
+    },
+    "2093": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 1460,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_identity": "civic_focus"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "national_identity": "state_building_focus"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2093",
+      "desc": "EVTDESC2093",
+      "picture": "Bust_Thomas_Jefferson",
+      "options": [
+        {
+          "name": "EVTOPTA2093",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "2094": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 1460,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_identity": "civic_focus"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "national_identity": "state_building_focus"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2094",
+      "desc": "EVTDESC2094",
+      "picture": "1982_unveiling_street_sign",
+      "options": [
+        {
+          "name": "EVTOPTA2094",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "2095": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "year": {
+                  "at_least": 1975
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "GER"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "DDR"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "JAP"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "ITA"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "HUN"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "ROM"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "BUL"
+                    }
+                  },
+                  {
+                    "not": {
+                      "tag": "SIA"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1460,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_identity": "state_building_focus"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_identity": "territorial_focus"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2095",
+      "desc": "EVTDESC2095",
+      "picture": "1946_Polish_war_memorial",
+      "options": [
+        {
+          "name": "EVTOPTA2095",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "2096": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2096",
+      "desc": "EVTDESC2096",
+      "picture": "1970_TNO_LEOK",
+      "options": [
+        {
+          "name": "EVTOPTA2096",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 20,
+                      "effects": [
+                        {
+                          "militancy": -0.1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 40,
+                      "effects": [
+                        {
+                          "popularity": -1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "national_unity": -1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5,
+                      "effects": [
+                        {
+                          "country_scope": {
+                            "tag": "THIS",
+                            "effects": [
+                              {
+                                "neutrality": -1
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "relation_with": {
+                        "who": "THIS",
+                        "at_least": -50
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "alliance_with": "THIS"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2097": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2097",
+      "desc": "EVTDESC2097",
+      "picture": "1960_IHT_cover_Europe",
+      "options": [
+        {
+          "name": "EVTOPTA2097",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 20,
+                      "effects": [
+                        {
+                          "popularity": -1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 40,
+                      "effects": [
+                        {
+                          "popularity": -2
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "national_unity": -1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5,
+                      "effects": [
+                        {
+                          "country_scope": {
+                            "tag": "THIS",
+                            "effects": [
+                              {
+                                "neutrality": -1
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "relation_with": {
+                        "who": "THIS",
+                        "at_least": -50
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "alliance_with": "THIS"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2098": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "interventionism"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2098",
+      "desc": "EVTDESC2098",
+      "picture": "1983_KKN_protest_march",
+      "options": [
+        {
+          "name": "EVTOPTA2098",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 20,
+                      "effects": [
+                        {
+                          "militancy": 0.1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 40,
+                      "effects": [
+                        {
+                          "militancy": 0.2
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "national_unity": -2
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5,
+                      "effects": [
+                        {
+                          "country_scope": {
+                            "tag": "THIS",
+                            "effects": [
+                              {
+                                "neutrality": -1
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "national_unity": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "relation_with": {
+                        "who": "THIS",
+                        "at_least": -50
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "alliance_with": "THIS"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2099": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "interventionism"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2099",
+      "desc": "EVTDESC2099",
+      "picture": "1965_new_york_street_scene",
+      "options": [
+        {
+          "name": "EVTOPTA2099",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_emigres_coopted",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2100": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "interventionism"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "economic_system",
+                "is": "laissez_faire"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2100",
+      "desc": "EVTDESC2100",
+      "picture": "1965_unloading_truck",
+      "options": [
+        {
+          "name": "EVTOPTA2100",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "propaganda_trade_unions_coopted",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2101": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2101",
+      "desc": "EVTDESC2101",
+      "picture": "1975_Takeo_Miki_at_UN",
+      "options": [
+        {
+          "name": "EVTOPTA2101",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 20,
+                  "effects": []
+                },
+                {
+                  "chance": 20,
+                  "effects": [
+                    {
+                      "influence": 25
+                    }
+                  ]
+                },
+                {
+                  "chance": 40,
+                  "effects": [
+                    {
+                      "influence": 10
+                    }
+                  ]
+                },
+                {
+                  "chance": 15,
+                  "effects": [
+                    {
+                      "influence": -10
+                    }
+                  ]
+                },
+                {
+                  "chance": 5,
+                  "effects": [
+                    {
+                      "neutrality": -1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2101",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 20,
+                      "effects": [
+                        {
+                          "influence": -25
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 40,
+                      "effects": [
+                        {
+                          "influence": -10
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "influence": 10
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5,
+                      "effects": [
+                        {
+                          "country_scope": {
+                            "tag": "THIS",
+                            "effects": [
+                              {
+                                "neutrality": -1
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "ideology": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "relation_with": {
+                        "who": "THIS",
+                        "at_least": -50
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "alliance_with": "THIS"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2102": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2102",
+      "desc": "EVTDESC2102",
+      "picture": "1970_Friendship_Society",
+      "options": [
+        {
+          "name": "EVTOPTA2102",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 20,
+                      "effects": [
+                        {
+                          "relation": {
+                            "who": "THIS",
+                            "value": 20
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 40,
+                      "effects": [
+                        {
+                          "relation": {
+                            "who": "THIS",
+                            "value": 60
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "relation": {
+                            "who": "THIS",
+                            "value": -10
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5,
+                      "effects": [
+                        {
+                          "country_scope": {
+                            "tag": "THIS",
+                            "effects": [
+                              {
+                                "neutrality": -1
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "relation_with": {
+                      "who": "THIS",
+                      "at_least": 50
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "relation_with": {
+                          "who": "THIS",
+                          "at_least": 125
+                        }
+                      },
+                      {
+                        "military_access": "THIS"
+                      },
+                      {
+                        "alliance_with": "THIS"
+                      },
+                      {
+                        "ideology": "THIS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2102",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "scope": "random_country",
+                  "effects": [
+                    {
+                      "random_list": [
+                        {
+                          "chance": 20,
+                          "effects": []
+                        },
+                        {
+                          "chance": 20,
+                          "effects": [
+                            {
+                              "relation": {
+                                "who": "FROM",
+                                "value": -20
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 40,
+                          "effects": [
+                            {
+                              "relation": {
+                                "who": "FROM",
+                                "value": -60
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 15,
+                          "effects": [
+                            {
+                              "relation": {
+                                "who": "FROM",
+                                "value": 10
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 5,
+                          "effects": [
+                            {
+                              "country_scope": {
+                                "tag": "THIS",
+                                "effects": [
+                                  {
+                                    "neutrality": -1
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "limit": {
+                    "all": [
+                      {
+                        "not": {
+                          "tag": "THIS"
+                        }
+                      },
+                      {
+                        "not": {
+                          "ideology": "THIS"
+                        }
+                      },
+                      {
+                        "not": {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": -50
+                          }
+                        }
+                      },
+                      {
+                        "not": {
+                          "alliance_with": "THIS"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "not": {
+                      "tag": "THIS"
+                    }
+                  },
+                  {
+                    "relation_with": {
+                      "who": "THIS",
+                      "at_least": 50
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "relation_with": {
+                          "who": "THIS",
+                          "at_least": 125
+                        }
+                      },
+                      {
+                        "military_access": "THIS"
+                      },
+                      {
+                        "alliance_with": "THIS"
+                      },
+                      {
+                        "ideology": "THIS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2103": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 912,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_outwards"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2103",
+      "desc": "EVTDESC2103",
+      "picture": "1975_Takeo_Miki_at_UN",
+      "options": [
+        {
+          "name": "EVTOPTA2103",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 20,
+                  "effects": []
+                },
+                {
+                  "chance": 30,
+                  "effects": [
+                    {
+                      "neutrality": 1
+                    }
+                  ]
+                },
+                {
+                  "chance": 15,
+                  "effects": [
+                    {
+                      "war_exhaustion": -1
+                    }
+                  ]
+                },
+                {
+                  "chance": 10,
+                  "effects": [
+                    {
+                      "influence": 10
+                    }
+                  ]
+                },
+                {
+                  "chance": 10,
+                  "effects": [
+                    {
+                      "neutrality": 2
+                    }
+                  ]
+                },
+                {
+                  "chance": 10,
+                  "effects": [
+                    {
+                      "influence": -5
+                    }
+                  ]
+                },
+                {
+                  "chance": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2103",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "random_list": [
+                    {
+                      "chance": 20,
+                      "effects": []
+                    },
+                    {
+                      "chance": 30,
+                      "effects": [
+                        {
+                          "neutrality": -1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 15,
+                      "effects": [
+                        {
+                          "war_exhaustion": 1
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 10,
+                      "effects": [
+                        {
+                          "influence": -10
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 10,
+                      "effects": [
+                        {
+                          "neutrality": -2
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 10,
+                      "effects": [
+                        {
+                          "influence": 5
+                        }
+                      ]
+                    },
+                    {
+                      "chance": 5
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "war": true
+                  },
+                  {
+                    "war_with": "THIS"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2104": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2104",
+      "desc": "EVTDESC2104",
+      "picture": "1947_Radio_Moscow",
+      "options": [
+        {
+          "name": "EVTOPTA2104",
+          "effects": [
+            {
+              "national_unity": 1.5
+            },
+            {
+              "militancy": -0.05
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2104",
+          "effects": [
+            {
+              "influence": 20
+            }
+          ]
+        }
+      ]
+    },
+    "2105": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2105",
+      "desc": "EVTDESC2105",
+      "picture": "1980_Brezhnev_TV_address",
+      "options": [
+        {
+          "name": "EVTOPTA2105",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2105",
+          "effects": [
+            {
+              "influence": 30
+            }
+          ]
+        }
+      ]
+    },
+    "2110": {
+      "trigger": {
+        "has_country_flag": "propaganda_campaign"
+      },
+      "mean_time_to_happen": {
+        "days": 1460,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "propaganda_campaign_inwards"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                },
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "ideology": "market_liberal_idolg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2110",
+      "desc": "EVTDESC2110",
+      "picture": "1968_professors",
+      "options": [
+        {
+          "name": "EVTOPTA2110",
+          "effects": [
+            {
+              "national_unity": -2
+            },
+            {
+              "influence": -20
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2110",
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "popularity": -1
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC2110",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "clr_country_flag": "propaganda_campaign"
+            }
+          ]
+        }
+      ]
+    },
+    "2111": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "propaganda_campaign_inwards"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "propaganda_campaign_outwards"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2111",
+      "desc": "EVTDESC2111",
+      "picture": "propaganda_finished",
+      "options": [
+        {
+          "name": "EVTOPTA2111",
+          "effects": [
+            {
+              "clr_country_flag": "propaganda_campaign"
+            },
+            {
+              "add_country_modifier": {
+                "name": "propaganda_campaign_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2112": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "propaganda_campaign"
+          },
+          {
+            "war": true
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2112",
+      "desc": "EVTDESC2112",
+      "picture": "propaganda_cancelled",
+      "immediate": [
+        {
+          "clr_country_flag": "propaganda_campaign"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA2112",
+          "effects": [
+            {
+              "remove_country_modifier": "propaganda_campaign_outwards"
+            },
+            {
+              "remove_country_modifier": "propaganda_campaign_inwards"
+            },
+            {
+              "add_country_modifier": {
+                "name": "propaganda_campaign_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "propaganda_campaign": {
+      "category": "national",
+      "picture": "propaganda_poster",
+      "allow": {
+        "all": [
+          {
+            "influence": {
+              "at_least": 30
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 25
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "war_games"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "war_games_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "cultural_revolution"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "propaganda_campaign_delay"
+                }
+              }
+            ]
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "set_country_flag": "propaganda_campaign_start"
+        },
+        {
+          "country_event": 2071
+        }
+      ]
+    }
+  }
+}

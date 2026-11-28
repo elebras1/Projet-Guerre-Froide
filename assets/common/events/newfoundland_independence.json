@@ -1,0 +1,2723 @@
+{
+  "events": {
+    "181090": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_referendum_preparations"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_given_to_Canada"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_given_to_United_States"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_does_not_desire_Newfoundland"
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_does_not_desire_Newfoundland"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 183
+      },
+      "window": {
+        "earliest": "1945-01-01",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME181090",
+      "desc": "EVTDESC181090",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA181090",
+          "historical": true,
+          "effects": [
+            {
+              "treasury": -50
+            },
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_referendum_preparations"
+            }
+          ],
+          "ai_chance": {
+            "factor": 84
+          }
+        },
+        {
+          "name": "EVTOPTB181090",
+          "effects": [
+            {
+              "influence": -10
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "USA",
+                    "value": -5
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "CAN",
+                    "value": -10
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC181090",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_Canada",
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -5,
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 20
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "USA",
+                    "value": -10
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  },
+                  {
+                    "owner": {
+                      "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144991
+                  }
+                ],
+                "limit": {
+                  "all": [
+                    {
+                      "exists": "CAN"
+                    },
+                    {
+                      "not": {
+                        "war_with": "CAN"
+                      }
+                    },
+                    {
+                      "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTD181090",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_United_States",
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -5,
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 20
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "CAN",
+                    "value": -25
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  },
+                  {
+                    "owner": {
+                      "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354091
+                  }
+                ],
+                "limit": {
+                  "all": [
+                    {
+                      "exists": "USA"
+                    },
+                    {
+                      "not": {
+                        "war_with": "USA"
+                      }
+                    },
+                    {
+                      "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "181091": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "exists": "CAN"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+                }
+              }
+            ]
+          },
+          {
+            "relation_with": {
+              "who": "CAN",
+              "at_least": -150
+            }
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "has_global_flag": "gflag_ENG_Newfoundland_referendum_preparations"
+          },
+          {
+            "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730
+      },
+      "window": {
+        "earliest": "1948-07-22",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME181091",
+      "desc": "EVTDESC0181091",
+      "picture": "1948_Newfoundland_referendum",
+      "immediate": [
+        {
+          "set_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA181091",
+          "historical": true,
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_Canada"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 20
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "USA",
+                    "value": -5
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144991
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB181091",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+            },
+            {
+              "influence": -20
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC181091",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_United_States",
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -15,
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -25
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354091
+                  }
+                ],
+                "limit": {
+                  "all": [
+                    {
+                      "exists": "USA"
+                    },
+                    {
+                      "not": {
+                        "war_with": "USA"
+                      }
+                    },
+                    {
+                      "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "181092": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "exists": "USA"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+                }
+              }
+            ]
+          },
+          {
+            "relation_with": {
+              "who": "USA",
+              "at_least": -150
+            }
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "has_global_flag": "gflag_ENG_Newfoundland_referendum_preparations"
+          },
+          {
+            "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 812
+      },
+      "window": {
+        "earliest": "1948-06-03",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME181092",
+      "desc": "EVTDESC181092",
+      "picture": "1948_Newfoundland_referendum",
+      "immediate": [
+        {
+          "set_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA181092",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_United_States"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 20
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "CAN",
+                    "value": -15
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354091
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB181092",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+            },
+            {
+              "influence": -20
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -10
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC181092",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_Canada",
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -15,
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -20
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 25
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "not": {
+                      "war_with": "CAN"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144991
+                  }
+                ],
+                "limit": {
+                  "all": [
+                    {
+                      "exists": "CAN"
+                    },
+                    {
+                      "not": {
+                        "war_with": "CAN"
+                      }
+                    },
+                    {
+                      "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        }
+      ]
+    },
+    "181093": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "exists": "USA"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+                }
+              }
+            ]
+          },
+          {
+            "relation_with": {
+              "who": "USA",
+              "at_least": -150
+            }
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "has_global_flag": "gflag_ENG_Newfoundland_referendum_preparations"
+          },
+          {
+            "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 812
+      },
+      "window": {
+        "earliest": "1948-06-03",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME181093",
+      "desc": "EVTDESC181093",
+      "picture": "1948_Newfoundland_referendum",
+      "immediate": [
+        {
+          "set_global_flag": "gflag_ENG_Newfoundland_referendum_complete"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA181093",
+          "historical": true,
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 20
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "USA",
+                    "value": -5
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "CAN",
+                    "value": -10
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        },
+        {
+          "name": "EVTOPTB181093",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_Canada"
+            },
+            {
+              "influence": -20
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "USA",
+                    "value": -10
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                }
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 25
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144991
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTC181093",
+          "effects": [
+            {
+              "set_global_flag": "gflag_ENG_Newfoundland_given_to_United_States",
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -15,
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "CAN",
+                    "value": -20
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  },
+                  {
+                    "owner": {
+                      "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 20
+              },
+              "limit": {
+                "all": [
+                  {
+                    "exists": "USA"
+                  },
+                  {
+                    "not": {
+                      "war_with": "USA"
+                    }
+                  },
+                  {
+                    "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354091
+                  }
+                ],
+                "limit": {
+                  "all": [
+                    {
+                      "exists": "USA"
+                    },
+                    {
+                      "not": {
+                        "war_with": "USA"
+                      }
+                    },
+                    {
+                      "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "181094": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181094",
+      "desc": "EVTDESC181094",
+      "picture": "1948_Newfoundland_joins_Canada",
+      "options": [
+        {
+          "name": "EVTOPTA181094",
+          "effects": [
+            {
+              "influence": 5
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 20
+              }
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "181095": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181095",
+      "desc": "EVTDESC181095",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA181095",
+          "effects": [
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -5
+              }
+            },
+            {
+              "clr_global_flag": "gflag_ENG_Newfoundland_offered_to_Canada"
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_ENG_Newfoundland_offer_delay",
+                "duration": 1460
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "181096": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181096",
+      "desc": "EVTDESC181096",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA181096",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -10
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144991
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "left_wing_radical_idolg"
+                    },
+                    {
+                      "ideology": "social_democrat_idolg"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "any": [
+                          {
+                            "region": "Canada_Labrador"
+                          },
+                          {
+                            "region": "Canada_Newfoundland"
+                          }
+                        ]
+                      },
+                      {
+                        "revolt_risk": {
+                          "at_least": 2
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "province_scope": {
+                    "id": 3641,
+                    "condition": {
+                      "revolt_risk": {
+                        "at_least": 6
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "province_scope": {
+                    "id": 3641,
+                    "condition": {
+                      "revolt_risk": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 12
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "militancy": {
+                    "at_least": 3.0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181096",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "revolt_risk": 1
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "region": "Canada_Labrador"
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "revolt_risk": 1
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "region": "Canada_Labrador"
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "revolt_risk": {
+                "of": 1,
+                "provinces": [
+                  3641
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -25
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CAN",
+                "effects": [
+                  {
+                    "country_event": 144993
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75,
+            "modifiers": [
+              {
+                "factor": 5,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "all": [
+                    {
+                      "any": [
+                        {
+                          "government": "authoritarian_gov"
+                        },
+                        {
+                          "government": "authoritarian_gov"
+                        },
+                        {
+                          "government": "theocracy_gov"
+                        },
+                        {
+                          "government": "absolute_monarchy_gov"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "ideology": "maoist_idolg"
+                              },
+                              {
+                                "ideology": "communist_idolg"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "not": {
+                            "ideology": "left_wing_radical_idolg"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "national_unity": {
+                    "at_least": 85
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "CAN",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "CAN",
+                      "at_least": 75
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "CAN",
+                      "at_least": 150
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "144990": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CAN"
+          },
+          {
+            "exists": "ENG"
+          },
+          {
+            "country_scope": {
+              "tag": "ENG",
+              "condition": {
+                "owns": 3641
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ENG"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_CAN_Canada_does_not_desire_Newfoundland"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "window": {
+        "earliest": "1945-01-01",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME144990",
+      "desc": "EVTDESC144990",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA144990",
+          "historical": true,
+          "effects": [
+            {
+              "set_global_flag": "gflag_CAN_Canada_desires_Newfoundland"
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": 5
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -5
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "add_core": "CAN"
+                      }
+                    ],
+                    "limit": {
+                      "any": [
+                        {
+                          "region": "Canada_Labrador"
+                        },
+                        {
+                          "region": "Canada_Newfoundland"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 85,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any": [
+                    {
+                      "head_of_government": "visionary_type"
+                    },
+                    {
+                      "head_of_government": "ambitious_type"
+                    },
+                    {
+                      "head_of_government": "dictator_type"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "ENG",
+                    "at_least": 75
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "ENG",
+                    "at_least": 150
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ENG",
+                      "at_least": -150
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB144990",
+          "effects": [
+            {
+              "set_global_flag": "gflag_CAN_Canada_does_not_desire_Newfoundland"
+            }
+          ],
+          "ai_chance": {
+            "factor": 15,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ENG",
+                      "at_least": -75
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "144991": {
+      "is_triggered_only": true,
+      "title": "EVTNAME144991",
+      "desc": "EVTDESC144991",
+      "picture": "1948_Newfoundland_joins_Canada",
+      "options": [
+        {
+          "name": "EVTOPTA144991",
+          "effects": [
+            {
+              "set_global_flag": "gflag_CAN_Canada_given_Newfoundland"
+            },
+            {
+              "influence": 5
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "remove_core": "ENG"
+                      },
+                      {
+                        "add_core": "CAN"
+                      },
+                      {
+                        "secede_province": "CAN"
+                      }
+                    ],
+                    "limit": {
+                      "any": [
+                        {
+                          "region": "Canada_Labrador"
+                        },
+                        {
+                          "region": "Canada_Newfoundland"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": -3
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "region": "Canada_Labrador"
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "144992": {
+      "is_triggered_only": true,
+      "title": "EVTNAME144992",
+      "desc": "EVTDESC144992",
+      "picture": "1948_Newfoundland_joins_Canada",
+      "options": [
+        {
+          "name": "EVTOPTA144992",
+          "effects": [
+            {
+              "set_global_flag": "gflag_CAN_Canada_given_Newfoundland"
+            },
+            {
+              "influence": 5
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "remove_core": "ENG"
+                      },
+                      {
+                        "add_core": "CAN"
+                      },
+                      {
+                        "secede_province": "CAN"
+                      }
+                    ],
+                    "limit": {
+                      "any": [
+                        {
+                          "region": "Canada_Labrador"
+                        },
+                        {
+                          "region": "Canada_Newfoundland"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "country_event": 181094
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": -3
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "region": "Canada_Labrador"
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTB144992",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "popularity": -1
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "country_event": 181095
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 2,
+            "modifiers": []
+          }
+        }
+      ]
+    },
+    "144993": {
+      "is_triggered_only": true,
+      "title": "EVTNAM144993",
+      "desc": "EVTDESC144993",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA144993",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "clr_global_flag": "gflag_CAN_Newfoundland_demanded_from_UK"
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_CAN_Newfoundland_demand_delay",
+                "duration": 1460
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "144994": {
+      "is_triggered_only": true,
+      "title": "EVTNAME144994",
+      "desc": "EVTDESC144994",
+      "picture": "1948_Labrador",
+      "options": [
+        {
+          "name": "EVTOPTA144994",
+          "effects": [
+            {
+              "set_global_flag": "gflag_CAN_Canada_given_Newfoundland"
+            },
+            {
+              "influence": 2
+            },
+            {
+              "treasury": -15000
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "remove_core": "USA"
+                      },
+                      {
+                        "add_core": "THIS"
+                      },
+                      {
+                        "secede_province": "THIS"
+                      }
+                    ],
+                    "limit": {
+                      "region": "Canada_Labrador"
+                    }
+                  },
+                  {
+                    "country_event": 354092
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_CAN_newfoundland_fishing_rights_expanded",
+                    "duration": 3650
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "port": true
+                  },
+                  {
+                    "any": [
+                      {
+                        "region": "Canada_Labrador"
+                      },
+                      {
+                        "region": "Canada_Saguenay"
+                      },
+                      {
+                        "region": "Canada_Levis"
+                      },
+                      {
+                        "region": "Canada_New_Brunswick"
+                      },
+                      {
+                        "region": "Canada_Nova_Scotia"
+                      },
+                      {
+                        "region": "Canada_Prince_Edward_Island"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        },
+        {
+          "name": "EVTOPTB144994",
+          "effects": [
+            {
+              "militancy": 0.05
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354093
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": []
+          }
+        }
+      ]
+    },
+    "354090": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "exists": "ENG"
+          },
+          {
+            "country_scope": {
+              "tag": "ENG",
+              "condition": {
+                "owns": 3641
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ENG"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_USA_United_States_does_not_desire_Newfoundland"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "window": {
+        "earliest": "1945-01-01",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME354090",
+      "desc": "EVTDESC354090",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA354090",
+          "effects": [
+            {
+              "set_global_flag": "gflag_USA_United_States_desires_Newfoundland"
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -20
+              }
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": -30
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any": [
+                    {
+                      "head_of_government": "visionary_type"
+                    },
+                    {
+                      "head_of_government": "ambitious_type"
+                    },
+                    {
+                      "head_of_government": "dictator_type"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "relation_with": {
+                    "who": "ENG",
+                    "at_least": 75
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "relation_with": {
+                    "who": "ENG",
+                    "at_least": 150
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ENG",
+                      "at_least": -75
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB354090",
+          "historical": true,
+          "effects": [
+            {
+              "set_global_flag": "gflag_USA_United_States_does_not_desire_Newfoundland"
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        }
+      ]
+    },
+    "354091": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354091",
+      "desc": "EVTDESC354091",
+      "picture": "1948_Newfoundland",
+      "options": [
+        {
+          "name": "EVTOPTA354091",
+          "effects": [
+            {
+              "set_global_flag": "gflag_USA_United_States_given_Newfoundland"
+            },
+            {
+              "influence": 5
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "remove_core": "ENG"
+                      },
+                      {
+                        "add_core": "USA"
+                      },
+                      {
+                        "secede_province": "USA"
+                      }
+                    ],
+                    "limit": {
+                      "any": [
+                        {
+                          "region": "Canada_Labrador"
+                        },
+                        {
+                          "region": "Canada_Newfoundland"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": -3
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "region": "Canada_Labrador"
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "354092": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354092",
+      "desc": "EVTDESC354092",
+      "picture": "1948_Labrador",
+      "options": [
+        {
+          "name": "EVTOPTA354092",
+          "effects": [
+            {
+              "influence": 5
+            },
+            {
+              "relation": {
+                "who": "CAN",
+                "value": 15
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_USA_newfoundland_fishing_rights_curtailed",
+                    "duration": 3650
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "port": true
+                  },
+                  {
+                    "region": "Canada_Newfoundland"
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": 15000
+            }
+          ]
+        }
+      ]
+    },
+    "354093": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354093",
+      "desc": "EVTDESC354093",
+      "picture": "1948_Labrador",
+      "options": [
+        {
+          "name": "EVTOPTA354093"
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_ENG_offer_newfoundland_to_Canada": {
+      "category": "international",
+      "picture": "1948_Newfoundland_joins_Canada",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "has_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+          },
+          {
+            "exists": "CAN"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "truce_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "region": "Canada_Labrador"
+                      },
+                      {
+                        "not": {
+                          "controlled_by": "THIS"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "mod_ENG_Newfoundland_offer_delay"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_ENG_Newfoundland_offered_to_Canada"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "gflag_CAN_Newfoundland_demanded_from_UK"
+                }
+              }
+            ]
+          },
+          {
+            "relation_with": {
+              "who": "CAN",
+              "at_least": -150
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "all": [
+                  {
+                    "any_owned_province": {
+                      "all": [
+                        {
+                          "region": "Canada_Labrador"
+                        },
+                        {
+                          "revolt_risk": {
+                            "at_least": 4
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 3641,
+                      "condition": {
+                        "revolt_risk": {
+                          "at_least": 2
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "relation_with": {
+                  "who": "CAN",
+                  "at_least": 75
+                }
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "war": true
+                },
+                {
+                  "war_exhaustion": {
+                    "at_least": 12
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "all": [
+                    {
+                      "any": [
+                        {
+                          "government": "authoritarian_gov"
+                        },
+                        {
+                          "government": "authoritarian_gov"
+                        },
+                        {
+                          "government": "theocracy_gov"
+                        },
+                        {
+                          "government": "absolute_monarchy_gov"
+                        }
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "ideology": "maoist_idolg"
+                          },
+                          {
+                            "ideology": "communist_idolg"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "ideology": "left_wing_radical_idolg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "social_democrat_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "province_scope": {
+                "id": 3641,
+                "condition": {
+                  "revolt_risk": {
+                    "at_least": 6
+                  }
+                }
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "province_scope": {
+                "id": 3641,
+                "condition": {
+                  "revolt_risk": {
+                    "at_least": 10
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "set_global_flag": "gflag_ENG_Newfoundland_offered_to_Canada"
+        },
+        {
+          "country_scope": {
+            "tag": "CAN",
+            "effects": [
+              {
+                "country_event": 144992
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "dec_CAN_pressure_UK_to_give_us_newfoundland": {
+      "category": "international",
+      "picture": "1948_Newfoundland",
+      "potential": {
+        "all": [
+          {
+            "tag": "CAN"
+          },
+          {
+            "exists": "ENG"
+          },
+          {
+            "not": {
+              "vassal_of": "ENG"
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ENG",
+              "condition": {
+                "owns": 3641
+              }
+            }
+          },
+          {
+            "has_global_flag": "gflag_ENG_Newfoundland_direct_rule_maintained"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "vassal_of": "ENG"
+            }
+          },
+          {
+            "not": {
+              "has_global_flag": "gflag_ENG_Newfoundland_offered_to_Canada"
+            }
+          },
+          {
+            "not": {
+              "has_global_flag": "gflag_CAN_Newfoundland_demanded_from_UK"
+            }
+          },
+          {
+            "not": {
+              "war_with": "ENG"
+            }
+          },
+          {
+            "not": {
+              "truce_with": "ENG"
+            }
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "war": true
+                },
+                {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "ENG",
+                "condition": {
+                  "has_country_modifier": "mod_ENG_Newfoundland_offer_delay"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_CAN_Newfoundland_demand_delay"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "relation_with": {
+                "who": "ENG",
+                "at_least": 175
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "relation_with": {
+                    "who": "ENG",
+                    "at_least": 150
+                  }
+                },
+                {
+                  "alliance_with": "ENG"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "influence": {
+                  "at_least": 50
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "set_global_flag": "gflag_CAN_Newfoundland_demanded_from_UK"
+        },
+        {
+          "influence": -10
+        },
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181096
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "dec_USA_offer_Canada_mainland_newfoundland": {
+      "category": "international",
+      "picture": "1948_Labrador",
+      "potential": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "owns": 3641
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "exists": "CAN"
+                  },
+                  {
+                    "neighbour": "CAN"
+                  },
+                  {
+                    "region_scope": {
+                      "region": "Canada_Quebec",
+                      "condition": {
+                        "owned_by": "CAN"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "exists": "QUE"
+                  },
+                  {
+                    "neighbour": "QUE"
+                  },
+                  {
+                    "region_scope": {
+                      "region": "Canada_Quebec",
+                      "condition": {
+                        "owned_by": "QUE"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_global_flag": "gflag_USA_Canada_offered_mainland_newfoundland"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "war_with": "CAN"
+            }
+          },
+          {
+            "not": {
+              "truce_with": "CAN"
+            }
+          },
+          {
+            "not": {
+              "war_with": "QUE"
+            }
+          },
+          {
+            "not": {
+              "truce_with": "QUE"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "any": [
+                {
+                  "not": {
+                    "relation_with": {
+                      "who": "CAN",
+                      "at_least": 75
+                    }
+                  }
+                },
+                {
+                  "ideology": "fascistic_idolg"
+                },
+                {
+                  "national_identity": "territorial_focus"
+                },
+                {
+                  "national_identity": "state_building_focus"
+                },
+                {
+                  "national_attitude": "imperialism"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "set_global_flag": "gflag_USA_Canada_offered_mainland_newfoundland"
+        },
+        {
+          "province_scope": {
+            "id": 3391,
+            "effects": [
+              {
+                "scope": "owner",
+                "effects": [
+                  {
+                    "country_event": 144994
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

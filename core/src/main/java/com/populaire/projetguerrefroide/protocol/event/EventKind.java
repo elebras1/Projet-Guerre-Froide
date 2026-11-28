@@ -4,7 +4,9 @@ public enum EventKind {
     BUILDING_LEVEL_UP,
     COMMAND_REJECTED,
     LAW_ENACTED,
-    LAW_REJECTED;
+    LAW_REJECTED,
+    COUNTRY_EVENT,
+    WORLD_NEWS;
 
     private static final EventKind[] VALUES = values();
 

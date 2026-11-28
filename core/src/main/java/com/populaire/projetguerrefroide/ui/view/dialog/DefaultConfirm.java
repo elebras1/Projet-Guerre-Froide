@@ -35,7 +35,7 @@ public class DefaultConfirm extends UiWindow {
         ui.shortcut(this, this.declineButton, Input.Keys.ESCAPE);
         this.description.setWrap(true);
         PopupShields.add(ui, this, this.background, leftFlag, rightFlag);
-        PopupShields.draggable(this);
+        ui.draggable(this);
         ui.onClick(this.agreeButton, listener::onOkClicked);
         ui.onClick(this.declineButton, listener::onCancelClicked);
     }

@@ -7,6 +7,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
 import com.populaire.projetguerrefroide.protocol.response.*;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.event.EventEngine;
 
 public final class RequestService {
     private final CountryOverviewHandler countryOverview;
@@ -23,8 +24,9 @@ public final class RequestService {
     private final NationalMarketHandler nationalMarket;
     private final BuildableBuildingsHandler buildableBuildings;
     private final PoliticsDetailsHandler politicsDetails;
+    private final CountryEventsHandler countryEvents;
 
-    public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
+    public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header, EventEngine eventEngine) {
         this.countryOverview = new CountryOverviewHandler(simulationContext, state, header);
         this.countrySummary = new CountrySummaryHandler(simulationContext, state, header);
         this.countryRankings = new CountryRankingsHandler(simulationContext, state, header);
@@ -39,6 +41,7 @@ public final class RequestService {
         this.nationalMarket = new NationalMarketHandler(simulationContext, state, header);
         this.buildableBuildings = new BuildableBuildingsHandler(simulationContext, state, header);
         this.politicsDetails = new PoliticsDetailsHandler(simulationContext, state, header);
+        this.countryEvents = new CountryEventsHandler(simulationContext, state, header, eventEngine);
     }
 
     public void setCatalog(Catalog catalog) {
@@ -56,6 +59,7 @@ public final class RequestService {
         this.nationalMarket.setCatalog(catalog);
         this.buildableBuildings.setCatalog(catalog);
         this.politicsDetails.setCatalog(catalog);
+        this.countryEvents.setCatalog(catalog);
     }
 
     public int serve(RequestBoard board, long publishedBatch) {
@@ -88,6 +92,7 @@ public final class RequestService {
             case NATIONAL_MARKET -> this.nationalMarket.serve((Request<NationalMarket>) request);
             case BUILDABLE_BUILDINGS -> this.buildableBuildings.serve((Request<BuildableBuildings>) request);
             case POLITICS_DETAILS -> this.politicsDetails.serve((Request<PoliticsDetails>) request);
+            case COUNTRY_EVENTS -> this.countryEvents.serve((Request<CountryEvents>) request);
         };
     }
 }

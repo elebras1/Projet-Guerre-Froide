@@ -1,0 +1,4972 @@
+{
+  "events": {
+    "50200": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_1"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 360,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50200",
+      "desc": "EVTDESC50200",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_1",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50200",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "influence": -5
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB50200",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_politician_son_inquiry",
+                "duration": 183
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTC50200",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": []
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "militancy": 0.2
+                    },
+                    {
+                      "national_unity": -2
+                    }
+                  ]
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "popularity": -1
+                    },
+                    {
+                      "national_unity": -1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        }
+      ]
+    },
+    "50201": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_2"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 4,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50201",
+      "desc": "EVTDESC50201",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_2",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50201",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_champagne_unit_disbanded",
+                "duration": 183
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "not": {
+                    "popularity": {
+                      "at_least": 50
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB50201",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "popularity": -2
+            }
+          ],
+          "ai_chance": {
+            "factor": 55,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "popularity": {
+                    "at_least": 90
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "militancy": {
+                      "at_least": 0.3
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC50201",
+          "effects": [
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "set_law": {
+                        "group": "army_model",
+                        "to": "mass_conscript_army"
+                      }
+                    },
+                    {
+                      "militancy": 0.3
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "national_militia"
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "set_law": {
+                        "group": "army_model",
+                        "to": "mass_conscript_army"
+                      }
+                    },
+                    {
+                      "militancy": 0.3
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "50202": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_3"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 3,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50202",
+      "desc": "EVTDESC50202",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_3",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50202",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_research_setback",
+                "duration": 360
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50203": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_4"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 3,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50203",
+      "desc": "EVTDESC50203",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_4",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50203",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_industrial_setback",
+                "duration": 360
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50204": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_5"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 160,
+        "modifiers": [
+          {
+            "factor": 3,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "militancy": {
+                "at_least": 2.0
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "militancy": {
+                "at_least": 4.0
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "militancy": {
+                "at_least": 6.0
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "militancy": {
+                "at_least": 8.0
+              }
+            }
+          },
+          {
+            "factor": 0.66,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.66,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.66,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.66,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50204",
+      "desc": "EVTDESC50204",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_5",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50204",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_peaceful_demonstration",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50205": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_country_modifier": "conscripts_peaceful_demonstration"
+              },
+              {
+                "militancy": {
+                  "at_least": 3.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 24,
+        "modifiers": [
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "militancy": {
+                "at_least": 2.0
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "militancy": {
+                "at_least": 4.0
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "militancy": {
+                "at_least": 6.0
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "militancy": {
+                "at_least": 8.0
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50205",
+      "desc": "EVTDESC50205",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "EVTOPTA50205",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -2
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50205",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_widespread_demonstrations",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50206": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_7"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 640,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50206",
+      "desc": "EVTDESC50206",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_7",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50206",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_poor_condition",
+                "duration": 360
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50207": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_falls_short"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_military"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_returned"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_construction"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_8"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "war": true
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50207",
+      "desc": "EVTDESC50207",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_8",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50207",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_callup_falls_short",
+                "duration": 360
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80,
+            "modifiers": [
+              {
+                "factor": 0.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB50207",
+          "effects": [
+            {
+              "popularity": -1
+            },
+            {
+              "national_unity": -3
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC50207",
+          "effects": [
+            {
+              "popularity": -3
+            },
+            {
+              "militancy": 0.2
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "50208": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_9"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50208",
+      "desc": "EVTDESC50208",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_9",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50208",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "conscripts_labour_experience",
+                "duration": 360
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50209": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_10"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50209",
+      "desc": "EVTDESC50209",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_10",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50209",
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "50210": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_11"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50210",
+      "desc": "EVTDESC50210",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_11",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50210",
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "50211": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_falls_short"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_military"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_returned"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "conscripts_callup_above_target_construction"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_12"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "war": true
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50211",
+      "desc": "EVTDESC50211",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_12",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50211",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_callup_above_target_military",
+                "duration": 360
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0.2,
+                "condition": {
+                  "war": false
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 8
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 12
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 16
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB50211",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_callup_above_target_returned",
+                "duration": 360
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20,
+            "modifiers": [
+              {
+                "factor": 2,
+                "condition": {
+                  "not": {
+                    "war_exhaustion": {
+                      "at_least": 4
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC50211",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscripts_callup_above_target_construction",
+                "duration": 360
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "50212": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_13"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 1.2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.05,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50212",
+      "desc": "EVTDESC50212",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_13",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50212",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "war_exhaustion": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_minor",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        },
+        {
+          "name": "EVTOPTB50212",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_moderate",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        },
+        {
+          "name": "EVTOPTC50212",
+          "effects": [
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "set_law": {
+                        "group": "army_model",
+                        "to": "national_militia"
+                      }
+                    },
+                    {
+                      "militancy": -0.1
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "set_law": {
+                        "group": "army_model",
+                        "to": "mass_conscript_army"
+                      }
+                    },
+                    {
+                      "militancy": -0.1
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "50213": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any_neighbor_country": {
+              "all": [
+                {
+                  "not": {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "national_supremacy"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "relation_with": {
+                      "who": "THIS",
+                      "at_least": 175
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_14"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 1.2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.05,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50213",
+      "desc": "EVTDESC50213",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_14",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50213",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "country_event": 50224
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "neighbour": "THIS"
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "war_with": "THIS"
+                        }
+                      },
+                      {
+                        "not": {
+                          "law": {
+                            "group": "citizenship",
+                            "is": "national_supremacy"
+                          }
+                        }
+                      },
+                      {
+                        "not": {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": 175
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        },
+        {
+          "name": "EVTOPTB50213",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "war_exhaustion": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_minor",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25
+          }
+        }
+      ]
+    },
+    "50224": {
+      "is_triggered_only": true,
+      "title": "EVTNAME50224",
+      "desc": "EVTDESC50224",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "EVTOPTA50224",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": 15
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 75,
+            "modifiers": [
+              {
+                "factor": 3,
+                "condition": {
+                  "any": [
+                    {
+                      "alliance_with": "FROM"
+                    },
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": 100
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB50213",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": -30
+              }
+            },
+            {
+              "national_unity": -1
+            }
+          ],
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": [
+              {
+                "factor": 2,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "professional_army"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "50214": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "has_country_modifier": "draft_dodgers_minor"
+              },
+              {
+                "has_country_modifier": "draft_dodgers_moderate"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "right_of_assembly"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "free_speech"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_15"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 320,
+        "modifiers": [
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50214",
+      "desc": "EVTDESC50214",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_15",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50214",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_memoirs_published",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB50214",
+          "effects": [
+            {
+              "national_unity": -2
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "set_law": {
+                        "group": "public_expression",
+                        "to": "right_of_assembly"
+                      }
+                    },
+                    {
+                      "militancy": 0.1
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "law": {
+                    "group": "public_expression",
+                    "is": "free_speech"
+                  }
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "50215": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "has_country_modifier": "draft_dodgers_minor"
+              },
+              {
+                "has_country_modifier": "draft_dodgers_moderate"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "outlawed_dissent"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_16"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 640,
+        "modifiers": [
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50215",
+      "desc": "EVTDESC50215",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_16",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50215",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_memoirs_distributed",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB50215",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "50216": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_17"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 3,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "conscripts_peaceful_demonstration"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50216",
+      "desc": "EVTDESC50216",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_17",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50216",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_minor",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB50216",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "50217": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_18"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 0.6,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "national_supremacy"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "cultural_exclusion"
+              }
+            }
+          },
+          {
+            "factor": 5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 2.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "ideology": "left_wing_radical_idolg"
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "any_neighbor_country": {
+                "all": [
+                  {
+                    "war_with": "THIS"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "left_wing_radical_idolg"
+                      },
+                      {
+                        "any": [
+                          {
+                            "ideology": "maoist_idolg"
+                          },
+                          {
+                            "ideology": "communist_idolg"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 25,
+            "condition": {
+              "any_neighbor_country": {
+                "all": [
+                  {
+                    "war_with": "THIS"
+                  },
+                  {
+                    "ideology": "fascistic_idolg"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50217",
+      "desc": "EVTDESC50217",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_18",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50217",
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_minor",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB50217",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 85,
+                  "effects": [
+                    {
+                      "country_event": 50225
+                    }
+                  ]
+                },
+                {
+                  "chance": 15,
+                  "effects": [
+                    {
+                      "country_event": 50226
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "50225": {
+      "is_triggered_only": true,
+      "title": "EVTNAME50225",
+      "desc": "EVTDESC50225",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "EVTOPTA50225",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_minor",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50226": {
+      "is_triggered_only": true,
+      "title": "EVTNAME50226",
+      "desc": "EVTDESC50226",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "Unfortunate",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "draft_dodgers_moderate",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50218": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "war": true
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "not": {
+                    "defcon": 4
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_19"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          },
+          {
+            "neutrality": {
+              "at_least": 20
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "right_of_assembly"
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "interventionism"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "agrarianism"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "traditionalism"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 15,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 40
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 60
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50218",
+      "desc": "EVTDESC50218",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_19",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50218",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_lampooning_film",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50219": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_20"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 480,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "national_militia"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "right_of_assembly"
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "interventionism"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "agrarianism"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "economic_system",
+                    "is": "traditionalism"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 40
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 60
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50219",
+      "desc": "EVTDESC50219",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_20",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50219",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_critical_editorial",
+                "duration": 180
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB50219",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "national_unity": -2
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "50220": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_21"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 640,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "church_and_state",
+                "is": "state_religion"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "single_party_state"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 40
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 60
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50220",
+      "desc": "EVTDESC50220",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_21",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50220",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_religious_opposition",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50221": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "mass_conscript_army"
+            }
+          },
+          {
+            "any": [
+              {
+                "war": true
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "defcon": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "neutrality": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "has_country_modifier": "draft_dodgers_minor"
+              },
+              {
+                "has_country_modifier": "draft_dodgers_moderate"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_22"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 640,
+        "modifiers": [
+          {
+            "factor": 0.33,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_minor"
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "draft_dodgers_moderate"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 5
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50221",
+      "desc": "EVTDESC50221",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_22",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50221",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "conscription_union_strike",
+                "duration": 90
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB50221",
+          "effects": [
+            {
+              "national_unity": -1.5
+            },
+            {
+              "militancy": 0.2
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "50222": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "professional_army"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_23"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "professional_army"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "professional_army"
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50222",
+      "desc": "EVTDESC50222",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_23",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50222",
+          "effects": [
+            {
+              "popularity": 1
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "50223": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "army_model",
+              "is": "professional_army"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_24"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_draft_delay_general"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "professional_army"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "professional_army"
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 10
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "war_exhaustion": {
+                "at_least": 20
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50223",
+      "desc": "EVTDESC50223",
+      "picture": "1960_boot_camp",
+      "immediate": [
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_24",
+            "duration": 365
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_draft_delay_general",
+            "duration": 92
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA50223",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "national_unity": -2
+                    }
+                  ]
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "national_unity": -1
+                    }
+                  ]
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "national_unity": 1
+                    }
+                  ]
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "popularity": -2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "add_country_modifier": {
+                "name": "emasculated_military",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTB50223",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "add_country_modifier": {
+                "name": "ambitious_military",
+                "duration": 730
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

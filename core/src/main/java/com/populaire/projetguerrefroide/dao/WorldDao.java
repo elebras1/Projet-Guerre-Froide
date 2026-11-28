@@ -68,4 +68,8 @@ public interface WorldDao {
     Map<String, int[]> readAdjacencies();
 
     Map<String, Map<String, PositionJson>> readPositions();
+
+    Map<String, EventFileJson> readEvents();
+
+    OrganisationsJson readOrganisations();
 }

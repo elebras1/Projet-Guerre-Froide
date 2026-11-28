@@ -1,0 +1,5977 @@
+{
+  "events": {
+    "103000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME103000",
+      "desc": "EVTDESC103000",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA103000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283009
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -100
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 1
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB103000",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 49
+          }
+        },
+        {
+          "name": "EVTOPTC103000",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "103001": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "tag": "YEM"
+              },
+              {
+                "tag": "OMN"
+              },
+              {
+                "tag": "BAH"
+              },
+              {
+                "tag": "KWT"
+              },
+              {
+                "tag": "LBY"
+              },
+              {
+                "tag": "NYE"
+              },
+              {
+                "tag": "SYA"
+              },
+              {
+                "tag": "SDR"
+              },
+              {
+                "tag": "UAE"
+              },
+              {
+                "tag": "SUD"
+              },
+              {
+                "tag": "IRQ"
+              },
+              {
+                "tag": "SAU"
+              },
+              {
+                "tag": "LEB"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "EGY"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SYR"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "JOR"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "exists": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "exists": "ISR"
+          },
+          {
+            "war_with": "ISR"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME103001",
+      "desc": "EVTDESC103001",
+      "picture": "1948_arab_israeli_war",
+      "options": [
+        {
+          "name": "EVTOPTA103001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "country_event": 222008
+                  }
+                ]
+              }
+            },
+            {
+              "end_war": "ISR"
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "JOR"
+            },
+            {
+              "leave_alliance": "SYR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "militancy": 0.3
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB103001",
+          "effects": [
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -1
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "180000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME180000",
+      "desc": "EVTDESC180000",
+      "picture": "1948_Egypt_Invades",
+      "options": [
+        {
+          "name": "EVTOPTA180000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283005
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -200
+              }
+            },
+            {
+              "create_alliance": "PAL"
+            },
+            {
+              "join_war": "PAL"
+            },
+            {
+              "set_global_flag": "1948_palestine_war_EGY_joins"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB180000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283006
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -60
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC180000",
+          "effects": [
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "180001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "EGY"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "any": [
+              {
+                "lost_national": {
+                  "at_least": 0.075
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ISR",
+                  "condition": {
+                    "all": [
+                      {
+                        "controls": 7516
+                      },
+                      {
+                        "controls": 14869
+                      },
+                      {
+                        "controls": 14877
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 3
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.75
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "EGY180001triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME180001",
+      "desc": "EVTDESC180001",
+      "picture": "1949_israel_egypt_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA180001",
+          "historical": true,
+          "effects": [
+            {
+              "secede_province": {
+                "to": "EGY",
+                "provinces": [
+                  14879
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "EGY"
+                  },
+                  {
+                    "secede_province": {
+                      "to": "EGY",
+                      "provinces": [
+                        14879
+                      ]
+                    }
+                  },
+                  {
+                    "country_event": 222002
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "EGY",
+                      "provinces": [
+                        14879
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "JOR"
+            },
+            {
+              "leave_alliance": "SYR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "EGY180001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 33,
+            "modifiers": [
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "controls": 7516
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "controls": 14877
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "controls": 14869
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 15
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 30
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.2
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 8
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 5
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "total_amount_of_brigades": {
+                        "at_least": 11
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB180001",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "set_country_flag": "EGY180001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 67,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 8
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 5
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 20
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 30
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "PAL"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SYR"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "JOR"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "IRQ"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "LEB"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SAU"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "180002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "EGY"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 6
+            }
+          },
+          {
+            "any": [
+              {
+                "lost_national": {
+                  "at_least": 0.4
+                }
+              },
+              {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 0.3
+                    }
+                  },
+                  {
+                    "war_exhaustion": {
+                      "at_least": 20
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.6
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "EGY180002triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME180002",
+      "desc": "EVTDESC180002",
+      "picture": "1949_egypt_israel_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA180002",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "ISR",
+                "provinces": [
+                  14879
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "EGY"
+                  },
+                  {
+                    "country_event": 222003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14879
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "JOR"
+            },
+            {
+              "leave_alliance": "SYR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "EGY180002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTB180002",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 3.0
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "set_country_flag": "EGY180002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        }
+      ]
+    },
+    "180003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME180003",
+      "desc": "EVTDESC180003",
+      "picture": "1948_Gaza_strip",
+      "options": [
+        {
+          "name": "EVTOPTA180003",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "180004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME180004",
+      "desc": "EVTDESC180004",
+      "picture": "1949_egypt_israel_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA180004",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "ISR",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "country_event": 335003
+                  }
+                ]
+              }
+            },
+            {
+              "release": "PAL"
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        },
+        {
+          "name": "EVTOPTB180004",
+          "effects": [
+            {
+              "add_core": {
+                "of": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112
+                ]
+              }
+            },
+            {
+              "remove_core": {
+                "of": "PAL",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879,
+                  5955,
+                  6520,
+                  7800,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226004
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "country_event": 335004
+                  }
+                ]
+              }
+            },
+            {
+              "inherit": "PAL"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "militancy": -1.0
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        }
+      ]
+    },
+    "180005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME180005",
+      "desc": "EVTDESC180005",
+      "picture": "1948_israel_unrwa_beach",
+      "options": [
+        {
+          "name": "EVTOPTA180005",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "national_unity": 1
+            },
+            {
+              "militancy": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    "181000": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "owns": 5955
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "1948_palestine_war_start"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              }
+            ]
+          },
+          {
+            "year": {
+              "at_least": 1948
+            }
+          },
+          {
+            "month": {
+              "at_least": 5
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 14
+      },
+      "window": {
+        "earliest": "1948-05-14",
+        "latest": "1948-12-31"
+      },
+      "title": "EVTNAME181000",
+      "desc": "EVTDESC181000",
+      "picture": "1948_palestine_headline",
+      "options": [
+        {
+          "name": "EVTOPTA181000",
+          "historical": true,
+          "effects": [
+            {
+              "remove_core": {
+                "of": "ENG",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "ISR",
+                "provinces": [
+                  5955,
+                  6231,
+                  7800,
+                  7801,
+                  7802,
+                  14112
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "PAL",
+                "provinces": [
+                  6138,
+                  6327,
+                  6520,
+                  12724,
+                  14879,
+                  14881
+                ]
+              }
+            },
+            {
+              "release": "ISR"
+            },
+            {
+              "release": "PAL"
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "country_event": 222000
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "181001": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "owns": 7893
+          },
+          {
+            "not": {
+              "has_global_flag": "1946_Jordan_released"
+            }
+          },
+          {
+            "year": {
+              "at_least": 1946
+            }
+          },
+          {
+            "month": {
+              "at_least": 5
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 25
+      },
+      "window": {
+        "earliest": "1946-05-25",
+        "latest": "1946-12-31"
+      },
+      "title": "EVTNAME181001",
+      "desc": "EVTDESC181001",
+      "picture": "1946_jordan_independence",
+      "options": [
+        {
+          "name": "EVTOPTA181001",
+          "historical": true,
+          "effects": [
+            {
+              "remove_core": {
+                "of": "ENG",
+                "provinces": [
+                  7893,
+                  7892,
+                  8062,
+                  8061,
+                  8144,
+                  7978,
+                  7894,
+                  1789,
+                  7895
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226006
+                  }
+                ]
+              }
+            },
+            {
+              "release": "JOR"
+            },
+            {
+              "military_access": "JOR"
+            }
+          ]
+        }
+      ]
+    },
+    "221000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME221000",
+      "desc": "EVTDESC221000",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA221000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283007
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.3
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -150
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 99
+          }
+        },
+        {
+          "name": "EVTOPTB221000",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "222000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222000",
+      "desc": "EVTDESC222000",
+      "picture": "1948_palestine_headline",
+      "options": [
+        {
+          "name": "EVTOPTA222000",
+          "historical": true,
+          "effects": [
+            {
+              "add_core": {
+                "of": "ISR",
+                "provinces": [
+                  6138,
+                  6327,
+                  6520,
+                  12724,
+                  14879,
+                  14881
+                ]
+              }
+            },
+            {
+              "supplies": 2500
+            },
+            {
+              "treasury": 100
+            },
+            {
+              "fuel": 50
+            },
+            {
+              "add_country_modifier": {
+                "name": "veteran_ISR_troops_delay",
+                "duration": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "222001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ISR"
+          },
+          {
+            "any": [
+              {
+                "war_with": "PAL"
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "SYR"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "JOR"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "EGY"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "IRQ"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "LEB"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "war_with": "SAU"
+                  },
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "ISR222001triggered"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "veteran_ISR_troops_delay"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 45
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME222001",
+      "desc": "EVTDESC222001",
+      "picture": "1948_Jewish_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA222001",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": 1500
+            },
+            {
+              "fuel": 300
+            },
+            {
+              "set_country_flag": "ISR222001triggered"
+            }
+          ]
+        }
+      ]
+    },
+    "222002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222002",
+      "desc": "EVTDESC222002",
+      "picture": "1949_israel_egypt_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222002",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222003",
+      "desc": "EVTDESC222003",
+      "picture": "1949_israel_egypt_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14879
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14879
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222004",
+      "desc": "EVTDESC222004",
+      "picture": "1949_Israel-Transjordan_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222004",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222005",
+      "desc": "EVTDESC222005",
+      "picture": "1949_Israel-Transjordan_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222005",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14881
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14881
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222006",
+      "desc": "EVTDESC222006",
+      "picture": "1949_israeli_syrian_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222006",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222007",
+      "desc": "EVTDESC222007",
+      "picture": "1949_israeli_syrian_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222007",
+          "effects": [
+            {
+              "add_core": {
+                "of": "ISR",
+                "provinces": [
+                  14882
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14882
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            }
+          ]
+        }
+      ]
+    },
+    "222008": {
+      "is_triggered_only": true,
+      "title": "EVTNAME222008",
+      "desc": "EVTDESC222008",
+      "picture": "1949_israeli_lebanese_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA222008",
+          "effects": [
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "226000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME226000",
+      "desc": "EVTDESC226000",
+      "picture": "1948_Transjordan_Invades",
+      "options": [
+        {
+          "name": "EVTOPTA226000",
+          "historical": true,
+          "effects": [
+            {
+              "add_core": {
+                "of": "JOR",
+                "provinces": [
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283001
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -200
+              }
+            },
+            {
+              "create_alliance": "PAL"
+            },
+            {
+              "join_war": "PAL"
+            },
+            {
+              "set_global_flag": "1948_palestine_war_JOR_joins"
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB226000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283002
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -20
+            },
+            {
+              "supplies": -500
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC226000",
+          "effects": [
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "226001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "JOR"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "lost_national": {
+              "at_least": 0.15
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.75
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.3
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "JOR226001triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME226001",
+      "desc": "EVTDESC226001",
+      "picture": "1949_Israel-Transjordan_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA226001",
+          "historical": true,
+          "effects": [
+            {
+              "secede_province": {
+                "to": "JOR",
+                "provinces": [
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "JOR"
+                  },
+                  {
+                    "country_event": 222004
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "JOR",
+                      "provinces": [
+                        14881
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "EGY"
+            },
+            {
+              "leave_alliance": "SYR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "JOR226001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 33,
+            "modifiers": [
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 15
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 30
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.2
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 8
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 5
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "total_amount_of_brigades": {
+                        "at_least": 11
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB226001",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "set_country_flag": "JOR226001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 67,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 8
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 5
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 20
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 30
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "PAL"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "EGY"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SYR"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "IRQ"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "LEB"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SAU"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "226002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "JOR"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 6
+            }
+          },
+          {
+            "any": [
+              {
+                "lost_national": {
+                  "at_least": 0.5
+                }
+              },
+              {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 0.35
+                    }
+                  },
+                  {
+                    "war_exhaustion": {
+                      "at_least": 20
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "JOR226002triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME226002",
+      "desc": "EVTDESC226002",
+      "picture": "1949_Israel-Transjordan_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA226002",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "ISR",
+                "provinces": [
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "JOR"
+                  },
+                  {
+                    "country_event": 222005
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "secede_province": {
+                      "to": "ISR",
+                      "provinces": [
+                        14881
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "EGY"
+            },
+            {
+              "leave_alliance": "SYR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "JOR226002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTB226002",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 3.0
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "set_country_flag": "JOR226002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        }
+      ]
+    },
+    "226003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME226003",
+      "desc": "EVTDESC226003",
+      "picture": "1949_Jericho_Conference",
+      "options": [
+        {
+          "name": "EVTOPTA226003",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "226004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME226004",
+      "desc": "EVTDESC226004",
+      "picture": "1948_Palistinian_refugees",
+      "options": [
+        {
+          "name": "EVTOPTA226004",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "national_unity": 1
+            },
+            {
+              "militancy": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    "226005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME226005",
+      "desc": "EVTDESC226005",
+      "picture": "1951_Abdullah_Glubb",
+      "options": [
+        {
+          "name": "EVTOPTA226005",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "ISR",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "country_event": 335003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "country_event": 180003
+                  }
+                ]
+              }
+            },
+            {
+              "release": "PAL"
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB226005",
+          "effects": [
+            {
+              "add_core": {
+                "of": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "remove_core": {
+                "of": "PAL",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882,
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879,
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "country_event": 335004
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "country_event": 180005
+                  }
+                ]
+              }
+            },
+            {
+              "inherit": "PAL"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "militancy": -1.0
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "226006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME226006",
+      "desc": "EVTDESC226006",
+      "picture": "1946_jordan_independence",
+      "options": [
+        {
+          "name": "EVTOPTA226006",
+          "historical": true,
+          "effects": [
+            {
+              "add_core": {
+                "of": "JOR",
+                "provinces": [
+                  6520,
+                  14881
+                ]
+              }
+            },
+            {
+              "supplies": 1000
+            },
+            {
+              "treasury": 50
+            },
+            {
+              "fuel": 25
+            },
+            {
+              "set_global_flag": "1946_Jordan_released"
+            }
+          ]
+        }
+      ]
+    },
+    "242000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME242000",
+      "desc": "EVTDESC242000",
+      "picture": "1948_Lebanon_Joins",
+      "options": [
+        {
+          "name": "EVTOPTA242000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283012
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -200
+              }
+            },
+            {
+              "create_alliance": "PAL"
+            },
+            {
+              "join_war": "PAL"
+            },
+            {
+              "set_global_flag": "1948_palestine_war_LEB_joins"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        },
+        {
+          "name": "EVTOPTB242000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "military_access": "LEB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283010
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10
+            },
+            {
+              "supplies": -100
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTC242000",
+          "effects": [
+            {
+              "militancy": 0.3
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "283000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283000",
+      "desc": "EVTDESC283000",
+      "picture": "1948_UN_vote_Palestine",
+      "options": [
+        {
+          "name": "EVTOPTA283000",
+          "historical": true,
+          "effects": [
+            {
+              "add_core": {
+                "of": "PAL",
+                "provinces": [
+                  5955,
+                  6231,
+                  7800,
+                  7801,
+                  7802,
+                  14112
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "war": "ISR"
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": 1000
+            },
+            {
+              "treasury": 50
+            },
+            {
+              "fuel": 25
+            },
+            {
+              "set_global_flag": "1948_palestine_war_start"
+            }
+          ]
+        }
+      ]
+    },
+    "283001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283001",
+      "desc": "EVTDESC283001",
+      "picture": "1948_Transjordan_Joins",
+      "options": [
+        {
+          "name": "EVTOPTA283001",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "283002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283002",
+      "desc": "EVTDESC283002",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA283002",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "supplies": 200
+            },
+            {
+              "treasury": 100
+            },
+            {
+              "fuel": 10
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283002",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283003",
+      "desc": "EVTDESC283003",
+      "picture": "1948_Syria_Joins",
+      "options": [
+        {
+          "name": "EVTOPTA283003",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "283004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283004",
+      "desc": "EVTDESC283004",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA283004",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283004",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 800
+            },
+            {
+              "treasury": 400
+            },
+            {
+              "fuel": 40
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283005",
+      "desc": "EVTDESC283005",
+      "picture": "1948_Egypt_Joins",
+      "options": [
+        {
+          "name": "EVTOPTA283005",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "militancy": -0.2
+            }
+          ]
+        }
+      ]
+    },
+    "283006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283006",
+      "desc": "EVTDESC283006",
+      "picture": "1950_unloading_supplies",
+      "options": [
+        {
+          "name": "EVTOPTA283006",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283006",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 800
+            },
+            {
+              "treasury": 400
+            },
+            {
+              "fuel": 40
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283007",
+      "desc": "EVTDESC283007",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA283007",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "supplies": 200
+            },
+            {
+              "treasury": 100
+            },
+            {
+              "fuel": 10
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283007",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283008": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283008",
+      "desc": "EVTDESC283008",
+      "picture": "1950_unloading_supplies",
+      "options": [
+        {
+          "name": "EVTOPTA283008",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "supplies": 200
+            },
+            {
+              "treasury": 100
+            },
+            {
+              "fuel": 10
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283008",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283009": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283009",
+      "desc": "EVTDESC283009",
+      "picture": "1950_unloading_supplies",
+      "options": [
+        {
+          "name": "EVTOPTA283009",
+          "effects": [
+            {
+              "supplies": 100
+            },
+            {
+              "treasury": 10
+            }
+          ]
+        }
+      ]
+    },
+    "283010": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283010",
+      "desc": "EVTDESC283010",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA283010",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "supplies": 200
+            },
+            {
+              "treasury": 100
+            },
+            {
+              "fuel": 10
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB283010",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "supplies": 400
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "fuel": 20
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "283011": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "PAL"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_israeli_defeat"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "province_scope": {
+                  "id": 7800,
+                  "condition": {
+                    "controlled_by": "PAL"
+                  }
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "province_scope": {
+                        "id": 7800,
+                        "condition": {
+                          "controlled_by": "JOR"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "province_scope": {
+                        "id": 7800,
+                        "condition": {
+                          "controlled_by": "EGY"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "province_scope": {
+                        "id": 7800,
+                        "condition": {
+                          "controlled_by": "SYR"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME283011",
+      "desc": "EVTDESC283011",
+      "picture": "1949_egypt_israel_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA283011",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "country_event": 180003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SYR",
+                "effects": [
+                  {
+                    "country_event": 335003
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 20
+            },
+            {
+              "militancy": -1.5
+            },
+            {
+              "capital": 5955
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ]
+        }
+      ]
+    },
+    "283012": {
+      "is_triggered_only": true,
+      "title": "EVTNAME283012",
+      "desc": "EVTDESC283012",
+      "picture": "1948_Lebanon_Joins",
+      "options": [
+        {
+          "name": "EVTOPTA283012",
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "305000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME305000",
+      "desc": "EVTDESC305000",
+      "picture": "1948_Arab_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA305000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283008
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.3
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -150
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 99
+          }
+        },
+        {
+          "name": "EVTOPTB305000",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "335000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME335000",
+      "desc": "EVTDESC335000",
+      "picture": "1948_Syria_decides",
+      "options": [
+        {
+          "name": "EVTOPTA335000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283003
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -200
+              }
+            },
+            {
+              "create_alliance": "PAL"
+            },
+            {
+              "join_war": "PAL"
+            },
+            {
+              "set_global_flag": "1948_palestine_war_SYR_joins"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB335000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "PAL",
+                "effects": [
+                  {
+                    "country_event": 283004
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -40
+            },
+            {
+              "supplies": -800
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC335000",
+          "effects": [
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 100
+              }
+            },
+            {
+              "non_aggression_pact": "ISR"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "335001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SYR"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "lost_national": {
+              "at_least": 0.1
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.75
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "SYR335001triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 3
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME335001",
+      "desc": "EVTDESC335001",
+      "picture": "1949_israeli_syrian_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA335001",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "SYR"
+                  },
+                  {
+                    "country_event": 222006
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "EGY"
+            },
+            {
+              "leave_alliance": "JOR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "SYR335001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 33,
+            "modifiers": [
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 15
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 30
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.2
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 8
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 5
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 2
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "total_amount_of_brigades": {
+                        "at_least": 11
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB335001",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "set_country_flag": "SYR335001triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 67,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 8
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 5
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 20
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 30
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "PAL"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "EGY"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "JOR"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "IRQ"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "LEB"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.1,
+                "condition": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "war_with": "SAU"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "335002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SYR"
+          },
+          {
+            "war_with": "ISR"
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 6
+            }
+          },
+          {
+            "any": [
+              {
+                "lost_national": {
+                  "at_least": 0.5
+                }
+              },
+              {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 0.35
+                    }
+                  },
+                  {
+                    "war_exhaustion": {
+                      "at_least": 20
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "ISR",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.6
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "SYR335002triggered"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "window": {
+        "earliest": "1948-05-15",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME335002",
+      "desc": "EVTDESC335002",
+      "picture": "1949_israeli_syrian_armistice",
+      "options": [
+        {
+          "name": "EVTOPTA335002",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "ISR",
+                "provinces": [
+                  14882
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ISR",
+                "effects": [
+                  {
+                    "end_war": "SYR"
+                  },
+                  {
+                    "country_event": 222007
+                  }
+                ]
+              }
+            },
+            {
+              "leave_alliance": "PAL"
+            },
+            {
+              "leave_alliance": "EGY"
+            },
+            {
+              "leave_alliance": "JOR"
+            },
+            {
+              "leave_alliance": "LEB"
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "SYR335002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTB335002",
+          "effects": [
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "ISR",
+                "value": -50
+              }
+            },
+            {
+              "militancy": 3.0
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "set_country_flag": "SYR335002triggered"
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        }
+      ]
+    },
+    "335003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME335003",
+      "desc": "EVTDESC335003",
+      "picture": "1948_Gaza_strip",
+      "options": [
+        {
+          "name": "EVTOPTA335003",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "PAL",
+                "value": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "335004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME335004",
+      "desc": "EVTDESC335004",
+      "picture": "1948_Palistinian_refugees",
+      "options": [
+        {
+          "name": "EVTOPTA335004",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "militancy": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    "335005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME335005",
+      "desc": "EVTDESC335005",
+      "picture": "1949_Syria_decides",
+      "options": [
+        {
+          "name": "EVTOPTA335005",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "ISR",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "PAL",
+                "provinces": [
+                  5955,
+                  6138,
+                  6231,
+                  6327,
+                  6520,
+                  7800,
+                  7801,
+                  7802,
+                  12724,
+                  14112,
+                  14879,
+                  14881,
+                  14882
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226003
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "country_event": 180003
+                  }
+                ]
+              }
+            },
+            {
+              "release": "PAL"
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        },
+        {
+          "name": "EVTOPTB335005",
+          "effects": [
+            {
+              "add_core": {
+                "of": "SYR",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882
+                ]
+              }
+            },
+            {
+              "remove_core": {
+                "of": "PAL",
+                "provinces": [
+                  6231,
+                  12724,
+                  14112,
+                  14882,
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879,
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "EGY",
+                "provinces": [
+                  6138,
+                  6327,
+                  7801,
+                  7802,
+                  14879
+                ]
+              }
+            },
+            {
+              "add_core": {
+                "of": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "JOR",
+                "provinces": [
+                  5955,
+                  6520,
+                  7800,
+                  14881
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "JOR",
+                "effects": [
+                  {
+                    "country_event": 226004
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "EGY",
+                "effects": [
+                  {
+                    "country_event": 180005
+                  }
+                ]
+              }
+            },
+            {
+              "inherit": "PAL"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "militancy": -1.0
+            },
+            {
+              "set_global_flag": "1948_war_israeli_defeat"
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "1948_war_arab_minors": {
+      "category": "international",
+      "picture": "1948_Arab_volunteers",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_arab_minors_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "any": [
+              {
+                "tag": "BAH"
+              },
+              {
+                "tag": "KWT"
+              },
+              {
+                "tag": "LBY"
+              },
+              {
+                "tag": "NYE"
+              },
+              {
+                "tag": "OMN"
+              },
+              {
+                "tag": "SDR"
+              },
+              {
+                "tag": "SUD"
+              },
+              {
+                "tag": "SYA"
+              },
+              {
+                "tag": "UAE"
+              },
+              {
+                "tag": "YEM"
+              }
+            ]
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_event": 103000
+        },
+        {
+          "set_country_flag": "1948_war_arab_minors_done"
+        }
+      ]
+    },
+    "1948_war_EGY": {
+      "category": "international",
+      "picture": "1948_Egypt_Invades",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_EGY_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "EGY"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "EGY",
+            "effects": [
+              {
+                "country_event": 180000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_EGY_done"
+        }
+      ]
+    },
+    "1948_war_victory_EGY": {
+      "category": "international",
+      "picture": "1949_egypt_israel_armistice",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_EGY_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_JOR_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_SYR_done"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ISR"
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "EGY"
+          },
+          {
+            "province_scope": {
+              "id": 7800,
+              "condition": {
+                "controlled_by": "EGY"
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "JOR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SYR"
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.25
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "EGY",
+            "effects": [
+              {
+                "country_event": 180004
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "1948_war_victory_EGY_done"
+        }
+      ]
+    },
+    "1948_war_IRQ": {
+      "category": "international",
+      "picture": "1948_Arab_volunteers",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_IRQ_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "IRQ"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "JOR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "IRQ",
+            "effects": [
+              {
+                "country_event": 221000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_IRQ_done"
+        }
+      ]
+    },
+    "1948_war_JOR": {
+      "category": "international",
+      "picture": "1948_Transjordan_Invades",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_JOR_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "JOR"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "JOR",
+            "effects": [
+              {
+                "country_event": 226000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_JOR_done"
+        }
+      ]
+    },
+    "1948_war_victory_JOR": {
+      "category": "international",
+      "picture": "1949_Jericho_Conference",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_JOR_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_EGY_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_SYR_done"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ISR"
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "JOR"
+          },
+          {
+            "province_scope": {
+              "id": 7800,
+              "condition": {
+                "controlled_by": "JOR"
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "SYR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "EGY"
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.25
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "JOR",
+            "effects": [
+              {
+                "country_event": 226005
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "1948_war_victory_JOR_done"
+        }
+      ]
+    },
+    "1948_war_LEB": {
+      "category": "international",
+      "picture": "1948_Lebanon_Joins",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_LEB_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "LEB"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "LEB",
+            "effects": [
+              {
+                "country_event": 242000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_LEB_done"
+        }
+      ]
+    },
+    "1948_war_SAU": {
+      "category": "international",
+      "picture": "1948_Arab_volunteers",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_SAU_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "SAU"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "JOR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "SAU",
+            "effects": [
+              {
+                "country_event": 305000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_SAU_done"
+        }
+      ]
+    },
+    "1948_war_SYR": {
+      "category": "international",
+      "picture": "1948_Syria_decides",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "1948_war_SYR_done"
+            }
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "SYR"
+          },
+          {
+            "exists": "ISR"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "ISR"
+          },
+          {
+            "exists": "PAL"
+          },
+          {
+            "country_scope": {
+              "tag": "PAL",
+              "condition": {
+                "war_with": "ISR"
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "PAL"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "ISR"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "PAL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "SYR",
+            "effects": [
+              {
+                "country_event": 335000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "1948_war_SYR_done"
+        }
+      ]
+    },
+    "1948_war_victory_SYR": {
+      "category": "international",
+      "picture": "1949_Syria_decides",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_SYR_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_EGY_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "1948_war_victory_JOR_done"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ISR"
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "1948_palestine_war_start"
+          },
+          {
+            "tag": "SYR"
+          },
+          {
+            "province_scope": {
+              "id": 7800,
+              "condition": {
+                "controlled_by": "SYR"
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "JOR"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "EGY"
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.25
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "SYR",
+            "effects": [
+              {
+                "country_event": 335005
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "1948_war_victory_SYR_done"
+        }
+      ]
+    }
+  }
+}

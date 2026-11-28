@@ -1,0 +1,2658 @@
+{
+  "events": {
+    "53000": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalBaby"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53000",
+      "desc": "EVTDESC53000",
+      "picture": "1946_Carl_Gustav_is_born",
+      "options": [
+        {
+          "name": "EVTOPTA53000",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalBaby",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53001": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalMarriage_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53001",
+      "desc": "EVTDESC53001",
+      "picture": "1956_Royal_wedding_Monaco",
+      "options": [
+        {
+          "name": "EVTOPTA53001",
+          "effects": [
+            {
+              "treasury": -15
+            },
+            {
+              "influence": 5
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalMarriage_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB53001",
+          "effects": [
+            {
+              "treasury": -15,
+              "limit": {
+                "any_neighbor_country": {
+                  "any": [
+                    {
+                      "same_religion": true
+                    },
+                    {
+                      "same_culture": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_country",
+              "effects": [],
+              "limit": {
+                "any_neighbor_country": {
+                  "any": [
+                    {
+                      "same_religion": true
+                    },
+                    {
+                      "same_culture": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalMarriage_delay",
+                "duration": 365
+              },
+              "limit": {
+                "any_neighbor_country": {
+                  "any": [
+                    {
+                      "same_religion": true
+                    },
+                    {
+                      "same_culture": true
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "53002": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any_neighbor_country": {
+              "all": [
+                {
+                  "not": {
+                    "tag": "THIS"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": -25
+                          }
+                        },
+                        {
+                          "any": [
+                            {
+                              "government": "absolute_monarchy_gov"
+                            },
+                            {
+                              "government": "constitutional_monarchy_gov"
+                            }
+                          ]
+                        },
+                        {
+                          "any": [
+                            {
+                              "same_religion": true
+                            },
+                            {
+                              "same_culture": true
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "any_neighbor_country": {
+                        "all": [
+                          {
+                            "not": {
+                              "tag": "THIS"
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "relation_with": {
+                                  "who": "THIS",
+                                  "at_least": -25
+                                }
+                              },
+                              {
+                                "any": [
+                                  {
+                                    "government": "absolute_monarchy_gov"
+                                  },
+                                  {
+                                    "government": "constitutional_monarchy_gov"
+                                  }
+                                ]
+                              },
+                              {
+                                "any": [
+                                  {
+                                    "same_religion": true
+                                  },
+                                  {
+                                    "same_culture": true
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalBonds_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53002",
+      "desc": "EVTDESC53002",
+      "picture": "1960_Dutch_royal_state_visit_Belgium",
+      "immediate": [
+        {
+          "scope": "any_neighbor_country",
+          "effects": [
+            {
+              "set_country_flag": "flag_monarchyGovernment_royalBonds_immediate"
+            }
+          ],
+          "limit": {
+            "all": [
+              {
+                "not": {
+                  "tag": "THIS"
+                }
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "relation_with": {
+                          "who": "THIS",
+                          "at_least": -25
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "government": "absolute_monarchy_gov"
+                          },
+                          {
+                            "government": "constitutional_monarchy_gov"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "same_religion": true
+                          },
+                          {
+                            "same_culture": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "any_neighbor_country": {
+                      "all": [
+                        {
+                          "not": {
+                            "tag": "THIS"
+                          }
+                        },
+                        {
+                          "all": [
+                            {
+                              "relation_with": {
+                                "who": "THIS",
+                                "at_least": -25
+                              }
+                            },
+                            {
+                              "any": [
+                                {
+                                  "government": "absolute_monarchy_gov"
+                                },
+                                {
+                                  "government": "constitutional_monarchy_gov"
+                                }
+                              ]
+                            },
+                            {
+                              "any": [
+                                {
+                                  "same_religion": true
+                                },
+                                {
+                                  "same_culture": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA53002",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "THIS",
+                    "value": 25
+                  }
+                }
+              ],
+              "limit": {
+                "has_country_flag": "flag_monarchyGovernment_royalBonds_immediate"
+              }
+            },
+            {
+              "influence": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalBonds_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53003": {
+      "trigger": {
+        "all": [
+          {
+            "government": "constitutional_monarchy_gov"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalNegotiation_delay"
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 90
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "national_unity": {
+                "at_least": 75
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "national_unity": {
+                "at_least": 60
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 45
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 30
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 30
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53003",
+      "desc": "EVTDESC53003",
+      "picture": "1956_Anthony_Eden_greets_Queen",
+      "options": [
+        {
+          "name": "EVTOPTA53003",
+          "effects": [
+            {
+              "national_unity": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalNegotiation_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTB53003",
+          "effects": [
+            {
+              "popularity": 3
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalNegotiation_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        },
+        {
+          "name": "EVTOPTC53003",
+          "effects": [
+            {
+              "popularity": -3
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalNegotiation_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25
+          }
+        }
+      ]
+    },
+    "53004": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalStability_delay"
+            }
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 70
+                  }
+                }
+              },
+              {
+                "war_exhaustion": {
+                  "at_least": 15
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "government": "constitutional_monarchy_gov"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53004",
+      "desc": "EVTDESC53004",
+      "picture": "1970_Queen_visits_Australia",
+      "options": [
+        {
+          "name": "EVTOPTA53004",
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "popularity": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalStability_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53005": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalCelebration_delay"
+            }
+          },
+          {
+            "popularity": {
+              "at_least": 60
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 35
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "popularity": {
+                "at_least": 75
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "popularity": {
+                "at_least": 90
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53005",
+      "desc": "EVTDESC53005",
+      "picture": "1977_Silver_Jubilee_Elizabeth_II",
+      "options": [
+        {
+          "name": "EVTOPTA53005",
+          "effects": [
+            {
+              "militancy": -0.2
+            },
+            {
+              "influence": 5
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCelebration_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53006": {
+      "trigger": {
+        "all": [
+          {
+            "government": "constitutional_monarchy_gov"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalTourism"
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    },
+                    {
+                      "militancy": {
+                        "at_least": 2.0
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 30
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "year": {
+                "at_least": 1970
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "influence": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "militancy": {
+                "at_least": 1.5
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "war": true
+                },
+                {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53006",
+      "desc": "EVTDESC53006",
+      "picture": "1965_Buckingham_Palace_with_tourists",
+      "options": [
+        {
+          "name": "EVTOPTA53006",
+          "effects": [
+            {
+              "influence": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTourism",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53007": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalActivism"
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    },
+                    {
+                      "militancy": {
+                        "at_least": 2.0
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 30
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": []
+      },
+      "title": "EVTNAME53007",
+      "desc": "EVTDESC53007",
+      "picture": "1981_Prince_Charles_in_USA",
+      "options": [
+        {
+          "name": "EVTOPTA53007",
+          "effects": [
+            {
+              "influence": 5
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "popularity": 2
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalActivism",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53008": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalStrategy_delay"
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 80
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 20
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "government": "constitutional_monarchy_gov"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 70
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53008",
+      "desc": "EVTDESC53008",
+      "picture": "1962_Spanish_royal_wedding",
+      "options": [
+        {
+          "name": "EVTOPTA53008",
+          "effects": [
+            {
+              "national_unity": 3
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalStrategy_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53020": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalEditorial_delay"
+                }
+              },
+              {
+                "not": {
+                  "law": {
+                    "group": "public_expression",
+                    "is": "outlawed_dissent"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53020",
+      "desc": "EVTDESC53020",
+      "picture": "1956_Greet_Hofmans_affair",
+      "options": [
+        {
+          "name": "EVTOPTA53020",
+          "effects": [
+            {
+              "popularity": -2,
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -5,
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 1,
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalEditorial_delay",
+                "duration": 365
+              },
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25
+          }
+        },
+        {
+          "name": "EVTOPTB53020",
+          "effects": [
+            {
+              "popularity": -1
+            },
+            {
+              "national_unity": -1
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalEditorial_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTC53020",
+          "effects": [
+            {
+              "popularity": 1
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalEditorial_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 25
+          }
+        }
+      ]
+    },
+    "53021": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalNepotism_delay"
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 90
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "national_unity": {
+                "at_least": 75
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "national_unity": {
+                "at_least": 60
+              }
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 45
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 30
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 30
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53021",
+      "desc": "EVTDESC53021",
+      "picture": "1952_King_Saud",
+      "options": [
+        {
+          "name": "EVTOPTA53021",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "popularity": -2
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalNepotism_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTB53021",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "treasury": -30
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalNepotism_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        }
+      ]
+    },
+    "53022": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_monarchyGovernment_royalTitles_delay"
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 90
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53022",
+      "desc": "EVTDESC53022",
+      "picture": "1967_knighthood_ceremony_Sir_Francis_Chichester",
+      "options": [
+        {
+          "name": "EVTOPTA53022",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "popularity": -2
+            },
+            {
+              "treasury": 30
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTitles",
+                "duration": 365
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTitles_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTB53022",
+          "effects": [
+            {
+              "treasury": -15
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTitles_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        }
+      ]
+    },
+    "53023": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalTax_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "popularity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "not": {
+                "popularity": {
+                  "at_least": 50
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53023",
+      "desc": "EVTDESC53023",
+      "picture": "2013_royal_spending",
+      "options": [
+        {
+          "name": "EVTOPTA53023",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "treasury": -15
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTax",
+                "duration": 365
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTax_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB53023",
+          "effects": [
+            {
+              "national_unity": -2
+            },
+            {
+              "treasury": 15
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalTax_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "53024": {
+      "trigger": {
+        "all": [
+          {
+            "government": "absolute_monarchy_gov"
+          },
+          {
+            "law": {
+              "group": "distribution_of_power",
+              "is": "autocracy"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalEmbarressment_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53024",
+      "desc": "EVTDESC53024",
+      "picture": "1980_Luxemburg_royal_portrait",
+      "options": [
+        {
+          "name": "EVTOPTA53024",
+          "effects": [
+            {
+              "national_unity": -2
+            },
+            {
+              "influence": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalEmbarressment_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53025": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalGaffe_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53025",
+      "desc": "EVTDESC53025",
+      "picture": "1971_Shah_at_banquet",
+      "options": [
+        {
+          "name": "EVTOPTA53025",
+          "effects": [
+            {
+              "popularity": -1
+            },
+            {
+              "influence": -10
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalGaffe_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53026": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalDivorce_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53026",
+      "desc": "EVTDESC53026",
+      "picture": "1995_Queen_orders_divorce",
+      "options": [
+        {
+          "name": "EVTOPTA53026",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "popularity": -2
+            },
+            {
+              "influence": -10
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalDivorce_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53027": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalWealth_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53027",
+      "desc": "EVTDESC53027",
+      "picture": "2013_royal_spending",
+      "options": [
+        {
+          "name": "EVTOPTA53027",
+          "effects": [
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "treasury": -100
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "treasury": -10
+                    },
+                    {
+                      "national_unity": -1
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "government": "constitutional_monarchy_gov"
+                }
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalWealth_delay",
+                "duration": 365
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB53027",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalWealth_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53028": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalBlackmail_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53028",
+      "desc": "EVTDESC53028",
+      "picture": "1995_letter_to_Dutch_Queen",
+      "options": [
+        {
+          "name": "EVTOPTA53028",
+          "effects": [
+            {
+              "treasury": -100
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalBlackmail_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        },
+        {
+          "name": "EVTOPTB53028",
+          "effects": [
+            {
+              "random": {
+                "chance": 50,
+                "effects": [
+                  {
+                    "set_country_flag": "flag_monarchyGovernment_royalBlackmail"
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalBlackmail_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        }
+      ]
+    },
+    "53029": {
+      "trigger": {
+        "has_country_flag": "flag_monarchyGovernment_royalBlackmail"
+      },
+      "mean_time_to_happen": {
+        "days": 31
+      },
+      "title": "EVTNAME53029",
+      "desc": "EVTDESC53029",
+      "picture": "2005_Jazmin_Grace_Grimaldi",
+      "options": [
+        {
+          "name": "EVTOPTA53029",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalBlackmail"
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTB53029",
+          "effects": [
+            {
+              "influence": -15
+            },
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalBlackmail"
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        }
+      ]
+    },
+    "53030": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalFued"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53030",
+      "desc": "EVTDESC53030",
+      "picture": "1947_Saudi_princes",
+      "options": [
+        {
+          "name": "EVTOPTA53030",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalFued",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53031": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalHealth_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240
+      },
+      "title": "EVTNAME53031",
+      "desc": "EVTDESC53031",
+      "picture": "1947_Royal_portrait",
+      "options": [
+        {
+          "name": "EVTOPTA53031",
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "national_unity": -2
+                    }
+                  ]
+                },
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "popularity": -2
+                    }
+                  ]
+                },
+                {
+                  "chance": 33,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalHealth_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB53031",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalHealth",
+                "duration": 183
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalHealth_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "53032": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "mod_monarchyGovernment_royalCharity_delay"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 240,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "government": "absolute_monarchy_gov"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME53032",
+      "desc": "EVTDESC53032",
+      "picture": "1947_King_Saud_at_banquet",
+      "options": [
+        {
+          "name": "EVTOPTA53032",
+          "effects": [
+            {
+              "treasury": -5
+            },
+            {
+              "set_country_flag": "flag_monarchyGovernment_royalCharity"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB53032",
+          "effects": [
+            {
+              "popularity": -2
+            },
+            {
+              "national_unity": -1
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCharity_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "53033": {
+      "trigger": {
+        "has_country_flag": "flag_monarchyGovernment_royalCharity"
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "title": "EVTNAME53033",
+      "desc": "EVTDESC53033",
+      "picture": "1954_King_Saud_and_family",
+      "options": [
+        {
+          "name": "EVTOPTA53033",
+          "effects": [
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalCharity",
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "outlawed_dissent"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "random_list": [
+                        {
+                          "chance": 30,
+                          "effects": [
+                            {
+                              "popularity": -4
+                            },
+                            {
+                              "national_unity": -3
+                            },
+                            {
+                              "influence": -20
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 70,
+                          "effects": [
+                            {
+                              "influence": -10
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "outlawed_dissent"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "random_list": [
+                        {
+                          "chance": 40,
+                          "effects": [
+                            {
+                              "popularity": -4
+                            },
+                            {
+                              "national_unity": -3
+                            },
+                            {
+                              "influence": -20
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 60,
+                          "effects": [
+                            {
+                              "influence": -10
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "outlawed_dissent"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "random_list": [
+                        {
+                          "chance": 50,
+                          "effects": [
+                            {
+                              "popularity": -4
+                            },
+                            {
+                              "national_unity": -3
+                            },
+                            {
+                              "influence": -20
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 50,
+                          "effects": [
+                            {
+                              "influence": -5
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "outlawed_dissent"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCharity_delay",
+                "duration": 365
+              },
+              "limit": {
+                "any": [
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "outlawed_dissent"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  },
+                  {
+                    "law": {
+                      "group": "public_expression",
+                      "is": "censorship"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB53033",
+          "effects": [
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalCharity"
+            },
+            {
+              "popularity": -3
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "influence": -15
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCharity_delay",
+                "duration": 365
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "53034": {
+      "trigger": {
+        "has_country_flag": "flag_monarchyGovernment_royalCharity"
+      },
+      "mean_time_to_happen": {
+        "days": 90
+      },
+      "title": "EVTNAME53034",
+      "desc": "EVTDESC53034",
+      "picture": "1954_King_Saud_and_family",
+      "options": [
+        {
+          "name": "EVTOPTA53034",
+          "effects": [
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalCharity"
+            },
+            {
+              "popularity": -1
+            },
+            {
+              "influence": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCharity_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53035": {
+      "trigger": {
+        "has_country_flag": "flag_monarchyGovernment_royalCharity"
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "title": "EVTNAME53035",
+      "desc": "EVTDESC53035",
+      "picture": "1954_King_Saud_and_family",
+      "options": [
+        {
+          "name": "EVTOPTA53035",
+          "effects": [
+            {
+              "clr_country_flag": "flag_monarchyGovernment_royalCharity"
+            },
+            {
+              "popularity": 1
+            },
+            {
+              "influence": 5
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_monarchyGovernment_royalCharity_delay",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "53036": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME53036",
+      "desc": "EVTDESC53036",
+      "picture": "1951_Leopold_III_abdicates",
+      "options": [
+        {
+          "name": "EVTOPTA53036",
+          "effects": [
+            {
+              "influence": -15
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "random_list": [
+                        {
+                          "chance": 50,
+                          "effects": [
+                            {
+                              "national_unity": -4
+                            },
+                            {
+                              "popularity": -2
+                            }
+                          ]
+                        },
+                        {
+                          "chance": 50,
+                          "effects": [
+                            {
+                              "national_unity": -2
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "owner",
+                  "effects": [
+                    {
+                      "national_unity": -2
+                    }
+                  ]
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "government": "constitutional_monarchy_gov"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_MonarchyGovernment_monarchAbdicates": {
+      "category": "national",
+      "potential": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "all": [
+                  {
+                    "government": "constitutional_monarchy_gov"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "head_of_state": "supreme_leader"
+                }
+              },
+              {
+                "not": {
+                  "head_of_state": "iron_lady"
+                }
+              },
+              {
+                "not": {
+                  "head_of_state": "zealous_type"
+                }
+              },
+              {
+                "not": {
+                  "head_of_state": "visionary_type"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                },
+                {
+                  "war": true
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "has_country_modifier": "mod_monarchyGovernment_royalStability_delay"
+                },
+                {
+                  "has_country_modifier": "mod_monarchyGovernment_royalCelebration_delay"
+                },
+                {
+                  "has_country_modifier": "mod_monarchyGovernment_royalStrategy_delay"
+                },
+                {
+                  "has_country_modifier": "mod_monarchyGovernment_royalFued"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "national_unity": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "popularity": {
+                "at_least": 40
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "any": [
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalEditorial_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalNepotism_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalTitles_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalTax_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalEmbarressment_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalGaffe_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalDivorce_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalWealth_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalBlackmail_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalHealth_delay"
+                  },
+                  {
+                    "has_country_modifier": "mod_monarchyGovernment_royalCharity_delay"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "any": [
+                {
+                  "head_of_state": "extremist_type"
+                },
+                {
+                  "head_of_state": "hardliner_type"
+                },
+                {
+                  "head_of_state": "reformer_type"
+                },
+                {
+                  "head_of_state": "ambitious_type"
+                },
+                {
+                  "head_of_state": "visionary_type"
+                },
+                {
+                  "head_of_state": "zealous_type"
+                },
+                {
+                  "head_of_state": "religious_type"
+                },
+                {
+                  "head_of_state": "moral_type"
+                },
+                {
+                  "head_of_state": "parental_type"
+                },
+                {
+                  "head_of_state": "courageous_type"
+                },
+                {
+                  "head_of_state": "loyal_type"
+                },
+                {
+                  "head_of_state": "iron_lady"
+                },
+                {
+                  "head_of_state": "supreme_leader"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 53036
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalEditorial_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalNepotism_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalTitles_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalTax_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalEmbarressment_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalGaffe_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalDivorce_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalWealth_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalBlackmail_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalHealth_delay"
+        },
+        {
+          "remove_country_modifier": "mod_monarchyGovernment_royalCharity_delay"
+        }
+      ],
+      "picture": "1951_Leopold_III_abdicates"
+    }
+  }
+}

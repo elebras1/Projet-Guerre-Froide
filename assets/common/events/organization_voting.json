@@ -1,0 +1,1561 @@
+{
+  "events": {
+    "108000": {
+      "trigger": {
+        "all": [
+          {
+            "num_of_centrifuges_greater": {
+              "at_least": 1
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "same_faction": "THIS"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_ARMSEMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_NUCLEAREMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "UN_EMBARGO_DELAY"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 3
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 7
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 11
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 19
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 39
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "title": "EVTNAME108000",
+      "desc": "EVTDESC108000",
+      "options": [
+        {
+          "name": "EVTOPTA108000",
+          "effects": [
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "country_event": 108001
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "ai": true
+                  },
+                  {
+                    "any": [
+                      {
+                        "not": {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": 75
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "has_country_flag": "UN_EMBARGO"
+                    }
+                  },
+                  {
+                    "organisation": "UN"
+                  },
+                  {
+                    "not": {
+                      "vassal_of": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "all": [
+                        {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": -25
+                          }
+                        },
+                        {
+                          "alliance_with": "THIS"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "UN_EMBARGO_DELAY",
+                "duration": 183
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "clr_country_flag": "UN_EMBARGO_VOTE"
+                },
+                {
+                  "clr_country_flag": "UN_WILL_NOT_VETO"
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "has_country_flag": "UN_EMBARGO_VOTE"
+                  },
+                  {
+                    "has_country_flag": "UN_WILL_NOT_VETO"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1950_embargo"
+    },
+    "108001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME108001",
+      "desc": "EVTDESC108001",
+      "options": [
+        {
+          "name": "EVTOPTA108001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "scope": "owner",
+                        "effects": [
+                          {
+                            "relation": {
+                              "who": "THIS",
+                              "value": -50
+                            }
+                          },
+                          {
+                            "start_voting": {
+                              "organisation": "UN",
+                              "action": 5
+                            }
+                          },
+                          {
+                            "set_country_flag": "UN_EMBARGO_VOTE"
+                          }
+                        ]
+                      }
+                    ],
+                    "limit": {
+                      "owner": {
+                        "not": {
+                          "has_country_flag": "UN_EMBARGO_VOTE"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "UN_WILL_NOT_VETO"
+            }
+          ],
+          "ai_chance": {
+            "factor": 75,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "has_country_flag": "UN_EMBARGO_VOTE"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "vassal_of": "THIS"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -50
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -150
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "is_embargoed": true
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "num_of_warheads_greater": {
+                    "at_least": 1
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "truce_with": "FROM"
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "FROM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB108001",
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "any": [
+                        {
+                          "alliance_with": "THIS"
+                        },
+                        {
+                          "same_faction": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "all": [
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "all": [
+                        {
+                          "same_culture": true
+                        },
+                        {
+                          "same_religion": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1950_embargo"
+    },
+    "108010": {
+      "trigger": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "same_faction": "THIS"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_ARMSEMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "UN_EMBARGO_DELAY"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "revolt_percentage": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "num_of_revolts": {
+                  "at_least": 20
+                }
+              },
+              {
+                "all": [
+                  {
+                    "war": true
+                  },
+                  {
+                    "war_exhaustion": {
+                      "at_least": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1991-12-31"
+      },
+      "title": "EVTNAME108010",
+      "desc": "EVTDESC108010",
+      "options": [
+        {
+          "name": "EVTOPTA108010",
+          "effects": [
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "country_event": 108011
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "ai": true
+                  },
+                  {
+                    "not": {
+                      "relation_with": {
+                        "who": "THIS",
+                        "at_least": 75
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "has_country_flag": "UN_EMBARGO"
+                    }
+                  },
+                  {
+                    "organisation": "UN"
+                  },
+                  {
+                    "not": {
+                      "vassal_of": "THIS"
+                    }
+                  },
+                  {
+                    "not": {
+                      "all": [
+                        {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": -25
+                          }
+                        },
+                        {
+                          "alliance_with": "THIS"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "UN_EMBARGO_DELAY",
+                "duration": 365
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "clr_country_flag": "UN_EMBARGO_VOTE"
+                },
+                {
+                  "clr_country_flag": "UN_WILL_NOT_VETO"
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "has_country_flag": "UN_EMBARGO_VOTE"
+                  },
+                  {
+                    "has_country_flag": "UN_WILL_NOT_VETO"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1960_Cuban_embargo"
+    },
+    "108011": {
+      "is_triggered_only": true,
+      "title": "EVTNAME108011",
+      "desc": "EVTDESC108011",
+      "options": [
+        {
+          "name": "EVTOPTA108011",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "scope": "owner",
+                        "effects": [
+                          {
+                            "relation": {
+                              "who": "THIS",
+                              "value": -50
+                            }
+                          },
+                          {
+                            "start_voting": {
+                              "organisation": "UN",
+                              "action": 3
+                            }
+                          },
+                          {
+                            "set_country_flag": "UN_EMBARGO_VOTE"
+                          }
+                        ]
+                      }
+                    ],
+                    "limit": {
+                      "owner": {
+                        "not": {
+                          "has_country_flag": "UN_EMBARGO_VOTE"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "UN_WILL_NOT_VETO"
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "has_country_flag": "UN_EMBARGO_VOTE"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "vassal_of": "THIS"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -50
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -150
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "is_embargoed": true
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "truce_with": "FROM"
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "FROM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB108011",
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "any": [
+                        {
+                          "alliance_with": "THIS"
+                        },
+                        {
+                          "same_faction": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "all": [
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "all": [
+                        {
+                          "same_culture": true
+                        },
+                        {
+                          "same_religion": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1960_Cuban_embargo_2"
+    },
+    "106000": {
+      "trigger": {
+        "all": [
+          {
+            "num_of_centrifuges_greater": {
+              "at_least": 1
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "same_faction": "THIS"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "NATO_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "NATO_ARMSEMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "NATO_NUCLEAREMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "NATO_EMBARGO_DELAY"
+                }
+              },
+              {
+                "not": {
+                  "organisation": "NATO"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 3
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 7
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 11
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 15
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 19
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "num_of_centrifuges_greater": {
+                "at_least": 39
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1949-04-04",
+        "latest": "1991-12-31"
+      },
+      "title": "EVTNAME106000",
+      "desc": "EVTDESC106000",
+      "options": [
+        {
+          "name": "EVTOPTA106000",
+          "effects": [
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "country_event": 106001
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "ai": true
+                  },
+                  {
+                    "is_org_leader": "NATO"
+                  },
+                  {
+                    "organisation": "NATO"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "vassal_of": "THIS"
+                            }
+                          },
+                          {
+                            "not": {
+                              "all": [
+                                {
+                                  "relation_with": {
+                                    "who": "THIS",
+                                    "at_least": -25
+                                  }
+                                },
+                                {
+                                  "alliance_with": "THIS"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "any": [
+                              {
+                                "not": {
+                                  "relation_with": {
+                                    "who": "THIS",
+                                    "at_least": 75
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "war_with": "THIS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "NATO_EMBARGO_DELAY",
+                "duration": 183
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "clr_country_flag": "NATO_EMBARGO_VOTE"
+                },
+                {
+                  "clr_country_flag": "NATO_WILL_NOT_VETO"
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "has_country_flag": "NATO_EMBARGO_VOTE"
+                  },
+                  {
+                    "has_country_flag": "NATO_WILL_NOT_VETO"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1950_embargo"
+    },
+    "106001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME106001",
+      "desc": "EVTDESC106001",
+      "options": [
+        {
+          "name": "EVTOPTA106001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "scope": "owner",
+                        "effects": [
+                          {
+                            "relation": {
+                              "who": "THIS",
+                              "value": -50
+                            }
+                          },
+                          {
+                            "start_voting": {
+                              "organisation": "NATO",
+                              "action": 5
+                            }
+                          },
+                          {
+                            "set_country_flag": "NATO_EMBARGO_VOTE"
+                          }
+                        ]
+                      }
+                    ],
+                    "limit": {
+                      "owner": {
+                        "not": {
+                          "has_country_flag": "NATO_EMBARGO_VOTE"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "NATO_WILL_NOT_VETO"
+            }
+          ],
+          "ai_chance": {
+            "factor": 75,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "has_country_flag": "NATO_EMBARGO_VOTE"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "vassal_of": "THIS"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -50
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -150
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "is_embargoed": true
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "num_of_warheads_greater": {
+                    "at_least": 1
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "truce_with": "FROM"
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "FROM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB106001",
+          "ai_chance": {
+            "factor": 25,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "any": [
+                        {
+                          "alliance_with": "THIS"
+                        },
+                        {
+                          "same_faction": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "all": [
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "all": [
+                        {
+                          "same_culture": true
+                        },
+                        {
+                          "same_religion": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1950_embargo"
+    },
+    "106010": {
+      "trigger": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "same_faction": "THIS"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "NATO_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "NATO_ARMSEMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "NATO_EMBARGO_DELAY"
+                }
+              },
+              {
+                "not": {
+                  "organisation": "NATO"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "revolt_percentage": {
+                      "at_least": 0.2
+                    }
+                  }
+                ]
+              },
+              {
+                "num_of_revolts": {
+                  "at_least": 20
+                }
+              },
+              {
+                "all": [
+                  {
+                    "war": true
+                  },
+                  {
+                    "war_exhaustion": {
+                      "at_least": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 92
+      },
+      "window": {
+        "earliest": "1949-04-04",
+        "latest": "1991-12-31"
+      },
+      "title": "EVTNAME106010",
+      "desc": "EVTDESC106010",
+      "options": [
+        {
+          "name": "EVTOPTA106010",
+          "effects": [
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "country_event": 106011
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "ai": true
+                  },
+                  {
+                    "is_org_leader": "NATO"
+                  },
+                  {
+                    "organisation": "NATO"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "vassal_of": "THIS"
+                            }
+                          },
+                          {
+                            "not": {
+                              "all": [
+                                {
+                                  "relation_with": {
+                                    "who": "THIS",
+                                    "at_least": -25
+                                  }
+                                },
+                                {
+                                  "alliance_with": "THIS"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "not": {
+                              "relation_with": {
+                                "who": "THIS",
+                                "at_least": 75
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "war_with": "THIS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "NATO_EMBARGO_DELAY",
+                "duration": 365
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "clr_country_flag": "NATO_EMBARGO_VOTE"
+                },
+                {
+                  "clr_country_flag": "NATO_WILL_NOT_VETO"
+                }
+              ],
+              "limit": {
+                "any": [
+                  {
+                    "has_country_flag": "NATO_EMBARGO_VOTE"
+                  },
+                  {
+                    "has_country_flag": "NATO_WILL_NOT_VETO"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1960_Cuban_embargo"
+    },
+    "106011": {
+      "is_triggered_only": true,
+      "title": "EVTNAME106011",
+      "desc": "EVTDESC106011",
+      "options": [
+        {
+          "name": "EVTOPTA106011",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "scope": "owner",
+                        "effects": [
+                          {
+                            "relation": {
+                              "who": "THIS",
+                              "value": -50
+                            }
+                          },
+                          {
+                            "start_voting": {
+                              "organisation": "NATO",
+                              "action": 3
+                            }
+                          },
+                          {
+                            "set_country_flag": "NATO_EMBARGO_VOTE"
+                          }
+                        ]
+                      }
+                    ],
+                    "limit": {
+                      "owner": {
+                        "not": {
+                          "has_country_flag": "NATO_EMBARGO_VOTE"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "NATO_WILL_NOT_VETO"
+            }
+          ],
+          "ai_chance": {
+            "factor": 40,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "has_country_flag": "NATO_EMBARGO_VOTE"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "vassal_of": "THIS"
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -50
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.25,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -150
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "is_embargoed": true
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "truce_with": "FROM"
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "FROM"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB106011",
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "any": [
+                        {
+                          "alliance_with": "THIS"
+                        },
+                        {
+                          "same_faction": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "all": [
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "country_scope": {
+                    "tag": "FROM",
+                    "condition": {
+                      "all": [
+                        {
+                          "same_culture": true
+                        },
+                        {
+                          "same_religion": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1960_Cuban_embargo_2"
+    }
+  },
+  "decisions": {}
+}

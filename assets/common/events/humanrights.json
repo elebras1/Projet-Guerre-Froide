@@ -1,0 +1,2154 @@
+{
+  "events": {
+    "52100": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "public_expression",
+              "is": "free_speech"
+            }
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "national_supremacy"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "cultural_exclusion"
+                    }
+                  },
+                  {
+                    "not": {
+                      "national_unity": {
+                        "at_least": 70
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "militancy": {
+              "at_least": 1.0
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "human_rights_agitation_timer"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 2000,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "outlawed_dissent"
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 65
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 50
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 40
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 30
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 2.0
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52100",
+      "desc": "EVTDESC52100",
+      "options": [
+        {
+          "name": "EVTOPTA52100",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "human_rights_agitation_timer",
+                "duration": 700
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1950_Anti-war_demonstration_Paris"
+    },
+    "52101": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "national_supremacy"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "cultural_exclusion"
+                    }
+                  },
+                  {
+                    "not": {
+                      "national_unity": {
+                        "at_least": 70
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "has_country_modifier": "human_rights_agitation_timer"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 500,
+        "modifiers": [
+          {
+            "factor": 1.25,
+            "condition": {
+              "not": {
+                "militancy": {
+                  "at_least": 1.0
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "national_unity": {
+                "at_least": 90
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52101",
+      "desc": "EVTDESC52101",
+      "options": [
+        {
+          "name": "EVTOPTA52101",
+          "effects": [
+            {
+              "remove_country_modifier": "human_rights_agitation_timer"
+            },
+            {
+              "add_country_modifier": {
+                "name": "human_rights_dissent",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1968_Paris_Riots"
+    },
+    "52102": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "racial_segregation"
+                }
+              },
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "multiculturalism"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_country_modifier": "human_rights_agitation_timer"
+              },
+              {
+                "has_country_modifier": "human_rights_dissent"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 60,
+        "modifiers": [
+          {
+            "factor": 1.5,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "militancy": {
+                "at_least": 2.0
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52102",
+      "desc": "EVTDESC52102",
+      "options": [
+        {
+          "name": "EVTOPTA52102",
+          "effects": [
+            {
+              "remove_country_modifier": "human_rights_agitation_timer"
+            },
+            {
+              "remove_country_modifier": "human_rights_dissent"
+            },
+            {
+              "add_country_modifier": {
+                "name": "human_rights_reform_happiness",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1950_Anti-war_demonstration_Paris"
+    },
+    "52103": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "citizenship",
+              "is": "multiculturalism"
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 80
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "human_rights_trust"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 300,
+        "modifiers": [
+          {
+            "factor": 0.85,
+            "condition": {
+              "any": [
+                {
+                  "government": "presidential_republic_gov"
+                },
+                {
+                  "government": "parliamentary_republic_gov"
+                },
+                {
+                  "government": "constitutional_monarchy_gov"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "national_identity": "humanitarian_focus"
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          },
+          {
+            "factor": 1.3,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "law": {
+                    "group": "public_expression",
+                    "is": "censorship"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "public_expression",
+                    "is": "outlawed_dissent"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52103",
+      "desc": "EVTDESC52103",
+      "options": [
+        {
+          "name": "EVTOPTA52103",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "human_rights_trust",
+                "duration": 365
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1946_United_Nations_flag"
+    },
+    "52104": {
+      "trigger": {
+        "all": [
+          {
+            "law": {
+              "group": "citizenship",
+              "is": "national_supremacy"
+            }
+          },
+          {
+            "any": [
+              {
+                "militancy": {
+                  "at_least": 0.5
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 70
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any_neighbor_country": {
+              "all": [
+                {
+                  "not": {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "national_supremacy"
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "law": {
+                          "group": "citizenship",
+                          "is": "cultural_exclusion"
+                        }
+                      }
+                    },
+                    {
+                      "all": [
+                        {
+                          "same_culture": "THIS"
+                        },
+                        {
+                          "any": [
+                            {
+                              "same_religion": "THIS"
+                            },
+                            {
+                              "law": {
+                                "group": "church_and_state",
+                                "is": "secularism"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "relation_with": {
+                          "who": "THIS",
+                          "at_least": 50
+                        }
+                      }
+                    },
+                    {
+                      "law": {
+                        "group": "public_expression",
+                        "is": "free_speech"
+                      }
+                    },
+                    {
+                      "law": {
+                        "group": "public_expression",
+                        "is": "right_of_assembly"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 10950,
+        "modifiers": [
+          {
+            "factor": 0.8,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 50
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "national_identity": "territorial_focus"
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "any": [
+                {
+                  "national_attitude": "colonialism"
+                },
+                {
+                  "national_attitude": "imperialism"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52104",
+      "desc": "EVTDESC52104",
+      "options": [
+        {
+          "name": "EVTOPTA52104",
+          "effects": [
+            {
+              "kill_random_leaders": 1
+            },
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "country_event": 52105
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "neighbour": "THIS"
+                  },
+                  {
+                    "not": {
+                      "law": {
+                        "group": "citizenship",
+                        "is": "national_supremacy"
+                      }
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "not": {
+                          "relation_with": {
+                            "who": "THIS",
+                            "at_least": 50
+                          }
+                        }
+                      },
+                      {
+                        "law": {
+                          "group": "public_expression",
+                          "is": "free_speech"
+                        }
+                      },
+                      {
+                        "law": {
+                          "group": "public_expression",
+                          "is": "right_of_assembly"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "not": {
+                          "law": {
+                            "group": "citizenship",
+                            "is": "cultural_exclusion"
+                          }
+                        }
+                      },
+                      {
+                        "all": [
+                          {
+                            "same_culture": "THIS"
+                          },
+                          {
+                            "any": [
+                              {
+                                "same_religion": "THIS"
+                              },
+                              {
+                                "law": {
+                                  "group": "church_and_state",
+                                  "is": "secularism"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52105": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52105",
+      "desc": "EVTDESC52105",
+      "options": [
+        {
+          "name": "EVTOPTA52105",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "country_event": 52106
+                  }
+                ]
+              }
+            },
+            {
+              "influence": 2
+            },
+            {
+              "random": {
+                "chance": 50,
+                "effects": []
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB52105",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "random_list": [
+                      {
+                        "chance": 70,
+                        "effects": [
+                          {
+                            "country_event": 52107
+                          }
+                        ]
+                      },
+                      {
+                        "chance": 30,
+                        "effects": [
+                          {
+                            "country_event": 52111
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC52105",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "country_event": 52112
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52106": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52106",
+      "desc": "EVTDESC52106",
+      "options": [
+        {
+          "name": "EVTOPTA52106",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": -15
+              }
+            },
+            {
+              "influence": -1
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "defecting_general_intel",
+                "duration": 167
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52107": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52107",
+      "desc": "EVTDESC52107",
+      "options": [
+        {
+          "name": "EVTOPTA52107",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "country_event": 52108
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB52107",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "defecting_general_intel",
+                "duration": 167
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52108": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52108",
+      "desc": "EVTDESC52108",
+      "options": [
+        {
+          "name": "EVTOPTA52108",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "country_event": 52109
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB52108",
+          "effects": [
+            {
+              "influence": 2
+            },
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "country_event": 52110
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52109": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52109",
+      "desc": "EVTDESC52109",
+      "options": [
+        {
+          "name": "EVTOPTA52109",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": 5
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52110": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52110",
+      "desc": "EVTDESC52110",
+      "options": [
+        {
+          "name": "EVTOPTA52110",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": -20
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "defecting_general_intel",
+                "duration": 167
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52111": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52111",
+      "desc": "EVTDESC52111",
+      "options": [
+        {
+          "name": "EVTOPTA52111",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "defecting_general_intel",
+                "duration": 167
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52112": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52112",
+      "desc": "EVTDESC52112",
+      "options": [
+        {
+          "name": "EVTOPTA52112",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ],
+      "picture": "1954_Soviet_defector"
+    },
+    "52113": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "national_supremacy"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "cultural_exclusion"
+                    }
+                  },
+                  {
+                    "not": {
+                      "national_unity": {
+                        "at_least": 70
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 80
+                  }
+                }
+              },
+              {
+                "militancy": {
+                  "at_least": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "preventing_migration"
+            }
+          },
+          {
+            "any_neighbor_country": {
+              "all": [
+                {
+                  "not": {
+                    "government": "authoritarian_gov"
+                  }
+                },
+                {
+                  "not": {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "national_supremacy"
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "law": {
+                          "group": "citizenship",
+                          "is": "cultural_exclusion"
+                        }
+                      }
+                    },
+                    {
+                      "all": [
+                        {
+                          "same_culture": "THIS"
+                        },
+                        {
+                          "any": [
+                            {
+                              "same_religion": "THIS"
+                            },
+                            {
+                              "law": {
+                                "group": "church_and_state",
+                                "is": "secularism"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7300,
+        "modifiers": [
+          {
+            "factor": 1.3,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "capital_scope": {
+                "any": [
+                  {
+                    "continent": "africa"
+                  },
+                  {
+                    "continent": "asia"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "capital_scope": {
+                "any": [
+                  {
+                    "continent": "europe"
+                  },
+                  {
+                    "continent": "north_america"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52113",
+      "desc": "EVTDESC52113",
+      "options": [
+        {
+          "name": "EVTOPTA52113",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "scope": "random_owned",
+                  "effects": [
+                    {
+                      "scope": "random_neighbor_province",
+                      "effects": [
+                        {
+                          "add_province_modifier": {
+                            "name": "border_migration_hr",
+                            "duration": 365
+                          }
+                        }
+                      ],
+                      "limit": {
+                        "owned_by": "THIS"
+                      }
+                    }
+                  ],
+                  "limit": {
+                    "any_neighbor_province": {
+                      "owned_by": "THIS"
+                    }
+                  }
+                },
+                {
+                  "country_event": 52114
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "neighbour": "THIS"
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "government": "authoritarian_gov"
+                        }
+                      },
+                      {
+                        "not": {
+                          "law": {
+                            "group": "citizenship",
+                            "is": "national_supremacy"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "not": {
+                          "law": {
+                            "group": "citizenship",
+                            "is": "cultural_exclusion"
+                          }
+                        }
+                      },
+                      {
+                        "all": [
+                          {
+                            "same_culture": "THIS"
+                          },
+                          {
+                            "any": [
+                              {
+                                "same_religion": "THIS"
+                              },
+                              {
+                                "law": {
+                                  "group": "church_and_state",
+                                  "is": "secularism"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 10,
+                "condition": {
+                  "capital_scope": {
+                    "continent": "africa"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB52113",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "preventing_migration",
+                "duration": 1095
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "forced_to_stay",
+                    "duration": 730
+                  }
+                }
+              ],
+              "limit": {
+                "any_neighbor_province": {
+                  "not": {
+                    "owned_by": "THIS"
+                  }
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 10,
+                "condition": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "national_identity": "territorial_focus"
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "national_identity": "cultural_bias_focus"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1956_Hungarian_refugees"
+    },
+    "52114": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52114",
+      "desc": "EVTDESC52114",
+      "options": [
+        {
+          "name": "EVTOPTA52114",
+          "effects": [
+            {
+              "influence": 1
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "asylum_seekers",
+                    "duration": 365
+                  }
+                }
+              ],
+              "limit": {
+                "any_neighbor_province": {
+                  "all": [
+                    {
+                      "owned_by": "FROM"
+                    },
+                    {
+                      "has_province_modifier": "border_migration_hr"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 3,
+            "modifiers": [
+              {
+                "factor": 100,
+                "condition": {
+                  "national_identity": "humanitarian_focus"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB52114",
+          "effects": [
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "scope": "random_neighbor_province",
+                  "effects": [
+                    {
+                      "remove_province_modifier": "border_migration_hr"
+                    }
+                  ],
+                  "limit": {
+                    "all": [
+                      {
+                        "owned_by": "FROM"
+                      },
+                      {
+                        "has_province_modifier": "border_migration_hr"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "any_neighbor_province": {
+                  "all": [
+                    {
+                      "owned_by": "FROM"
+                    },
+                    {
+                      "has_province_modifier": "border_migration_hr"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 1,
+            "modifiers": [
+              {
+                "factor": 100,
+                "condition": {
+                  "all": [
+                    {
+                      "ideology": "fascistic_idolg"
+                    },
+                    {
+                      "any": [
+                        {
+                          "not": {
+                            "same_culture": "FROM"
+                          }
+                        },
+                        {
+                          "all": [
+                            {
+                              "not": {
+                                "same_religion": "FROM"
+                              }
+                            },
+                            {
+                              "not": {
+                                "law": {
+                                  "group": "church_and_state",
+                                  "is": "secularism"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "capital_scope": {
+                    "continent": "africa"
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "national_identity": "territorial_focus"
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "all": [
+                    {
+                      "national_identity": "cultural_bias_focus"
+                    },
+                    {
+                      "any": [
+                        {
+                          "not": {
+                            "same_culture": "FROM"
+                          }
+                        },
+                        {
+                          "all": [
+                            {
+                              "not": {
+                                "same_religion": "FROM"
+                              }
+                            },
+                            {
+                              "not": {
+                                "law": {
+                                  "group": "church_and_state",
+                                  "is": "secularism"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1956_Hungarian_refugees_2"
+    },
+    "52115": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "national_supremacy"
+                }
+              },
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "cultural_exclusion"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 80
+                  }
+                }
+              },
+              {
+                "militancy": {
+                  "at_least": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_global_flag": "gflag_brain_drain"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "preventing_migration"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7300,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 0.85,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "capital_scope": {
+                "any": [
+                  {
+                    "continent": "africa"
+                  },
+                  {
+                    "continent": "asia"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 1.05,
+            "condition": {
+              "law": {
+                "group": "church_and_state",
+                "is": "secularism"
+              }
+            }
+          },
+          {
+            "factor": 1.1,
+            "condition": {
+              "national_unity": {
+                "at_least": 90
+              }
+            }
+          },
+          {
+            "factor": 1.2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52115",
+      "desc": "EVTDESC52115",
+      "options": [
+        {
+          "name": "EVTOPTA52115",
+          "effects": [
+            {
+              "set_global_flag": "gflag_brain_drain"
+            },
+            {
+              "add_country_modifier": {
+                "name": "brain_drain",
+                "duration": 365
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "people_are_leaving",
+                    "duration": 365
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "country_event": 52116
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "law": {
+                          "group": "citizenship",
+                          "is": "multiculturalism"
+                        }
+                      },
+                      {
+                        "all": [
+                          {
+                            "law": {
+                              "group": "citizenship",
+                              "is": "racial_segregation"
+                            }
+                          },
+                          {
+                            "same_culture": "THIS"
+                          },
+                          {
+                            "any": [
+                              {
+                                "same_religion": "THIS"
+                              },
+                              {
+                                "law": {
+                                  "group": "church_and_state",
+                                  "is": "secularism"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "law": {
+                          "group": "public_expression",
+                          "is": "free_speech"
+                        }
+                      },
+                      {
+                        "law": {
+                          "group": "public_expression",
+                          "is": "right_of_assembly"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "law": {
+                        "group": "distribution_of_power",
+                        "is": "single_party_state"
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "law": {
+                        "group": "distribution_of_power",
+                        "is": "landed_voting"
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "militancy": {
+                        "at_least": 0.5
+                      }
+                    }
+                  },
+                  {
+                    "national_unity": {
+                      "at_least": 80
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB52115",
+          "effects": [
+            {
+              "set_global_flag": "gflag_brain_drain"
+            },
+            {
+              "add_country_modifier": {
+                "name": "preventing_migration",
+                "duration": 1095
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "forced_to_stay",
+                    "duration": 730
+                  }
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 10,
+                "condition": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "national_identity": "cultural_bias_focus"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "2011_brain_drain"
+    },
+    "52116": {
+      "trigger": {
+        "all": [
+          {
+            "has_global_flag": "gflag_brain_drain"
+          },
+          {
+            "national_unity": {
+              "at_least": 60
+            }
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "multiculturalism"
+                }
+              },
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "racial_segregation"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "free_speech"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "right_of_assembly"
+                }
+              },
+              {
+                "law": {
+                  "group": "public_expression",
+                  "is": "censorship"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "preventing_migration"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "brain_drain"
+            }
+          },
+          {
+            "not": {
+              "law": {
+                "group": "distribution_of_power",
+                "is": "landed_voting"
+              }
+            }
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 1.5
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 62,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.67,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "free_speech"
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "law": {
+                "group": "public_expression",
+                "is": "censorship"
+              }
+            }
+          },
+          {
+            "factor": 0.67,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "multiculturalism"
+              }
+            }
+          },
+          {
+            "factor": 0.67,
+            "condition": {
+              "national_unity": {
+                "at_least": 90
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 70
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52116",
+      "desc": "EVTDESC52116",
+      "options": [
+        {
+          "name": "EVTOPTA52116",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "educated_immigrants",
+                "duration": 365
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "migration_hotspot",
+                    "duration": 365
+                  }
+                }
+              ]
+            },
+            {
+              "clr_global_flag": "gflag_brain_drain"
+            }
+          ]
+        }
+      ],
+      "picture": "2011_brain_drain"
+    },
+    "52117": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "citizenship",
+                  "is": "national_supremacy"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "law": {
+                      "group": "citizenship",
+                      "is": "cultural_exclusion"
+                    }
+                  },
+                  {
+                    "not": {
+                      "national_unity": {
+                        "at_least": 70
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 80
+                  }
+                }
+              },
+              {
+                "militancy": {
+                  "at_least": 1.0
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "preventing_migration"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 9125,
+        "modifiers": [
+          {
+            "factor": 1.3,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "capital_scope": {
+                "any": [
+                  {
+                    "continent": "africa"
+                  },
+                  {
+                    "continent": "asia"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "capital_scope": {
+                "any": [
+                  {
+                    "continent": "europe"
+                  },
+                  {
+                    "continent": "north_america"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME52117",
+      "desc": "EVTDESC52117",
+      "options": [
+        {
+          "name": "EVTOPTA52117",
+          "effects": [
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "people_are_leaving",
+                    "duration": 365
+                  }
+                }
+              ]
+            },
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "country_event": 52118
+                }
+              ],
+              "limit": {
+                "national_identity": "humanitarian_focus"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 12,
+                "condition": {
+                  "capital_scope": {
+                    "continent": "africa"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB52117",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "preventing_migration",
+                "duration": 1095
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "forced_to_stay",
+                    "duration": 730
+                  }
+                }
+              ],
+              "limit": {
+                "any_neighbor_province": {
+                  "not": {
+                    "owned_by": "THIS"
+                  }
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 10,
+                "condition": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "national_identity": "cultural_bias_focus"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "picture": "1956_Hungarian_refugees"
+    },
+    "52118": {
+      "is_triggered_only": true,
+      "title": "EVTNAME52118",
+      "desc": "EVTDESC52118",
+      "options": [
+        {
+          "name": "EVTOPTA52118",
+          "effects": [
+            {
+              "influence": 1
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "asylum_seekers",
+                    "duration": 365
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "picture": "1956_Hungarian_refugees_2"
+    }
+  },
+  "decisions": {}
+}

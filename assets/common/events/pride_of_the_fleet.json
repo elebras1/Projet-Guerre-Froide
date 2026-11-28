@@ -1,0 +1,46 @@
+{
+  "events": {
+    "400": {
+      "is_triggered_only": true,
+      "title": "EVTNAME400",
+      "desc": "EVTDESC400",
+      "picture": "2006_Belleau_Wood",
+      "options": [
+        {
+          "name": "EVTOPTA400",
+          "effects": [
+            {
+              "militancy": -0.1
+            },
+            {
+              "war_exhaustion": -1
+            }
+          ]
+        }
+      ]
+    },
+    "401": {
+      "is_triggered_only": true,
+      "title": "EVTNAME401",
+      "desc": "EVTDESC401",
+      "picture": "2006_Belleau_Wood",
+      "options": [
+        {
+          "name": "EVTOPTA401",
+          "effects": [
+            {
+              "war_exhaustion": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "pride_of_the_fleet_dead",
+                "duration": 30
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

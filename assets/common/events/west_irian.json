@@ -1,0 +1,1350 @@
+{
+  "events": {
+    "213000": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME213000",
+      "desc": "EVTDESC213000",
+      "picture": "1960_Sukarno",
+      "options": [
+        {
+          "name": "EVTOPTA213000",
+          "historical": true,
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "secede_province": "INO"
+                  },
+                  {
+                    "remove_core": "HOL"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -5
+            },
+            {
+              "militancy": 0.5
+            },
+            {
+              "treasury": 1500
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": 100
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219001
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        },
+        {
+          "name": "EVTOPTB213000",
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "add_core": "WPA"
+                  },
+                  {
+                    "remove_core": "HOL"
+                  },
+                  {
+                    "secede_province": "INO"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 75
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": -50
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219002
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC213000",
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "add_core": "WPA"
+                  },
+                  {
+                    "remove_core": "HOL"
+                  }
+                ]
+              }
+            },
+            {
+              "release": "WPA"
+            },
+            {
+              "country_scope": {
+                "tag": "WPA",
+                "effects": []
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": -150
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219003
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 15
+          }
+        },
+        {
+          "name": "EVTOPTD213000",
+          "effects": [
+            {
+              "influence": 3
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": -150
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219007
+                  }
+                ]
+              }
+            },
+            {
+              "set_global_flag": "HOL_keep_WPA"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "213001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME213001",
+      "desc": "EVTDESC213001",
+      "picture": "1962_New_York_Accords",
+      "options": [
+        {
+          "name": "EVTOPTA213001",
+          "historical": true,
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "secede_province": "INO"
+                  },
+                  {
+                    "remove_core": "HOL"
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -5
+            },
+            {
+              "militancy": 0.5
+            },
+            {
+              "supplies": 1200
+            },
+            {
+              "treasury": 500
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 75
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": 100
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219008
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB213001",
+          "effects": [
+            {
+              "relation": {
+                "who": "INO",
+                "value": -50
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354231
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    },
+    "213002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME213002",
+      "desc": "EVTDESC213002",
+      "picture": "1969_Dutch_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA213002",
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "popularity": 10
+            },
+            {
+              "influence": 8
+            }
+          ]
+        }
+      ]
+    },
+    "219000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219000",
+      "desc": "EVTDESC219000",
+      "picture": "1960_Sukarno",
+      "options": [
+        {
+          "name": "EVTOPTA219000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "HOL",
+                "effects": [
+                  {
+                    "country_event": 213000
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        },
+        {
+          "name": "EVTOPTB219000",
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "remove_core": "INO"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -10
+            },
+            {
+              "popularity": -15
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        }
+      ]
+    },
+    "219001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219001",
+      "desc": "EVTDESC219001",
+      "picture": "1962_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA219001",
+          "effects": [
+            {
+              "militancy": -1.0
+            },
+            {
+              "popularity": 10
+            },
+            {
+              "influence": 5
+            },
+            {
+              "inherit": "WPA"
+            }
+          ]
+        }
+      ]
+    },
+    "219002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219002",
+      "desc": "EVTDESC219002",
+      "picture": "1969_Western_Papua_Flag",
+      "options": [
+        {
+          "name": "EVTOPTA219002",
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "influence": 1
+            },
+            {
+              "create_vassal": "WPA"
+            },
+            {
+              "create_alliance": "WPA"
+            }
+          ]
+        }
+      ]
+    },
+    "219003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219003",
+      "desc": "EVTDESC219003",
+      "picture": "1969_Western_Papua_Flag",
+      "options": [
+        {
+          "name": "EVTOPTA219003",
+          "effects": [
+            {
+              "militancy": -0.5
+            },
+            {
+              "war": "WPA"
+            },
+            {
+              "influence": 1
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB219003",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "influence": -5
+            }
+          ]
+        }
+      ]
+    },
+    "219004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219004",
+      "desc": "EVTDESC219004",
+      "picture": "1960_Sukarno",
+      "options": [
+        {
+          "name": "EVTOPTA219004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "WPA",
+                "effects": [
+                  {
+                    "country_event": 362000
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB219004",
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Indonesia_Irian_Jaya_Barat",
+                "effects": [
+                  {
+                    "remove_core": "INO"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -15
+            },
+            {
+              "popularity": -15
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "219005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219005",
+      "desc": "EVTDESC219005",
+      "picture": "1962_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA219005",
+          "effects": [
+            {
+              "militancy": -1.0
+            },
+            {
+              "popularity": 10
+            },
+            {
+              "inherit": "WPA"
+            }
+          ]
+        }
+      ]
+    },
+    "219006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219006",
+      "desc": "EVTDESC219006",
+      "picture": "1969_Western_Papua_Flag",
+      "options": [
+        {
+          "name": "EVTOPTA219006",
+          "effects": [
+            {
+              "relation": {
+                "who": "UN",
+                "value": -100
+              }
+            },
+            {
+              "war": "WPA"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB219006",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "relation": {
+                "who": "WPA",
+                "value": 100
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "219007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219007",
+      "desc": "EVTDESC219007",
+      "picture": "1969_Dutch_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA219007",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "influence": -10
+            }
+          ]
+        }
+      ]
+    },
+    "219008": {
+      "is_triggered_only": true,
+      "title": "EVTNAME219008",
+      "desc": "EVTDESC219008",
+      "picture": "1962_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA219008",
+          "effects": [
+            {
+              "militancy": -1.0
+            },
+            {
+              "popularity": 10
+            },
+            {
+              "influence": 5
+            },
+            {
+              "inherit": "WPA"
+            },
+            {
+              "create_alliance": "USA"
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354232
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB219008",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "relation": {
+                "who": "HOL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -75
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354233
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "HOL",
+                "effects": [
+                  {
+                    "country_event": 213002
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "354230": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354230",
+      "desc": "EVTDESC354230",
+      "picture": "1962_New_York_Accords",
+      "options": [
+        {
+          "name": "EVTOPTA354230",
+          "historical": true,
+          "effects": [
+            {
+              "relation": {
+                "who": "HOL",
+                "value": -75
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "HOL",
+                "effects": [
+                  {
+                    "country_event": 213000
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB354230",
+          "effects": [
+            {
+              "relation": {
+                "who": "HOL",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "INO",
+                "value": -25
+              }
+            },
+            {
+              "influence": -1
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "354231": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354231",
+      "desc": "EVTDESC354231",
+      "picture": "1969_Dutch_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA354231",
+          "effects": [
+            {
+              "influence": -5
+            }
+          ]
+        }
+      ]
+    },
+    "354232": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354232",
+      "desc": "EVTDESC354232",
+      "picture": "1962_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA354232",
+          "effects": [
+            {
+              "influence": 10
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "354233": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354233",
+      "desc": "EVTDESC354233",
+      "picture": "1969_Dutch_Western_Papua",
+      "options": [
+        {
+          "name": "EVTOPTA354233",
+          "effects": [
+            {
+              "influence": -5
+            }
+          ]
+        }
+      ]
+    },
+    "362000": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME362000",
+      "desc": "EVTDESC362000",
+      "picture": "1960_Sukarno",
+      "options": [
+        {
+          "name": "EVTOPTA362000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219005
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTB362000",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": 20
+            },
+            {
+              "popularity": 10
+            },
+            {
+              "country_scope": {
+                "tag": "INO",
+                "effects": [
+                  {
+                    "country_event": 219006
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "demand_WPA_from_HOL_INO": {
+      "category": "international",
+      "picture": "1960_Sukarno",
+      "window": {
+        "earliest": "1960-01-01",
+        "latest": "1962-08-15"
+      },
+      "potential": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1960
+            }
+          },
+          {
+            "tag": "INO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "demand_WPA_from_HOL_INO_done"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "demand_WPA_INO_done"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "HOL",
+                  "condition": {
+                    "owns": 14243
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "WPA",
+                  "condition": {
+                    "vassal_of": "INO"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "HOL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "AST"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "JAP"
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.2
+                  }
+                }
+              },
+              {
+                "not": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "not": {
+                  "military_access": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "guarantee": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "HOL"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "national_unity": {
+              "at_least": 50
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 5,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "relation_with": {
+                "who": "HOL",
+                "at_least": 175
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "INO",
+            "effects": [
+              {
+                "country_event": 219000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "demand_WPA_from_HOL_INO_done"
+        }
+      ]
+    },
+    "demand_WPA_INO": {
+      "category": "international",
+      "picture": "1960_Sukarno",
+      "window": {
+        "earliest": "1960-01-01",
+        "latest": "1969-11-19"
+      },
+      "potential": {
+        "all": [
+          {
+            "tag": "INO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "demand_WPA_INO_done"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "demand_WPA_from_HOL_INO_done"
+                }
+              }
+            ]
+          },
+          {
+            "country_scope": {
+              "tag": "WPA",
+              "condition": {
+                "vassal_of": "INO"
+              }
+            }
+          },
+          {
+            "exists": "WPA"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "AST"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "JAP"
+                }
+              },
+              {
+                "not": {
+                  "lost_national": {
+                    "at_least": 0.2
+                  }
+                }
+              },
+              {
+                "not": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "not": {
+                  "military_access": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "guarantee": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "WPA"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "national_unity": {
+              "at_least": 50
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "WPA",
+              "condition": {
+                "is_subject": false
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "INO",
+            "effects": [
+              {
+                "country_event": 219004
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "demand_WPA_INO_done"
+        }
+      ]
+    },
+    "pressure_HOL_westpapua_USA": {
+      "category": "international",
+      "picture": "1962_New_York_Accords",
+      "window": {
+        "earliest": "1961-01-01",
+        "latest": "1962-08-15"
+      },
+      "potential": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "not": {
+              "has_country_flag": "pressure_HOL_westpapua_USA_done"
+            }
+          },
+          {
+            "has_global_flag": "HOL_keep_WPA"
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "HOL",
+                  "condition": {
+                    "owns": 14243
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "WPA",
+                  "condition": {
+                    "vassal_of": "INO"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "ideology": "maoist_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "ideology": "communist_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "ideology": "left_wing_radical_idolg"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "INO",
+                        "condition": {
+                          "ideology": "fascistic_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "INO",
+                        "condition": {
+                          "ideology": "paternal_auto_idolg"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "INO",
+                        "condition": {
+                          "ideology": "maoist_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "INO",
+                        "condition": {
+                          "ideology": "communist_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "INO",
+                        "condition": {
+                          "ideology": "left_wing_radical_idolg"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "ideology": "fascistic_idolg"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "ideology": "paternal_auto_idolg"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "HOL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "INO"
+                }
+              },
+              {
+                "not": {
+                  "military_access": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "guarantee": "WPA"
+                }
+              },
+              {
+                "not": {
+                  "alliance_with": "INO"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "alliance_with": "INO"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "SOV",
+                    "condition": {
+                      "alliance_with": "INO"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "set_country_flag": "pressure_HOL_westpapua_USA_done"
+        },
+        {
+          "country_scope": {
+            "tag": "USA",
+            "effects": [
+              {
+                "country_event": 354230
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

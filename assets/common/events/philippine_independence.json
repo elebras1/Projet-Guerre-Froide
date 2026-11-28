@@ -1,0 +1,747 @@
+{
+  "events": {
+    "354103": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME354103",
+      "desc": "EVTDESC354103",
+      "picture": "1946_LoweringUSFlag_RaisingPHIFlag_Philippines_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA354103",
+          "effects": [
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 1
+            },
+            {
+              "liberate_puppet": "PHI"
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "country_event": 287001
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        },
+        {
+          "name": "EVTOPTB354103",
+          "historical": true,
+          "effects": [
+            {
+              "liberate_puppet": "PHI"
+            },
+            {
+              "military_access": "PHI"
+            },
+            {
+              "supplies": -100
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "supplies": 100
+                  },
+                  {
+                    "country_event": 287002
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        },
+        {
+          "name": "EVTOPTC354103",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "relation": {
+                "who": "PHI",
+                "value": -40
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "country_event": 287003
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "354104": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME354104",
+      "desc": "EVTDESC354104",
+      "picture": "1946_Philippines_Independence_Proclaimed",
+      "options": [
+        {
+          "name": "EVTOPTA354104",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 1
+            },
+            {
+              "liberate_puppet": "PHI"
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "country_event": 287001
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB354104",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "country_event": 287003
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "PHI",
+                "value": -80
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "354105": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354105",
+      "desc": "EVTDESC354105",
+      "picture": "1946_Philippines_Independence_US_Intervention",
+      "options": [
+        {
+          "name": "EVTOPTA354105",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": -200
+            },
+            {
+              "fuel": -100
+            },
+            {
+              "relation": {
+                "who": "PHI",
+                "value": 5
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "PHI",
+                "effects": [
+                  {
+                    "country_event": 287007
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB354105",
+          "effects": [
+            {
+              "relation": {
+                "who": "PHI",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "287001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287001",
+      "desc": "EVTDESC287001",
+      "picture": "1946_Roxas_McArthur_Philippines_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA287001"
+        }
+      ]
+    },
+    "287002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287002",
+      "desc": "EVTDESC287002",
+      "picture": "1946_Philippines_Limited_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA287002",
+          "historical": true
+        }
+      ]
+    },
+    "287003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287003",
+      "desc": "EVTDESC287003",
+      "picture": "1946_Philippines_Independence_Refused",
+      "options": [
+        {
+          "name": "EVTOPTA287003"
+        }
+      ]
+    },
+    "287004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287004",
+      "desc": "EVTDESC287004",
+      "picture": "1946_Philippines_Demands_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA287004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "country_event": 354104
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "287005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287005",
+      "desc": "EVTDESC287005",
+      "picture": "1946_Ban_Huks_Philippines_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA287005",
+          "historical": true,
+          "effects": [
+            {
+              "outlaw_party": "maoist_idolg"
+            },
+            {
+              "outlaw_party": "communist_idolg"
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 5
+                }
+              ]
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "hukbalahap_revolt",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owned_by": "PHI"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "hukbalahap_revolt"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "hukbalahap_revolt",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owned_by": "PHI"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "hukbalahap_revolt"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "hukbalahap_revolt",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owned_by": "PHI"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "hukbalahap_revolt"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_global_flag": "PHI_huks_banned"
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB287005",
+          "effects": [
+            {
+              "ideology_scope": {
+                "ideology": "communist_idolg",
+                "effects": [
+                  {
+                    "popularity": 15
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "relation": {
+                "who": "SOV",
+                "value": 15
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "287006": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "PHI"
+          },
+          {
+            "has_global_flag": "PHI_huks_banned"
+          },
+          {
+            "not": {
+              "has_country_flag": "PHI_AuroraAssasination"
+            }
+          },
+          {
+            "any": [
+              {
+                "ideology": "social_cons_idolg"
+              },
+              {
+                "ideology": "market_liberal_idolg"
+              },
+              {
+                "ideology": "social_liberal_idolg"
+              },
+              {
+                "ideology": "social_democrat_idolg"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 24
+      },
+      "window": {
+        "earliest": "1946-08-24",
+        "latest": "1949-12-31"
+      },
+      "title": "EVTNAME287006",
+      "desc": "EVTDESC287006",
+      "picture": "1946_Assasination Aurora_Quezon_Philippines_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA287006",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "ideology_scope": {
+                "ideology": "communist_idolg",
+                "effects": [
+                  {
+                    "popularity": -10
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 15
+              }
+            },
+            {
+              "set_country_flag": "PHI_AuroraAssasination"
+            }
+          ]
+        }
+      ]
+    },
+    "287007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME287007",
+      "desc": "EVTDESC287007",
+      "picture": "1946_Philippines_Independence_PHI_Intervention_notification",
+      "options": [
+        {
+          "name": "EVTOPTA287007",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": 200
+            },
+            {
+              "fuel": 100
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 5
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "USA_fate_of_philippines": {
+      "category": "international",
+      "potential": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "country_scope": {
+              "tag": "PHI",
+              "condition": {
+                "all": [
+                  {
+                    "vassal_of": "THIS"
+                  },
+                  {
+                    "war": false
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "independence_PHI_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "PHI_demandindependence"
+                }
+              }
+            ]
+          },
+          {
+            "war": false
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "independence_PHI_done"
+        },
+        {
+          "country_event": 354103
+        }
+      ],
+      "picture": "1946_LoweringUSFlag_RaisingPHIFlag_Philippines_Independence"
+    },
+    "USA_intervention_philippines": {
+      "category": "international",
+      "potential": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "has_global_flag": "PHI_huks_banned"
+          },
+          {
+            "not": {
+              "has_country_flag": "PHI_intervention_done"
+            }
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "PHI_intervention_done"
+        },
+        {
+          "country_event": 354105
+        }
+      ],
+      "picture": "1946_Philippines_Independence_US_Intervention"
+    },
+    "demand_independence_PHI": {
+      "category": "national",
+      "potential": {
+        "all": [
+          {
+            "tag": "PHI"
+          },
+          {
+            "not": {
+              "has_global_flag": "PHI_demandindependence"
+            }
+          },
+          {
+            "war": false
+          },
+          {
+            "is_subject": true
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "controls": 13428
+          },
+          {
+            "controls": 13424
+          },
+          {
+            "controls": 13195
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 85
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_global_flag": "PHI_demandindependence"
+        },
+        {
+          "country_event": 287004
+        }
+      ],
+      "picture": "1946_Philippines_Demands_Independence"
+    },
+    "ban_huks_PHI": {
+      "category": "national",
+      "potential": {
+        "all": [
+          {
+            "tag": "PHI"
+          },
+          {
+            "not": {
+              "has_global_flag": "PHI_banhuks"
+            }
+          },
+          {
+            "war": false
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "any": [
+              {
+                "ideology": "social_cons_idolg"
+              },
+              {
+                "ideology": "market_liberal_idolg"
+              },
+              {
+                "ideology": "social_liberal_idolg"
+              },
+              {
+                "ideology": "social_democrat_idolg"
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "controls": 13428
+          },
+          {
+            "controls": 13424
+          },
+          {
+            "controls": 13195
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "total_amount_of_brigades": {
+                  "at_least": 2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "set_global_flag": "PHI_banhuks"
+        },
+        {
+          "country_event": 287005
+        }
+      ],
+      "picture": "1946_Ban_Huks_Philippines_Independence"
+    }
+  }
+}

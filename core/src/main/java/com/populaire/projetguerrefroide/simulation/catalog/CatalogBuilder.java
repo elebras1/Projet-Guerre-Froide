@@ -9,28 +9,35 @@ import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.loader.WorldData;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
+import com.populaire.projetguerrefroide.protocol.catalog.EventTable;
 import com.populaire.projetguerrefroide.protocol.catalog.LawTable;
 import com.populaire.projetguerrefroide.protocol.catalog.NamedTable;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.util.ColorUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
+import com.populaire.projetguerrefroide.system.event.DecisionDefinition;
+import com.populaire.projetguerrefroide.system.event.EventDefinition;
+import com.populaire.projetguerrefroide.system.event.EventRegistry;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 
 import java.util.Arrays;
+import java.util.List;
 
 public final class CatalogBuilder {
     private static final String POSITION_INFIX = "_pos_";
     private static final String DEFAULT_POSITION = "default";
     private final World ecsWorld;
     private final EcsConstants ecsConstants;
+    private final EventRegistry eventRegistry;
 
     public CatalogBuilder(SimulationContext simulationContext) {
         this.ecsWorld = simulationContext.getEcsWorld();
         this.ecsConstants = simulationContext.getEcsConstants();
+        this.eventRegistry = simulationContext.getEventRegistry();
     }
 
     public Catalog build(WorldData worldData) {
@@ -51,7 +58,55 @@ public final class CatalogBuilder {
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, worldData.borders().pixels());
+        return new Catalog(provinces, regions, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels());
+    }
+
+    private EventTable buildEvents() {
+        List<EventDefinition> events = this.eventRegistry.events();
+        int eventCount = events.size();
+        long[] eventIds = new long[eventCount];
+        String[] titles = new String[eventCount];
+        String[] descriptions = new String[eventCount];
+        String[] pictures = new String[eventCount];
+        boolean[] major = new boolean[eventCount];
+        String[][] optionNames = new String[eventCount][];
+        boolean[][] optionHistorical = new boolean[eventCount][];
+        int[][] optionPendingEffects = new int[eventCount][];
+        for (int e = 0; e < eventCount; e++) {
+            EventDefinition event = events.get(e);
+            eventIds[e] = event.entityId();
+            titles[e] = event.title();
+            descriptions[e] = event.description();
+            pictures[e] = event.picture();
+            major[e] = event.major();
+            int optionCount = event.options().length;
+            optionNames[e] = new String[optionCount];
+            optionHistorical[e] = new boolean[optionCount];
+            optionPendingEffects[e] = new int[optionCount];
+            for (int o = 0; o < optionCount; o++) {
+                optionNames[e][o] = event.options()[o].name();
+                optionHistorical[e][o] = event.options()[o].historical();
+                optionPendingEffects[e][o] = event.options()[o].pendingEffects();
+            }
+        }
+        List<DecisionDefinition> decisions = this.eventRegistry.decisions();
+        int decisionCount = decisions.size();
+        long[] decisionIds = new long[decisionCount];
+        String[] decisionNames = new String[decisionCount];
+        String[] decisionCategories = new String[decisionCount];
+        String[] decisionPictures = new String[decisionCount];
+        int[] decisionPendingEffects = new int[decisionCount];
+        for (int d = 0; d < decisionCount; d++) {
+            DecisionDefinition decision = decisions.get(d);
+            decisionIds[d] = decision.entityId();
+            decisionNames[d] = decision.name();
+            decisionCategories[d] = decision.category();
+            decisionPictures[d] = decision.picture();
+            decisionPendingEffects[d] = decision.pendingEffects();
+        }
+        String[] themes = events.stream().map(EventDefinition::theme).distinct().toArray(String[]::new);
+        return new EventTable(themes, eventIds, titles, descriptions, pictures, major, optionNames, optionHistorical, optionPendingEffects,
+            decisionIds, decisionNames, decisionCategories, decisionPictures, decisionPendingEffects);
     }
 
     private NamedTable buildTagged(long tag, boolean deterministicColor) {

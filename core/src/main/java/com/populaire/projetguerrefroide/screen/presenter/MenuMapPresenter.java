@@ -97,6 +97,24 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             lawResults.clear();
             this.refreshMessages();
         }
+        ObjectList<GameSession.WorldNews> worldNews = this.session.pendingWorldNews();
+        if (!worldNews.isEmpty()) {
+            UiCatalog catalog = this.session.uiCatalog();
+            for (int i = 0; i < worldNews.size(); i++) {
+                GameSession.WorldNews news = worldNews.get(i);
+                int countryIndex = catalog.catalog().countries().indexOf(news.countryId());
+                int eventIndex = catalog.catalog().events().eventIndexOf(news.eventId());
+                String title = catalog.catalog().events().title(eventIndex);
+                CharArray text = this.lawText;
+                text.clear();
+                text.append(this.uiContext.getLocalisation().getOrDefault("LOG_WORLD_NEWS", "LOG_WORLD_NEWS")).append(' ')
+                    .append(catalog.localized(catalog.catalog().countries().nameId(countryIndex))).append(" : ")
+                    .append(this.uiContext.getLocalisation().getOrDefault(title, title));
+                this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
+            }
+            worldNews.clear();
+            this.refreshMessages();
+        }
     }
 
     @Override

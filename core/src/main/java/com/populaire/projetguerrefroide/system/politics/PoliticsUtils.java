@@ -110,6 +110,21 @@ public final class PoliticsUtils {
         return true;
     }
 
+    public static boolean enactable(World world, EcsConstants ecsConstants, long countryId, long lawId, long[] lawIds) {
+        EntityView country = world.obtainEntityView(countryId);
+        LawView law = world.obtainEntityView(lawId).getView(Law.class);
+        int groupIndex = world.obtainEntityView(law.lawGroupId()).<LawGroupView>getView(LawGroup.class).index();
+        CountryView countryData = country.getView(Country.class);
+        if (countryData.activeLawIds(groupIndex) == lawId || !technologiesAcquired(country, law)) {
+            return false;
+        }
+        for (int l = 0; l < LAW_GROUP_COUNT; l++) {
+            lawIds[l] = countryData.activeLawIds(l);
+        }
+        lawIds[groupIndex] = lawId;
+        return compatibleGovernment(world, ecsConstants, countryData.governmentId(), countryData.ideologyId(), lawIds) != 0;
+    }
+
     public static void enact(World world, EcsConstants ecsConstants, long countryId, long lawId, long[] lawIds) {
         EntityView countryEntity = world.obtainEntityView(countryId);
         CountryMutView country = countryEntity.getMutView(Country.class);

@@ -60,6 +60,10 @@ public class EcsConstants {
     private static final String IS_PUPPET_OF = "IsPuppetOf";
     private static final String COLONIZES = "Colonizes";
     private static final String IS_COLONY_OF = "IsColonyOf";
+    private static final String COUNTRY_FLAG = "CountryFlag";
+    private static final String GLOBAL_FLAG_SET = "GlobalFlagSet";
+    private static final String EVENT_FIRED = "EventFired";
+    private static final String PLAYER = "Player";
     public static final String RESSOURCE_GOOD_TAG = "RessourceGoodTag";
     public static final String ADVANCED_GOOD_TAG = "AdvancedGoodTag";
     public static final String MILITARY_GOOD_TAG = "MilitaryGoodTag";
@@ -90,6 +94,7 @@ public class EcsConstants {
     private static final String GLOBAL_STATE_CONSUMPTION = "global_state_consumption";
     private static final String GLOBAL_ARTISAN_CRAFTS = "global_artisan_crafts";
     private static final String ECONOMY_CALENDAR = "economy_calendar";
+    public static final String EVENT_SETTINGS = "event_settings";
 
     private final long seaProvinceTag;
     private final long regionTag;
@@ -105,6 +110,10 @@ public class EcsConstants {
     private final long isPuppetOf;
     private final long colonizes;
     private final long isColonyOf;
+    private final long countryFlag;
+    private final long globalFlagSet;
+    private final long eventFired;
+    private final long player;
     private final long ressourceGoodTag;
     private final long advancedGoodTag;
     private final long militaryGoodTag;
@@ -182,6 +191,7 @@ public class EcsConstants {
     private long globalStateConsumption;
     private long globalArtisanCrafts;
     private long economyCalendar;
+    private long eventSettings;
     private int statePostIndex;
     private boolean globalsResolved;
 
@@ -200,6 +210,10 @@ public class EcsConstants {
         this.isPuppetOf = ecsWorld.entity(IS_PUPPET_OF);
         this.colonizes = ecsWorld.entity(COLONIZES);
         this.isColonyOf = ecsWorld.entity(IS_COLONY_OF);
+        this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
+        this.globalFlagSet = ecsWorld.entity(GLOBAL_FLAG_SET);
+        this.eventFired = ecsWorld.entity(EVENT_FIRED);
+        this.player = ecsWorld.entity(PLAYER);
         this.ressourceGoodTag = ecsWorld.entity(RESSOURCE_GOOD_TAG);
         this.advancedGoodTag = ecsWorld.entity(ADVANCED_GOOD_TAG);
         this.militaryGoodTag = ecsWorld.entity(MILITARY_GOOD_TAG);
@@ -266,6 +280,7 @@ public class EcsConstants {
         this.globalStateConsumption = ecsWorld.lookup(GLOBAL_STATE_CONSUMPTION);
         this.globalArtisanCrafts = ecsWorld.lookup(GLOBAL_ARTISAN_CRAFTS);
         this.economyCalendar = ecsWorld.lookup(ECONOMY_CALENDAR);
+        this.eventSettings = ecsWorld.lookup(EVENT_SETTINGS);
         GlobalPopulationTypeView globalPopulationTypeData = ecsWorld.obtainEntityView(this.globalPopulationType).getView(GlobalPopulationType.class);
         this.statePostIndex = globalPopulationTypeData.statePostPopTypeIndex();
         for (int p = 0; p < POP_TYPE_COUNT; p++) {
@@ -906,6 +921,26 @@ public class EcsConstants {
 
     public long airForceTag() {
         return this.airForceTag;
+    }
+
+    public long countryFlag() {
+        return this.countryFlag;
+    }
+
+    public long globalFlagSet() {
+        return this.globalFlagSet;
+    }
+
+    public long eventFired() {
+        return this.eventFired;
+    }
+
+    public long player() {
+        return this.player;
+    }
+
+    public long eventSettings() {
+        return this.eventSettings;
     }
 
     public long getAllianceRelation(String type, boolean isFirstCountry) {

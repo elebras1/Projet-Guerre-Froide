@@ -1,0 +1,203 @@
+{
+  "events": {
+    "349980": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "UAE",
+                  "condition": {
+                    "head_of_state": "Ahmed_Ibrahim_1"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "UAE",
+                  "condition": {
+                    "head_of_government": "Ahmed_Ibrahim_1"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "tag": "UAE"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1968-05-03",
+        "latest": "1996-08-16"
+      },
+      "title": "EVTNAME349980",
+      "desc": "EVTDESC349980",
+      "options": [
+        {
+          "name": "EVTOPTA349980",
+          "historical": true,
+          "effects": [
+            {
+              "country_event": 349982
+            },
+            {
+              "set_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB349980",
+          "effects": [
+            {
+              "set_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ],
+      "picture": "1960_Castro_speech"
+    },
+    "349981": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "tag": "SAU"
+              },
+              {
+                "tag": "QTR"
+              },
+              {
+                "tag": "PER"
+              },
+              {
+                "tag": "OMN"
+              },
+              {
+                "tag": "BAH"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "UAE",
+                  "condition": {
+                    "head_of_state": "Ahmed_Ibrahim_1"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "UAE",
+                  "condition": {
+                    "head_of_government": "Ahmed_Ibrahim_1"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "theocracy_gov"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "window": {
+        "earliest": "1968-05-03",
+        "latest": "1996-08-16"
+      },
+      "title": "EVTNAME349981",
+      "desc": "EVTDESC349981",
+      "options": [
+        {
+          "name": "EVTOPTA349981",
+          "effects": [
+            {
+              "relation": {
+                "who": "UAE",
+                "value": -50
+              }
+            },
+            {
+              "neutrality": -5
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "set_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 65
+          }
+        },
+        {
+          "name": "EVTOPTB349981",
+          "effects": [
+            {
+              "relation": {
+                "who": "UAE",
+                "value": -15
+              }
+            },
+            {
+              "neutrality": 5
+            },
+            {
+              "militancy": 0.3
+            },
+            {
+              "set_country_flag": "event_rise_to_power_watw_UAE_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        }
+      ],
+      "picture": "1952_Egyptian_coup"
+    },
+    "349982": {
+      "is_triggered_only": true,
+      "title": "EVTNAME349982",
+      "desc": "EVTDESC349982",
+      "options": [
+        {
+          "name": "EVTOPTA349982"
+        }
+      ],
+      "picture": "1980_Wachregiment"
+    }
+  },
+  "decisions": {}
+}

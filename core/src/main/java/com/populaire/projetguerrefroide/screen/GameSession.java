@@ -20,6 +20,8 @@ public final class GameSession implements Disposable {
     private final UiState uiState;
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<LawResult> pendingLawResults;
+    private final ObjectList<WorldNews> pendingWorldNews;
+    private boolean countryEventsReceived;
     private int rejectedCommands;
     private UiCatalog uiCatalog;
     private MapView mapView;
@@ -31,6 +33,7 @@ public final class GameSession implements Disposable {
         this.uiState = new UiState();
         this.pendingBuildingLevelUps = new ObjectList<>();
         this.pendingLawResults = new ObjectList<>();
+        this.pendingWorldNews = new ObjectList<>();
     }
 
     public LoadingStage loadingStage() {
@@ -66,6 +69,10 @@ public final class GameSession implements Disposable {
                 this.pendingBuildingLevelUps.add(events.first());
             } else if (kind == EventKind.LAW_ENACTED || kind == EventKind.LAW_REJECTED) {
                 this.pendingLawResults.add(new LawResult(events.first(), kind == EventKind.LAW_ENACTED, (float) events.value()));
+            } else if (kind == EventKind.COUNTRY_EVENT) {
+                this.countryEventsReceived = true;
+            } else if (kind == EventKind.WORLD_NEWS) {
+                this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
             }
         }
     }
@@ -76,6 +83,16 @@ public final class GameSession implements Disposable {
 
     public ObjectList<LawResult> pendingLawResults() {
         return this.pendingLawResults;
+    }
+
+    public ObjectList<WorldNews> pendingWorldNews() {
+        return this.pendingWorldNews;
+    }
+
+    public boolean takeCountryEventsReceived() {
+        boolean received = this.countryEventsReceived;
+        this.countryEventsReceived = false;
+        return received;
     }
 
     public int rejectedCommands() {
@@ -130,5 +147,8 @@ public final class GameSession implements Disposable {
     }
 
     public record LawResult(long lawId, boolean passed, float support) {
+    }
+
+    public record WorldNews(long eventId, long countryId) {
     }
 }

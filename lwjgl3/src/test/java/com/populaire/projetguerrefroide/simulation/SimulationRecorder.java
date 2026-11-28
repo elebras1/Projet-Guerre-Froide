@@ -104,6 +104,9 @@ import com.populaire.projetguerrefroide.component.UnitInstanceView;
 import com.populaire.projetguerrefroide.component.Unit;
 import com.populaire.projetguerrefroide.component.UnitView;
 
+import com.populaire.projetguerrefroide.system.event.DecisionDefinition;
+import com.populaire.projetguerrefroide.system.event.EventDefinition;
+import com.populaire.projetguerrefroide.system.event.EventRegistry;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
@@ -182,6 +185,7 @@ public class SimulationRecorder implements AutoCloseable {
     private static final int ACCOUNT_COUNT = 18;
 
     private final World ecsWorld;
+    private final EventRegistry eventRegistry;
     private final EcsConstants ecsConstants;
     private final LocalDate startDate;
     private final int detailEvery;
@@ -385,9 +389,10 @@ public class SimulationRecorder implements AutoCloseable {
     private final Map<String, CsvWriter> writers = new HashMap<>();
     private final File outputDir;
 
-    public SimulationRecorder(World ecsWorld, EcsConstants ecsConstants, File outputDir, LocalDate startDate, int detailEvery) {
+    public SimulationRecorder(World ecsWorld, EcsConstants ecsConstants, EventRegistry eventRegistry, File outputDir, LocalDate startDate, int detailEvery) {
         this.ecsWorld = ecsWorld;
         this.ecsConstants = ecsConstants;
+        this.eventRegistry = eventRegistry;
         this.outputDir = outputDir;
         this.startDate = startDate;
         this.detailEvery = Math.max(1, detailEvery);
@@ -619,6 +624,23 @@ public class SimulationRecorder implements AutoCloseable {
         }
     }
 
+    private void recordEvents(int tick, String date) {
+        for (int entry = 0; entry < this.eventRegistry.logSize(); entry++) {
+            String country = this.ecsWorld.obtainEntity(this.eventRegistry.logCountry(entry)).name();
+            EventDefinition event = this.eventRegistry.logEvent(entry);
+            if (event != null) {
+                int option = this.eventRegistry.logOption(entry);
+                this.writer("world/events.csv").row(tick, date, country, "event", event.theme(), event.id(), option,
+                    event.options()[option].historical(), this.eventRegistry.logPending(entry));
+            } else {
+                DecisionDefinition decision = this.eventRegistry.logDecision(entry);
+                this.writer("world/events.csv").row(tick, date, country, "decision", decision.theme(), decision.name(), 0, false,
+                    this.eventRegistry.logPending(entry));
+            }
+        }
+        this.eventRegistry.clearLog();
+    }
+
     private void recordPolitics(int year, String date) {
         long[] ideologyIds = this.ecsConstants.ideologyIds();
         for (int c = 0; c < this.countryNames.size(); c++) {
@@ -713,6 +735,7 @@ public class SimulationRecorder implements AutoCloseable {
             politicsHeader[11 + IDEOLOGY_COUNT + k] = "votes_" + name;
         }
         this.writer("country/politics.csv").header(politicsHeader);
+        this.writer("world/events.csv").header("tick", "date", "country", "kind", "theme", "id", "option", "historical", "pending_effects");
         this.writer("country/poor_life.csv").header("year", "date", "country", "adults", "poor_life");
         this.writer("country/development.csv").header("year", "date", "country", "output_ratio", "output_position", "literacy", "index", "research_factor",
             "research_efficiency", "acquired_production", "acquired_military", "acquired_society");
@@ -852,6 +875,7 @@ public class SimulationRecorder implements AutoCloseable {
         this.commitCountryProduction(tick, date);
         this.commitBuildingTypes(tick, date);
         this.recordMoney(tick, date);
+        this.recordEvents(tick, date);
 
         this.lastTickWorldPopulation = this.tickPopulationTotal;
         if (this.firstTickWorldPopulation < 0.0) {

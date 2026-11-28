@@ -68,6 +68,11 @@ public class LocalisationDaoImpl implements LocalisationDao {
     }
 
     @Override
+    public Map<String, String> readEvents(String theme) {
+        return this.readLocalisationCsv(this.language, this.localisationPath + "events_" + theme + ".csv");
+    }
+
+    @Override
     public Map<String, String> readCredits() {
         return this.readLocalisationCsv(this.language, this.creditsCsvFile);
     }

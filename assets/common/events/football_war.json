@@ -1,0 +1,756 @@
+{
+  "events": {
+    "214000": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "HON"
+          },
+          {
+            "exists": "SAL"
+          },
+          {
+            "national_unity": {
+              "at_least": 30
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "football_war_done"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "salvadoran_immigration"
+                }
+              },
+              {
+                "not": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7300,
+        "modifiers": [
+          {
+            "factor": 0.8,
+            "condition": {
+              "country_scope": {
+                "tag": "SAL",
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "country_scope": {
+                "tag": "SAL",
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "country_scope": {
+                "tag": "SAL",
+                "condition": {
+                  "not": {
+                    "national_unity": {
+                      "at_least": 40
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "country_scope": {
+                "tag": "SAL",
+                "condition": {
+                  "national_unity": {
+                    "at_least": 90
+                  }
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.2,
+            "condition": {
+              "year": {
+                "at_least": 1965
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1960-01-01",
+        "latest": "1969-05-31"
+      },
+      "title": "EVTNAME214000",
+      "desc": "EVTDESC214000",
+      "picture": "1960_Salvadoran_Immigrants",
+      "options": [
+        {
+          "name": "EVTOPTA214000",
+          "historical": true,
+          "effects": [
+            {
+              "set_country_flag": "salvadoran_immigration"
+            },
+            {
+              "relation": {
+                "who": "SAL",
+                "value": 10
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_salvadoran_immigration",
+                    "duration": -1
+                  }
+                }
+              ],
+              "limit": {
+                "any_neighbor_province": {
+                  "owned_by": "SAL"
+                }
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_salvadoran_immigration_delay",
+                "duration": 730
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB214000",
+          "effects": [
+            {
+              "set_country_flag": "salvadoran_immigration"
+            },
+            {
+              "relation": {
+                "who": "SAL",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "214001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME214001",
+      "desc": "EVTDESC214001",
+      "picture": "1967_Honduras_Land_Reform",
+      "options": [
+        {
+          "name": "EVTOPTA214001",
+          "effects": [
+            {
+              "treasury": 1000
+            },
+            {
+              "set_country_flag": "salvadoran_exploitation"
+            },
+            {
+              "relation": {
+                "who": "SAL",
+                "value": -40
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SAL",
+                "effects": [
+                  {
+                    "country_event": 303000
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_land_reform",
+                    "duration": -1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "214002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME214002",
+      "desc": "EVTDESC214002",
+      "picture": "1969_Football_War_3rd_playoff_match",
+      "options": [
+        {
+          "name": "EVTOPTA214002",
+          "effects": [
+            {
+              "treasury": -1500
+            },
+            {
+              "clr_country_flag": "salvadoran_exploitation"
+            },
+            {
+              "relation": {
+                "who": "SAL",
+                "value": 50
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_land_reform"
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB214002",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": -1.0
+            },
+            {
+              "relation": {
+                "who": "SAL",
+                "value": -25
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SAL",
+                "effects": [
+                  {
+                    "country_event": 303002
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        }
+      ]
+    },
+    "303000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME303000",
+      "desc": "EVTDESC303000",
+      "picture": "1967_Honduras_Land_Reform",
+      "options": [
+        {
+          "name": "EVTOPTA303000",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB303000",
+          "historical": true,
+          "effects": [
+            {
+              "set_country_flag": "honduran_tensions"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "relation": {
+                "who": "HON",
+                "value": -40
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "HON",
+                "effects": [
+                  {
+                    "add_country_modifier": {
+                      "name": "g_minor_revolt_risk",
+                      "duration": 1095
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        }
+      ]
+    },
+    "303001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SAL"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "football_war_opt1"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "football_war_opt2"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "football_war_done"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7300,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "year": {
+                "at_least": 1969
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "HON",
+                    "condition": {
+                      "has_country_flag": "salvadoran_peasants"
+                    }
+                  }
+                },
+                {
+                  "country_scope": {
+                    "tag": "HON",
+                    "condition": {
+                      "has_country_flag": "salvadoran_exploitation"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_flag": "honduran_tensions"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1969-06-01",
+        "latest": "1969-08-31"
+      },
+      "title": "EVTNAME303001",
+      "desc": "EVTDESC303001",
+      "picture": "1969_Football_War_3rd_playoff_match",
+      "options": [
+        {
+          "name": "EVTOPTA303001",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "relation": {
+                "who": "HON",
+                "value": -100
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "HON",
+                "effects": [
+                  {
+                    "country_event": 214002
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "football_war_opt1"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB303001",
+          "effects": [
+            {
+              "national_unity": -5
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "relation": {
+                "who": "HON",
+                "value": -50
+              }
+            },
+            {
+              "set_country_flag": "football_war_opt2"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "303002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SAL"
+          },
+          {
+            "has_country_flag": "football_war_opt2"
+          },
+          {
+            "not": {
+              "has_country_flag": "football_war_done"
+            }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "HON",
+                      "condition": {
+                        "has_country_flag": "salvadoran_peasants"
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "HON",
+                      "condition": {
+                        "has_country_flag": "salvadoran_exploitation"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "SAL",
+                      "condition": {
+                        "has_country_flag": "honduran_tensions"
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "HON",
+                      "condition": {
+                        "has_country_flag": "salvadoran_exploitation"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "SAL",
+                      "condition": {
+                        "has_country_flag": "honduran_tensions"
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "HON",
+                      "condition": {
+                        "has_country_flag": "salvadoran_peasants"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1460
+      },
+      "window": {
+        "earliest": "1969-06-01",
+        "latest": "1969-08-31"
+      },
+      "title": "EVTNAME303002",
+      "desc": "EVTDESC303002",
+      "picture": "1969_Football_War",
+      "options": [
+        {
+          "name": "EVTOPTA303002",
+          "historical": true,
+          "effects": [
+            {
+              "limited_war": "HON"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "country_scope": {
+                "tag": "HON",
+                "effects": [
+                  {
+                    "set_country_flag": "football_war_done"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SAL",
+                "effects": [
+                  {
+                    "set_country_flag": "football_war_done"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "HON",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "remove_province_modifier": "pmod_salvadoran_immigration"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 65
+          }
+        },
+        {
+          "name": "EVTOPTB303002",
+          "effects": [
+            {
+              "militancy": 2.0
+            },
+            {
+              "national_unity": -15
+            },
+            {
+              "set_country_flag": "stackelberg_follower"
+            },
+            {
+              "country_scope": {
+                "tag": "HON",
+                "effects": [
+                  {
+                    "set_country_flag": "football_war_done"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "SAL",
+                "effects": [
+                  {
+                    "set_country_flag": "football_war_done"
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        }
+      ]
+    },
+    "303003": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SAL"
+          },
+          {
+            "war_with": "HON"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 4,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "lost_national": {
+                "at_least": 0.2
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1969-06-01",
+        "latest": "1969-09-30"
+      },
+      "title": "EVTNAME303003",
+      "desc": "EVTDESC303003",
+      "picture": "1969_Football_War_Peace",
+      "options": [
+        {
+          "name": "EVTOPTA303003",
+          "historical": true,
+          "effects": [
+            {
+              "end_war": "HON"
+            },
+            {
+              "national_unity": 10
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        },
+        {
+          "name": "EVTOPTB303003",
+          "effects": [
+            {
+              "militancy": 2.0
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_HON_land_reform": {
+      "category": "national",
+      "picture": "1967_Honduras_Land_Reform",
+      "potential": {
+        "all": [
+          {
+            "tag": "HON"
+          },
+          {
+            "has_country_flag": "salvadoran_immigration"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "hon_land_reform"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "mod_salvadoran_immigration_delay"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": []
+      },
+      "effect": [
+        {
+          "country_event": 214001
+        },
+        {
+          "set_country_flag": "hon_land_reform"
+        }
+      ]
+    }
+  }
+}

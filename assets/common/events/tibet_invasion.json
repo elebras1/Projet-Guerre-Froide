@@ -1,0 +1,4127 @@
+{
+  "events": {
+    "151101": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151101",
+      "desc": "EVTDESC151101",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA151101",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "TIB",
+                "effects": [
+                  {
+                    "country_event": 338001
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -10
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB151101",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "CHC"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "151102": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME151102",
+      "desc": "EVTDESC151102",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA151102",
+          "effects": [
+            {
+              "set_country_flag": "seventeen_point"
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_tibetan_local_customs",
+                    "duration": -1
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 7
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "151103": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME151103",
+      "desc": "EVTDESC151103",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA151103",
+          "historical": true,
+          "effects": [
+            {
+              "limited_war": "TIB"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB151103",
+          "effects": [
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "151104": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151104",
+      "desc": "EVTDESC151104",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA151104",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_tibetan_local_customs",
+                    "duration": -1
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 5
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "151105": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151105",
+      "desc": "EVTDESC151105",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA151105",
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "151106": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151106",
+      "desc": "EVTDESC151106",
+      "picture": "1959_Tibet_Land_reform",
+      "options": [
+        {
+          "name": "EVTOPTA151106",
+          "historical": true,
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_tibetan_local_customs"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 3
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB151106",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_tibetan_local_customs"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 3
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "151107": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151107",
+      "desc": "EVTDESC151107",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "options": [
+        {
+          "name": "EVTOPTA151107",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB151107",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": 10
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "151108": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CHC"
+          },
+          {
+            "has_country_flag": "seventeen_point"
+          },
+          {
+            "not": {
+              "has_global_flag": "dalai_lama_exile"
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11313,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11314,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11366,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11365,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11312,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11258,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11259,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11260,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11261,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1959-03-10",
+        "latest": "1959-12-31"
+      },
+      "title": "EVTNAME151108",
+      "desc": "EVTDESC151108",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA151108",
+          "effects": [
+            {
+              "set_global_flag": "dalai_lama_exile"
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 60,
+                  "effects": [
+                    {
+                      "country_event": 151109
+                    }
+                  ]
+                },
+                {
+                  "chance": 40,
+                  "effects": [
+                    {
+                      "country_event": 151110
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "151109": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME151109",
+      "desc": "EVTDESC151109",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA151109",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "IND",
+                "effects": [
+                  {
+                    "country_event": 218003
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 5
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "151110": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME151110",
+      "desc": "EVTDESC151110",
+      "picture": "1959_Tibet_cremation",
+      "options": [
+        {
+          "name": "EVTOPTA151110",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "TIB",
+                "effects": [
+                  {
+                    "kill_leader": "Tenzin_Gyatso_1"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 15
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152101": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152101",
+      "desc": "EVTDESC152101",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA152101",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "TIB",
+                "effects": [
+                  {
+                    "country_event": 338003
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -10
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB152101",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "CHI"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "152102": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME152102",
+      "desc": "EVTDESC152102",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA152102",
+          "effects": [
+            {
+              "set_country_flag": "seventeen_point"
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_tibetan_local_customs",
+                    "duration": -1
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 7
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152103": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME152103",
+      "desc": "EVTDESC152103",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA152103",
+          "effects": [
+            {
+              "limited_war": "TIB"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB152103",
+          "effects": [
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "152104": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152104",
+      "desc": "EVTDESC152104",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA152104",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_tibetan_local_customs",
+                    "duration": -1
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 5
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152105": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152105",
+      "desc": "EVTDESC152105",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA152105",
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152106": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152106",
+      "desc": "EVTDESC152106",
+      "picture": "1959_Tibet_Land_reform",
+      "options": [
+        {
+          "name": "EVTOPTA152106",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_tibetan_local_customs"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 3
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB152106",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_tibetan_local_customs"
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 3
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "152107": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152107",
+      "desc": "EVTDESC152107",
+      "picture": "1959_Tibetan_uprising_9thmay",
+      "options": [
+        {
+          "name": "EVTOPTA152107",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB152107",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 10
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "152108": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "has_country_flag": "seventeen_point"
+          },
+          {
+            "not": {
+              "has_global_flag": "dalai_lama_exile"
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11313,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11314,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11366,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11365,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11312,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11258,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11259,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11260,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 11261,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1959-03-10",
+        "latest": "1959-12-31"
+      },
+      "title": "EVTNAME152108",
+      "desc": "EVTDESC152108",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA152108",
+          "effects": [
+            {
+              "set_global_flag": "dalai_lama_exile"
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 60,
+                  "effects": [
+                    {
+                      "country_event": 152109
+                    }
+                  ]
+                },
+                {
+                  "chance": 40,
+                  "effects": [
+                    {
+                      "country_event": 152110
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152109": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME152109",
+      "desc": "EVTDESC152109",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA152109",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "IND",
+                "effects": [
+                  {
+                    "country_event": 218004
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 5
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "152110": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME152110",
+      "desc": "EVTDESC152110",
+      "picture": "1959_Tibet_cremation",
+      "options": [
+        {
+          "name": "EVTOPTA152110",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "TIB",
+                "effects": [
+                  {
+                    "kill_leader": "Tenzin_Gyatso_1"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 15
+                }
+              ],
+              "limit": {
+                "is_core": "TIB"
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "tibetan_rebels",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "TIB"
+                  },
+                  {
+                    "not": {
+                      "has_province_modifier": "tibetan_rebels"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        }
+      ]
+    },
+    "218001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME218001",
+      "desc": "EVTDESC218001",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA218001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB218001",
+          "historical": true,
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        }
+      ]
+    },
+    "218002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME218002",
+      "desc": "EVTDESC218002",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA218002",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB218002",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        }
+      ]
+    },
+    "218003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME218003",
+      "desc": "EVTDESC218003",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA218003",
+          "historical": true,
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 30
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 30
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB218003",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 20
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -20
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        }
+      ]
+    },
+    "218004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME218004",
+      "desc": "EVTDESC218004",
+      "picture": "1959_Dalailama_flees",
+      "options": [
+        {
+          "name": "EVTOPTA218004",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": 30
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": 30
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB218003",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": 20
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -20
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        }
+      ]
+    },
+    "326101": {
+      "is_triggered_only": true,
+      "title": "EVTNAME326101",
+      "desc": "EVTDESC326101",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA326101",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB326101",
+          "historical": true,
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        }
+      ]
+    },
+    "326102": {
+      "is_triggered_only": true,
+      "title": "EVTNAME326102",
+      "desc": "EVTDESC326102",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA326102",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB326102",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "338001": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME338001",
+      "desc": "EVTDESC338001",
+      "picture": "1950_Tibet_Qamdo_surrender",
+      "options": [
+        {
+          "name": "EVTOPTA338001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "inherit": "TIB"
+                  },
+                  {
+                    "country_event": 151102
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        },
+        {
+          "name": "EVTOPTB338001",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "country_event": 151103
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        }
+      ]
+    },
+    "338002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME338002",
+      "desc": "EVTDESC338002",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA338002",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "inherit": "TIB"
+                  },
+                  {
+                    "country_event": 151104
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90,
+            "modifiers": [
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 15
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 25
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.3
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.4
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.75
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB338002",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "country_event": 151105
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 20
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 25
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.05
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any_neighbor_country": {
+                    "war_with": "FROM"
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "FRA",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "SOV",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "ENG",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "CHI",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "IND",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "JAP",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "338003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME338003",
+      "desc": "EVTDESC338003",
+      "picture": "1950_Tibet_Qamdo_surrender",
+      "options": [
+        {
+          "name": "EVTOPTA338003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "inherit": "TIB"
+                  },
+                  {
+                    "country_event": 152102
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 2
+          }
+        },
+        {
+          "name": "EVTOPTB338003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "country_event": 152103
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 98
+          }
+        }
+      ]
+    },
+    "338004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME338004",
+      "desc": "EVTDESC338004",
+      "picture": "1951_Tibet_17_point_agreement",
+      "options": [
+        {
+          "name": "EVTOPTA338004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "inherit": "TIB"
+                  },
+                  {
+                    "country_event": 152104
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90,
+            "modifiers": [
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 10
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 15
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 20
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "war_exhaustion": {
+                    "at_least": 25
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.3
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.4
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.75
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB338004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "country_event": 152105
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 20
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_exhaustion": {
+                        "at_least": 25
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.05
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.15
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any_neighbor_country": {
+                    "war_with": "FROM"
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "USA",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "FRA",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "SOV",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "ENG",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "CHC",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "IND",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "JAP",
+                        "condition": {
+                          "war_with": "FROM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "354001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354001",
+      "desc": "EVTDESC354001",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA354001",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB354001",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "354002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354002",
+      "desc": "EVTDESC354002",
+      "picture": "1950_Tibet",
+      "options": [
+        {
+          "name": "EVTOPTA354002",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "revolt_risk": 2
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "TIB"
+                    }
+                  },
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "tibetan_rebels",
+                          "duration": 800
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "all": [
+                        {
+                          "is_core": "TIB"
+                        },
+                        {
+                          "not": {
+                            "has_province_modifier": "tibetan_rebels"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -200
+            },
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB354002",
+          "effects": [
+            {
+              "relation": {
+                "who": "CHI",
+                "value": 20
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "demand_tibet_CHC": {
+      "category": "national",
+      "picture": "1950_Tibet",
+      "potential": {
+        "all": [
+          {
+            "country_scope": {
+              "tag": "TIB",
+              "condition": {
+                "all": [
+                  {
+                    "is_subject": false
+                  },
+                  {
+                    "war": false
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "exists": "TIB"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "SOV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "FRA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "USA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "ENG"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "demand_tibet"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_with": "TIB"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_with": "ENG"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_with": "SOV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_with": "USA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "war_with": "FRA"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHC"
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "controls": 10673
+          },
+          {
+            "controls": 11720
+          },
+          {
+            "controls": 11715
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "demand_tibet"
+        },
+        {
+          "country_event": 151101
+        }
+      ]
+    },
+    "seventeen_point_CHC": {
+      "category": "national",
+      "picture": "1950_Tibet",
+      "potential": {
+        "all": [
+          {
+            "exists": "TIB"
+          },
+          {
+            "tag": "CHC"
+          },
+          {
+            "not": {
+              "has_country_flag": "seventeen_point"
+            }
+          },
+          {
+            "war_with": "TIB"
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.2
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "TIB",
+              "condition": {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "province_scope": {
+                          "id": 11313,
+                          "condition": {
+                            "controlled_by": "CHC"
+                          }
+                        }
+                      },
+                      {
+                        "lost_national": {
+                          "at_least": 0.4
+                        }
+                      },
+                      {
+                        "war_exhaustion": {
+                          "at_least": 15
+                        }
+                      },
+                      {
+                        "not": {
+                          "national_unity": {
+                            "at_least": 50
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10,
+        "modifiers": [
+          {
+            "factor": 5,
+            "condition": {
+              "country_scope": {
+                "tag": "TIB",
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "TIB",
+            "effects": [
+              {
+                "country_event": 338002
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "seventeen_point"
+        }
+      ]
+    },
+    "tibet_land_reform_CHC": {
+      "category": "national",
+      "picture": "1959_Tibet_Land_reform",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "land_reform_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHC"
+          },
+          {
+            "war": false
+          },
+          {
+            "country_scope": {
+              "tag": "CHC",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "has_province_modifier": "pmod_tibetan_local_customs"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHC",
+                "condition": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "is_core": "TIB"
+                      },
+                      {
+                        "controlled_by": "REB"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHC",
+                "condition": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "is_core": "TIB"
+                      },
+                      {
+                        "revolt_risk": {
+                          "at_least": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "land_reform_tibet"
+        },
+        {
+          "country_event": 151106
+        }
+      ]
+    },
+    "intervene_tibet_CHI_CHC": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHC"
+          },
+          {
+            "country_scope": {
+              "tag": "CHI",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 151107
+        }
+      ]
+    },
+    "demand_tibet_CHI": {
+      "category": "national",
+      "picture": "1950_Tibet",
+      "potential": {
+        "all": [
+          {
+            "country_scope": {
+              "tag": "TIB",
+              "condition": {
+                "all": [
+                  {
+                    "is_subject": false
+                  },
+                  {
+                    "war": false
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "exists": "TIB"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "SOV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "FRA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "USA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "TIB",
+                    "condition": {
+                      "alliance_with": "ENG"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "demand_tibet"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "TIB"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "ENG"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "SOV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "USA"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "FRA"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHI"
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "controls": 10673
+          },
+          {
+            "controls": 11720
+          },
+          {
+            "controls": 11715
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "demand_tibet"
+        },
+        {
+          "country_event": 152101
+        }
+      ]
+    },
+    "seventeen_point_CHI": {
+      "category": "national",
+      "picture": "1950_Tibet",
+      "potential": {
+        "all": [
+          {
+            "exists": "TIB"
+          },
+          {
+            "tag": "CHI"
+          },
+          {
+            "not": {
+              "has_country_flag": "seventeen_point"
+            }
+          },
+          {
+            "war_with": "TIB"
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.2
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "TIB",
+              "condition": {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 0.2
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "province_scope": {
+                          "id": 11313,
+                          "condition": {
+                            "controlled_by": "CHI"
+                          }
+                        }
+                      },
+                      {
+                        "lost_national": {
+                          "at_least": 0.4
+                        }
+                      },
+                      {
+                        "war_exhaustion": {
+                          "at_least": 15
+                        }
+                      },
+                      {
+                        "not": {
+                          "national_unity": {
+                            "at_least": 50
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10,
+        "modifiers": [
+          {
+            "factor": 5,
+            "condition": {
+              "country_scope": {
+                "tag": "TIB",
+                "condition": {
+                  "lost_national": {
+                    "at_least": 0.5
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "TIB",
+            "effects": [
+              {
+                "country_event": 338004
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "seventeen_point"
+        }
+      ]
+    },
+    "tibet_land_reform_CHI": {
+      "category": "national",
+      "picture": "1959_Tibet_Land_reform",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "land_reform_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHI"
+          },
+          {
+            "war": false
+          },
+          {
+            "country_scope": {
+              "tag": "CHI",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "has_province_modifier": "pmod_tibetan_local_customs"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHI",
+                "condition": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "is_core": "TIB"
+                      },
+                      {
+                        "controlled_by": "REB"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHI",
+                "condition": {
+                  "any_owned_province": {
+                    "all": [
+                      {
+                        "is_core": "TIB"
+                      },
+                      {
+                        "revolt_risk": {
+                          "at_least": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "land_reform_tibet"
+        },
+        {
+          "country_event": 152106
+        }
+      ]
+    },
+    "intervene_tibet_CHC_CHI": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "CHI"
+          },
+          {
+            "country_scope": {
+              "tag": "CHC",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 152107
+        }
+      ]
+    },
+    "intervene_tibet_CHC_IND": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "IND"
+          },
+          {
+            "country_scope": {
+              "tag": "CHC",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 218001
+        }
+      ]
+    },
+    "intervene_tibet_CHI_IND": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "IND"
+          },
+          {
+            "country_scope": {
+              "tag": "CHI",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 218002
+        }
+      ]
+    },
+    "intervene_tibet_CHC_SOV": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "SOV"
+          },
+          {
+            "country_scope": {
+              "tag": "CHC",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 326101
+        }
+      ]
+    },
+    "intervene_tibet_CHI_SOV": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "SOV"
+          },
+          {
+            "country_scope": {
+              "tag": "CHI",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 326102
+        }
+      ]
+    },
+    "intervene_tibet_CHC_USA": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "USA"
+          },
+          {
+            "country_scope": {
+              "tag": "CHC",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 354001
+        }
+      ]
+    },
+    "intervene_tibet_CHI_USA": {
+      "category": "national",
+      "picture": "1958_Chushi_Defend_Tibet_Volunteer",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "TIB"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "intervene_tibet"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "USA"
+          },
+          {
+            "country_scope": {
+              "tag": "CHI",
+              "condition": {
+                "any_owned_province": {
+                  "all": [
+                    {
+                      "is_core": "TIB"
+                    },
+                    {
+                      "controlled_by": "REB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "war": false
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "set_country_flag": "intervene_tibet"
+        },
+        {
+          "country_event": 354002
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2767 @@
+{
+  "events": {
+    "194000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194000",
+      "desc": "EVTDESC194000",
+      "picture": "1945_august_revolution_hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA194000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "country_event": 717000
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -200
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -300
+            },
+            {
+              "militancy": 0.3
+            },
+            {
+              "neutrality": -5
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB194000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "country_event": 717001
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.8
+            },
+            {
+              "create_alliance": "IDC"
+            },
+            {
+              "neutrality": -15
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC194000",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "IDC",
+                "provinces": [
+                  11937,
+                  12006,
+                  12078,
+                  12079,
+                  12148,
+                  12149,
+                  12150,
+                  12215,
+                  12216,
+                  12217,
+                  12218,
+                  12225,
+                  12226,
+                  12288,
+                  12290,
+                  12295,
+                  12296,
+                  12352,
+                  12353,
+                  12354,
+                  12355,
+                  12356,
+                  12357,
+                  12358,
+                  12412,
+                  12413,
+                  12414,
+                  12415,
+                  12416,
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292,
+                  12016,
+                  12086,
+                  12087,
+                  12088,
+                  12089,
+                  12156,
+                  12157,
+                  12158,
+                  12159,
+                  12222,
+                  12223,
+                  12224,
+                  12293,
+                  12294
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "end_war": "FRA"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "FRA",
+                "effects": [
+                  {
+                    "country_event": 194001
+                  }
+                ]
+              }
+            },
+            {
+              "inherit": "IDC"
+            },
+            {
+              "militancy": 0.8
+            },
+            {
+              "popularity": -3
+            },
+            {
+              "neutrality": 5
+            },
+            {
+              "set_global_flag": "vietnam_participated"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "194001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194001",
+      "desc": "EVTDESC194001",
+      "picture": "1945_august_revolution_hanoi_2",
+      "options": [
+        {
+          "name": "EVTOPTA194001",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "DRV",
+                "provinces": [
+                  12290,
+                  12218,
+                  12150,
+                  12217,
+                  12216,
+                  12289,
+                  12288,
+                  11937,
+                  12215,
+                  12149,
+                  12148,
+                  12079,
+                  12078,
+                  12006
+                ]
+              }
+            },
+            {
+              "release": "SVI"
+            },
+            {
+              "release": "CMB"
+            },
+            {
+              "release": "LAO"
+            },
+            {
+              "national_unity": 10
+            }
+          ]
+        }
+      ]
+    },
+    "194002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194002",
+      "desc": "EVTDESC194002",
+      "picture": "1945_chinese_allied_talks",
+      "options": [
+        {
+          "name": "EVTOPTA194002",
+          "historical": true,
+          "effects": [
+            {
+              "naval_base": {
+                "of": 1,
+                "provinces": [
+                  12289
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "country_event": 152001
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177001
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "country_event": 717004
+                  },
+                  {
+                    "war": "DRV"
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -200
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -300
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB194002",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "IDC",
+                "provinces": [
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "capital": 12296
+                  },
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "war": "DRV"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "194003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194003",
+      "desc": "EVTDESC194003",
+      "picture": "1946_first_indochina_war",
+      "options": [
+        {
+          "name": "EVTOPTA194003",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177002
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "country_event": 717004
+                  },
+                  {
+                    "war": "DRV"
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -50
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -300
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB194003",
+          "effects": [
+            {
+              "remove_core": {
+                "of": "IDC",
+                "provinces": [
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "capital": 12296
+                  },
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "war": "DRV"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "194004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194004",
+      "desc": "EVTDESC194004",
+      "picture": "1954_Hanoi_lowering_French_flag",
+      "options": [
+        {
+          "name": "EVTOPTA194004",
+          "effects": [
+            {
+              "add_core": {
+                "of": "IDC",
+                "provinces": [
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "inherit": "LAO"
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 1
+                }
+              ],
+              "limit": {
+                "is_core": "IDC"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB194004",
+          "effects": [
+            {
+              "relation": {
+                "who": "USA",
+                "value": -10
+              }
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -25
+              }
+            },
+            {
+              "militancy": 0.4
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "revolt_risk": 3
+                }
+              ],
+              "limit": {
+                "is_core": "IDC"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 15
+          }
+        }
+      ]
+    },
+    "194005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME194005",
+      "desc": "EVTDESC194005",
+      "picture": "1954_Geneva_conference",
+      "options": [
+        {
+          "name": "EVTOPTA194005",
+          "historical": true,
+          "effects": [
+            {
+              "secede_province": {
+                "to": "DRV",
+                "provinces": [
+                  12290,
+                  12218,
+                  12150,
+                  12217,
+                  12216,
+                  12289,
+                  12288,
+                  11937,
+                  12215,
+                  12149,
+                  12148,
+                  12079,
+                  12078,
+                  12006
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "CMB",
+                "provinces": [
+                  12016,
+                  12086,
+                  12087,
+                  12088,
+                  12089,
+                  12156,
+                  12157,
+                  12158,
+                  12159,
+                  12222,
+                  12223,
+                  12224,
+                  12293,
+                  12294
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "LAO",
+                "provinces": [
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "SVI",
+                "provinces": [
+                  12225,
+                  12226,
+                  12295,
+                  12296,
+                  12352,
+                  12354,
+                  12355,
+                  12356,
+                  12357,
+                  12358,
+                  12412,
+                  12413,
+                  12414,
+                  12415,
+                  12416
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "FRA",
+                "effects": [
+                  {
+                    "inherit": "IDC"
+                  },
+                  {
+                    "release_vassal": "SVI"
+                  },
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "release_vassal": "CMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "release_vassal": "SVI"
+                  },
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "release_vassal": "CMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "country_event": 152002
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177004
+                  }
+                ]
+              }
+            },
+            {
+              "release": "SVI"
+            },
+            {
+              "release": "CMB"
+            },
+            {
+              "release": "LAO"
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": 5
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB194005",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "DRV",
+                "provinces": [
+                  11937,
+                  12006,
+                  12078,
+                  12079,
+                  12148,
+                  12149,
+                  12150,
+                  12215,
+                  12216,
+                  12217,
+                  12218,
+                  12225,
+                  12226,
+                  12288,
+                  12290,
+                  12295,
+                  12296,
+                  12352,
+                  12353,
+                  12354,
+                  12355,
+                  12356,
+                  12357,
+                  12358,
+                  12412,
+                  12413,
+                  12414,
+                  12415,
+                  12416
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "SVI",
+                "provinces": [
+                  12225,
+                  12226,
+                  12295,
+                  12296,
+                  12352,
+                  12354,
+                  12355,
+                  12356,
+                  12357,
+                  12358,
+                  12412,
+                  12413,
+                  12414,
+                  12415,
+                  12416
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "CMB",
+                "provinces": [
+                  12016,
+                  12086,
+                  12087,
+                  12088,
+                  12089,
+                  12156,
+                  12157,
+                  12158,
+                  12159,
+                  12222,
+                  12223,
+                  12224,
+                  12293,
+                  12294
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "LAO",
+                "provinces": [
+                  11866,
+                  11935,
+                  11936,
+                  12007,
+                  12008,
+                  12009,
+                  12010,
+                  12080,
+                  12081,
+                  12151,
+                  12152,
+                  12153,
+                  12219,
+                  12220,
+                  12221,
+                  12291,
+                  12292
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "release_vassal": "CMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "FRA",
+                "effects": [
+                  {
+                    "release_vassal": "LAO"
+                  },
+                  {
+                    "release_vassal": "CMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "CHI",
+                "effects": [
+                  {
+                    "country_event": 152002
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177005
+                  }
+                ]
+              }
+            },
+            {
+              "release": "CMB"
+            },
+            {
+              "release": "LAO"
+            },
+            {
+              "militancy": 0.8
+            },
+            {
+              "popularity": -4
+            },
+            {
+              "national_unity": 10
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "194006": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "any_owned_province": {
+              "not": {
+                "is_core": "FRA"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "anticolonial_demonstrations"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1954-12-31"
+      },
+      "title": "EVTNAME194006",
+      "desc": "EVTDESC194006",
+      "picture": "1945_Fench_troops_leave_for_Indochina",
+      "options": [
+        {
+          "name": "EVTOPTA194006",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "set_country_flag": "anticolonial_demonstrations"
+            }
+          ]
+        }
+      ]
+    },
+    "194007": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "IDC177003triggered"
+          },
+          {
+            "not": {
+              "has_global_flag": "geneva_indochina_FRA_done"
+            }
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              },
+              {
+                "war_with": "DRV"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 14
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1954-07-20"
+      },
+      "title": "EVTNAME194007",
+      "desc": "EVTDESC194007",
+      "picture": "1950_Anti-war_demonstration_Paris",
+      "options": [
+        {
+          "name": "EVTOPTA194007",
+          "effects": [
+            {
+              "militancy": 0.3
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "popularity": -2
+            }
+          ]
+        }
+      ]
+    },
+    "177000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177000",
+      "desc": "EVTDESC177000",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA177000",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "CHI",
+                "provinces": [
+                  11937
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "177001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177001",
+      "desc": "EVTDESC177001",
+      "picture": "1947_French_enter_Hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA177001",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "IDC",
+                "provinces": [
+                  12289
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "177002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177002",
+      "desc": "EVTDESC177002",
+      "picture": "1947_French_enter_Hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA177002",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "IDC",
+                "provinces": [
+                  12289,
+                  11937
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "177003": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "IDC"
+          },
+          {
+            "not": {
+              "has_global_flag": "IDC177003triggered"
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "IDC",
+              "condition": {
+                "war_with": "DRV"
+              }
+            }
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "lost_national": {
+                      "at_least": 0.5
+                    }
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "militancy": {
+                      "at_least": 3.5
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 7
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1954-07-20"
+      },
+      "title": "EVTNAME177003",
+      "desc": "EVTDESC177003",
+      "picture": "1954_victory_for_vietnamese",
+      "options": [
+        {
+          "name": "EVTOPTA177003",
+          "effects": [
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "set_global_flag": "IDC177003triggered"
+            }
+          ]
+        }
+      ]
+    },
+    "177004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177004",
+      "desc": "EVTDESC177004",
+      "picture": "1954_Geneva_conference",
+      "options": [
+        {
+          "name": "EVTOPTA177004",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "end_war": "FRA"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 25
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": 25
+              }
+            },
+            {
+              "relation": {
+                "who": "SOV",
+                "value": 25
+              }
+            },
+            {
+              "supplies": 1000
+            },
+            {
+              "fuel": 200
+            },
+            {
+              "militancy": -0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB177004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "war": "SVI"
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": -100
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "CHI",
+                "value": -25
+              }
+            },
+            {
+              "militancy": 0.5
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "177005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177005",
+      "desc": "EVTDESC177005",
+      "picture": "1954_Geneva_conference",
+      "options": [
+        {
+          "name": "EVTOPTA177005",
+          "effects": [
+            {
+              "add_core": {
+                "of": "DRV",
+                "provinces": [
+                  11937,
+                  12006,
+                  12078,
+                  12079,
+                  12148,
+                  12149,
+                  12150,
+                  12215,
+                  12216,
+                  12217,
+                  12218,
+                  12225,
+                  12226,
+                  12288,
+                  12290,
+                  12295,
+                  12296,
+                  12352,
+                  12353,
+                  12354,
+                  12355,
+                  12356,
+                  12357,
+                  12358,
+                  12412,
+                  12413,
+                  12414,
+                  12415,
+                  12416
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "capital": 11937
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "SOV",
+                "value": 25
+              }
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 50
+              }
+            },
+            {
+              "supplies": 1500
+            },
+            {
+              "fuel": 300
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "national_unity": 10
+            },
+            {
+              "popularity": 10
+            }
+          ]
+        }
+      ]
+    },
+    "177006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177006",
+      "desc": "EVTDESC177006",
+      "picture": "1946_vietminh",
+      "options": [
+        {
+          "name": "EVTOPTA177006",
+          "effects": [
+            {
+              "supplies": 1500
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "177007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME177007",
+      "desc": "EVTDESC177007",
+      "picture": "1946_vietminh",
+      "options": [
+        {
+          "name": "EVTOPTA177007",
+          "effects": [
+            {
+              "supplies": 1500
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "717000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME717000",
+      "desc": "EVTDESC717000",
+      "picture": "1945_Fench_troops_leave_for_Indochina",
+      "options": [
+        {
+          "name": "EVTOPTA717000",
+          "effects": [
+            {
+              "supplies": 1000
+            }
+          ]
+        }
+      ]
+    },
+    "717001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME717001",
+      "desc": "EVTDESC717001",
+      "picture": "1945_Fench_troops_leave_for_Indochina",
+      "options": [
+        {
+          "name": "EVTOPTA717001",
+          "effects": [
+            {
+              "supplies": 1000
+            }
+          ]
+        }
+      ]
+    },
+    "717002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "IDC"
+          },
+          {
+            "country_scope": {
+              "tag": "IDC",
+              "condition": {
+                "controls": 12225
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "IDC717002triggered"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1954-12-31"
+      },
+      "title": "EVTNAME717002",
+      "desc": "EVTDESC717002",
+      "picture": "1947_French_enter_Hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA717002",
+          "effects": [
+            {
+              "naval_base": {
+                "of": 2,
+                "provinces": [
+                  12225
+                ]
+              }
+            },
+            {
+              "air_base": {
+                "of": 2,
+                "provinces": [
+                  12225
+                ]
+              }
+            },
+            {
+              "anti_air": {
+                "of": 4,
+                "provinces": [
+                  12225
+                ]
+              }
+            },
+            {
+              "infra": {
+                "of": 6,
+                "provinces": [
+                  12225
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "capital": 12296
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "set_global_flag": "IDC_retook_saigon_done"
+            },
+            {
+              "set_country_flag": "IDC717002triggered"
+            }
+          ]
+        }
+      ]
+    },
+    "717003": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "IDC"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "IDC717003triggered"
+                }
+              },
+              {
+                "not": {
+                  "exists": "DRV"
+                }
+              }
+            ]
+          },
+          {
+            "num_of_revolts": {
+              "at_least": 0
+            }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "IDC",
+                      "condition": {
+                        "controls": 12225
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "FRA",
+                      "condition": {
+                        "controls": 12225
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "IDC",
+                      "condition": {
+                        "controls": 12289
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "FRA",
+                      "condition": {
+                        "controls": 12289
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "country_scope": {
+                      "tag": "IDC",
+                      "condition": {
+                        "controls": 12079
+                      }
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "FRA",
+                      "condition": {
+                        "controls": 12079
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "2008-12-31"
+      },
+      "title": "EVTNAME717003",
+      "desc": "EVTDESC717003",
+      "picture": "1954_french_tank_vietnam",
+      "options": [
+        {
+          "name": "EVTOPTA717002",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "set_country_flag": "IDC717003triggered"
+            },
+            {
+              "set_global_flag": "indochina_french_victory"
+            }
+          ]
+        }
+      ]
+    },
+    "717004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME717004",
+      "desc": "EVTDESC717004",
+      "picture": "1946_legion_indochina",
+      "options": [
+        {
+          "name": "EVTOPTA717004",
+          "effects": [
+            {
+              "supplies": 1500
+            }
+          ]
+        }
+      ]
+    },
+    "717005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME717005",
+      "desc": "EVTDESC717005",
+      "picture": "1950_unloading_supplies",
+      "options": [
+        {
+          "name": "EVTOPTA717005",
+          "effects": [
+            {
+              "supplies": 1500
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "militancy": -0.1
+            }
+          ]
+        }
+      ]
+    },
+    "152000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152000",
+      "desc": "EVTDESC152000",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA152000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177000
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": -50
+              }
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": -50
+              }
+            },
+            {
+              "set_global_flag": "hanoi_seized_CHI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB152000",
+          "effects": [
+            {
+              "supplies": 500
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 25
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": 50
+              }
+            },
+            {
+              "set_global_flag": "hanoi_not_seized_CHI"
+            }
+          ],
+          "ai_chance": {
+            "factor": 15
+          }
+        }
+      ]
+    },
+    "152001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152001",
+      "desc": "EVTDESC152001",
+      "picture": "1947_French_enter_Hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA152001",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "IDC",
+                "provinces": [
+                  11937
+                ]
+              }
+            },
+            {
+              "treasury": 200
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "152002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152002",
+      "desc": "EVTDESC152002",
+      "picture": "1947_French_enter_Hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA152001",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "DRV",
+                "provinces": [
+                  11937
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "152003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME152003",
+      "desc": "EVTDESC152003",
+      "picture": "1945_august_revolution_hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA152003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177006
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -1500
+            },
+            {
+              "treasury": -200
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": -25
+              }
+            },
+            {
+              "militancy": 0.1
+            }
+          ],
+          "ai_chance": {
+            "factor": 15,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "DRV",
+                    "at_least": 75
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "DRV",
+                    "at_least": 150
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "not": {
+                        "treasury": {
+                          "at_least": 300
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "supplies": {
+                          "at_least": 2250
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB152003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "IDC",
+                "effects": [
+                  {
+                    "country_event": 717005
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -1500
+            },
+            {
+              "treasury": -200
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 25
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "IDC",
+                    "at_least": 75
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "IDC",
+                    "at_least": 150
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "not": {
+                        "treasury": {
+                          "at_least": 300
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "supplies": {
+                          "at_least": 2250
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC152003",
+          "historical": true,
+          "effects": [
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 15
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": 15
+              }
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75
+          }
+        }
+      ]
+    },
+    "151000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151000",
+      "desc": "EVTDESC151000",
+      "picture": "1945_august_revolution_hanoi",
+      "options": [
+        {
+          "name": "EVTOPTA151000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "DRV",
+                "effects": [
+                  {
+                    "country_event": 177007
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -1500
+            },
+            {
+              "treasury": -200
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": 50
+              }
+            },
+            {
+              "relation": {
+                "who": "FRA",
+                "value": -25
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "IDC",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0.67,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "IDC",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "IDC",
+                    "at_least": 75
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "IDC",
+                    "at_least": 150
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "not": {
+                        "treasury": {
+                          "at_least": 220
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "supplies": {
+                          "at_least": 1650
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB151000",
+          "effects": [
+            {
+              "relation": {
+                "who": "FRA",
+                "value": 15
+              }
+            },
+            {
+              "relation": {
+                "who": "IDC",
+                "value": 15
+              }
+            },
+            {
+              "relation": {
+                "who": "DRV",
+                "value": -25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "rebellion_indochina_FRA": {
+      "category": "international",
+      "picture": "1945_august_revolution_hanoi",
+      "potential": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "not": {
+              "has_country_flag": "rebellion_indochina_FRA_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "exists": "IDC"
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "FRA",
+            "effects": [
+              {
+                "country_event": 194000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "rebellion_indochina_FRA_done"
+        }
+      ]
+    },
+    "DRV_hanoi_FRA": {
+      "category": "international",
+      "picture": "1946_hanoi",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "DRV_hanoi_FRA_done"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "IDC",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "FRA",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "hanoi_seized_CHI"
+          },
+          {
+            "tag": "FRA"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "IDC"
+          },
+          {
+            "exists": "DRV"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "FRA",
+            "effects": [
+              {
+                "country_event": 194002
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "DRV_hanoi_FRA_done"
+        }
+      ]
+    },
+    "DRV_rebellion_FRA": {
+      "category": "international",
+      "picture": "1946_hanoi",
+      "potential": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "DRV_rebellion_FRA_done"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "IDC",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "FRA",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "hanoi_not_seized_CHI"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "IDC"
+          },
+          {
+            "exists": "DRV"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "FRA",
+            "effects": [
+              {
+                "country_event": 194003
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "DRV_rebellion_FRA_done"
+        }
+      ]
+    },
+    "fate_indochina_FRA": {
+      "category": "international",
+      "picture": "1954_french_troops_vietnam",
+      "potential": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "not": {
+              "has_country_flag": "fate_indochina_FRA_done"
+            }
+          },
+          {
+            "has_global_flag": "indochina_french_victory"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "IDC"
+          },
+          {
+            "not": {
+              "exists": "DRV"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "CHI",
+            "effects": [
+              {
+                "secede_province": {
+                  "to": "IDC",
+                  "provinces": [
+                    11937
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "country_scope": {
+            "tag": "FRA",
+            "effects": [
+              {
+                "country_event": 194004
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "fate_indochina_FRA_done"
+        }
+      ]
+    },
+    "geneva_indochina_FRA": {
+      "category": "international",
+      "picture": "1954_victory_for_vietnamese",
+      "potential": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "IDC177003triggered"
+          },
+          {
+            "not": {
+              "has_global_flag": "geneva_indochina_FRA_done"
+            }
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "FRA",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "DRV"
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "lost_national": {
+                      "at_least": 0.35
+                    }
+                  }
+                }
+              },
+              {
+                "militancy": {
+                  "at_least": 2.5
+                }
+              },
+              {
+                "ideology": "left_wing_radical_idolg"
+              },
+              {
+                "ideology": "maoist_idolg"
+              },
+              {
+                "ideology": "communist_idolg"
+              }
+            ]
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "FRA",
+            "effects": [
+              {
+                "country_event": 194005
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "geneva_indochina_FRA_done"
+        }
+      ]
+    },
+    "leave_indochina_CHI": {
+      "category": "international",
+      "picture": "1945_chinese_allied_talks",
+      "potential": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "has_global_flag": "IDC_retook_saigon_done"
+          },
+          {
+            "not": {
+              "has_global_flag": "leave_indochina_CHI_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "exists": "IDC"
+          },
+          {
+            "exists": "DRV"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "IDC",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "DRV"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "war_with": "IDC"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "CHI",
+            "effects": [
+              {
+                "country_event": 152000
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "leave_indochina_CHI_done"
+        }
+      ]
+    },
+    "intervene_firstindochinawar_CHI": {
+      "category": "international",
+      "picture": "1946_vietminh",
+      "potential": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "intervene_firstindochinawar_CHI_done"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHI",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.25
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "FRA",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHI",
+                "condition": {
+                  "war_with": "DRV"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHI",
+                "condition": {
+                  "war_with": "IDC"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHI",
+                "condition": {
+                  "war_with": "FRA"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "CHI",
+            "effects": [
+              {
+                "country_event": 152003
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "intervene_firstindochinawar_CHI_done"
+        }
+      ]
+    },
+    "intervene_firstindochinawar_CHC": {
+      "category": "international",
+      "picture": "1946_vietminh",
+      "potential": {
+        "all": [
+          {
+            "tag": "CHC"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "intervene_firstindochinawar_CHC_done"
+                }
+              },
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "CHC",
+                    "condition": {
+                      "lost_national": {
+                        "at_least": 0.35
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "FRA",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "IDC",
+                  "condition": {
+                    "war_with": "DRV"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHC",
+                "condition": {
+                  "war_with": "DRV"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHC",
+                "condition": {
+                  "war_with": "IDC"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "CHC",
+                "condition": {
+                  "war_with": "FRA"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "ideology": "fascistic_idolg"
+            }
+          },
+          {
+            "not": {
+              "ideology": "paternal_auto_idolg"
+            }
+          },
+          {
+            "not": {
+              "ideology": "social_cons_idolg"
+            }
+          },
+          {
+            "not": {
+              "ideology": "market_liberal_idolg"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "CHC",
+            "effects": [
+              {
+                "country_event": 151000
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "intervene_firstindochinawar_CHC_done"
+        }
+      ]
+    }
+  }
+}

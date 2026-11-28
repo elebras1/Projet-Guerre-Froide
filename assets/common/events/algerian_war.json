@@ -1,0 +1,1016 @@
+{
+  "events": {
+    "194008": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "exists": "ALG"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "FRA194008_done"
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "any": [
+                        {
+                          "ideology": "maoist_idolg"
+                        },
+                        {
+                          "ideology": "communist_idolg"
+                        }
+                      ]
+                    },
+                    {
+                      "ideology": "left_wing_radical_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "title": "EVTNAME194008",
+      "desc": "EVTDESC194008",
+      "picture": "1946_first_indochina_war",
+      "options": [
+        {
+          "name": "EVTOPTA194008",
+          "effects": [
+            {
+              "militancy": 1.0
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "set_country_flag": "FRA194008_done"
+            }
+          ]
+        }
+      ]
+    },
+    "194009": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "ALG"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "FRA194009_done"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "lost_national": {
+                  "at_least": 0.3
+                }
+              },
+              {
+                "militancy": {
+                  "at_least": 2.5
+                }
+              },
+              {
+                "war_with": "USA"
+              },
+              {
+                "war_with": "ENG"
+              },
+              {
+                "war_with": "SOV"
+              },
+              {
+                "war_with": "CHC"
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 85
+                  }
+                }
+              },
+              {
+                "exists": "MOR"
+              },
+              {
+                "exists": "TUN"
+              },
+              {
+                "exists": "LAO"
+              },
+              {
+                "exists": "VIE"
+              },
+              {
+                "exists": "CMB"
+              },
+              {
+                "exists": "CAM"
+              },
+              {
+                "exists": "CAR"
+              },
+              {
+                "exists": "CDI"
+              },
+              {
+                "exists": "CNG"
+              },
+              {
+                "exists": "EQA"
+              },
+              {
+                "exists": "BKN"
+              },
+              {
+                "exists": "MAL"
+              },
+              {
+                "exists": "MRA"
+              },
+              {
+                "exists": "NGR"
+              },
+              {
+                "exists": "SEN"
+              },
+              {
+                "exists": "TOG"
+              },
+              {
+                "exists": "CHA"
+              },
+              {
+                "exists": "GAB"
+              },
+              {
+                "exists": "MAD"
+              },
+              {
+                "exists": "SCL"
+              },
+              {
+                "exists": "DJI"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "owns": 5019
+              },
+              {
+                "owns": 5020
+              },
+              {
+                "owns": 5071
+              },
+              {
+                "owns": 5122
+              },
+              {
+                "owns": 5176
+              },
+              {
+                "owns": 5123
+              },
+              {
+                "owns": 5177
+              },
+              {
+                "owns": 5238
+              },
+              {
+                "owns": 5301
+              },
+              {
+                "owns": 5363
+              },
+              {
+                "owns": 4971
+              },
+              {
+                "owns": 4917
+              },
+              {
+                "owns": 4861
+              },
+              {
+                "owns": 4862
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1095
+      },
+      "window": {
+        "earliest": "1954-11-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194009",
+      "desc": "EVTDESC194009",
+      "picture": "1954_Toussaint_Rouge_2",
+      "options": [
+        {
+          "name": "EVTOPTA194009",
+          "historical": true,
+          "effects": [
+            {
+              "treasury": -50
+            },
+            {
+              "supplies": -300
+            },
+            {
+              "militancy": 0.5
+            },
+            {
+              "set_country_flag": "FRA194009_done"
+            },
+            {
+              "set_global_flag": "algerianwar_ongoing"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB194009",
+          "effects": [
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "influence": -5
+            },
+            {
+              "popularity": -10
+            },
+            {
+              "release_vassal": "ALG"
+            },
+            {
+              "set_country_flag": "FRA194009_done"
+            },
+            {
+              "set_global_flag": "algerianwar_ongoing"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC194009",
+          "effects": [
+            {
+              "militancy": 2.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "influence": -10
+            },
+            {
+              "popularity": -20
+            },
+            {
+              "release": "ALG"
+            },
+            {
+              "set_country_flag": "FRA194009_done"
+            },
+            {
+              "set_country_flag": "FRA194008_done"
+            },
+            {
+              "set_global_flag": "algerianwar_ongoing"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "194010": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "not": {
+              "exists": "ALG"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 122
+      },
+      "window": {
+        "earliest": "1954-11-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194010",
+      "desc": "EVTDESC194010",
+      "picture": "1962_Algiers_Bombing_2",
+      "options": [
+        {
+          "name": "EVTOPTA194010",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    "194011": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "not": {
+              "exists": "ALG"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "window": {
+        "earliest": "1954-11-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194011",
+      "desc": "EVTDESC194011",
+      "picture": "1962_Algiers_Bombing",
+      "options": [
+        {
+          "name": "EVTOPTA194011",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": -1
+            },
+            {
+              "popularity": -1
+            }
+          ]
+        }
+      ]
+    },
+    "194012": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "not": {
+              "exists": "ALG"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 730
+      },
+      "window": {
+        "earliest": "1954-11-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194012",
+      "desc": "EVTDESC194012",
+      "picture": "1954_Toussaint_Rouge",
+      "options": [
+        {
+          "name": "EVTOPTA194012",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.4
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "popularity": -4
+            }
+          ]
+        }
+      ]
+    },
+    "194013": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "ALG"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "FRA194013_done"
+                }
+              }
+            ]
+          },
+          {
+            "owns": 5238
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "window": {
+        "earliest": "1955-08-20",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194013",
+      "desc": "EVTDESC194013",
+      "picture": "1955_Philippeville",
+      "options": [
+        {
+          "name": "EVTOPTA194013",
+          "historical": true,
+          "effects": [
+            {
+              "treasury": -200
+            },
+            {
+              "supplies": -1500
+            },
+            {
+              "militancy": 0.5
+            },
+            {
+              "influence": -2
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -25
+              }
+            },
+            {
+              "set_global_flag": "FRA_algerianwar_dirty"
+            },
+            {
+              "set_country_flag": "FRA194013_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 70
+          }
+        },
+        {
+          "name": "EVTOPTB194013",
+          "effects": [
+            {
+              "treasury": -100
+            },
+            {
+              "supplies": -500
+            },
+            {
+              "relation": {
+                "who": "UN",
+                "value": -10
+              }
+            },
+            {
+              "set_country_flag": "FRA194013_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        },
+        {
+          "name": "EVTOPTC194013",
+          "effects": [
+            {
+              "relation": {
+                "who": "UN",
+                "value": 25
+              }
+            },
+            {
+              "militancy": 1.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "influence": -5
+            },
+            {
+              "popularity": -5
+            },
+            {
+              "release": "ALG"
+            },
+            {
+              "set_country_flag": "FRA194008_done"
+            },
+            {
+              "set_country_flag": "FRA194013_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "194014": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "has_country_flag": "FRA_algerianwar_dirty"
+          },
+          {
+            "not": {
+              "exists": "ALG"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "window": {
+        "earliest": "1955-08-20",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194014",
+      "desc": "EVTDESC194014",
+      "picture": "1958_Algiers_Riots",
+      "options": [
+        {
+          "name": "EVTOPTA194014",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.4
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 1
+                        },
+                        {
+                          "revolt_risk": 2
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 1
+                        },
+                        {
+                          "revolt_risk": 2
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 1
+                        },
+                        {
+                          "revolt_risk": 2
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 25,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 2
+                        },
+                        {
+                          "revolt_risk": 4
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 2
+                        },
+                        {
+                          "revolt_risk": 4
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 1
+                        },
+                        {
+                          "revolt_risk": 4
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "194015": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "FRA_algerianwar_dirty"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ALG"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 122
+      },
+      "window": {
+        "earliest": "1954-11-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194015",
+      "desc": "EVTDESC194015",
+      "picture": "1956_clashes_algeria",
+      "options": [
+        {
+          "name": "EVTOPTA194015",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": -1
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "create_revolt": 1
+                        },
+                        {
+                          "revolt_risk": 2
+                        }
+                      ],
+                      "limit": {
+                        "all": [
+                          {
+                            "is_core": "ALG"
+                          },
+                          {
+                            "controlled_by": "FRA"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "194016": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "exists": "ALG"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "algerianwar_ongoing"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "FRA194016_done"
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "any": [
+                        {
+                          "ideology": "maoist_idolg"
+                        },
+                        {
+                          "ideology": "communist_idolg"
+                        }
+                      ]
+                    },
+                    {
+                      "ideology": "left_wing_radical_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 15
+      },
+      "title": "EVTNAME194016",
+      "desc": "EVTDESC194016",
+      "picture": "1968_Paris_Riots",
+      "options": [
+        {
+          "name": "EVTOPTA194016",
+          "effects": [
+            {
+              "militancy": 1.2
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "influence": -8
+            },
+            {
+              "popularity": -15
+            },
+            {
+              "set_country_flag": "FRA194016_done"
+            }
+          ]
+        }
+      ]
+    },
+    "194017": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "FRA"
+          },
+          {
+            "has_global_flag": "algerianwar_ongoing"
+          },
+          {
+            "not": {
+              "exists": "ALG"
+            }
+          },
+          {
+            "owns": 5071
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1095
+      },
+      "window": {
+        "earliest": "1960-12-01",
+        "latest": "1962-03-19"
+      },
+      "title": "EVTNAME194017",
+      "desc": "EVTDESC194017",
+      "picture": "1960_December_riots_Algeria",
+      "options": [
+        {
+          "name": "EVTOPTA194017",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.8
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "influence": -10
+            },
+            {
+              "popularity": -10
+            },
+            {
+              "release": "ALG"
+            },
+            {
+              "limited_war": "ALG"
+            },
+            {
+              "country_scope": {
+                "tag": "ALG",
+                "effects": [
+                  {
+                    "country_event": 112000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "112000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME112000",
+      "desc": "EVTDESC112000",
+      "picture": "1954_fln_reb_algeria",
+      "options": [
+        {
+          "name": "EVTOPTA112000",
+          "historical": true,
+          "effects": [
+            {
+              "treasury": 500
+            },
+            {
+              "supplies": 2500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

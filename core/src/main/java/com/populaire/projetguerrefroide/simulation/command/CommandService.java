@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.simulation.command;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.*;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
+import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
@@ -50,6 +51,8 @@ public final class CommandService {
             case ResumeBuildingCommand resume -> this.resumeBuilding(resume.buildingId());
             case DemolishBuildingCommand demolish -> this.demolishBuilding(demolish.buildingId());
             case EnactLawCommand enact -> this.enactLaw(enact.lawId());
+            case ChooseEventOptionCommand choose -> this.economyPipelines.getEventEngine().choose(this.state.playerCountryId(), choose.pendingEventId(), choose.option());
+            case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
         };
     }
 
@@ -58,37 +61,40 @@ public final class CommandService {
         if (countryId == 0 || lawId == 0 || !this.ecsWorld.isAlive(lawId) || !this.ecsWorld.obtainEntityView(lawId).has(Law.class)) {
             return false;
         }
-        EntityView country = this.ecsWorld.obtainEntityView(countryId);
-        CountryPoliticsMutView politics = country.getMutView(CountryPolitics.class);
-        if (politics.enactingLawId() != 0) {
+        if (this.ecsWorld.obtainEntityView(countryId).<CountryPoliticsView>getView(CountryPolitics.class).enactingLawId() != 0
+            || !PoliticsUtils.enactable(this.ecsWorld, this.ecsConstants, countryId, lawId, this.lawIds)) {
             return false;
         }
         LawView law = this.ecsWorld.obtainEntityView(lawId).getView(Law.class);
-        EntityView lawGroup = this.ecsWorld.obtainEntityView(law.lawGroupId());
-        LawGroupView group = lawGroup.getView(LawGroup.class);
-        CountryView countryData = country.getView(Country.class);
-        if (countryData.activeLawIds(group.index()) == lawId || !PoliticsUtils.technologiesAcquired(country, law)) {
-            return false;
-        }
-        for (int l = 0; l < LAW_GROUP_COUNT; l++) {
-            this.lawIds[l] = countryData.activeLawIds(l);
-        }
-        this.lawIds[group.index()] = lawId;
-        if (PoliticsUtils.compatibleGovernment(this.ecsWorld, this.ecsConstants, countryData.governmentId(), countryData.ideologyId(), this.lawIds) == 0) {
-            return false;
-        }
+        LawGroupView group = this.ecsWorld.obtainEntityView(law.lawGroupId()).getView(LawGroup.class);
+        CountryPoliticsMutView politics = this.ecsWorld.obtainEntityView(countryId).getMutView(CountryPolitics.class);
         politics.enactingLawId(lawId);
         politics.enactmentEndDay(PoliticsUtils.today(this.ecsWorld, this.ecsConstants) + group.enactmentDuration());
         return true;
+    }
+
+    private boolean takeDecision(long decisionId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || decisionId == 0 || !this.ecsWorld.isAlive(decisionId) || !this.ecsWorld.obtainEntityView(decisionId).has(DecisionType.class)) {
+            return false;
+        }
+        EventEngine eventEngine = this.economyPipelines.getEventEngine();
+        return eventEngine.takeDecision(countryId, eventEngine.registry().decisionOf(decisionId));
     }
 
     private boolean choosePlayerCountry(long countryId) {
         if (countryId == 0 || !this.ecsWorld.isAlive(countryId) || !this.ecsWorld.obtainEntityView(countryId).has(Country.class)) {
             return false;
         }
+        long previousCountryId = this.state.playerCountryId();
+        if (previousCountryId != 0) {
+            this.ecsWorld.obtainEntity(previousCountryId).remove(this.ecsConstants.player());
+        }
+        this.ecsWorld.obtainEntity(countryId).add(this.ecsConstants.player());
         this.state.playerCountryId(countryId);
         if (!this.state.economyInitialized()) {
             this.economyPipelines.initialize();
+            this.economyPipelines.getEventEngine().seed(System.nanoTime());
             this.state.markEconomyInitialized();
         }
         return true;

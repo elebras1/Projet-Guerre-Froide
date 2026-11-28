@@ -1,0 +1,1999 @@
+{
+  "events": {
+    "181002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181002",
+      "desc": "EVTDESC181002",
+      "picture": "1958_First_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA181002",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216002
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB181002",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216003
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -750
+            },
+            {
+              "treasury": -500
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTC181002",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216004
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2500
+            },
+            {
+              "treasury": -2500
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -100
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "181003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181003",
+      "desc": "EVTDESC181003",
+      "picture": "1972_Second_Cod_War_2",
+      "options": [
+        {
+          "name": "EVTOPTA181003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216002
+                  }
+                ]
+              }
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB181003",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216003
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -7500
+            },
+            {
+              "treasury": -500
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 55
+          }
+        },
+        {
+          "name": "EVTOPTC181003",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216004
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2500
+            },
+            {
+              "treasury": -2500
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -100
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        }
+      ]
+    },
+    "181004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181004",
+      "desc": "EVTDESC181004",
+      "picture": "1972_Second_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA181004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216009
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -250
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB181004",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216010
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTC181004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216011
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2000
+            },
+            {
+              "treasury": -2000
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -100
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 15
+          }
+        }
+      ]
+    },
+    "181005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181005",
+      "desc": "EVTDESC181005",
+      "picture": "1976_Third_Cod_War_2",
+      "options": [
+        {
+          "name": "EVTOPTA181005",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216009
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -250
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB181005",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216010
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        },
+        {
+          "name": "EVTOPTC181005",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216011
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2000
+            },
+            {
+              "treasury": -2000
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -100
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        }
+      ]
+    },
+    "181006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181006",
+      "desc": "EVTDESC181006",
+      "picture": "1976_Third_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA181006",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216012
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -250
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": 25
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTB181006",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216013
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2500
+            },
+            {
+              "treasury": -1200
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTC181006",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ICL",
+                "effects": [
+                  {
+                    "country_event": 216014
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -2500
+            },
+            {
+              "treasury": -2500
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "relation": {
+                "who": "ICL",
+                "value": -100
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "216000": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1950
+            }
+          },
+          {
+            "tag": "ICL"
+          },
+          {
+            "not": {
+              "has_country_flag": "ICL216000_done"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1500
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1958-12-31"
+      },
+      "title": "EVTNAME216000",
+      "desc": "EVTDESC216000",
+      "picture": "1954_Overfishing_Iceland",
+      "options": [
+        {
+          "name": "EVTOPTA216000",
+          "effects": [
+            {
+              "treasury": -100
+            },
+            {
+              "set_country_flag": "ICL216000_done"
+            }
+          ]
+        }
+      ]
+    },
+    "216001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216001",
+      "desc": "EVTDESC216001",
+      "picture": "1958_Iceland_12_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216001",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": -500
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -25
+              }
+            },
+            {
+              "set_global_flag": "ICL_12mn_zone"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB216001",
+          "effects": [
+            {
+              "supplies": -750
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_50nm_fishing",
+                    "duration": 7300
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "region": "Iceland_Iceland"
+                  },
+                  {
+                    "port": true
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -75
+              }
+            },
+            {
+              "militancy": -0.5
+            },
+            {
+              "set_global_flag": "ICL_50mn_zone_early"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC216001",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_6nm_fishing",
+                    "duration": 7300
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "region": "Iceland_Iceland"
+                  },
+                  {
+                    "port": true
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": 50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "216002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216002",
+      "desc": "EVTDESC216002",
+      "picture": "1958_Iceland_12_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216002",
+          "effects": [
+            {
+              "influence": 10
+            },
+            {
+              "militancy": -0.5
+            }
+          ]
+        }
+      ]
+    },
+    "216003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216003",
+      "desc": "EVTDESC216003",
+      "picture": "1958_First_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA216003",
+          "effects": [
+            {
+              "supplies": -750
+            },
+            {
+              "treasury": -300
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "216004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216004",
+      "desc": "EVTDESC216004",
+      "picture": "1958_First_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA216004",
+          "effects": [
+            {
+              "supplies": -2500
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            }
+          ]
+        }
+      ]
+    },
+    "216005": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1970
+            }
+          },
+          {
+            "tag": "ICL"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "ICL216005_done"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "ICL216006_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "ICL_200mn_zone"
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "has_global_flag": "ICL_50mn_zone_early"
+                    },
+                    {
+                      "has_global_flag": "ICL_50mn_zone"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "has_global_flag": "ICL_12mn_zone"
+          },
+          {
+            "has_country_flag": "ICL216000_done"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1500
+      },
+      "window": {
+        "earliest": "1970-01-01",
+        "latest": "1972-12-31"
+      },
+      "title": "EVTNAME216005",
+      "desc": "EVTDESC216005",
+      "picture": "1954_Overfishing_Iceland",
+      "options": [
+        {
+          "name": "EVTOPTA216005",
+          "effects": [
+            {
+              "treasury": -200
+            },
+            {
+              "set_country_flag": "ICL216005_done"
+            }
+          ]
+        }
+      ]
+    },
+    "216006": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1975
+            }
+          },
+          {
+            "tag": "ICL"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "ICL216006_done"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "ICL_200mn_zone"
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "ICL_200mn_zone_early"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_global_flag": "ICL_50mn_zone_early"
+              },
+              {
+                "has_global_flag": "ICL_50mn_zone"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 2500
+      },
+      "window": {
+        "earliest": "1975-01-01",
+        "latest": "1975-12-31"
+      },
+      "title": "EVTNAME216006",
+      "desc": "EVTDESC216006",
+      "picture": "1954_Overfishing_Iceland",
+      "options": [
+        {
+          "name": "EVTOPTA216006",
+          "effects": [
+            {
+              "treasury": -500
+            },
+            {
+              "set_country_flag": "ICL216006_done"
+            }
+          ]
+        }
+      ]
+    },
+    "216007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216007",
+      "desc": "EVTDESC216007",
+      "picture": "1972_Iceland_50_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216007",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": -1000
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_200nm_fishing"
+                },
+                {
+                  "remove_province_modifier": "pmod_6nm_fishing"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_50nm_fishing",
+                    "duration": 7300
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "region": "Iceland_Iceland"
+                  },
+                  {
+                    "port": true
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -50
+              }
+            },
+            {
+              "set_global_flag": "ICL_50mn_zone"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB216007",
+          "effects": [
+            {
+              "supplies": -1500
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_50nm_fishing"
+                },
+                {
+                  "remove_province_modifier": "pmod_6nm_fishing"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_200nm_fishing",
+                    "duration": 7300
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "region": "Iceland_Iceland"
+                  },
+                  {
+                    "port": true
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -100
+              }
+            },
+            {
+              "militancy": -0.2
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "set_global_flag": "ICL_200mn_zone_early"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTC216007",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": 50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "216008": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216008",
+      "desc": "EVTDESC216008",
+      "picture": "1976_Iceland_200_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216008",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": -2500
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_province_modifier": "pmod_50nm_fishing"
+                },
+                {
+                  "remove_province_modifier": "pmod_6nm_fishing"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "pmod_200nm_fishing",
+                    "duration": 7300
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "region": "Iceland_Iceland"
+                  },
+                  {
+                    "port": true
+                  }
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": -75
+              }
+            },
+            {
+              "militancy": -0.2
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "set_global_flag": "ICL_200mn_zone"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        },
+        {
+          "name": "EVTOPTB216008",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "national_unity": -2
+            },
+            {
+              "relation": {
+                "who": "ENG",
+                "value": 50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "216009": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216009",
+      "desc": "EVTDESC216009",
+      "picture": "1972_Iceland_50_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216009",
+          "effects": [
+            {
+              "influence": 10
+            },
+            {
+              "militancy": -0.2
+            },
+            {
+              "national_unity": 3
+            }
+          ]
+        }
+      ]
+    },
+    "216010": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216010",
+      "desc": "EVTDESC216010",
+      "picture": "1972_Second_Cod_War_2",
+      "options": [
+        {
+          "name": "EVTOPTA216010",
+          "effects": [
+            {
+              "supplies": -1000
+            },
+            {
+              "treasury": -500
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "216011": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216011",
+      "desc": "EVTDESC216011",
+      "picture": "1972_Second_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA216011",
+          "effects": [
+            {
+              "supplies": -3750
+            },
+            {
+              "treasury": -1200
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": -3
+            }
+          ]
+        }
+      ]
+    },
+    "216012": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216012",
+      "desc": "EVTDESC216012",
+      "picture": "1976_Iceland_200_mile_zone",
+      "options": [
+        {
+          "name": "EVTOPTA216012",
+          "effects": [
+            {
+              "influence": 10
+            },
+            {
+              "militancy": -0.2
+            },
+            {
+              "national_unity": 3
+            }
+          ]
+        }
+      ]
+    },
+    "216013": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216013",
+      "desc": "EVTDESC216013",
+      "picture": "1976_Third_Cod_War",
+      "options": [
+        {
+          "name": "EVTOPTA216013",
+          "effects": [
+            {
+              "supplies": -2000
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    },
+    "216014": {
+      "is_triggered_only": true,
+      "title": "EVTNAME216014",
+      "desc": "EVTDESC216014",
+      "picture": "1976_Third_Cod_War_2",
+      "options": [
+        {
+          "name": "EVTOPTA216014",
+          "effects": [
+            {
+              "supplies": -4000
+            },
+            {
+              "treasury": -1500
+            },
+            {
+              "militancy": 0.2
+            },
+            {
+              "national_unity": -3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "iceland_12nm_zone_reaction_ENG": {
+      "category": "international",
+      "picture": "1958_Iceland_12_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "has_global_flag": "ICL_12mn_zone"
+          },
+          {
+            "not": {
+              "has_global_flag": "iceland_12nm_zone_reaction_ENG_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ICL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SOV"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "FRA"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181002
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "iceland_12nm_zone_reaction_ENG_done"
+        }
+      ]
+    },
+    "iceland_50nm_zone_early_reaction_ENG": {
+      "category": "international",
+      "picture": "1972_Iceland_50_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "has_global_flag": "ICL_50mn_zone_early"
+          },
+          {
+            "not": {
+              "has_global_flag": "iceland_50nm_zone_early_reaction_ENG_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "war_with": "ICL"
+            }
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181003
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "iceland_50nm_zone_early_reaction_ENG_done"
+        }
+      ]
+    },
+    "iceland_50nm_zone_reaction_ENG": {
+      "category": "international",
+      "picture": "1972_Iceland_50_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "has_global_flag": "ICL_50mn_zone"
+          },
+          {
+            "not": {
+              "has_global_flag": "iceland_50nm_zone_reaction_ENG_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ICL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SOV"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "FRA"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181004
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "iceland_50nm_zone_reaction_ENG_done"
+        }
+      ]
+    },
+    "iceland_200nm_zone_early_reaction_ENG": {
+      "category": "international",
+      "picture": "1976_Iceland_200_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "has_global_flag": "ICL_200mn_zone_early"
+          },
+          {
+            "not": {
+              "has_global_flag": "iceland_200nm_zone_early_reaction_ENG_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ICL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SOV"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "FRA"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181005
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "iceland_200nm_zone_early_reaction_ENG_done"
+        }
+      ]
+    },
+    "iceland_200nm_zone_reaction_ENG": {
+      "category": "international",
+      "picture": "1976_Iceland_200_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "has_global_flag": "ICL_200mn_zone"
+          },
+          {
+            "not": {
+              "has_global_flag": "iceland_200nm_zone_reaction_ENG_done"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ICL"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SOV"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "FRA"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181006
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "iceland_200nm_zone_reaction_ENG_done"
+        }
+      ]
+    },
+    "extend_zone_first_ICL": {
+      "category": "international",
+      "picture": "1958_Iceland_12_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ICL"
+          },
+          {
+            "not": {
+              "has_global_flag": "extend_zone_first_ICL_done"
+            }
+          },
+          {
+            "has_country_flag": "ICL216000_done"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2211
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2316
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2606
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2930
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3548
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3594
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3906
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3934
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ENG"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "NOR"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ICL",
+            "effects": [
+              {
+                "country_event": 216001
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "extend_zone_first_ICL_done"
+        }
+      ]
+    },
+    "extend_zone_second_50nm_ICL": {
+      "category": "international",
+      "picture": "1972_Iceland_50_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ICL"
+          },
+          {
+            "not": {
+              "has_global_flag": "extend_zone_second_50nm_ICL_done"
+            }
+          },
+          {
+            "has_country_flag": "ICL216005_done"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2211
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2316
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2606
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2930
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3548
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3594
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3906
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3934
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ENG"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "NOR"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ICL",
+            "effects": [
+              {
+                "country_event": 216007
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "extend_zone_second_50nm_ICL_done"
+        }
+      ]
+    },
+    "extend_zone_second_200nm_ICL": {
+      "category": "international",
+      "picture": "1976_Iceland_200_mile_zone",
+      "potential": {
+        "all": [
+          {
+            "tag": "ICL"
+          },
+          {
+            "not": {
+              "has_global_flag": "extend_zone_second_200nm_ICL_done"
+            }
+          },
+          {
+            "has_country_flag": "ICL216006_done"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2211
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2316
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2606
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 2930
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3548
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3594
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3906
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ICL",
+                  "condition": {
+                    "owns": 3934
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "war_with": "ENG"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "CAN"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "USA"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "NOR"
+                }
+              }
+            ]
+          },
+          {
+            "is_subject": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ICL",
+            "effects": [
+              {
+                "country_event": 216008
+              }
+            ]
+          }
+        },
+        {
+          "set_global_flag": "extend_zone_second_200nm_ICL_done"
+        }
+      ]
+    }
+  }
+}

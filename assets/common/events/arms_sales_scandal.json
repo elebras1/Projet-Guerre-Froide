@@ -1,0 +1,679 @@
+{
+  "events": {
+    "50020": {
+      "trigger": {
+        "not": {
+          "has_country_modifier": "arms_sales_enquiry"
+        }
+      },
+      "mean_time_to_happen": {
+        "months": 144,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 100
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 500
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 25
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 125
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 250
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50020",
+      "desc": "EVTDESC50020",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50020",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "influence": -10
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50020",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arms_sales_enquiry",
+                "duration": -1
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC50020",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arm_sales_1",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50021": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "arms_sales_enquiry"
+            }
+          },
+          {
+            "any_country": {
+              "embargoed_by": "THIS"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 144,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 100
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 500
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 25
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 125
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 250
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50021",
+      "desc": "EVTDESC50021",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50021",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "scope": "random_country",
+                      "effects": [
+                        {
+                          "random_list": [
+                            {
+                              "chance": 40,
+                              "effects": [
+                                {
+                                  "supplies": 250
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 20
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 40
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 60
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "limit": {
+                        "embargoed_by": "THIS"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 50,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50021",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arms_sales_enquiry",
+                "duration": -1
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC50021",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arm_sales_1",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50022": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "arms_sales_enquiry"
+            }
+          },
+          {
+            "any_country": {
+              "embargoed_by": "THIS"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 144,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 100
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_brigades": {
+                "at_least": 500
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 25
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 125
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 250
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50022",
+      "desc": "EVTDESC50022",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50022",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "scope": "random_country",
+                      "effects": [
+                        {
+                          "random_list": [
+                            {
+                              "chance": 40,
+                              "effects": [
+                                {
+                                  "supplies": 250
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 20
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 40
+                                }
+                              ]
+                            },
+                            {
+                              "chance": 20,
+                              "effects": [
+                                {
+                                  "treasury": 60
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "limit": {
+                        "embargoed_by": "THIS"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 50,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50022",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arms_sales_enquiry",
+                "duration": -1
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC50022",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "arm_sales_1",
+                "duration": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50023": {
+      "trigger": {
+        "has_country_modifier": "arms_sales_enquiry"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_unity": {
+                "at_least": 75
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_unity": {
+                "at_least": 90
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50023",
+      "desc": "EVTDESC50023",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50023",
+          "effects": [
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        }
+      ]
+    },
+    "50024": {
+      "trigger": {
+        "has_country_modifier": "arms_sales_enquiry"
+      },
+      "mean_time_to_happen": {
+        "days": 335
+      },
+      "title": "EVTNAME50024",
+      "desc": "EVTDESC50024",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50024",
+          "effects": [
+            {
+              "national_unity": -1
+            },
+            {
+              "popularity": -1
+            },
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        }
+      ]
+    },
+    "50025": {
+      "trigger": {
+        "has_country_modifier": "arms_sales_enquiry"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 50
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 25
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50025",
+      "desc": "EVTDESC50025",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50025",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "popularity": -1
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50025",
+          "effects": [
+            {
+              "militancy": 0.2
+            },
+            {
+              "popularity": -5
+            },
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        }
+      ]
+    },
+    "50026": {
+      "trigger": {
+        "has_country_modifier": "arms_sales_enquiry"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.9,
+            "condition": {
+              "head_of_government": "autocrat_type"
+            }
+          },
+          {
+            "factor": 0.95,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 50
+                }
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50026",
+      "desc": "EVTDESC50026",
+      "picture": "1962_unloading_Nike",
+      "options": [
+        {
+          "name": "EVTOPTA50026",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "popularity": -1
+            },
+            {
+              "national_unity": -3
+            },
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB50026",
+          "effects": [
+            {
+              "militancy": 0.1
+            },
+            {
+              "popularity": -2
+            },
+            {
+              "add_country_modifier": {
+                "name": "cabinet_reorganisation",
+                "duration": 61
+              }
+            },
+            {
+              "remove_country_modifier": "arms_sales_enquiry"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

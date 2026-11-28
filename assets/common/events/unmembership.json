@@ -1,0 +1,819 @@
+{
+  "events": {
+    "9000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME9000",
+      "desc": "EVTDESC9000",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTA9000",
+          "effects": [
+            {
+              "neutrality": 2
+            },
+            {
+              "influence": 2
+            },
+            {
+              "set_variable": {
+                "name": "var_temp_UN_security_council_member_count",
+                "value": 0
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "chg_global_var": {
+                    "name": "var_temp_UN_security_council_member_count",
+                    "value": 1
+                  }
+                },
+                {
+                  "country_event": 9001
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_org_member": "UN"
+                  },
+                  {
+                    "any": [
+                      {
+                        "tag": "USA"
+                      },
+                      {
+                        "tag": "ENG"
+                      },
+                      {
+                        "tag": "FRA"
+                      },
+                      {
+                        "tag": "SOV"
+                      },
+                      {
+                        "tag": "CHI"
+                      },
+                      {
+                        "tag": "CHC"
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "has_country_flag": "UN_EMBARGO"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "9001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME9001",
+      "desc": "EVTDESC9001",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTB9001",
+          "effects": [
+            {
+              "change_variable": {
+                "name": "var_temp_UN_security_council_member_count",
+                "value": -1
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 98,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "war_with": "FROM"
+                }
+              },
+              {
+                "factor": 1.33,
+                "condition": {
+                  "relation_with": {
+                    "who": "FROM",
+                    "at_least": 75
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTA9001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "scope": "random_owned",
+                    "effects": [
+                      {
+                        "scope": "owner",
+                        "effects": [
+                          {
+                            "clr_country_flag": "flag_UN_membership_process"
+                          },
+                          {
+                            "set_country_flag": "flag_UN_membership_vetoed"
+                          },
+                          {
+                            "country_event": 9002
+                          }
+                        ]
+                      }
+                    ],
+                    "limit": {
+                      "owner": {
+                        "not": {
+                          "has_country_flag": "flag_UN_membership_vetoed"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -20
+            }
+          ],
+          "ai_chance": {
+            "factor": 2,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "alliance_with": "FROM"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "relation_with": {
+                    "who": "FROM",
+                    "at_least": 100
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "relation_with": {
+                    "who": "FROM",
+                    "at_least": 50
+                  }
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "all": [
+                    {
+                      "relation_with": {
+                        "who": "FROM",
+                        "at_least": -50
+                      }
+                    },
+                    {
+                      "same_faction": "FROM"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "national_attitude": "non-interventionism"
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -75
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "FROM",
+                      "at_least": -150
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "truce_with": "FROM"
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "all": [
+                    {
+                      "is_org_member": "NATO"
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "FROM",
+                        "condition": {
+                          "all": [
+                            {
+                              "is_org_member": "WP"
+                            },
+                            {
+                              "is_subject": true
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "all": [
+                    {
+                      "is_org_member": "WP"
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "FROM",
+                        "condition": {
+                          "all": [
+                            {
+                              "is_org_member": "NATO"
+                            },
+                            {
+                              "is_subject": true
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "national_attitude": "hegemony"
+                }
+              },
+              {
+                "factor": 40,
+                "condition": {
+                  "all": [
+                    {
+                      "influence": {
+                        "at_least": 20
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "9002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME9002",
+      "desc": "EVTDESC9001",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTA9002",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": -30
+              }
+            },
+            {
+              "clr_country_flag": "flag_UN_membership_vetoed"
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_UN_membership_vetoed_delay",
+                "duration": 730
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "9003": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "flag_UN_membership_process"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "flag_UN_membership_vetoed"
+                }
+              },
+              {
+                "not": {
+                  "check_variable": {
+                    "name": "var_temp_UN_security_council_member_count",
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "flag_UN_membership_not_vetoed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "2008-12-31"
+      },
+      "title": "EVTNAME9003",
+      "desc": "EVTDESC9003",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTA9003",
+          "effects": [
+            {
+              "set_country_flag": "flag_UN_membership_not_vetoed"
+            },
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "country_event": 9010
+                }
+              ],
+              "limit": {
+                "is_org_leader": "UN"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "9004": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "flag_UN_membership_process"
+          },
+          {
+            "any": [
+              {
+                "has_country_flag": "flag_UN_membership_fast_delay"
+              },
+              {
+                "has_country_flag": "flag_UN_membership_slow_delay"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_UN_membership_process_fast_delay"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "mod_UN_membership_process_slow_delay"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    },
+                    {
+                      "war": true
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 30
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "USA",
+              "condition": {
+                "not": {
+                  "has_country_modifier": "mod_UN_membership_acceptance_delay"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 3,
+        "modifiers": [
+          {
+            "factor": 0.67,
+            "condition": {
+              "has_country_flag": "flag_UN_membership_fast_delay"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "2008-12-31"
+      },
+      "title": "EVTNAME9004",
+      "desc": "EVTDESC9004",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTA9004",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "add_country_modifier": {
+                      "name": "mod_UN_membership_acceptance_delay",
+                      "duration": 30
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": 5
+            },
+            {
+              "join_organisation": "UN"
+            },
+            {
+              "add_country_modifier": {
+                "name": "mod_united_nations_member_state",
+                "duration": -1
+              }
+            },
+            {
+              "clr_country_flag": "flag_UN_membership_process"
+            },
+            {
+              "clr_country_flag": "flag_UN_membership_fast_delay"
+            },
+            {
+              "clr_country_flag": "flag_UN_membership_slow_delay"
+            }
+          ]
+        }
+      ]
+    },
+    "9010": {
+      "is_triggered_only": true,
+      "title": "EVTNAME9010",
+      "desc": "EVTDESC9010",
+      "picture": "1946_United_Nations_flag",
+      "options": [
+        {
+          "name": "EVTOPTB9010",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "set_country_flag": "flag_UN_membership_slow_delay"
+                  },
+                  {
+                    "add_country_modifier": {
+                      "name": "mod_UN_membership_process_slow_delay",
+                      "duration": 183
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTA9010",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "FROM",
+                "effects": [
+                  {
+                    "set_country_flag": "flag_UN_membership_fast_delay"
+                  },
+                  {
+                    "add_country_modifier": {
+                      "name": "mod_UN_membership_process_fast_delay",
+                      "duration": 92
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "USA",
+                "effects": [
+                  {
+                    "add_country_modifier": {
+                      "name": "mod_UN_secretary_general_fast_track_application_delay",
+                      "duration": 183
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_join_united_nations": {
+      "category": "international",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "is_org_member": "UN"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "flag_UN_membership_process"
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "vassal_of": "CHI"
+                    },
+                    {
+                      "vassal_of": "CHC"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "tag": "CXB"
+                    },
+                    {
+                      "tag": "CSX"
+                    },
+                    {
+                      "tag": "CYN"
+                    },
+                    {
+                      "tag": "TIB"
+                    },
+                    {
+                      "tag": "SIK"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "tag": "FRG"
+                }
+              },
+              {
+                "not": {
+                  "tag": "DDR"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "all": [
+                    {
+                      "tag": "PRK"
+                    },
+                    {
+                      "exists": "KOR"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "tag": "KOR"
+                    },
+                    {
+                      "exists": "PRK"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "tag": "DRV"
+                }
+              },
+              {
+                "not": {
+                  "tag": "SVI"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_UN_membership_vetoed_delay"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "war_exhaustion": {
+                        "at_least": 10
+                      }
+                    },
+                    {
+                      "war": true
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "tag": "ITA"
+                    },
+                    {
+                      "not": {
+                        "has_country_flag": "flag_ITA_1947_peace_treaty"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 30
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "tag": "SCH"
+                },
+                {
+                  "any": [
+                    {
+                      "national_attitude": "non-interventionism"
+                    },
+                    {
+                      "law": {
+                        "group": "distribution_of_power",
+                        "is": "landed_voting"
+                      }
+                    },
+                    {
+                      "law": {
+                        "group": "distribution_of_power",
+                        "is": "single_party_state"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "country_scope": {
+                "tag": "USA",
+                "condition": {
+                  "has_country_modifier": "mod_UN_membership_started_delay"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "USA",
+            "effects": [
+              {
+                "add_country_modifier": {
+                  "name": "mod_UN_membership_started_delay",
+                  "duration": 91
+                }
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "flag_UN_membership_process"
+        },
+        {
+          "country_event": 9000
+        }
+      ],
+      "picture": "1946_United_Nations_flag"
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "events": {
+    "170980": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "DDR"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "DDR",
+                  "condition": {
+                    "head_of_state": "Heinrich_Zieschang_1"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "DDR",
+                  "condition": {
+                    "head_of_government": "Heinrich_Zieschang_1"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1960-05-10",
+        "latest": "1999-05-10"
+      },
+      "title": "EVTNAME170980",
+      "desc": "EVTDESC170980",
+      "options": [
+        {
+          "name": "EVTOPTA170980",
+          "effects": [
+            {
+              "country_event": 170982
+            },
+            {
+              "set_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB170980",
+          "effects": [
+            {
+              "set_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ],
+      "picture": "1958_DDR_parteitag_SED"
+    },
+    "170981": {
+      "trigger": {
+        "all": [
+          {
+            "ideology": "maoist_idolg"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "tag": "DDR"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "DDR",
+                  "condition": {
+                    "head_of_state": "Heinrich_Zieschang_1"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "DDR",
+                  "condition": {
+                    "head_of_government": "Heinrich_Zieschang_1"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1960-05-10",
+        "latest": "1999-05-10"
+      },
+      "title": "EVTNAME170981",
+      "desc": "EVTDESC170981",
+      "options": [
+        {
+          "name": "EVTOPTA170981",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": 25
+              }
+            },
+            {
+              "neutrality": -5
+            },
+            {
+              "set_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB170981",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": 75
+              }
+            },
+            {
+              "neutrality": -15
+            },
+            {
+              "set_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC170981",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": -25
+              }
+            },
+            {
+              "neutrality": 5
+            },
+            {
+              "set_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ],
+      "picture": "1986_Gorbachev_visits_Brandenburger_Tor"
+    },
+    "170982": {
+      "is_triggered_only": true,
+      "title": "EVTNAME170982",
+      "desc": "EVTDESC170982",
+      "picture": "1980_Wachregiment",
+      "options": [
+        {
+          "name": "EVTOPTA170982"
+        }
+      ]
+    },
+    "170983": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "DDR"
+          },
+          {
+            "has_country_flag": "event_rise_to_power_HZ_watw_DDR_done"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_monument_built_HZ_watw_DDR_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1960-05-10",
+        "latest": "1999-05-10"
+      },
+      "title": "EVTNAME170983",
+      "desc": "EVTDESC170983",
+      "options": [
+        {
+          "name": "EVTOPTA170983",
+          "effects": [
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "set_country_flag": "event_monument_built_HZ_watw_DDR_done"
+            }
+          ]
+        }
+      ],
+      "picture": "2012_statue_unveiled"
+    },
+    "170984": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "DDR"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "DDR",
+              "condition": {
+                "head_of_state": "Frederick_Holst_1"
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1965-06-24"
+      },
+      "title": "EVTNAME170984",
+      "desc": "EVTDESC170984",
+      "options": [
+        {
+          "name": "EVTOPTA170984",
+          "effects": [
+            {
+              "country_event": 170986
+            },
+            {
+              "set_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB170984",
+          "effects": [
+            {
+              "set_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ],
+      "picture": "1918_Prussian_Guards"
+    },
+    "170985": {
+      "trigger": {
+        "all": [
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "ideology": "paternal_auto_idolg"
+                  },
+                  {
+                    "ideology": "social_cons_idolg"
+                  },
+                  {
+                    "ideology": "market_liberal_idolg"
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "tag": "AUS"
+                  },
+                  {
+                    "tag": "DEN"
+                  },
+                  {
+                    "tag": "SCH"
+                  },
+                  {
+                    "tag": "POL"
+                  },
+                  {
+                    "tag": "USA"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "country_scope": {
+              "tag": "DDR",
+              "condition": {
+                "head_of_state": "Frederick_Holst_1"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1965-06-24"
+      },
+      "title": "EVTNAME170985",
+      "desc": "EVTDESC170985",
+      "options": [
+        {
+          "name": "EVTOPTA170985",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": 75
+              }
+            },
+            {
+              "neutrality": -15
+            },
+            {
+              "set_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 85
+          }
+        },
+        {
+          "name": "EVTOPTB170985",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": 25
+              }
+            },
+            {
+              "neutrality": -5
+            },
+            {
+              "set_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC170985",
+          "effects": [
+            {
+              "relation": {
+                "who": "DDR",
+                "value": -25
+              }
+            },
+            {
+              "neutrality": 5
+            },
+            {
+              "set_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ],
+      "picture": "1960_Dutch_royal_state_visit_Belgium"
+    },
+    "170986": {
+      "is_triggered_only": true,
+      "title": "EVTNAME170986",
+      "desc": "EVTDESC170986",
+      "picture": "1918_Prussian_Guards",
+      "options": [
+        {
+          "name": "EVTOPTA170986"
+        }
+      ]
+    },
+    "170987": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "DDR"
+          },
+          {
+            "has_country_flag": "event_rise_to_power_FH_watw_DDR_done"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_monument_built_FH_watw_DDR_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "1965-06-24"
+      },
+      "title": "EVTNAME170987",
+      "desc": "EVTDESC170987",
+      "options": [
+        {
+          "name": "EVTOPTA170987",
+          "effects": [
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "set_country_flag": "event_monument_built_FH_watw_DDR_done"
+            }
+          ]
+        }
+      ],
+      "picture": "2010_statue_unveiled"
+    }
+  },
+  "decisions": {}
+}

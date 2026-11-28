@@ -1,0 +1,552 @@
+package com.populaire.projetguerrefroide.system.event;
+
+import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
+import io.github.elebras1.flecs.Entity;
+import io.github.elebras1.flecs.EntityView;
+
+import static com.populaire.projetguerrefroide.simulation.Constants.*;
+
+public final class Effects {
+
+    private Effects() {
+    }
+
+    static int relation(EventContext context, long countryId, long otherId) {
+        EntityView country = context.world.obtainEntityView(countryId);
+        if (!country.has(DiplomaticRelation.class, otherId)) {
+            return 0;
+        }
+        return country.<DiplomaticRelationView>getView(DiplomaticRelation.class, otherId).value();
+    }
+
+    static boolean hasModifier(EventContext context, long holderId, long modifierId) {
+        EntityView holder = context.world.obtainEntityView(holderId);
+        return holder.has(EventModifier.class, modifierId)
+            && holder.<EventModifierView>getView(EventModifier.class, modifierId).endDay() > context.today;
+    }
+
+    static void addModifier(EventContext context, long holderId, long modifierId, int duration) {
+        int endDay = duration == PERMANENT_EVENT_MODIFIER ? Integer.MAX_VALUE : context.today + duration;
+        context.world.obtainEntity(holderId).set(new EventModifier(endDay), modifierId);
+    }
+
+    static void setRelation(EventContext context, long countryId, long otherId, int value) {
+        context.world.obtainEntity(countryId).set(new DiplomaticRelation(value), otherId);
+    }
+
+    public record EffectList(Effect[] effects, boolean[] targeted, long[] targets) implements Effect {
+        public EffectList(Effect[] effects) {
+            this(effects, new boolean[effects.length], new long[effects.length]);
+            for (int e = 0; e < effects.length; e++) {
+                this.targeted[e] = effects[e] instanceof TargetedEffect;
+            }
+        }
+
+        @Override
+        public void apply(EventContext context) {
+            for (int e = 0; e < this.effects.length; e++) {
+                if (this.targeted[e]) {
+                    this.targets[e] = ((TargetedEffect) this.effects[e]).select(context);
+                }
+            }
+            for (int e = 0; e < this.effects.length; e++) {
+                if (!this.targeted[e]) {
+                    this.effects[e].apply(context);
+                } else if (this.targets[e] != 0) {
+                    ((TargetedEffect) this.effects[e]).applyTo(context, this.targets[e]);
+                }
+            }
+        }
+    }
+
+    public record Pending(int index) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            context.registry.countPendingEffect(this.index);
+        }
+    }
+
+    public record Conditional(Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            return this.limit.test(context) == Condition.TRUE ? 1 : 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            this.body.apply(context);
+        }
+    }
+
+    public record CountryScope(Target target, Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            long target = this.target.resolve(context);
+            if (target == 0) {
+                return 0;
+            }
+            long country = context.country;
+            long province = context.province;
+            context.country = target;
+            context.province = 0;
+            int passed = this.limit.test(context);
+            context.country = country;
+            context.province = province;
+            return passed == Condition.TRUE ? target : 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            long country = context.country;
+            long province = context.province;
+            context.country = target;
+            context.province = 0;
+            this.body.apply(context);
+            context.country = country;
+            context.province = province;
+        }
+    }
+
+    public record OwnerScope(Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            long owner = Conditions.province(context, context.province).ownerId();
+            if (owner == 0) {
+                return 0;
+            }
+            long country = context.country;
+            long province = context.province;
+            context.country = owner;
+            context.province = 0;
+            int passed = this.limit.test(context);
+            context.country = country;
+            context.province = province;
+            return passed == Condition.TRUE ? owner : 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            long country = context.country;
+            long province = context.province;
+            context.country = target;
+            context.province = 0;
+            this.body.apply(context);
+            context.country = country;
+            context.province = province;
+        }
+    }
+
+    public record ProvinceScope(long provinceId, Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            return provinceLimit(context, this.provinceId, this.limit) ? this.provinceId : 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            applyInProvince(context, target, this.body);
+        }
+    }
+
+    public record CapitalScope(Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            long capital = Conditions.country(context, context.country).capitalId();
+            return capital != 0 && provinceLimit(context, capital, this.limit) ? capital : 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            applyInProvince(context, target, this.body);
+        }
+    }
+
+    public record RandomOwnedProvince(Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            int country = context.registry.countryIndex(context.country);
+            int matches = 0;
+            for (int k = 0; k < context.registry.ownedCount(country); k++) {
+                if (provinceLimit(context, context.registry.ownedProvince(country, k), this.limit)) {
+                    matches++;
+                }
+            }
+            if (matches == 0) {
+                return 0;
+            }
+            int chosen = (int) (context.draw() * matches);
+            for (int k = 0; k < context.registry.ownedCount(country); k++) {
+                long provinceId = context.registry.ownedProvince(country, k);
+                if (provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
+                    return provinceId;
+                }
+            }
+            return 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            applyInProvince(context, target, this.body);
+        }
+    }
+
+    public record AnyOwnedProvince(Condition limit, Effect body) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            int country = context.registry.countryIndex(context.country);
+            for (int k = 0; k < context.registry.ownedCount(country); k++) {
+                long provinceId = context.registry.ownedProvince(country, k);
+                if (provinceLimit(context, provinceId, this.limit)) {
+                    applyInProvince(context, provinceId, this.body);
+                }
+            }
+        }
+    }
+
+    public record RandomNeighborProvince(Condition limit, Effect body) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            long origin = context.province;
+            int matches = 0;
+            int count = adjacencyCount(context, origin);
+            for (int a = 0; a < count; a++) {
+                if (provinceLimit(context, adjacency(context, origin, a), this.limit)) {
+                    matches++;
+                }
+            }
+            if (matches == 0) {
+                return 0;
+            }
+            int chosen = (int) (context.draw() * matches);
+            for (int a = 0; a < count; a++) {
+                long provinceId = adjacency(context, origin, a);
+                if (provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
+                    return provinceId;
+                }
+            }
+            return 0;
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            applyInProvince(context, target, this.body);
+        }
+    }
+
+    public record RegionScope(long regionId, Effect body) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            int region = context.registry.regionIndex(this.regionId);
+            for (int k = 0; k < context.registry.regionCount(region); k++) {
+                applyInProvince(context, context.registry.regionProvince(region, k), this.body);
+            }
+        }
+    }
+
+    public record RandomCountry(Condition limit, Effect body, boolean neighboursOnly) implements TargetedEffect {
+        @Override
+        public long select(EventContext context) {
+            int self = context.registry.countryIndex(context.country);
+            int matches = 0;
+            for (int c = 0; c < context.registry.countryCount(); c++) {
+                if (this.candidate(context, self, c)) {
+                    matches++;
+                }
+            }
+            if (matches == 0) {
+                return 0;
+            }
+            int chosen = (int) (context.draw() * matches);
+            for (int c = 0; c < context.registry.countryCount(); c++) {
+                if (this.candidate(context, self, c) && chosen-- == 0) {
+                    return context.registry.countryId(c);
+                }
+            }
+            return 0;
+        }
+
+        private boolean candidate(EventContext context, int self, int index) {
+            long countryId = context.registry.countryId(index);
+            if (!context.registry.exists(countryId) || (this.neighboursOnly && !context.registry.neighbours(self, index))) {
+                return false;
+            }
+            return countryLimit(context, countryId, this.limit);
+        }
+
+        @Override
+        public void applyTo(EventContext context, long target) {
+            applyInCountry(context, target, this.body);
+        }
+    }
+
+    public record AnyCountry(Condition limit, Effect body, boolean neighboursOnly) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            int self = context.registry.countryIndex(context.country);
+            for (int c = 0; c < context.registry.countryCount(); c++) {
+                long countryId = context.registry.countryId(c);
+                if (!context.registry.exists(countryId) || (this.neighboursOnly && !context.registry.neighbours(self, c))) {
+                    continue;
+                }
+                if (countryLimit(context, countryId, this.limit)) {
+                    applyInCountry(context, countryId, this.body);
+                }
+            }
+        }
+    }
+
+    public record IdeologyScope(long ideologyId, Effect body) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long ideology = context.ideology;
+            context.ideology = this.ideologyId;
+            this.body.apply(context);
+            context.ideology = ideology;
+        }
+    }
+
+    public record RandomChance(double chance, Effect body) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            if (context.draw() * 100d < this.chance) {
+                this.body.apply(context);
+            }
+        }
+    }
+
+    public record RandomList(double[] chances, Effect[] bodies, double total) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            double draw = context.draw() * this.total;
+            for (int b = 0; b < this.bodies.length; b++) {
+                draw -= this.chances[b];
+                if (draw < 0d) {
+                    this.bodies[b].apply(context);
+                    return;
+                }
+            }
+        }
+    }
+
+    public record SetCountryFlag(long flagId, boolean set) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            Entity country = context.world.obtainEntity(context.country);
+            if (this.set) {
+                country.add(context.ecsConstants.countryFlag(), this.flagId);
+            } else {
+                country.remove(context.ecsConstants.countryFlag(), this.flagId);
+            }
+        }
+    }
+
+    public record SetGlobalFlag(long flagId, boolean set) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            Entity flag = context.world.obtainEntity(this.flagId);
+            if (this.set) {
+                flag.add(context.ecsConstants.globalFlagSet());
+            } else {
+                flag.remove(context.ecsConstants.globalFlagSet());
+            }
+        }
+    }
+
+    public record AddModifier(long modifierId, int duration, boolean province) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            addModifier(context, this.province ? context.province : context.country, this.modifierId, this.duration);
+        }
+    }
+
+    public record RemoveModifier(long modifierId, boolean province) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            context.world.obtainEntity(this.province ? context.province : context.country).remove(EventModifier.class, this.modifierId);
+        }
+    }
+
+    public record CountryEvent(EventDefinition event) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            if (!context.registry.exists(context.country)) {
+                return;
+            }
+            long pendingId = context.world.entity();
+            context.world.obtainEntity(pendingId).set(new PendingEvent(context.country, this.event.entityId(), context.root, context.today, 0, 0, false, false));
+        }
+    }
+
+    public record Relation(Target who, int value) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long otherId = this.who.resolve(context);
+            if (otherId == 0 || otherId == context.country) {
+                return;
+            }
+            int value = Math.clamp(relation(context, context.country, otherId) + this.value, MIN_RELATION, MAX_RELATION);
+            setRelation(context, context.country, otherId, value);
+            setRelation(context, otherId, context.country, value);
+        }
+    }
+
+    public record Militancy(float value) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            context.populations.addMilitancy(context.country, this.value);
+            CountryPoliticsMutView politics = context.world.obtainEntityView(context.country).getMutView(CountryPolitics.class);
+            politics.militancy(Math.clamp(politics.militancy() + this.value, 0f, MAX_MILITANCY));
+        }
+    }
+
+    public record NationalUnity(float value) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            CountryPoliticsMutView politics = context.world.obtainEntityView(context.country).getMutView(CountryPolitics.class);
+            politics.nationalUnity(Math.clamp(politics.nationalUnity() + this.value, 0f, MAX_NATIONAL_UNITY));
+        }
+    }
+
+    public record Popularity(float points, float[] shares) implements Effect {
+        public Popularity(float points) {
+            this(points, new float[IDEOLOGY_COUNT]);
+        }
+
+        @Override
+        public void apply(EventContext context) {
+            long ideologyId = context.ideology != 0 ? context.ideology : Conditions.country(context, context.country).ideologyId();
+            int index = Conditions.ideologyIndex(context, ideologyId);
+            context.populations.shiftIdeology(context.country, index, this.points / 100f);
+            CountryPoliticsMutView politics = context.world.obtainEntityView(context.country).getMutView(CountryPolitics.class);
+            for (int k = 0; k < IDEOLOGY_COUNT; k++) {
+                this.shares[k] = politics.popularity(k);
+            }
+            EventPopulations.shift(this.shares, index, this.points / 100f);
+            for (int k = 0; k < IDEOLOGY_COUNT; k++) {
+                politics.popularity(k, this.shares[k]);
+            }
+        }
+    }
+
+    public record Neutrality(float value) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            CountryDiplomacyMutView diplomacy = context.world.obtainEntityView(context.country).getMutView(CountryDiplomacy.class);
+            diplomacy.neutrality(Math.clamp(diplomacy.neutrality() + this.value, 0f, MAX_NEUTRALITY));
+        }
+    }
+
+    public record SetLaw(long lawId) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            if (PoliticsUtils.enactable(context.world, context.ecsConstants, context.country, this.lawId, context.lawIds)) {
+                PoliticsUtils.enact(context.world, context.ecsConstants, context.country, this.lawId, context.lawIds);
+            }
+        }
+    }
+
+    public record Elections(boolean start) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            EntityView country = context.world.obtainEntityView(context.country);
+            long governmentId = country.<CountryView>getView(Country.class).governmentId();
+            boolean electoral = context.world.obtainEntityView(governmentId).has(ElectoralMechanism.class);
+            CountryPoliticsMutView politics = context.world.obtainEntityView(context.country).getMutView(CountryPolitics.class);
+            if (!this.start) {
+                politics.nextElectionDay(0);
+            } else if (electoral) {
+                politics.nextElectionDay(context.today + 1);
+            }
+        }
+    }
+
+    public record SetLeader(long ministerId, long typeId, boolean headOfState) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long leaderId = this.ministerId;
+            if (leaderId == 0) {
+                CountryView country = Conditions.country(context, context.country);
+                long excludedId = this.headOfState ? country.headOfGovernmentId() : country.headOfStateId();
+                leaderId = context.ministerSearch.availableMinisterOfType(context.country, this.typeId, context.today, excludedId);
+            } else {
+                MinisterView minister = context.world.obtainEntityView(leaderId).getView(Minister.class);
+                if (minister.countryId() != context.country || minister.startDate() > context.today || minister.deathDate() <= context.today) {
+                    leaderId = 0;
+                }
+            }
+            if (leaderId == 0) {
+                return;
+            }
+            CountryMutView country = context.world.obtainEntityView(context.country).getMutView(Country.class);
+            if (this.headOfState) {
+                country.headOfStateId(leaderId);
+            } else {
+                country.headOfGovernmentId(leaderId);
+            }
+        }
+    }
+
+    public record KillLeader(long ministerId) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            MinisterMutView minister = context.world.obtainEntityView(this.ministerId).getMutView(Minister.class);
+            if (minister.deathDate() > context.today) {
+                minister.deathDate(context.today);
+            }
+        }
+    }
+
+    static boolean provinceLimit(EventContext context, long provinceId, Condition limit) {
+        long province = context.province;
+        context.province = provinceId;
+        int passed = limit.test(context);
+        context.province = province;
+        return passed == Condition.TRUE;
+    }
+
+    static boolean countryLimit(EventContext context, long countryId, Condition limit) {
+        long country = context.country;
+        long province = context.province;
+        context.country = countryId;
+        context.province = 0;
+        int passed = limit.test(context);
+        context.country = country;
+        context.province = province;
+        return passed == Condition.TRUE;
+    }
+
+    static void applyInProvince(EventContext context, long provinceId, Effect body) {
+        long province = context.province;
+        context.province = provinceId;
+        body.apply(context);
+        context.province = province;
+    }
+
+    static void applyInCountry(EventContext context, long countryId, Effect body) {
+        long country = context.country;
+        long province = context.province;
+        context.country = countryId;
+        context.province = 0;
+        body.apply(context);
+        context.country = country;
+        context.province = province;
+    }
+
+    static int adjacencyCount(EventContext context, long provinceId) {
+        EntityView province = context.world.obtainEntityView(provinceId);
+        if (!province.has(Adjacencies.class)) {
+            return 0;
+        }
+        AdjacenciesView adjacencies = province.getView(Adjacencies.class);
+        int count = 0;
+        while (count < adjacencies.provinceIdsLength() && adjacencies.provinceIds(count) != 0) {
+            count++;
+        }
+        return count;
+    }
+
+    static long adjacency(EventContext context, long provinceId, int index) {
+        return context.world.obtainEntityView(provinceId).<AdjacenciesView>getView(Adjacencies.class).provinceIds(index);
+    }
+}

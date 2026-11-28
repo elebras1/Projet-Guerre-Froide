@@ -1,0 +1,806 @@
+{
+  "events": {
+    "50400": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "airforce_awe"
+            }
+          },
+          {
+            "total_amount_of_planes": {
+              "at_least": 120
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 40
+            }
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 5.0
+              }
+            }
+          },
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.75
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 1000,
+        "modifiers": [
+          {
+            "factor": 0.95,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "air_battles_fought": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 180
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 240
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_planes": {
+                "at_least": 360
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50400",
+      "desc": "EVTDESC50400",
+      "picture": "1960_Thunderbirds",
+      "options": [
+        {
+          "name": "EVTOPTA50400",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "airforce_awe",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50401": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "navy_awe"
+            }
+          },
+          {
+            "total_amount_of_ships": {
+              "at_least": 180
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 40
+            }
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 5.0
+              }
+            }
+          },
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.75
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 1000,
+        "modifiers": [
+          {
+            "factor": 0.95,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "any": [
+                {
+                  "naval_battles_fought": {
+                    "at_least": 50
+                  }
+                },
+                {
+                  "total_sunk_by_us": {
+                    "at_least": 100
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.9
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 270
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 360
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_ships": {
+                "at_least": 540
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50401",
+      "desc": "EVTDESC50401",
+      "picture": "carrier_display",
+      "options": [
+        {
+          "name": "EVTOPTA50401",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "navy_awe",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50402": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "army_awe"
+            }
+          },
+          {
+            "total_amount_of_divisions": {
+              "at_least": 240
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 40
+            }
+          },
+          {
+            "not": {
+              "militancy": {
+                "at_least": 5.0
+              }
+            }
+          },
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.75
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 1000,
+        "modifiers": [
+          {
+            "factor": 0.95,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "naval_battles_fought": {
+                "at_least": 50
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_divisions": {
+                "at_least": 360
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_divisions": {
+                "at_least": 480
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "total_amount_of_divisions": {
+                "at_least": 720
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50402",
+      "desc": "EVTDESC50402",
+      "picture": "1960_Parade_Red_square",
+      "options": [
+        {
+          "name": "EVTOPTA50402",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "army_awe",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50403": {
+      "trigger": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "desertions"
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 95
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 10
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 1000,
+        "modifiers": [
+          {
+            "factor": 0.2,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 40
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 20
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "lost_national": {
+                "at_least": 0.25
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "lost_national": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "lost_national": {
+                "at_least": 0.75
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "revolt_percentage": {
+                "at_least": 0.25
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "revolt_percentage": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "revolt_percentage": {
+                "at_least": 0.75
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50403",
+      "desc": "EVTDESC50403",
+      "picture": "depressed_soldier",
+      "options": [
+        {
+          "name": "EVTOPTA50403",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "desertions",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50404": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "graduate_officers"
+            }
+          },
+          {
+            "any": [
+              {
+                "total_amount_of_divisions": {
+                  "at_least": 15
+                }
+              },
+              {
+                "total_amount_of_planes": {
+                  "at_least": 10
+                }
+              },
+              {
+                "total_amount_of_ships": {
+                  "at_least": 15
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 800,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "national_unity": {
+                "at_least": 80
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 60
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 40
+                }
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 20
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.25,
+            "condition": {
+              "any": [
+                {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                },
+                {
+                  "law": {
+                    "group": "army_model",
+                    "is": "professional_army"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50404",
+      "desc": "EVTDESC50404",
+      "picture": "1952_West_Point",
+      "options": [
+        {
+          "name": "EVTOPTA50404",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "graduate_officers",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50405": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "military_training_readjustment"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "military_training_results"
+            }
+          },
+          {
+            "any": [
+              {
+                "total_amount_of_divisions": {
+                  "at_least": 15
+                }
+              },
+              {
+                "total_amount_of_planes": {
+                  "at_least": 10
+                }
+              },
+              {
+                "total_amount_of_ships": {
+                  "at_least": 15
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 800,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "war": false
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50405",
+      "desc": "EVTDESC50405",
+      "picture": "1960_Fort_Dix",
+      "options": [
+        {
+          "name": "EVTOPTA50405",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "military_training_results",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "50406": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "military_training_readjustment"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "military_training_results"
+            }
+          },
+          {
+            "any": [
+              {
+                "total_amount_of_divisions": {
+                  "at_least": 15
+                }
+              },
+              {
+                "total_amount_of_planes": {
+                  "at_least": 10
+                }
+              },
+              {
+                "total_amount_of_ships": {
+                  "at_least": 15
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 800,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "war": false
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME50406",
+      "desc": "EVTDESC50406",
+      "picture": "1946_delisting",
+      "options": [
+        {
+          "name": "EVTOPTA50406",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "military_training_readjustment",
+                "duration": 183
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_Global_veterans_education": {
+      "category": "national",
+      "picture": "1952_West_Point",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "mod_Global_veterans_education"
+                }
+              },
+              {
+                "not": {
+                  "law": {
+                    "group": "army_model",
+                    "is": "mass_conscript_army"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "law": {
+                    "group": "citizenship",
+                    "is": "national_supremacy"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "war_exhaustion": {
+              "at_least": 3
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 25
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.25
+              }
+            }
+          },
+          {
+            "national_unity": {
+              "at_least": 60
+            }
+          },
+          {
+            "popularity": {
+              "at_least": 50
+            }
+          },
+          {
+            "treasury": {
+              "at_least": 1000
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "not": {
+                "treasury": {
+                  "at_least": 10000
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "war_exhaustion": -2
+        },
+        {
+          "national_unity": 1
+        },
+        {
+          "add_country_modifier": {
+            "name": "mod_Global_veterans_education",
+            "duration": -1
+          }
+        }
+      ]
+    }
+  }
+}

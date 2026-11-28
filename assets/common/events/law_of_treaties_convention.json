@@ -1,0 +1,231 @@
+{
+  "events": {
+    "119010": {
+      "major": true,
+      "fire_only_once": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "AUS"
+          },
+          {
+            "war": false
+          },
+          {
+            "year": {
+              "at_least": 1967
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "law_of_treaties_convention_held"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "ideology": "fascistic_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "law": {
+                        "group": "citizenship",
+                        "is": "national_supremacy"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 30,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "year": {
+                "at_least": 1971
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1967-01-01",
+        "latest": "1969-12-31"
+      },
+      "title": "EVTNAME119000",
+      "desc": "EVTDESC119000",
+      "picture": "1980_UN_CCW_convention",
+      "options": [
+        {
+          "name": "EVTOPTA119000",
+          "effects": [
+            {
+              "influence": 20
+            },
+            {
+              "set_global_flag": "law_of_treaties_convention_held"
+            },
+            {
+              "add_country_modifier": {
+                "name": "ratified_the_law_of_treaties_convention",
+                "duration": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "10200": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME10200",
+      "desc": "EVTDESC10200",
+      "picture": "1980_UN_CCW_convention",
+      "options": [
+        {
+          "name": "EVTOPTA10200",
+          "effects": [
+            {
+              "influence": 8
+            },
+            {
+              "relation": {
+                "who": "AUS",
+                "value": 5
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "AUS",
+                "effects": [
+                  {
+                    "add_country_modifier": {
+                      "name": "law_of_treaties_convention_delay",
+                      "duration": 30
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_ratify_law_of_treaties_convention": {
+      "category": "international",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "ratified_the_law_of_treaties_convention"
+            }
+          },
+          {
+            "has_global_flag": "law_of_treaties_convention_held"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "war": true
+                    },
+                    {
+                      "any": [
+                        {
+                          "war_exhaustion": {
+                            "at_least": 15
+                          }
+                        },
+                        {
+                          "lost_national": {
+                            "at_least": 0.1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "war_with": "AUS"
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 25
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0.1,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "not": {
+                "neutrality": {
+                  "at_least": 30
+                }
+              }
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "country_scope": {
+                "tag": "AUS",
+                "condition": {
+                  "has_country_modifier": "law_of_treaties_convention_delay"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "add_country_modifier": {
+            "name": "ratified_the_law_of_treaties_convention",
+            "duration": -1
+          }
+        },
+        {
+          "country_event": 10200
+        }
+      ],
+      "picture": "1980_UN_CCW_convention"
+    }
+  }
+}

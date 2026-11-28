@@ -1,0 +1,332 @@
+{
+  "events": {
+    "144980": {
+      "trigger": {
+        "all": [
+          {
+            "country_scope": {
+              "tag": "CAN",
+              "condition": {
+                "head_of_government": "Curtis_Hawthorne_1"
+              }
+            }
+          },
+          {
+            "tag": "CAN"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_watw_CAN_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1962-02-07",
+        "latest": "1983-01-13"
+      },
+      "title": "EVTNAME144980",
+      "desc": "EVTDESC144980",
+      "picture": "1958_Rise_of_Hawthorne",
+      "options": [
+        {
+          "name": "EVTOPTA144980",
+          "historical": true,
+          "effects": [
+            {
+              "country_event": 144982
+            },
+            {
+              "set_country_flag": "event_rise_to_power_watw_CAN_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB144980",
+          "effects": [
+            {
+              "set_country_flag": "event_rise_to_power_watw_CAN_done"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "144981": {
+      "fire_only_once": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "CAN"
+          },
+          {
+            "country_scope": {
+              "tag": "CAN",
+              "condition": {
+                "head_of_government": "Curtis_Hawthorne_1"
+              }
+            }
+          },
+          {
+            "owns": 484
+          },
+          {
+            "owns": 513
+          },
+          {
+            "owns": 514
+          },
+          {
+            "owns": 515
+          },
+          {
+            "owns": 516
+          },
+          {
+            "owns": 545
+          },
+          {
+            "owns": 546
+          },
+          {
+            "owns": 547
+          },
+          {
+            "owns": 548
+          },
+          {
+            "owns": 580
+          },
+          {
+            "owns": 579
+          },
+          {
+            "owns": 581
+          },
+          {
+            "owns": 613
+          },
+          {
+            "owns": 614
+          },
+          {
+            "owns": 649
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 3
+      },
+      "window": {
+        "earliest": "1962-02-07",
+        "latest": "1983-01-13"
+      },
+      "title": "EVTNAME144981",
+      "desc": "EVTDESC144981",
+      "picture": "propaganda_poster_industry",
+      "options": [
+        {
+          "name": "EVTOPTA144981",
+          "historical": true,
+          "effects": [
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 35,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 4
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 10,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 3
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    },
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 3
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "chance": 5,
+                  "effects": [
+                    {
+                      "scope": "random_owned",
+                      "effects": [
+                        {
+                          "infra": 3
+                        }
+                      ],
+                      "limit": {
+                        "region": "Canada_East_British_Columbia"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ai_chance": {
+            "factor": 65
+          }
+        },
+        {
+          "name": "EVTOPTB144981",
+          "effects": [
+            {
+              "treasury": 500
+            },
+            {
+              "supplies": 150
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        }
+      ]
+    },
+    "144982": {
+      "is_triggered_only": true,
+      "title": "EVTNAME144982",
+      "desc": "EVTDESC144982",
+      "picture": "1980_Wachregiment",
+      "options": [
+        {
+          "name": "EVTOPTA144982"
+        }
+      ]
+    },
+    "144983": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CAN"
+          },
+          {
+            "has_country_flag": "event_rise_to_power_watw_CAN_done"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_monument_built_watw_CAN_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1962-02-07",
+        "latest": "1983-01-13"
+      },
+      "title": "EVTNAME144983",
+      "desc": "EVTDESC144983",
+      "picture": "2010_statue_unveiled",
+      "options": [
+        {
+          "name": "EVTOPTA144983",
+          "effects": [
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "set_country_flag": "event_monument_built_watw_CAN_done"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

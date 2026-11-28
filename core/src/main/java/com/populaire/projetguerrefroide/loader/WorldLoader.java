@@ -3,9 +3,12 @@ package com.populaire.projetguerrefroide.loader;
 import com.github.tommyettinger.ds.IntLongMap;
 import com.populaire.projetguerrefroide.dao.WorldDao;
 import com.populaire.projetguerrefroide.dao.json.CountryHistoryJson;
+import com.populaire.projetguerrefroide.dao.json.OrganisationJson;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public final class WorldLoader {
     private final WorldDao worldDao;
@@ -22,6 +25,7 @@ public final class WorldLoader {
         TechnologyLoader technology = new TechnologyLoader(context);
         CountryLoader country = new CountryLoader(context);
         MapLoader map = new MapLoader(context);
+        EventLoader events = new EventLoader(context, simulationContext.getEventRegistry());
 
         economy.createGlobalMarket(this.worldDao.readStartDate());
         politics.loadIdeologies(this.worldDao.readIdeologies());
@@ -55,6 +59,9 @@ public final class WorldLoader {
         map.loadAdjacencies(this.worldDao.readAdjacencies());
         map.loadPositions(this.worldDao.readPositions());
         military.loadForces(countriesHistory);
+        Set<String> organisations = this.worldDao.readOrganisations().organisations().stream().map(OrganisationJson::id).collect(Collectors.toSet());
+        events.loadEvents(this.worldDao.readEvents(), organisations);
+        events.loadHistory(countriesHistory);
 
         return new WorldData(provinces, borders);
     }

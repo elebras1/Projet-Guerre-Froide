@@ -90,6 +90,8 @@ public class UiResources {
         assetManager.load(Skins.UI_PROVINCE, Skin.class);
         assetManager.load(Skins.UI_ECONOMY, Skin.class);
         assetManager.load(Skins.UI_POLITICS, Skin.class);
+        assetManager.load(Skins.UI_EVENT, Skin.class);
+        assetManager.load(Skins.EVENTS, Skin.class);
         assetManager.load(Skins.UI_LEDGER, Skin.class);
         assetManager.load(Skins.UI_GOTO, Skin.class);
         assetManager.load(Skins.UI_MISSION, Skin.class);
@@ -119,8 +121,11 @@ public class UiResources {
         uiContext.putAllLocalisation(this.localisationDao.readLanguage());
     }
 
-    public void loadGameLocalisation(UiContext uiContext) {
+    public void loadGameLocalisation(UiContext uiContext, String[] eventThemes) {
         this.setLanguage(uiContext);
+        for (String theme : eventThemes) {
+            uiContext.putAllLocalisation(this.localisationDao.readEvents(theme));
+        }
         uiContext.putAllLocalisation(this.localisationDao.readPolitics());
         uiContext.putAllLocalisation(this.localisationDao.readMainMenuInGame());
         uiContext.putAllLocalisation(this.localisationDao.readPopup());

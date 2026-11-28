@@ -20,9 +20,10 @@ public final class Catalog {
     private final NamedTable lawGroups;
     private final NamedTable laws;
     private final LawTable lawTable;
+    private final EventTable events;
     private final int[] borderPixels;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, int[] borderPixels) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels) {
         this.provinces = provinces;
         this.regions = regions;
         this.countries = countries;
@@ -39,6 +40,7 @@ public final class Catalog {
         this.lawGroups = lawGroups;
         this.laws = laws;
         this.lawTable = lawTable;
+        this.events = events;
         this.borderPixels = borderPixels;
     }
 
@@ -112,5 +114,9 @@ public final class Catalog {
 
     public int[] borderPixels() {
         return this.borderPixels;
+    }
+
+    public EventTable events() {
+        return this.events;
     }
 }

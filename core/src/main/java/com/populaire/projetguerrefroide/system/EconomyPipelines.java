@@ -8,6 +8,9 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.artisan.*;
 import com.populaire.projetguerrefroide.system.building.*;
 import com.populaire.projetguerrefroide.system.construction.*;
+import com.populaire.projetguerrefroide.system.event.EventEngine;
+import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import com.populaire.projetguerrefroide.system.event.EventSystem;
 import com.populaire.projetguerrefroide.system.market.*;
 import com.populaire.projetguerrefroide.system.military.*;
 import com.populaire.projetguerrefroide.system.politics.*;
@@ -141,6 +144,8 @@ public class EconomyPipelines {
 
     private final World ecsWorld;
     private final EcsConstants ecsConstants;
+    private final EventRegistry eventRegistry;
+    private final EventEngine eventEngine;
     private final Pipeline initPipeline;
     private final Pipeline initBudgetPipeline;
     private final Pipeline initSavingsPipeline;
@@ -151,6 +156,7 @@ public class EconomyPipelines {
         World ecsWorld = simulationContext.getEcsWorld();
         this.ecsWorld = ecsWorld;
         this.ecsConstants = simulationContext.getEcsConstants();
+        this.eventRegistry = simulationContext.getEventRegistry();
 
         long phaseDemographicsReset = ecsWorld.entity("PhaseDemographicsReset");
         long phasePopInit = ecsWorld.entity("PhasePopInit");
@@ -180,6 +186,7 @@ public class EconomyPipelines {
         long phaseLabourMarket = ecsWorld.entity("PhaseLabourMarket");
         long phasePromotion = ecsWorld.entity("PhasePromotion");
         long phasePolitics = ecsWorld.entity("PhasePolitics");
+        long phaseEvents = ecsWorld.entity("PhaseEvents");
         long phaseCalendar = ecsWorld.entity("PhaseCalendar");
 
         this.initPipeline = ecsWorld.pipeline("InitEconomyPipeline")
@@ -250,6 +257,7 @@ public class EconomyPipelines {
             .with(phasePromotion).or()
             .with(phaseState).or()
             .with(phasePolitics).or()
+            .with(phaseEvents).or()
             .with(phaseCalendar)
             .build();
 
@@ -385,11 +393,14 @@ public class EconomyPipelines {
         new LawEnactmentSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new ElectionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new LeaderSuccessionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        this.eventEngine = new EventEngine(ecsWorld, simulationContext.getEcsConstants(), this.eventRegistry);
+        new EventSystem(ecsWorld, this.eventEngine, phaseEvents);
         this.economyCalendarSystem = new EconomyCalendarSystem(ecsWorld, phaseCalendar);
     }
 
     public void initialize() {
         this.ecsConstants.resolveGlobals(this.ecsWorld);
+        this.eventRegistry.buildTables(this.ecsWorld);
         this.ecsWorld.runPipeline(this.initPipeline.id(), 1f);
         this.ecsWorld.runPipeline(this.initBudgetPipeline.id(), 1f);
         for (int pass = 0; pass < INITIAL_SAVINGS_PASSES; pass++) {
@@ -401,6 +412,10 @@ public class EconomyPipelines {
     public void advanceDay() {
         this.ecsWorld.runPipeline(this.mainPipeline.id(), 1f);
         this.ecsWorld.progress(1f);
+    }
+
+    public EventEngine getEventEngine() {
+        return this.eventEngine;
     }
 
     public Pipeline getMainPipeline() {

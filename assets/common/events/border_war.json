@@ -1,0 +1,3280 @@
+{
+  "events": {
+    "289010": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "POR"
+          },
+          {
+            "militancy": {
+              "at_least": 1.0
+            }
+          },
+          {
+            "not": {
+              "exists": "ANG"
+            }
+          },
+          {
+            "not": {
+              "national_unity": {
+                "at_least": 70
+              }
+            }
+          },
+          {
+            "owns": 5773
+          },
+          {
+            "owns": 5775
+          },
+          {
+            "owns": 5954
+          },
+          {
+            "not": {
+              "has_country_flag": "POR_angolan_uprising"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1961-01-01",
+        "latest": "1975-11-11"
+      },
+      "mean_time_to_happen": {
+        "months": 6
+      },
+      "title": "EVTNAME289010",
+      "desc": "EVTDESC289010",
+      "picture": "1961_Angolan_uprising",
+      "options": [
+        {
+          "name": "EVTOPTA289010",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "REB",
+                "effects": []
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "POR"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "moderate_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "ANG"
+              }
+            },
+            {
+              "set_country_flag": "POR_angolan_uprising"
+            }
+          ]
+        }
+      ]
+    },
+    "289011": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "POR"
+          },
+          {
+            "militancy": {
+              "at_least": 1.5
+            }
+          },
+          {
+            "not": {
+              "national_unity": {
+                "at_least": 60
+              }
+            }
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "exists": "ANG"
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "ANG",
+                      "condition": {
+                        "vassal_of": "POR"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "province_scope": {
+                          "id": 5773,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      },
+                      {
+                        "province_scope": {
+                          "id": 5954,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "province_scope": {
+                          "id": 5773,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      },
+                      {
+                        "province_scope": {
+                          "id": 5775,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "province_scope": {
+                          "id": 5954,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      },
+                      {
+                        "province_scope": {
+                          "id": 5775,
+                          "condition": {
+                            "controlled_by": "REB"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1961-01-01",
+        "latest": "1975-11-11"
+      },
+      "mean_time_to_happen": {
+        "months": 3
+      },
+      "title": "EVTNAME289011",
+      "desc": "EVTDESC289011",
+      "picture": "1961_UPA_invade_Angola_from_Zaire",
+      "options": [
+        {
+          "name": "EVTOPTA289011",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "POR",
+                      "value": -300
+                    }
+                  },
+                  {
+                    "limited_war": "POR"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "secede_province": "ANG"
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "ANG"
+                  },
+                  {
+                    "any": [
+                      {
+                        "controlled_by": "REB"
+                      },
+                      {
+                        "all": [
+                          {
+                            "revolt_risk": {
+                              "at_least": 15
+                            }
+                          },
+                          {
+                            "not": {
+                              "country_units_in_province": {
+                                "at_least": 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB289011",
+          "effects": [
+            {
+              "release": "ANG"
+            },
+            {
+              "influence": 15
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "289012": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "POR"
+          },
+          {
+            "exists": "ANG"
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "all": [
+                  {
+                    "war_with": "POR"
+                  },
+                  {
+                    "not": {
+                      "lost_national": {
+                        "at_least": 0.1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1961-01-01",
+        "latest": "2008-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 6
+      },
+      "title": "EVTNAME289012",
+      "desc": "EVTDESC289012",
+      "picture": "1975_Alvor_agreement_Angola_independent",
+      "options": [
+        {
+          "name": "EVTOPTA289012",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "end_war": "POR"
+                  },
+                  {
+                    "national_unity": -100
+                  },
+                  {
+                    "national_unity": 25
+                  },
+                  {
+                    "militancy": 1.0
+                  },
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "major_revolt_risk",
+                          "duration": 1825
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "region": "Angola_Cuando_Cubango"
+                    }
+                  },
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "add_province_modifier": {
+                          "name": "moderate_revolt_risk",
+                          "duration": 1825
+                        }
+                      }
+                    ],
+                    "limit": {
+                      "region": "Angola_Moxico"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "end_war": "POR"
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "secede_province": "ANG"
+                }
+              ],
+              "limit": {
+                "is_core": "ANG"
+              }
+            },
+            {
+              "scope": "any_country",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "POR",
+                    "effects": [
+                      {
+                        "release_vassal": "ANG"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "tag": "ANG"
+                  },
+                  {
+                    "vassal_of": "POR"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "302000": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "SAF"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 90
+                  }
+                }
+              },
+              {
+                "not": {
+                  "exists": "NAM"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "SAF_keep_namibia"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1966-01-01",
+        "latest": "1990-03-21"
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "ANG"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "ZMB"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "BOT"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME302000",
+      "desc": "EVTDESC302000",
+      "picture": "1966_Namibia_ICJ_ruling_alternate",
+      "options": [
+        {
+          "name": "EVTOPTA302000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "REB",
+                "effects": []
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "SAF"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "major_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "NAM"
+              }
+            },
+            {
+              "set_country_flag": "SAF_keep_namibia"
+            }
+          ],
+          "ai_chance": {
+            "factor": 80
+          }
+        },
+        {
+          "name": "EVTOPTB302000",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "SAF"
+                }
+              ],
+              "limit": {
+                "is_core": "NAM"
+              }
+            },
+            {
+              "release": "NAM"
+            },
+            {
+              "national_unity": 10
+            },
+            {
+              "military_access": "NAM"
+            },
+            {
+              "non_aggression_pact": "NAM"
+            },
+            {
+              "influence": 30
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "302001": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "SAF"
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "exists": "NAM"
+                    }
+                  },
+                  {
+                    "country_scope": {
+                      "tag": "NAM",
+                      "condition": {
+                        "vassal_of": "SAF"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "province_scope": {
+                      "id": 6061,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 6331,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 5965,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 6239,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 6059,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 6060,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  },
+                  {
+                    "province_scope": {
+                      "id": 6063,
+                      "condition": {
+                        "controlled_by": "REB"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "war_with": "ANG"
+          },
+          {
+            "militancy": {
+              "at_least": 0.75
+            }
+          },
+          {
+            "has_country_flag": "SAF_keep_namibia"
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1966-01-01",
+        "latest": "1990-03-21"
+      },
+      "mean_time_to_happen": {
+        "months": 6,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "ANG"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "ZMB"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "BOT"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "war_with": "ANG"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME302001",
+      "desc": "EVTDESC302001",
+      "picture": "1966_Namibian_war_for_independence",
+      "options": [
+        {
+          "name": "EVTOPTA302001",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "NAM",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "SAF",
+                      "value": -300
+                    }
+                  },
+                  {
+                    "war": "SAF"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "secede_province": "NAM"
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "NAM"
+                  },
+                  {
+                    "any": [
+                      {
+                        "controlled_by": "REB"
+                      },
+                      {
+                        "all": [
+                          {
+                            "revolt_risk": {
+                              "at_least": 15
+                            }
+                          },
+                          {
+                            "not": {
+                              "country_units_in_province": {
+                                "at_least": 1
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB302001",
+          "effects": [
+            {
+              "release": "NAM"
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "military_access": "NAM"
+            },
+            {
+              "non_aggression_pact": "NAM"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "113000": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "ANG"
+          },
+          {
+            "is_subject": false
+          },
+          {
+            "ideology": "left_wing_radical_idolg"
+          },
+          {
+            "not": {
+              "has_country_flag": "ANG_civil_war"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1975-01-01",
+        "latest": "1990-12-31"
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "war_with": "SAF"
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "any_neighbor_country": {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "ideology": "left_wing_radical_idolg"
+                        }
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "ideology": "maoist_idolg"
+                            },
+                            {
+                              "ideology": "communist_idolg"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "war_with": "ANG"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "country_scope": {
+                "tag": "KON",
+                "condition": {
+                  "all": [
+                    {
+                      "not": {
+                        "ideology": "left_wing_radical_idolg"
+                      }
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "ideology": "maoist_idolg"
+                          },
+                          {
+                            "ideology": "communist_idolg"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 50
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 25
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "militancy": {
+                "at_least": 2.5
+              }
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME113000",
+      "desc": "EVTDESC113000",
+      "picture": "1975_Civil_war_in_Angola",
+      "options": [
+        {
+          "name": "EVTOPTA113000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "REB",
+                "effects": []
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": []
+              }
+            },
+            {
+              "set_country_flag": "ANG_civil_war"
+            }
+          ]
+        }
+      ]
+    },
+    "326020": {
+      "is_triggered_only": true,
+      "title": "EVTNAME326020",
+      "desc": "EVTDESC326020",
+      "picture": "1981_Angola_Soviet_advisors",
+      "options": [
+        {
+          "name": "EVTOPTA326020",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 50
+                    }
+                  },
+                  {
+                    "country_event": 113001
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -500
+            }
+          ],
+          "ai_chance": {
+            "factor": 35
+          }
+        },
+        {
+          "name": "EVTOPTB326020",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  },
+                  {
+                    "country_event": 113007
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10000
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -200
+            }
+          ],
+          "ai_chance": {
+            "factor": 45
+          }
+        },
+        {
+          "name": "EVTOPTC326020",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": -50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -25
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "170000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME170000",
+      "desc": "EVTDESC170000",
+      "picture": "1981_Angola_DDR_support",
+      "options": [
+        {
+          "name": "EVTOPTA170000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 50
+                    }
+                  },
+                  {
+                    "country_event": 113006
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -500
+            }
+          ],
+          "ai_chance": {
+            "factor": 60
+          }
+        },
+        {
+          "name": "EVTOPTB170000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  },
+                  {
+                    "country_event": 113008
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10000
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -200
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTC170000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": -50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -25
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "354020": {
+      "is_triggered_only": true,
+      "title": "EVTNAME354020",
+      "desc": "EVTDESC354020",
+      "picture": "1981_Angola_USA_support",
+      "options": [
+        {
+          "name": "EVTOPTA354020",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 50
+                    }
+                  },
+                  {
+                    "country_event": 302010
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -500
+            }
+          ],
+          "ai_chance": {
+            "factor": 30
+          }
+        },
+        {
+          "name": "EVTOPTB354020",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  },
+                  {
+                    "country_event": 302014
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10000
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -200
+            }
+          ],
+          "ai_chance": {
+            "factor": 50
+          }
+        },
+        {
+          "name": "EVTOPTC354020",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": -50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -25
+            }
+          ],
+          "ai_chance": {
+            "factor": 20
+          }
+        }
+      ]
+    },
+    "151040": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151040",
+      "desc": "EVTDESC151040",
+      "picture": "1975_Civil_war_in_Angola",
+      "options": [
+        {
+          "name": "EVTOPTA151040",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  },
+                  {
+                    "country_event": 113009
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10000
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -200
+            }
+          ],
+          "ai_chance": {
+            "factor": 45,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "ANG",
+                    "at_least": 100
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ANG",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ANG",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "SAF"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "war_with": "ANG"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB151040",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  },
+                  {
+                    "country_event": 302021
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -10000
+            },
+            {
+              "supplies": -1000
+            },
+            {
+              "fuel": -200
+            }
+          ],
+          "ai_chance": {
+            "factor": 50,
+            "modifiers": [
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "SAF",
+                    "at_least": 100
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "SAF",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "SAF",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "ANG"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "war_with": "SAF"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC151040",
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 4,
+                "condition": {
+                  "war": true
+                }
+              },
+              {
+                "factor": 3,
+                "condition": {
+                  "not": {
+                    "national_unity": {
+                      "at_least": 50
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "164000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME164000",
+      "desc": "EVTDESC164000",
+      "picture": "1975_Civil_war_in_Angola",
+      "options": [
+        {
+          "name": "EVTOPTA164000",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 100
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "create_alliance": "ANG"
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "ANG",
+                    "effects": [
+                      {
+                        "country_event": 113014
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "CUB"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "ANG",
+                    "effects": [
+                      {
+                        "country_event": 113015
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "MOZ"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "ANG",
+                    "effects": [
+                      {
+                        "country_event": 113016
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "ZMB"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "ANG",
+                    "effects": [
+                      {
+                        "country_event": 113017
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "NAM"
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 30,
+            "modifiers": [
+              {
+                "factor": 0.2,
+                "condition": {
+                  "war": true
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "ANG",
+                    "at_least": 100
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ANG",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "ANG",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "SAF"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "war_with": "ANG"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB164000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 50
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTC164000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -5000
+            },
+            {
+              "supplies": -500
+            },
+            {
+              "fuel": -100
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTD164000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": -50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -15
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "232000": {
+      "is_triggered_only": true,
+      "title": "EVTNAME232000",
+      "desc": "EVTDESC232000",
+      "picture": "1975_Civil_war_in_Angola",
+      "options": [
+        {
+          "name": "EVTOPTA232000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 100
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "create_alliance": "SAF"
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "SAF",
+                    "effects": [
+                      {
+                        "country_event": 302018
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "RHO"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "SAF",
+                    "effects": [
+                      {
+                        "country_event": 302019
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "MOZ"
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "country_scope": {
+                    "tag": "SAF",
+                    "effects": [
+                      {
+                        "country_event": 302020
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "tag": "KON"
+                }
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 30,
+            "modifiers": [
+              {
+                "factor": 0.2,
+                "condition": {
+                  "war": true
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "relation_with": {
+                    "who": "SAF",
+                    "at_least": 100
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "SAF",
+                      "at_least": 0
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "not": {
+                    "relation_with": {
+                      "who": "SAF",
+                      "at_least": -100
+                    }
+                  }
+                }
+              },
+              {
+                "factor": 10,
+                "condition": {
+                  "war_with": "ANG"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "war_with": "SAF"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB232000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "supplies": -500
+            }
+          ],
+          "ai_chance": {
+            "factor": 40
+          }
+        },
+        {
+          "name": "EVTOPTC232000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": 20
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "treasury": -5000
+            },
+            {
+              "supplies": -500
+            },
+            {
+              "fuel": -100
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTD232000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SAF",
+                "effects": [
+                  {
+                    "relation": {
+                      "who": "THIS",
+                      "value": -50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": -15
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        }
+      ]
+    },
+    "113001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113001",
+      "desc": "EVTDESC113001",
+      "picture": "1981_Angola_Soviet_advisors",
+      "options": [
+        {
+          "name": "EVTOPTA113001",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113006": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113006",
+      "desc": "EVTDESC113006",
+      "picture": "1981_Angola_DDR_support",
+      "options": [
+        {
+          "name": "EVTOPTA113006",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113002": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113002",
+      "desc": "EVTDESC113002",
+      "picture": "1981_Angola_Cuban_support",
+      "options": [
+        {
+          "name": "EVTOPTA113002",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113003": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113003",
+      "desc": "EVTDESC113003",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113003",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113004": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113004",
+      "desc": "EVTDESC113004",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113004",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113005": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113005",
+      "desc": "EVTDESC113005",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113005",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "302010": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302010",
+      "desc": "EVTDESC302010",
+      "picture": "1981_Angola_SAF_receives_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA302010",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "302011": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302011",
+      "desc": "EVTDESC302011",
+      "picture": "1981_Angola_SAF_receives_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA302011",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "302012": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302012",
+      "desc": "EVTDESC302012",
+      "picture": "1981_Angola_SAF_receives_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA302012",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "302013": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302013",
+      "desc": "EVTDESC302013",
+      "picture": "1981_Angola_SAF_receives_volunteers",
+      "options": [
+        {
+          "name": "EVTOPTA302013",
+          "effects": [
+            {
+              "national_unity": 5
+            },
+            {
+              "war_exhaustion": -3
+            },
+            {
+              "supplies": 500
+            }
+          ]
+        }
+      ]
+    },
+    "113007": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113007",
+      "desc": "EVTDESC113007",
+      "picture": "1981_Angola_Soviet_advisors",
+      "options": [
+        {
+          "name": "EVTOPTA113007",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113008": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113008",
+      "desc": "EVTDESC113008",
+      "picture": "1981_Angola_DDR_support",
+      "options": [
+        {
+          "name": "EVTOPTA113008",
+          "historical": true,
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113009": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113009",
+      "desc": "EVTDESC113009",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113009",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113010": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113010",
+      "desc": "EVTDESC113010",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113010",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113011": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113011",
+      "desc": "EVTDESC113011",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113011",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113012": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113012",
+      "desc": "EVTDESC113012",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113012",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113013": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113013",
+      "desc": "EVTDESC113013",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113013",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "113014": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME113014",
+      "desc": "EVTDESC113014",
+      "picture": "1981_Angola_Cuban_support",
+      "options": [
+        {
+          "name": "EVTOPTA113014",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "CUB",
+                "effects": [
+                  {
+                    "join_war": "ANG"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "113015": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME113015",
+      "desc": "EVTDESC113015",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113015",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "MOZ",
+                "effects": [
+                  {
+                    "join_war": "ANG"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "113016": {
+      "is_triggered_only": true,
+      "title": "EVTNAME113016",
+      "desc": "EVTDESC113016",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113016",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "join_war": "ANG"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "113017": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME113017",
+      "desc": "EVTDESC113017",
+      "picture": "1981_Angola_minors_support",
+      "options": [
+        {
+          "name": "EVTOPTA113017",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "NAM",
+                "effects": [
+                  {
+                    "join_war": "ANG"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "302014": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302014",
+      "desc": "EVTDESC302014",
+      "picture": "1981_Angola_USA_support",
+      "options": [
+        {
+          "name": "EVTOPTA302014",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "302015": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302015",
+      "desc": "EVTDESC302015",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302015",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "302016": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302016",
+      "desc": "EVTDESC302016",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302016",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "302017": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302017",
+      "desc": "EVTDESC302017",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302017",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    },
+    "302018": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME302018",
+      "desc": "EVTDESC302018",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302018",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "join_war": "SAF"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "302019": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME302019",
+      "desc": "EVTDESC302019",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302019",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "MOZ",
+                "effects": [
+                  {
+                    "join_war": "SAF"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "302020": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME302020",
+      "desc": "EVTDESC302020",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302020",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "KON",
+                "effects": [
+                  {
+                    "join_war": "SAF"
+                  }
+                ]
+              }
+            },
+            {
+              "national_unity": 3
+            },
+            {
+              "war_exhaustion": -5
+            }
+          ]
+        }
+      ]
+    },
+    "302021": {
+      "is_triggered_only": true,
+      "title": "EVTNAME302021",
+      "desc": "EVTDESC302021",
+      "picture": "1981_Angola_SAF_country_joins_war",
+      "options": [
+        {
+          "name": "EVTOPTA302021",
+          "effects": [
+            {
+              "national_unity": 2
+            },
+            {
+              "war_exhaustion": -1
+            },
+            {
+              "treasury": 5000
+            },
+            {
+              "supplies": 500
+            },
+            {
+              "fuel": 100
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_SAF_border_war": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "tag": "SAF"
+          },
+          {
+            "exists": "ANG"
+          },
+          {
+            "not": {
+              "country_scope": {
+                "tag": "SAF",
+                "condition": {
+                  "war_with": "ANG"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allow": {
+        "country_scope": {
+          "tag": "ANG",
+          "condition": {
+            "has_country_flag": "ANG_civil_war"
+          }
+        }
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "province_scope": {
+                "id": 5773,
+                "condition": {
+                  "controlled_by": "REB"
+                }
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "province_scope": {
+                "id": 5775,
+                "condition": {
+                  "controlled_by": "REB"
+                }
+              }
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "province_scope": {
+                "id": 5954,
+                "condition": {
+                  "controlled_by": "REB"
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.75,
+            "condition": {
+              "country_scope": {
+                "tag": "ZMB",
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              }
+            }
+          },
+          {
+            "factor": 1.75,
+            "condition": {
+              "country_scope": {
+                "tag": "CNG",
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ANG",
+            "effects": [
+              {
+                "relation": {
+                  "who": "THIS",
+                  "value": -300
+                }
+              }
+            ]
+          }
+        },
+        {
+          "war": "ANG"
+        }
+      ]
+    },
+    "dec_SOV_angolan_issue": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "tag": "SOV"
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "any": [
+                  {
+                    "ideology": "left_wing_radical_idolg"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "maoist_idolg"
+                      },
+                      {
+                        "ideology": "communist_idolg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 10000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 1000
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 326020
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    },
+    "dec_DDR_angolan_issue": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "tag": "DDR"
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "any": [
+                  {
+                    "ideology": "left_wing_radical_idolg"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "maoist_idolg"
+                      },
+                      {
+                        "ideology": "communist_idolg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 10000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 1000
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 170000
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    },
+    "dec_USA_angolan_issue": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "tag": "USA"
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "any": [
+                  {
+                    "ideology": "left_wing_radical_idolg"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "maoist_idolg"
+                      },
+                      {
+                        "ideology": "communist_idolg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 10000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 1000
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 354020
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    },
+    "dec_CHC_angolan_issue": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "tag": "CHC"
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "any": [
+                  {
+                    "ideology": "left_wing_radical_idolg"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "maoist_idolg"
+                      },
+                      {
+                        "ideology": "communist_idolg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 10000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 1000
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 151040
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    },
+    "dec_minors_angolan_issue": {
+      "category": "national",
+      "picture": "1975_Operation_Savannah",
+      "potential": {
+        "all": [
+          {
+            "any": [
+              {
+                "tag": "CUB"
+              },
+              {
+                "tag": "MOZ"
+              },
+              {
+                "tag": "ZMB"
+              },
+              {
+                "tag": "NAM"
+              }
+            ]
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "country_scope": {
+              "tag": "ANG",
+              "condition": {
+                "any": [
+                  {
+                    "ideology": "left_wing_radical_idolg"
+                  },
+                  {
+                    "any": [
+                      {
+                        "ideology": "maoist_idolg"
+                      },
+                      {
+                        "ideology": "communist_idolg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "not": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              },
+              {
+                "not": {
+                  "ideology": "social_cons_idolg"
+                }
+              },
+              {
+                "not": {
+                  "ideology": "market_liberal_idolg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 5000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 500
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 164000
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    },
+    "dec_minors_angolan_issue_2": {
+      "category": "national",
+      "picture": "1981_Operation_Protea_South_African_Border_War",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "tag": "RHO"
+                  },
+                  {
+                    "tag": "MOZ"
+                  },
+                  {
+                    "tag": "KON"
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "ideology": "fascistic_idolg"
+                  },
+                  {
+                    "ideology": "paternal_auto_idolg"
+                  },
+                  {
+                    "ideology": "social_cons_idolg"
+                  },
+                  {
+                    "ideology": "market_liberal_idolg"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "country_scope": {
+              "tag": "SAF",
+              "condition": {
+                "war_with": "ANG"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "angolan_issue"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 0,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "treasury": {
+                      "at_least": 5000
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "supplies": {
+                      "at_least": 500
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "war": true
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_event": 232000
+        },
+        {
+          "set_country_flag": "angolan_issue"
+        }
+      ]
+    }
+  }
+}

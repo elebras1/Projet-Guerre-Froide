@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -17,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.DragListener;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -158,6 +160,27 @@ public class UiBuilder {
 
     public void onClick(Actor actor, Runnable action) {
         actor.addListener(new UiClick(this.context.getAudioContext(), action));
+    }
+
+    public void draggable(UiWindow window) {
+        window.setTouchable(Touchable.enabled);
+        window.addListener(new DragListener() {
+            private float startX;
+            private float startY;
+
+            @Override
+            public void dragStart(InputEvent event, float x, float y, int pointer) {
+                this.startX = x;
+                this.startY = y;
+            }
+
+            @Override
+            public void drag(InputEvent event, float x, float y, int pointer) {
+                float newX = MathUtils.clamp(window.getX() + x - this.startX, 0f, window.getStage().getWidth() - window.getWidth());
+                float newY = MathUtils.clamp(window.getY() + y - this.startY, 0f, window.getStage().getHeight() - window.getHeight());
+                window.setPosition(newX, newY);
+            }
+        });
     }
 
     public void onChange(Actor actor, Runnable action) {

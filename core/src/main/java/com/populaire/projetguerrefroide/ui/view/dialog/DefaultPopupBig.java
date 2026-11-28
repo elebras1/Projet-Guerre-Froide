@@ -47,7 +47,7 @@ public class DefaultPopupBig extends UiWindow {
         ui.onClick(this.declineButton, listener::onCancelClicked);
         ui.onClick(this.centerOK, listener::onOkClicked);
         PopupShields.add(ui, this, this.background, leftFlag, rightFlag);
-        PopupShields.draggable(this);
+        ui.draggable(this);
     }
 
     public void setLines(String... keys) {

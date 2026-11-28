@@ -1,0 +1,56 @@
+{
+  "events": {
+    "179980": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "country_scope": {
+                  "tag": "ECU",
+                  "condition": {
+                    "head_of_state": "Nazareno_Madrid_Tejada_1"
+                  }
+                }
+              },
+              {
+                "country_scope": {
+                  "tag": "ECU",
+                  "condition": {
+                    "head_of_government": "Nazareno_Madrid_Tejada_1"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "tag": "ECU"
+          },
+          {
+            "not": {
+              "has_country_flag": "event_rise_to_power_watw_ECU_done"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1947-11-03",
+        "latest": "1971-03-14"
+      },
+      "title": "EVTNAME179980",
+      "desc": "EVTDESC179980",
+      "options": [
+        {
+          "name": "EVTOPTA179980",
+          "effects": [
+            {
+              "set_country_flag": "event_rise_to_power_watw_ECU_done"
+            }
+          ]
+        }
+      ],
+      "picture": "1952_Cuba_Batista_coup"
+    }
+  },
+  "decisions": {}
+}

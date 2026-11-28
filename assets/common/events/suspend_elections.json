@@ -1,0 +1,1863 @@
+{
+  "events": {
+    "1970": {
+      "is_triggered_only": true,
+      "title": "EVTNAME1970",
+      "desc": "EVTDESC1970",
+      "picture": "1968_Paris_Riots",
+      "options": [
+        {
+          "name": "EVTOPTA1970",
+          "effects": [
+            {
+              "set_country_flag": "suspend_elections_revolts"
+            },
+            {
+              "add_country_modifier": {
+                "name": "suspended_elections_timer",
+                "duration": 455
+              }
+            },
+            {
+              "treasury": -120
+            },
+            {
+              "supplies": -50
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "random": {
+                "chance": 5,
+                "effects": [
+                  {
+                    "election": false
+                  },
+                  {
+                    "set_law": {
+                      "group": "distribution_of_power",
+                      "to": "single_party_state"
+                    }
+                  },
+                  {
+                    "set_country_flag": "signed_suspended_elections"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB1970",
+          "effects": [
+            {
+              "set_country_flag": "suspend_elections_revolts"
+            },
+            {
+              "add_country_modifier": {
+                "name": "event_reinforce_the_police",
+                "duration": 272
+              }
+            },
+            {
+              "militancy": 1.0
+            },
+            {
+              "treasury": -120
+            },
+            {
+              "supplies": -50
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 50
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 100
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 50
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 100
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 25
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 50
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "not": {
+                    "total_amount_of_brigades": {
+                      "at_least": 25
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "random": {
+                "chance": 10,
+                "effects": [
+                  {
+                    "election": false
+                  },
+                  {
+                    "set_law": {
+                      "group": "distribution_of_power",
+                      "to": "single_party_state"
+                    }
+                  },
+                  {
+                    "set_country_flag": "signed_suspended_elections"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC1970",
+          "effects": [
+            {
+              "set_country_flag": "suspend_elections_revolts"
+            },
+            {
+              "add_country_modifier": {
+                "name": "event_send_in_the_army_internal",
+                "duration": 62
+              }
+            },
+            {
+              "militancy": 3.5
+            },
+            {
+              "treasury": -120
+            },
+            {
+              "supplies": -50
+            },
+            {
+              "scope": "capital_scope",
+              "effects": []
+            },
+            {
+              "random": {
+                "chance": 15,
+                "effects": [
+                  {
+                    "election": false
+                  },
+                  {
+                    "set_law": {
+                      "group": "distribution_of_power",
+                      "to": "single_party_state"
+                    }
+                  },
+                  {
+                    "set_country_flag": "signed_suspended_elections"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "1971": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "signed_suspended_elections"
+          },
+          {
+            "ideology": "fascistic_idolg"
+          },
+          {
+            "government": "authoritarian_gov"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 60
+      },
+      "title": "EVTNAME1971",
+      "desc": "EVTDESC1971",
+      "picture": "signing_constitution",
+      "options": [
+        {
+          "name": "EVTOPTA1971",
+          "effects": [
+            {
+              "government": "fascist_dictatorship_gov"
+            },
+            {
+              "clr_country_flag": "signed_suspended_elections"
+            }
+          ],
+          "ai_chance": {
+            "factor": 95
+          }
+        },
+        {
+          "name": "EVTOPTB1971",
+          "effects": [
+            {
+              "government": "authoritarian_gov"
+            },
+            {
+              "clr_country_flag": "signed_suspended_elections"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5
+          }
+        }
+      ]
+    },
+    "1972": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "signed_suspended_elections"
+          },
+          {
+            "any": [
+              {
+                "ideology": "maoist_idolg"
+              },
+              {
+                "ideology": "communist_idolg"
+              }
+            ]
+          },
+          {
+            "government": "authoritarian_gov"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 60
+      },
+      "title": "EVTNAME1972",
+      "desc": "EVTDESC1972",
+      "picture": "signing_constitution",
+      "options": [
+        {
+          "name": "EVTOPTA1972",
+          "effects": [
+            {
+              "government": "proletarian_dictatorship_gov"
+            },
+            {
+              "clr_country_flag": "signed_suspended_elections"
+            }
+          ]
+        }
+      ]
+    },
+    "1973": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "signed_suspended_elections"
+          },
+          {
+            "ideology": "paternal_auto_idolg"
+          },
+          {
+            "any": [
+              {
+                "government": "authoritarian_gov"
+              },
+              {
+                "government": "absolute_monarchy_gov"
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 60
+      },
+      "title": "EVTNAME1973",
+      "desc": "EVTDESC1973",
+      "picture": "signing_constitution",
+      "options": [
+        {
+          "name": "EVTOPTA1973",
+          "effects": [
+            {
+              "government": "authoritarian_gov"
+            },
+            {
+              "clr_country_flag": "signed_suspended_elections"
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB1973",
+          "effects": [
+            {
+              "government": "absolute_monarchy_gov"
+            },
+            {
+              "clr_country_flag": "signed_suspended_elections"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "1974": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "suspend_elections_revolts"
+          },
+          {
+            "not": {
+              "capital_scope": {
+                "has_province_modifier": "event_opposition_rallies"
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "suspended_elections_timer"
+            }
+          },
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "event_reinforce_the_police"
+            }
+          },
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "event_send_in_the_army_internal"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME1974",
+      "desc": "EVTDESC1974",
+      "picture": "1968_Paris_Riots",
+      "options": [
+        {
+          "name": "EVTOPTA1974",
+          "effects": [
+            {
+              "supplies": -100
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "total_amount_of_brigades": {
+                        "at_least": 150
+                      }
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "total_amount_of_brigades": {
+                    "at_least": 150
+                  }
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "all": [
+                        {
+                          "total_amount_of_brigades": {
+                            "at_least": 100
+                          }
+                        },
+                        {
+                          "not": {
+                            "total_amount_of_brigades": {
+                              "at_least": 150
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "all": [
+                        {
+                          "total_amount_of_brigades": {
+                            "at_least": 50
+                          }
+                        },
+                        {
+                          "not": {
+                            "total_amount_of_brigades": {
+                              "at_least": 100
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 50
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 100
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "all": [
+                        {
+                          "total_amount_of_brigades": {
+                            "at_least": 25
+                          }
+                        },
+                        {
+                          "not": {
+                            "total_amount_of_brigades": {
+                              "at_least": 50
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 25
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "1975": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "suspend_elections_revolts"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "event_send_in_the_army_internal"
+                }
+              },
+              {
+                "not": {
+                  "capital_scope": {
+                    "has_province_modifier": "event_opposition_rallies"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "suspended_elections_timer"
+            }
+          },
+          {
+            "factor": 1,
+            "condition": {
+              "has_country_modifier": "event_reinforce_the_police"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME1975",
+      "desc": "EVTDESC1975",
+      "picture": "1960_New_Orleans_school_protest",
+      "options": [
+        {
+          "name": "EVTOPTA1975",
+          "effects": [
+            {
+              "popularity": -0.1
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "total_amount_of_brigades": {
+                        "at_least": 150
+                      }
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "owner": {
+                  "all": [
+                    {
+                      "total_amount_of_brigades": {
+                        "at_least": 100
+                      }
+                    },
+                    {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 150
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "all": [
+                        {
+                          "total_amount_of_brigades": {
+                            "at_least": 50
+                          }
+                        },
+                        {
+                          "not": {
+                            "total_amount_of_brigades": {
+                              "at_least": 100
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "all": [
+                        {
+                          "total_amount_of_brigades": {
+                            "at_least": 25
+                          }
+                        },
+                        {
+                          "not": {
+                            "total_amount_of_brigades": {
+                              "at_least": 50
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "random_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "owner": {
+                      "not": {
+                        "total_amount_of_brigades": {
+                          "at_least": 25
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "is_capital": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB1975",
+          "effects": [
+            {
+              "supplies": -30
+            },
+            {
+              "popularity": -3.0
+            },
+            {
+              "random": {
+                "chance": 60,
+                "effects": [
+                  {
+                    "country_event": 1974
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "1976": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "suspend_elections_revolts"
+          },
+          {
+            "not": {
+              "has_country_modifier": "event_send_in_the_army_internal"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "suspended_elections_timer"
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "has_country_modifier": "event_reinforce_the_police"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME1976",
+      "desc": "EVTDESC1976",
+      "picture": "1968_May_protest",
+      "options": [
+        {
+          "name": "EVTOPTA1976",
+          "effects": [
+            {
+              "popularity": -5
+            },
+            {
+              "scope": "capital_scope",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_opposition_rallies",
+                    "duration": 182
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB1976",
+          "effects": [
+            {
+              "supplies": -50
+            },
+            {
+              "treasury": -50
+            },
+            {
+              "scope": "capital_scope",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "event_civil_disorder",
+                    "duration": 800
+                  }
+                }
+              ]
+            },
+            {
+              "kill_random_leaders": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_suspend_elections": {
+      "category": "national",
+      "picture": "1968_Paris_Riots",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_flag": "signed_suspended_elections"
+            }
+          },
+          {
+            "not": {
+              "popularity": {
+                "at_least": 67
+              }
+            }
+          },
+          {
+            "not": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "not": {
+              "government": "absolute_monarchy_gov"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "suspend_elections_revolts"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "suspended_elections_timer"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "event_reinforce_the_police"
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "event_send_in_the_army_internal"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "any": [
+              {
+                "ideology": "fascistic_idolg"
+              },
+              {
+                "ideology": "paternal_auto_idolg"
+              },
+              {
+                "ideology": "maoist_idolg"
+              },
+              {
+                "ideology": "communist_idolg"
+              }
+            ]
+          },
+          {
+            "total_amount_of_divisions": {
+              "at_least": 2
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "random_list": [
+            {
+              "chance": 20,
+              "effects": [
+                {
+                  "election": false
+                },
+                {
+                  "set_law": {
+                    "group": "distribution_of_power",
+                    "to": "single_party_state"
+                  }
+                },
+                {
+                  "militancy": 0.5
+                },
+                {
+                  "set_country_flag": "signed_suspended_elections"
+                }
+              ]
+            },
+            {
+              "chance": 50,
+              "effects": [
+                {
+                  "country_event": 1970
+                },
+                {
+                  "militancy": 0.5
+                }
+              ]
+            },
+            {
+              "chance": 20,
+              "effects": [
+                {
+                  "country_event": 1970
+                },
+                {
+                  "militancy": 0.7
+                }
+              ]
+            },
+            {
+              "chance": 10,
+              "effects": [
+                {
+                  "country_event": 1970
+                },
+                {
+                  "militancy": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dec_suspend_elections_majority": {
+      "category": "national",
+      "picture": "1966_nigerian_coup",
+      "potential": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "signed_suspended_elections"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "suspended_elections_timer"
+                }
+              },
+              {
+                "not": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "not": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            ]
+          },
+          {
+            "popularity": {
+              "at_least": 67
+            }
+          }
+        ]
+      },
+      "allow": {
+        "any": [
+          {
+            "ideology": "fascistic_idolg"
+          },
+          {
+            "ideology": "paternal_auto_idolg"
+          },
+          {
+            "ideology": "maoist_idolg"
+          },
+          {
+            "ideology": "communist_idolg"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "random_list": [
+            {
+              "chance": 95,
+              "effects": [
+                {
+                  "militancy": 0.5
+                },
+                {
+                  "election": false
+                },
+                {
+                  "set_law": {
+                    "group": "distribution_of_power",
+                    "to": "single_party_state"
+                  }
+                }
+              ]
+            },
+            {
+              "chance": 5,
+              "effects": [
+                {
+                  "militancy": 0.7
+                },
+                {
+                  "election": false
+                },
+                {
+                  "set_law": {
+                    "group": "distribution_of_power",
+                    "to": "single_party_state"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "set_country_flag": "signed_suspended_elections"
+        }
+      ]
+    },
+    "ai_dec_suspend_elections": {
+      "category": "national",
+      "picture": "1966_nigerian_coup",
+      "potential": {
+        "all": [
+          {
+            "ai": true
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "signed_suspended_elections"
+                }
+              },
+              {
+                "not": {
+                  "popularity": {
+                    "at_least": 67
+                  }
+                }
+              },
+              {
+                "not": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "not": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "any": [
+          {
+            "ideology": "fascistic_idolg"
+          },
+          {
+            "ideology": "maoist_idolg"
+          },
+          {
+            "ideology": "communist_idolg"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "militancy": 0.5
+        },
+        {
+          "election": false
+        },
+        {
+          "government": "authoritarian_gov"
+        },
+        {
+          "set_law": {
+            "group": "distribution_of_power",
+            "to": "single_party_state"
+          }
+        },
+        {
+          "set_country_flag": "signed_suspended_elections"
+        }
+      ]
+    },
+    "ai_dec_suspend_elections_majority": {
+      "category": "national",
+      "picture": "1966_nigerian_coup",
+      "potential": {
+        "all": [
+          {
+            "ai": true
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "signed_suspended_elections"
+                }
+              },
+              {
+                "not": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "not": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            ]
+          },
+          {
+            "popularity": {
+              "at_least": 67
+            }
+          }
+        ]
+      },
+      "allow": {
+        "any": [
+          {
+            "ideology": "fascistic_idolg"
+          },
+          {
+            "ideology": "maoist_idolg"
+          },
+          {
+            "ideology": "communist_idolg"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "election": false
+        },
+        {
+          "government": "authoritarian_gov"
+        },
+        {
+          "set_law": {
+            "group": "distribution_of_power",
+            "to": "single_party_state"
+          }
+        },
+        {
+          "set_country_flag": "signed_suspended_elections"
+        }
+      ]
+    },
+    "ai_dec_suspend_elections_authoritarian": {
+      "category": "national",
+      "picture": "1966_nigerian_coup",
+      "potential": {
+        "all": [
+          {
+            "ai": true
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "signed_suspended_elections"
+                }
+              },
+              {
+                "not": {
+                  "popularity": {
+                    "at_least": 67
+                  }
+                }
+              },
+              {
+                "not": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "not": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "any": [
+          {
+            "ideology": "paternal_auto_idolg"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "militancy": 0.5
+        },
+        {
+          "election": false
+        },
+        {
+          "government": "authoritarian_gov"
+        },
+        {
+          "set_law": {
+            "group": "distribution_of_power",
+            "to": "single_party_state"
+          }
+        },
+        {
+          "set_country_flag": "signed_suspended_elections"
+        }
+      ]
+    },
+    "ai_dec_suspend_elections_majority_authoritarian": {
+      "category": "national",
+      "picture": "1966_nigerian_coup",
+      "potential": {
+        "all": [
+          {
+            "ai": true
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "signed_suspended_elections"
+                }
+              },
+              {
+                "not": {
+                  "government": "authoritarian_gov"
+                }
+              },
+              {
+                "not": {
+                  "government": "absolute_monarchy_gov"
+                }
+              }
+            ]
+          },
+          {
+            "popularity": {
+              "at_least": 67
+            }
+          }
+        ]
+      },
+      "allow": {
+        "any": [
+          {
+            "ideology": "paternal_auto_idolg"
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1
+      },
+      "effect": [
+        {
+          "election": false
+        },
+        {
+          "government": "authoritarian_gov"
+        },
+        {
+          "set_law": {
+            "group": "distribution_of_power",
+            "to": "single_party_state"
+          }
+        },
+        {
+          "set_country_flag": "signed_suspended_elections"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1452 @@
+{
+  "events": {
+    "2031": {
+      "is_triggered_only": true,
+      "title": "EVTNAME2031",
+      "desc": "EVTDESC2031",
+      "picture": "1965_Warsaw_Pact_Excercise_2",
+      "options": [
+        {
+          "name": "EVTOPTA2031",
+          "effects": [
+            {
+              "clr_country_flag": "war_games_start"
+            },
+            {
+              "set_country_flag": "war_games"
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_expensive",
+                "duration": 182
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2031",
+          "effects": [
+            {
+              "clr_country_flag": "war_games_start"
+            },
+            {
+              "set_country_flag": "war_games"
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_cheap",
+                "duration": 122
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2032": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_ships": {
+              "at_least": 15
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_1"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2032",
+      "desc": "EVTDESC2032",
+      "picture": "HMS_Cumberland",
+      "options": [
+        {
+          "name": "EVTOPTA2032",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_naval_lessons",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_1",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2033": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_2"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2033",
+      "desc": "EVTDESC2033",
+      "picture": "army_live_exercise",
+      "options": [
+        {
+          "name": "EVTOPTA2033",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_army_lessons",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_2",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2034": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_planes": {
+              "at_least": 10
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_3"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2034",
+      "desc": "EVTDESC2034",
+      "picture": "F-111",
+      "options": [
+        {
+          "name": "EVTOPTA2034",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_airforce_lessons",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_3",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2035": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_brigades": {
+              "at_least": 5
+            }
+          },
+          {
+            "total_amount_of_ships": {
+              "at_least": 5
+            }
+          },
+          {
+            "total_amount_of_planes": {
+              "at_least": 5
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_4"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2035",
+      "desc": "EVTDESC2035",
+      "picture": "1984_Reforger_combined_arms",
+      "options": [
+        {
+          "name": "EVTOPTA2035",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_combined_lessons",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_4",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2036": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_5"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2036",
+      "desc": "EVTDESC2036",
+      "picture": "promotion_army",
+      "options": [
+        {
+          "name": "EVTOPTA2036",
+          "effects": [
+            {
+              "influence": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_5",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2037": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_ships": {
+              "at_least": 10
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_6"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2037",
+      "desc": "EVTDESC2037",
+      "picture": "promotion_navy",
+      "options": [
+        {
+          "name": "EVTOPTA2037",
+          "effects": [
+            {
+              "influence": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_6",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2038": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_planes": {
+              "at_least": 10
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_7"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2038",
+      "desc": "EVTDESC2038",
+      "picture": "promotion_airforce",
+      "options": [
+        {
+          "name": "EVTOPTA2038",
+          "effects": [
+            {
+              "influence": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_7",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2039": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_8"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2039",
+      "desc": "EVTDESC2039",
+      "picture": "1976_Reforger_column",
+      "options": [
+        {
+          "name": "EVTOPTA2039",
+          "effects": [
+            {
+              "scope": "random_country",
+              "effects": [
+                {
+                  "relation": {
+                    "who": "THIS",
+                    "value": -20
+                  }
+                }
+              ],
+              "limit": {
+                "neighbour": "THIS"
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_8",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2040": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "num_of_warheads_greater": {
+              "at_least": 1
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_9"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 730,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2040",
+      "desc": "EVTDESC2040",
+      "picture": "1963_BOTAS",
+      "options": [
+        {
+          "name": "EVTOPTA2040",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_9",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2041": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_10"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.67,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2041",
+      "desc": "EVTDESC2041",
+      "picture": "1967_Vietnam_protest",
+      "options": [
+        {
+          "name": "EVTOPTA2041",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_military_embarrassment",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_10",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2042": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_11"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.67,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2042",
+      "desc": "EVTDESC2042",
+      "picture": "1991_ticker_tape_parade",
+      "options": [
+        {
+          "name": "EVTOPTA2042",
+          "effects": [
+            {
+              "influence": 15
+            },
+            {
+              "national_unity": 2
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_11",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2043": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_12"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2043",
+      "desc": "EVTDESC2043",
+      "picture": "1984_Reforger_troops_pose",
+      "options": [
+        {
+          "name": "EVTOPTA2043",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_military_excel",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_12",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2044": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_13"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2044",
+      "desc": "EVTDESC2044",
+      "picture": "1984_Reforger_tracks",
+      "options": [
+        {
+          "name": "EVTOPTA2044",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_environmental_damage",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_13",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2045": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "any": [
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "mass_conscript_army"
+                }
+              },
+              {
+                "law": {
+                  "group": "army_model",
+                  "is": "national_militia"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_14"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244
+      },
+      "title": "EVTNAME2045",
+      "desc": "EVTDESC2045",
+      "picture": "empty_barracks",
+      "options": [
+        {
+          "name": "EVTOPTA2045",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_conscripts_disappear",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_14",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2046": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "law": {
+                "group": "army_model",
+                "is": "mass_conscript_army"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_15"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2046",
+      "desc": "EVTDESC2046",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "EVTOPTA2046",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "war_games_recruitment_boosted",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_15",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2047": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_16"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2047",
+      "desc": "EVTDESC2047",
+      "picture": "1973_ammunitions_train_explosion",
+      "options": [
+        {
+          "name": "EVTOPTA2047",
+          "effects": [
+            {
+              "supplies": -50
+            },
+            {
+              "fuel": -25
+            },
+            {
+              "militancy": 0.1
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_16",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2048": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_17"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2048",
+      "desc": "EVTDESC2048",
+      "picture": "Exploded_gun_barrel",
+      "options": [
+        {
+          "name": "EVTOPTA2048",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "land_technology_improved",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_17",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2049": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_ships": {
+              "at_least": 20
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_18"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2049",
+      "desc": "EVTDESC2049",
+      "picture": "1987_USS_Stark",
+      "options": [
+        {
+          "name": "EVTOPTA2049",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "naval_technology_improved",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_18",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2050": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "total_amount_of_planes": {
+              "at_least": 20
+            }
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_19"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2050",
+      "desc": "EVTDESC2050",
+      "picture": "Fighter_ejection",
+      "options": [
+        {
+          "name": "EVTOPTA2050",
+          "effects": [
+            {
+              "influence": -5
+            },
+            {
+              "add_country_modifier": {
+                "name": "air_technology_improved",
+                "duration": 182
+              }
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_19",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2051": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "not": {
+              "has_country_modifier": "war_games_delay_20"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1950-01-01",
+        "latest": "1980-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 244,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "has_country_modifier": "war_games_expensive"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2051",
+      "desc": "EVTDESC2051",
+      "picture": "1962_Medevac",
+      "options": [
+        {
+          "name": "EVTOPTA2051",
+          "effects": [
+            {
+              "influence": -2
+            },
+            {
+              "kill_random_leaders": 1
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay_20",
+                "duration": 61
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2061": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "war_games"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "war_games_expensive"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "war_games_cheap"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "2008-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2061",
+      "desc": "EVTDESC2061",
+      "picture": "1984_Reforger",
+      "options": [
+        {
+          "name": "EVTOPTA2061",
+          "effects": [
+            {
+              "clr_country_flag": "war_games"
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2062": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "has_country_modifier": "war_games_expensive"
+              },
+              {
+                "has_country_modifier": "war_games_cheap"
+              }
+            ]
+          },
+          {
+            "war": true
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1946-01-01",
+        "latest": "2008-12-31"
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2062",
+      "desc": "EVTDESC2062",
+      "picture": "1984_Reforger",
+      "immediate": [
+        {
+          "clr_country_flag": "war_games"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA2062",
+          "effects": [
+            {
+              "remove_country_modifier": "war_games_expensive"
+            },
+            {
+              "remove_country_modifier": "war_games_cheap"
+            },
+            {
+              "add_country_modifier": {
+                "name": "war_games_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2063": {
+      "is_triggered_only": true,
+      "title": "EVTNAME2063",
+      "desc": "EVTDESC2063",
+      "picture": "1965_Warsaw_Pact_Excercise_2",
+      "options": [
+        {
+          "name": "EVTOPTA2063",
+          "effects": [
+            {
+              "relation": {
+                "who": "FROM",
+                "value": 15
+              }
+            },
+            {
+              "influence": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_war_games": {
+      "category": "national",
+      "picture": "1965_Warsaw_Pact_Excercise",
+      "potential": {
+        "any": [
+          {
+            "tag": "USA"
+          },
+          {
+            "tag": "SOV"
+          },
+          {
+            "total_amount_of_brigades": {
+              "at_least": 25
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "war_exhaustion": {
+                    "at_least": 3
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "war_games"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "war_games_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "cultural_revolution"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "war_games_delay"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "tag": "USA"
+              },
+              {
+                "tag": "SOV"
+              },
+              {
+                "total_amount_of_brigades": {
+                  "at_least": 40
+                }
+              }
+            ]
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "set_country_flag": "war_games_start"
+        },
+        {
+          "country_event": 2031
+        }
+      ]
+    },
+    "dec_war_games_join_ally": {
+      "category": "national",
+      "picture": "1956_Suez_Swedish_Peacekeepers",
+      "potential": {
+        "all": [
+          {
+            "war": false
+          },
+          {
+            "any_neighbor_country": {
+              "all": [
+                {
+                  "alliance_with": "THIS"
+                },
+                {
+                  "has_country_modifier": "war_games_expensive"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "allow": {
+        "total_amount_of_brigades": {
+          "at_least": 20
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "scope": "random_country",
+          "effects": [
+            {
+              "country_event": 2063
+            },
+            {
+              "relation": {
+                "who": "THIS",
+                "value": 10
+              }
+            }
+          ],
+          "limit": {
+            "all": [
+              {
+                "neighbour": "THIS"
+              },
+              {
+                "alliance_with": "THIS"
+              },
+              {
+                "has_country_modifier": "war_games_expensive"
+              }
+            ]
+          }
+        },
+        {
+          "add_country_modifier": {
+            "name": "war_games_cheap",
+            "duration": 91
+          }
+        }
+      ]
+    }
+  }
+}

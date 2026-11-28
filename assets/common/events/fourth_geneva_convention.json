@@ -1,0 +1,270 @@
+{
+  "events": {
+    "306000": {
+      "major": true,
+      "fire_only_once": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "SCH"
+          },
+          {
+            "war": false
+          },
+          {
+            "year": {
+              "at_least": 1949
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_global_flag": "geneva_convention_held"
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "ideology": "fascistic_idolg"
+                    }
+                  },
+                  {
+                    "not": {
+                      "law": {
+                        "group": "citizenship",
+                        "is": "national_supremacy"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 7,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "year": {
+                "at_least": 1950
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1949-01-01",
+        "latest": "1950-10-21"
+      },
+      "title": "EVTNAME306000",
+      "desc": "EVTDESC306000",
+      "picture": "1949_Geneva_Convention",
+      "options": [
+        {
+          "name": "EVTOPTA306000",
+          "effects": [
+            {
+              "influence": 20
+            },
+            {
+              "set_global_flag": "geneva_convention_held"
+            },
+            {
+              "add_country_modifier": {
+                "name": "signed_the_geneva_convention",
+                "duration": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "10000": {
+      "is_triggered_only": true,
+      "major": true,
+      "title": "EVTNAME10000",
+      "desc": "EVTDESC10000",
+      "picture": "1949_Geneva_Convention_signing",
+      "options": [
+        {
+          "name": "EVTOPTA10000",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "SCH",
+                "effects": [
+                  {
+                    "add_country_modifier": {
+                      "name": "geneva_convention_delay",
+                      "duration": 61
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": 8
+            },
+            {
+              "relation": {
+                "who": "SCH",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_sign_geneva_conventions": {
+      "category": "international",
+      "picture": "1949_Geneva_Convention",
+      "potential": {
+        "all": [
+          {
+            "not": {
+              "has_country_modifier": "signed_the_geneva_convention"
+            }
+          },
+          {
+            "has_global_flag": "geneva_convention_held"
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "UN_EMBARGO"
+                }
+              },
+              {
+                "not": {
+                  "all": [
+                    {
+                      "war": true
+                    },
+                    {
+                      "any": [
+                        {
+                          "war_exhaustion": {
+                            "at_least": 15
+                          }
+                        },
+                        {
+                          "lost_national": {
+                            "at_least": 0.15
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "law": {
+                    "group": "citizenship",
+                    "is": "national_supremacy"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "war_with": "SCH"
+                }
+              }
+            ]
+          },
+          {
+            "national_unity": {
+              "at_least": 25
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 1,
+        "modifiers": [
+          {
+            "factor": 0.33,
+            "condition": {
+              "any": [
+                {
+                  "government": "authoritarian_gov"
+                },
+                {
+                  "government": "theocracy_gov"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "any": [
+                {
+                  "government": "absolute_monarchy_gov"
+                },
+                {
+                  "ideology": "fascistic_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.1,
+            "condition": {
+              "war": true
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "law": {
+                "group": "citizenship",
+                "is": "multiculturalism"
+              }
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "national_identity": "humanitarian_focus"
+            }
+          },
+          {
+            "factor": 0,
+            "condition": {
+              "country_scope": {
+                "tag": "SCH",
+                "condition": {
+                  "has_country_modifier": "geneva_convention_delay"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "add_country_modifier": {
+            "name": "signed_the_geneva_convention",
+            "duration": -1
+          }
+        },
+        {
+          "country_event": 10000
+        }
+      ]
+    }
+  }
+}

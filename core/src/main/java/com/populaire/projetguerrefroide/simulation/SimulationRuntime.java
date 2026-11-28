@@ -14,6 +14,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.simulation.request.RequestService;
 import com.populaire.projetguerrefroide.simulation.event.BuildingLevelUpNotificationSystem;
+import com.populaire.projetguerrefroide.simulation.event.CountryEventNotifier;
 import com.populaire.projetguerrefroide.simulation.event.LawEnactmentNotifier;
 import com.populaire.projetguerrefroide.simulation.catalog.CatalogBuilder;
 import com.populaire.projetguerrefroide.simulation.command.CommandJournal;
@@ -42,6 +43,7 @@ public final class SimulationRuntime implements SimulationChannel {
     private final RequestBoard board;
     private final EventRing events;
     private final LawEnactmentNotifier lawEnactmentNotifier;
+    private final CountryEventNotifier countryEventNotifier;
     private final ArrayBlockingQueue<GameCommand> inbox;
     private final AtomicInteger requestedSpeed;
     private final AtomicBoolean requestedPaused;
@@ -58,6 +60,7 @@ public final class SimulationRuntime implements SimulationChannel {
     private CommandService commandService;
     private SimulationState state;
     private SimulationClock clock;
+    private EcsConstants ecsConstants;
 
     private SimulationRuntime(LocalDate startDate, boolean threaded, boolean debugMode, LongSupplier nanoTime) {
         this.threaded = threaded;
@@ -67,6 +70,7 @@ public final class SimulationRuntime implements SimulationChannel {
         this.board = new RequestBoard(this::wake);
         this.events = new EventRing(EVENT_CAPACITY);
         this.lawEnactmentNotifier = new LawEnactmentNotifier(this.events);
+        this.countryEventNotifier = new CountryEventNotifier(this.events);
         this.inbox = new ArrayBlockingQueue<>(INBOX_CAPACITY);
         this.requestedSpeed = new AtomicInteger(SimulationClock.MIN_SPEED);
         this.requestedPaused = new AtomicBoolean(true);
@@ -220,7 +224,8 @@ public final class SimulationRuntime implements SimulationChannel {
         new BuildingLevelUpNotificationSystem(this.ecsWorld, simulationContext.getEcsConstants(), this.events);
         this.economyPipelines = new EconomyPipelines(simulationContext);
         this.state = new SimulationState();
-        this.requestService = new RequestService(simulationContext, this.state, this.header);
+        this.requestService = new RequestService(simulationContext, this.state, this.header, this.economyPipelines.getEventEngine());
+        this.ecsConstants = simulationContext.getEcsConstants();
         this.commandService = new CommandService(simulationContext, this.economyPipelines, this.state);
         this.clock = new SimulationClock();
         if (this.debugMode) {
@@ -260,6 +265,7 @@ public final class SimulationRuntime implements SimulationChannel {
         if (this.state.economyInitialized() && this.clock.tickDue(now)) {
             this.economyPipelines.advanceDay();
             this.lawEnactmentNotifier.check(this.ecsWorld, this.state.playerCountryId());
+            this.countryEventNotifier.check(this.ecsWorld, this.ecsConstants.eventSettings(), this.state.playerCountryId());
             this.clock.ticked(now, this.nanoTime.getAsLong());
             this.header.publishTick(this.clock.tick());
         }

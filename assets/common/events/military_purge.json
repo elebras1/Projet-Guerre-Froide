@@ -1,0 +1,799 @@
+{
+  "events": {
+    "2001": {
+      "is_triggered_only": true,
+      "title": "EVTNAME2001",
+      "desc": "EVTDESC2001",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2001",
+          "effects": [
+            {
+              "clr_country_flag": "military_purge_start"
+            },
+            {
+              "set_country_flag": "military_purge"
+            },
+            {
+              "add_country_modifier": {
+                "name": "military_purge_political",
+                "duration": 182
+              }
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB2001",
+          "effects": [
+            {
+              "clr_country_flag": "military_purge_start"
+            },
+            {
+              "set_country_flag": "military_purge"
+            },
+            {
+              "add_country_modifier": {
+                "name": "military_purge_operational",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2002": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "corrupt_general_exposed"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182
+      },
+      "title": "EVTNAME2002",
+      "desc": "EVTDESC2002",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2002",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "corrupt_general_exposed",
+                "duration": 365
+              }
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "kill_random_leaders": 2
+                    }
+                  ]
+                },
+                {
+                  "chance": 50,
+                  "effects": [
+                    {
+                      "kill_random_leaders": 4
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2003": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "military_incompetence_punished"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2003",
+      "desc": "EVTDESC2003",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2003",
+          "effects": [
+            {
+              "treasury": 20
+            },
+            {
+              "add_country_modifier": {
+                "name": "military_incompetence_punished",
+                "duration": 182
+              }
+            },
+            {
+              "kill_random_leaders": 4
+            }
+          ]
+        }
+      ]
+    },
+    "2004": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "insubordinate_general_deposed"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2004",
+      "desc": "EVTDESC2004",
+      "picture": "1951_MacArthur_retirement_speech",
+      "options": [
+        {
+          "name": "EVTOPTA2003",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "insubordinate_general_deposed",
+                "duration": 182
+              }
+            },
+            {
+              "kill_random_leaders": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2005": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "treasonous_general_exposed"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "title": "EVTNAME2005",
+      "desc": "EVTDESC2005",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2003",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "treasonous_general_exposed",
+                "duration": 182
+              }
+            },
+            {
+              "kill_random_leaders": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2006": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "recruitment_drive"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2006",
+      "desc": "EVTDESC2006",
+      "picture": "1960_boot_camp",
+      "options": [
+        {
+          "name": "EVTOPTA2006",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "recruitment_drive",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2007": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "military_morale_increases"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2007",
+      "desc": "EVTDESC2007",
+      "picture": "soldiers_cheering",
+      "options": [
+        {
+          "name": "EVTOPTA2007",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "military_morale_increases",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2008": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "public_distrust_military"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 0.25,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2008",
+      "desc": "EVTDESC2008",
+      "picture": "1967_Vietnam_protest",
+      "options": [
+        {
+          "name": "EVTOPTA2008",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "public_distrust_military",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2009": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "notorious_general_deposed"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365
+      },
+      "title": "EVTNAME2009",
+      "desc": "EVTDESC2009",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2009",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "notorious_general_deposed",
+                "duration": 182
+              }
+            },
+            {
+              "kill_random_leaders": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2010": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "loyal_officers_rewarded"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 365,
+        "modifiers": [
+          {
+            "factor": 10,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 0.25,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2010",
+      "desc": "EVTDESC2010",
+      "picture": "1966_Johnson_awards_medal",
+      "options": [
+        {
+          "name": "EVTOPTA2010",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "loyal_officers_rewarded",
+                "duration": 182
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2011": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "old_guard_retirement"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 182,
+        "modifiers": [
+          {
+            "factor": 0.5,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 4,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2011",
+      "desc": "EVTDESC2011",
+      "picture": "1951_MacArthur_retirement_speech",
+      "options": [
+        {
+          "name": "EVTOPTA2011",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "old_guard_retirement",
+                "duration": 182
+              }
+            },
+            {
+              "kill_random_leaders": 1
+            }
+          ]
+        }
+      ]
+    },
+    "2012": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "not": {
+              "has_country_modifier": "military_witchhunt"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1095,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "has_country_modifier": "military_purge_operational"
+            }
+          },
+          {
+            "factor": 0.33,
+            "condition": {
+              "has_country_modifier": "military_purge_political"
+            }
+          }
+        ]
+      },
+      "title": "EVTNAME2012",
+      "desc": "EVTDESC2012",
+      "picture": "1945_show_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2012",
+          "effects": [
+            {
+              "add_country_modifier": {
+                "name": "military_witchhunt",
+                "duration": 182
+              }
+            },
+            {
+              "random_list": [
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "kill_random_leaders": 5
+                    }
+                  ]
+                },
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "kill_random_leaders": 10
+                    }
+                  ]
+                },
+                {
+                  "chance": 33,
+                  "effects": [
+                    {
+                      "kill_random_leaders": 15
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2021": {
+      "trigger": {
+        "all": [
+          {
+            "has_country_flag": "military_purge"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_modifier": "military_purge_political"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "military_purge_operational"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2021",
+      "desc": "EVTDESC2021",
+      "picture": "1943_purge_trial",
+      "options": [
+        {
+          "name": "EVTOPTA2021",
+          "effects": [
+            {
+              "clr_country_flag": "military_purge"
+            },
+            {
+              "add_country_modifier": {
+                "name": "military_purge_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2022": {
+      "trigger": {
+        "all": [
+          {
+            "any": [
+              {
+                "has_country_modifier": "military_purge_political"
+              },
+              {
+                "has_country_modifier": "military_purge_operational"
+              }
+            ]
+          },
+          {
+            "war": true
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "title": "EVTNAME2022",
+      "desc": "EVTDESC2022",
+      "picture": "1943_purge_trial",
+      "immediate": [
+        {
+          "clr_country_flag": "military_purge"
+        }
+      ],
+      "options": [
+        {
+          "name": "EVTOPTA2022",
+          "effects": [
+            {
+              "remove_country_modifier": "military_purge_political"
+            },
+            {
+              "remove_country_modifier": "military_purge_operational"
+            },
+            {
+              "add_country_modifier": {
+                "name": "military_purge_delay",
+                "duration": 1825
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "dec_military_purge": {
+      "category": "national",
+      "picture": "1943_purge_trial",
+      "potential": {
+        "all": [
+          {
+            "any": [
+              {
+                "government": "authoritarian_gov"
+              },
+              {
+                "government": "absolute_monarchy_gov"
+              },
+              {
+                "government": "theocracy_gov"
+              },
+              {
+                "government": "constitutional_monarchy_gov"
+              }
+            ]
+          },
+          {
+            "total_amount_of_divisions": {
+              "at_least": 8
+            }
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "war_games"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "war_games_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "military_purge_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "propaganda_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "cultural_revolution"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "government_junket_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "anticorruption_campaign_start"
+                }
+              },
+              {
+                "not": {
+                  "has_country_modifier": "military_purge_delay"
+                }
+              }
+            ]
+          },
+          {
+            "total_amount_of_divisions": {
+              "at_least": 10
+            }
+          },
+          {
+            "war": false
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "set_country_flag": "military_purge_start"
+        },
+        {
+          "country_event": 2001
+        }
+      ]
+    }
+  }
+}

@@ -221,4 +221,10 @@ public class Constants {
     public static final float MONTHS_PER_YEAR = 12f;
     public static final float MAX_NATIONAL_UNITY = 100f;
     public static final double DAYS_PER_CALENDAR_MONTH = 365.25 / 12.0;
+    public static final float MAX_NEUTRALITY = 100f;
+    public static final int MIN_RELATION = -200;
+    public static final int MAX_RELATION = 200;
+    public static final int EVENT_MONTH_DAYS = 30;
+    public static final int PERMANENT_EVENT_MODIFIER = -1;
+    public static final int EVENT_DECISION_DAYS = 30;
 }

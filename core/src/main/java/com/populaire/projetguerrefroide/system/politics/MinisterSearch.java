@@ -13,6 +13,7 @@ public final class MinisterSearch {
     private final IterCallback scan = this::scan;
     private long countryId;
     private long ideologyId;
+    private long typeId;
     private int today;
     private long excludedId;
     private long bestId;
@@ -24,9 +25,18 @@ public final class MinisterSearch {
     }
 
     public long availableMinister(long countryId, long ideologyId, int today, long excludedId) {
+        return this.search(countryId, ideologyId, 0, today, excludedId);
+    }
+
+    public long availableMinisterOfType(long countryId, long typeId, int today, long excludedId) {
+        return this.search(countryId, 0, typeId, today, excludedId);
+    }
+
+    private long search(long countryId, long ideologyId, long typeId, int today, long excludedId) {
         this.countryId = countryId;
         this.excludedId = excludedId;
         this.ideologyId = ideologyId;
+        this.typeId = typeId;
         this.today = today;
         this.bestId = 0;
         this.bestLoyalty = -1f;
@@ -39,7 +49,8 @@ public final class MinisterSearch {
         Field<Minister> ministerField = iter.field(Minister.class, 0);
         for (int i = 0; i < iter.count(); i++) {
             MinisterView minister = ministerField.getMutView(i);
-            if (minister.countryId() != this.countryId || minister.ideologyId() != this.ideologyId
+            if (minister.countryId() != this.countryId || (this.ideologyId != 0 && minister.ideologyId() != this.ideologyId)
+                || (this.typeId != 0 && minister.typeId() != this.typeId)
                 || minister.startDate() > this.today || minister.deathDate() <= this.today || iter.entity(i) == this.excludedId) {
                 continue;
             }

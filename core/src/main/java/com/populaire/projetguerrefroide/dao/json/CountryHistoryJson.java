@@ -26,5 +26,8 @@ public record CountryHistoryJson(
     Map<String, Double> popularity,
     @JsonAttribute(name = "national_unity") Double nationalUnity,
     @JsonAttribute(name = "next_election") String nextElection,
-    @JsonAttribute(name = "election_term") Long electionTerm) {
+    @JsonAttribute(name = "election_term") Long electionTerm,
+    @JsonAttribute(mandatory = true) double neutrality,
+    @JsonAttribute(name = "set_country_flag", converter = JsonTreeConverter.class) Object countryFlags,
+    @JsonAttribute(name = "add_country_modifier", converter = JsonTreeConverter.class) Object countryModifiers) {
 }

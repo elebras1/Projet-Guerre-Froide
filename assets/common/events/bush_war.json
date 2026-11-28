@@ -1,0 +1,3780 @@
+{
+  "events": {
+    "181010": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ENG"
+          },
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "not": {
+              "exists": "ZMB"
+            }
+          },
+          {
+            "not": {
+              "exists": "ZIM"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "rhodesia_referendum_1"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "rhodesia_referendum_2"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "rhodesia_referendum_3"
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "war": true
+                },
+                {
+                  "war_exhaustion": {
+                    "at_least": 5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "national_unity": {
+                "at_least": 70
+              }
+            }
+          },
+          {
+            "owns": 7265
+          },
+          {
+            "owns": 7263
+          },
+          {
+            "owns": 7264
+          },
+          {
+            "owns": 7466
+          },
+          {
+            "owns": 7467
+          },
+          {
+            "owns": 7269
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "year": {
+                "at_least": 1960
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1970-12-31"
+      },
+      "title": "EVTNAME181010",
+      "desc": "EVTDESC181010",
+      "picture": "1953_Referendum_for_Rhodesian_Federation",
+      "options": [
+        {
+          "name": "EVTOPTA181010",
+          "effects": [
+            {
+              "release": "RHO"
+            },
+            {
+              "militancy": -0.25
+            },
+            {
+              "national_unity": 5
+            },
+            {
+              "fuel": 100
+            },
+            {
+              "influence": 20
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "set_country_flag": "rhodesia_referendum_1"
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 15,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "militancy": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 3.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 4.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 5.0
+                  }
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181010",
+          "effects": [
+            {
+              "release_vassal": "RHO"
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "set_country_flag": "rhodesia_referendum_2"
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 75,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC181010",
+          "effects": [
+            {
+              "militancy": 0.25
+            },
+            {
+              "influence": -50
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "RHO"
+              }
+            },
+            {
+              "set_country_flag": "rhodesia_referendum_3"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181011": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "not": {
+              "exists": "ZMB"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "zambia_independence_accepted"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "zambia_independence_dominion"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "zambia_independence_rejected"
+            }
+          },
+          {
+            "owns": 7265
+          },
+          {
+            "owns": 7263
+          },
+          {
+            "owns": 7264
+          },
+          {
+            "any": [
+              {
+                "has_country_flag": "rhodesia_referendum_1"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_2"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_3"
+              }
+            ]
+          },
+          {
+            "militancy": {
+              "at_least": 0.5
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "year": {
+                "at_least": 1965
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1969-12-31"
+      },
+      "title": "EVTNAME181011",
+      "desc": "EVTDESC181011",
+      "picture": "1964_Zambian_Referendum",
+      "options": [
+        {
+          "name": "EVTOPTA181011",
+          "historical": true,
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "ZMB"
+              }
+            },
+            {
+              "set_global_flag": "zambia_independence_global"
+            },
+            {
+              "release": "ZMB"
+            },
+            {
+              "set_global_flag": "decolonisation_started"
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "influence": 20
+            },
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "supplies": 500
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "zambia_independence_accepted"
+            }
+          ],
+          "ai_chance": {
+            "factor": 45,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "militancy": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 3.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 4.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 5.0
+                  }
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181011",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "ZMB"
+              }
+            },
+            {
+              "set_global_flag": "zambia_independence_global"
+            },
+            {
+              "release": "ZMB"
+            },
+            {
+              "set_global_flag": "decolonisation_started"
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "create_vassal": "ZMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "create_alliance": "ENG"
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "zambia_independence_dominion"
+            }
+          ],
+          "ai_chance": {
+            "factor": 50,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "all": [
+                    {
+                      "tag": "RHO"
+                    },
+                    {
+                      "not": {
+                        "country_scope": {
+                          "tag": "RHO",
+                          "condition": {
+                            "vassal_of": "ENG"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC181011",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "ZMB"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "ZMB"
+              }
+            },
+            {
+              "set_global_flag": "zambia_independence_global"
+            },
+            {
+              "militancy": 0.25
+            },
+            {
+              "set_country_flag": "zambia_independence_rejected"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181012": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "not": {
+              "exists": "MLW"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "malawi_independence_accepted"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "malawi_independence_dominion"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "malawi_independence_rejected"
+            }
+          },
+          {
+            "owns": 7753
+          },
+          {
+            "owns": 7845
+          },
+          {
+            "any": [
+              {
+                "has_country_flag": "rhodesia_referendum_1"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_2"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_3"
+              }
+            ]
+          },
+          {
+            "militancy": {
+              "at_least": 0.75
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "year": {
+                "at_least": 1968
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1969-12-31"
+      },
+      "title": "EVTNAME181012",
+      "desc": "EVTDESC181012",
+      "picture": "1960_Nyasaland_Conference",
+      "options": [
+        {
+          "name": "EVTOPTA181012",
+          "historical": true,
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "MLW"
+              }
+            },
+            {
+              "set_global_flag": "malawi_independence_global"
+            },
+            {
+              "release": "MLW"
+            },
+            {
+              "set_global_flag": "decolonisation_started"
+            },
+            {
+              "militancy": -0.1
+            },
+            {
+              "influence": 20
+            },
+            {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "supplies": 500
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "malawi_independence_accepted"
+            }
+          ],
+          "ai_chance": {
+            "factor": 60,
+            "modifiers": [
+              {
+                "factor": 1.1,
+                "condition": {
+                  "militancy": {
+                    "at_least": 0.5
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 1.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 3.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 4.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 5.0
+                  }
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              },
+              {
+                "factor": 1.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 2,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181012",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "MLW"
+              }
+            },
+            {
+              "set_global_flag": "malawi_independence_global"
+            },
+            {
+              "release": "MLW"
+            },
+            {
+              "set_global_flag": "decolonisation_started"
+            },
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "create_vassal": "MLW"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "create_alliance": "ENG"
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "malawi_independence_dominion"
+            }
+          ],
+          "ai_chance": {
+            "factor": 35,
+            "modifiers": [
+              {
+                "factor": 0,
+                "condition": {
+                  "all": [
+                    {
+                      "tag": "RHO"
+                    },
+                    {
+                      "not": {
+                        "country_scope": {
+                          "tag": "RHO",
+                          "condition": {
+                            "vassal_of": "ENG"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTC181012",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "RHO"
+                },
+                {
+                  "remove_core": "ENG"
+                }
+              ],
+              "limit": {
+                "is_core": "MLW"
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "MLW"
+              }
+            },
+            {
+              "set_global_flag": "malawi_independence_global"
+            },
+            {
+              "militancy": 0.25
+            },
+            {
+              "set_country_flag": "malawi_independence_rejected"
+            }
+          ],
+          "ai_chance": {
+            "factor": 5,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "social_democrat_idolg"
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181013": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181013",
+      "desc": "EVTDESC181013",
+      "picture": "1964_zambia-independence",
+      "options": [
+        {
+          "name": "EVTOPTA181013",
+          "historical": true,
+          "effects": [
+            {
+              "liberate_puppet": "ZMB"
+            },
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "supplies": 500
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90,
+            "modifiers": [
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181013",
+          "effects": [
+            {
+              "militancy": 0.25
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "ZMB"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181014": {
+      "is_triggered_only": true,
+      "title": "EVTNAME181014",
+      "desc": "EVTDESC181014",
+      "picture": "1960_Nyasaland_Conference",
+      "options": [
+        {
+          "name": "EVTOPTA181014",
+          "historical": true,
+          "effects": [
+            {
+              "liberate_puppet": "MLW"
+            },
+            {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "supplies": 500
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90,
+            "modifiers": [
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181014",
+          "effects": [
+            {
+              "militancy": 0.25
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "MLW"
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 10,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181015": {
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "not": {
+              "exists": "RHO"
+            }
+          },
+          {
+            "not": {
+              "exists": "ZIM"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "rhodesia_referendum_2_1"
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "rhodesia_referendum_2_2"
+            }
+          },
+          {
+            "owns": 7466
+          },
+          {
+            "owns": 7467
+          },
+          {
+            "owns": 7269
+          },
+          {
+            "any": [
+              {
+                "has_country_flag": "rhodesia_referendum_1"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_2"
+              },
+              {
+                "has_country_flag": "rhodesia_referendum_3"
+              }
+            ]
+          },
+          {
+            "militancy": {
+              "at_least": 1.25
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "year": {
+                "at_least": 1969
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "exists": "ZMB"
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "exists": "ZIM"
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1970-12-31"
+      },
+      "title": "EVTNAME181015",
+      "desc": "EVTDESC181015",
+      "picture": "1979_Rhodesian_Referendum",
+      "options": [
+        {
+          "name": "EVTOPTA181015",
+          "effects": [
+            {
+              "release": "RHO"
+            },
+            {
+              "liberate_puppet": "RHO"
+            },
+            {
+              "set_country_flag": "rhodesia_referendum_2_1"
+            }
+          ],
+          "ai_chance": {
+            "factor": 20,
+            "modifiers": [
+              {
+                "factor": 5,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              },
+              {
+                "factor": 0.1,
+                "condition": {
+                  "ideology": "fascistic_idolg"
+                }
+              },
+              {
+                "factor": 0.25,
+                "condition": {
+                  "ideology": "paternal_auto_idolg"
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 2.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 3.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 4.0
+                  }
+                }
+              },
+              {
+                "factor": 1.2,
+                "condition": {
+                  "militancy": {
+                    "at_least": 5.0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "EVTOPTB181015",
+          "historical": true,
+          "effects": [
+            {
+              "militancy": 0.25
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "add_province_modifier": {
+                    "name": "minor_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "RHO"
+              }
+            },
+            {
+              "set_country_flag": "rhodesia_referendum_2_2"
+            }
+          ],
+          "ai_chance": {
+            "factor": 80,
+            "modifiers": [
+              {
+                "factor": 0.5,
+                "condition": {
+                  "ideology": "left_wing_radical_idolg"
+                }
+              },
+              {
+                "factor": 0.2,
+                "condition": {
+                  "any": [
+                    {
+                      "ideology": "maoist_idolg"
+                    },
+                    {
+                      "ideology": "communist_idolg"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "181016": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "exists": "RHO"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "rhodesia_independence"
+                }
+              }
+            ]
+          },
+          {
+            "owns": 7466
+          },
+          {
+            "owns": 7467
+          },
+          {
+            "owns": 7269
+          },
+          {
+            "has_country_flag": "rhodesia_referendum_2_2"
+          },
+          {
+            "militancy": {
+              "at_least": 0.6
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 12,
+        "modifiers": [
+          {
+            "factor": 0.25,
+            "condition": {
+              "year": {
+                "at_least": 1970
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1975-12-31"
+      },
+      "title": "EVTNAME181016",
+      "desc": "EVTDESC181016",
+      "picture": "1964_Rhodesian_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA181016",
+          "historical": true,
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "liberate_puppet": "RHO"
+                  },
+                  {
+                    "release": "RHO"
+                  },
+                  {
+                    "relation": {
+                      "who": "RHO",
+                      "value": -100
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "government": "authoritarian_gov"
+                  },
+                  {
+                    "head_of_state": "Clifford_Dupont_1"
+                  },
+                  {
+                    "head_of_government": "Ian_Smith_1"
+                  },
+                  {
+                    "treasury": 12000
+                  },
+                  {
+                    "start_voting": {
+                      "organisation": "UN",
+                      "action": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "rhodesia_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB181016",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "liberate_puppet": "RHO"
+                  },
+                  {
+                    "release": "RHO"
+                  },
+                  {
+                    "relation": {
+                      "who": "RHO",
+                      "value": 50
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "treasury": 12000
+                  },
+                  {
+                    "government": "authoritarian_gov"
+                  },
+                  {
+                    "head_of_state": "Clifford_Dupont_1"
+                  },
+                  {
+                    "head_of_government": "Ian_Smith_1"
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "rhodesia_independence"
+            }
+          ],
+          "ai_chance": {
+            "factor": 9
+          }
+        },
+        {
+          "name": "EVTOPTC181016",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "ENG",
+                "effects": [
+                  {
+                    "liberate_puppet": "RHO"
+                  },
+                  {
+                    "release": "RHO"
+                  },
+                  {
+                    "relation": {
+                      "who": "RHO",
+                      "value": -300
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "treasury": 12000
+                  },
+                  {
+                    "government": "authoritarian_gov"
+                  },
+                  {
+                    "head_of_state": "Clifford_Dupont_1"
+                  },
+                  {
+                    "head_of_government": "Ian_Smith_1"
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "rhodesia_independence"
+            },
+            {
+              "limited_war": "RHO"
+            }
+          ],
+          "ai_chance": {
+            "factor": 1
+          }
+        }
+      ]
+    },
+    "289002": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "POR"
+          },
+          {
+            "militancy": {
+              "at_least": 1.0
+            }
+          },
+          {
+            "not": {
+              "exists": "MOZ"
+            }
+          },
+          {
+            "not": {
+              "national_unity": {
+                "at_least": 70
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "POR_mozambican_uprising"
+            }
+          },
+          {
+            "owns": 7571
+          },
+          {
+            "owns": 8189
+          },
+          {
+            "owns": 7848
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 6
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1975-12-31"
+      },
+      "title": "EVTNAME289002",
+      "desc": "EVTDESC289002",
+      "picture": "1964_Civil_War_in_Mozambique",
+      "options": [
+        {
+          "name": "EVTOPTA289002",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "POR"
+                },
+                {
+                  "add_province_modifier": {
+                    "name": "moderate_revolt_risk",
+                    "duration": 1825
+                  }
+                }
+              ],
+              "limit": {
+                "is_core": "MOZ"
+              }
+            },
+            {
+              "set_country_flag": "POR_mozambican_uprising"
+            }
+          ]
+        }
+      ]
+    },
+    "289000": {
+      "trigger": {
+        "all": [
+          {
+            "not": {
+              "exists": "MOZ"
+            }
+          },
+          {
+            "owns": 7571
+          },
+          {
+            "owns": 8189
+          },
+          {
+            "owns": 7848
+          },
+          {
+            "any": [
+              {
+                "militancy": {
+                  "at_least": 1.5
+                }
+              },
+              {
+                "not": {
+                  "national_unity": {
+                    "at_least": 60
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "province_scope": {
+              "id": 7571,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 8189,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          },
+          {
+            "province_scope": {
+              "id": 7848,
+              "condition": {
+                "controlled_by": "REB"
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 6
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1974-12-31"
+      },
+      "title": "EVTNAME289000",
+      "desc": "EVTDESC289000",
+      "picture": "1964_Mozambiquan_war_of_independence",
+      "options": [
+        {
+          "name": "EVTOPTA289000",
+          "effects": [
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "secede_province": "MOZ"
+                }
+              ],
+              "limit": {
+                "all": [
+                  {
+                    "is_core": "MOZ"
+                  },
+                  {
+                    "controlled_by": "REB"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "remove_core": "POR"
+                }
+              ],
+              "limit": {
+                "is_core": "MOZ"
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "MOZ",
+                "effects": [
+                  {
+                    "limited_war": "POR"
+                  },
+                  {
+                    "supplies": 1000
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "289001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "MOZ"
+          },
+          {
+            "war_with": "POR"
+          },
+          {
+            "not": {
+              "lost_national": {
+                "at_least": 0.1
+              }
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 2
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1975-12-31"
+      },
+      "title": "EVTNAME289001",
+      "desc": "EVTDESC289001",
+      "picture": "1974_Mozambique_Lusaka_Accord",
+      "options": [
+        {
+          "name": "EVTOPTA289001",
+          "effects": [
+            {
+              "country_scope": {
+                "tag": "POR",
+                "effects": [
+                  {
+                    "end_war": "MOZ"
+                  },
+                  {
+                    "scope": "any_owned",
+                    "effects": [
+                      {
+                        "secede_province": "MOZ"
+                      }
+                    ],
+                    "limit": {
+                      "is_core": "MOZ"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "influence": 25
+            }
+          ]
+        }
+      ]
+    },
+    "181017": {
+      "major": true,
+      "trigger": {
+        "all": [
+          {
+            "tag": "RHO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "country_scope": {
+                    "tag": "RHO",
+                    "condition": {
+                      "vassal_of": "ENG"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "has_global_flag": "collapse_of_rhodesia"
+                }
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "exists": "ZIM"
+                    }
+                  },
+                  {
+                    "not": {
+                      "national_unity": {
+                        "at_least": 50
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "popularity": {
+                        "at_least": 60
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "months": 24,
+        "modifiers": [
+          {
+            "factor": 0.75,
+            "condition": {
+              "exists": "MOZ"
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "all": [
+                {
+                  "controls": 7265
+                },
+                {
+                  "controls": 7263
+                },
+                {
+                  "controls": 7264
+                }
+              ]
+            }
+          },
+          {
+            "factor": 1.5,
+            "condition": {
+              "all": [
+                {
+                  "controls": 7753
+                },
+                {
+                  "controls": 7845
+                }
+              ]
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "country_scope": {
+                "tag": "ZMB",
+                "condition": {
+                  "has_country_flag": "support_zapu"
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "country_scope": {
+                "tag": "ZIM",
+                "condition": {
+                  "has_country_flag": "support_zapu"
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.7,
+            "condition": {
+              "country_scope": {
+                "tag": "MOZ",
+                "condition": {
+                  "has_country_flag": "support_zapu"
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.8
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "government": "authoritarian_gov"
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "militancy": {
+                "at_least": 0.5
+              }
+            }
+          },
+          {
+            "factor": 0.9,
+            "condition": {
+              "militancy": {
+                "at_least": 1.0
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 2.0
+              }
+            }
+          },
+          {
+            "factor": 0.8,
+            "condition": {
+              "militancy": {
+                "at_least": 3.0
+              }
+            }
+          },
+          {
+            "factor": 0.5,
+            "condition": {
+              "militancy": {
+                "at_least": 5.0
+              }
+            }
+          },
+          {
+            "factor": 0.75,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 40
+                }
+              }
+            }
+          },
+          {
+            "factor": 0.25,
+            "condition": {
+              "not": {
+                "national_unity": {
+                  "at_least": 20
+                }
+              }
+            }
+          }
+        ]
+      },
+      "window": {
+        "earliest": "1964-01-01",
+        "latest": "1980-12-31"
+      },
+      "title": "EVTNAME181017",
+      "desc": "EVTDESC181017",
+      "picture": "1979_Rhodesian_Referendum",
+      "options": [
+        {
+          "name": "EVTOPTA181017",
+          "effects": [
+            {
+              "secede_province": {
+                "to": "ZIM",
+                "provinces": [
+                  7266,
+                  7365,
+                  7366,
+                  7465,
+                  7561,
+                  7562,
+                  7563,
+                  7661,
+                  7468,
+                  7566,
+                  7271,
+                  7370,
+                  7167,
+                  7065,
+                  6959,
+                  7164,
+                  7267
+                ]
+              }
+            },
+            {
+              "set_global_flag": "decolonisation_started"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "capital": 7266
+                  },
+                  {
+                    "supplies": 500
+                  },
+                  {
+                    "fuel": 200
+                  },
+                  {
+                    "treasury": 1000
+                  },
+                  {
+                    "head_of_state": "Canaan_Banana_1"
+                  },
+                  {
+                    "head_of_government": "Robert_Mugabe_1"
+                  },
+                  {
+                    "war": "RHO"
+                  }
+                ]
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "release": "ZMB"
+                },
+                {
+                  "country_scope": {
+                    "tag": "ZMB",
+                    "effects": [
+                      {
+                        "military_access": "ZIM"
+                      },
+                      {
+                        "supplies": 500
+                      },
+                      {
+                        "fuel": 200
+                      },
+                      {
+                        "treasury": 1000
+                      },
+                      {
+                        "create_alliance": "ZIM"
+                      },
+                      {
+                        "war": "RHO"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "country_scope": {
+                    "tag": "ZIM",
+                    "effects": [
+                      {
+                        "military_access": "ZMB"
+                      },
+                      {
+                        "create_alliance": "ZMB"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owns": 7265
+              }
+            },
+            {
+              "scope": "any_owned",
+              "effects": [
+                {
+                  "release": "MLW"
+                },
+                {
+                  "country_scope": {
+                    "tag": "MLW",
+                    "effects": [
+                      {
+                        "military_access": "ZMB"
+                      },
+                      {
+                        "military_access": "ZIM"
+                      },
+                      {
+                        "create_alliance": "ZIM"
+                      },
+                      {
+                        "war": "RHO"
+                      },
+                      {
+                        "supplies": 500
+                      },
+                      {
+                        "fuel": 200
+                      },
+                      {
+                        "treasury": 1000
+                      }
+                    ]
+                  }
+                },
+                {
+                  "country_scope": {
+                    "tag": "ZIM",
+                    "effects": [
+                      {
+                        "military_access": "MLW"
+                      },
+                      {
+                        "create_alliance": "MLW"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "limit": {
+                "owns": 7753
+              }
+            },
+            {
+              "set_global_flag": "collapse_of_rhodesia"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB181017",
+          "historical": true,
+          "effects": [
+            {
+              "government": "presidential_republic_gov"
+            },
+            {
+              "popularity": 5
+            },
+            {
+              "set_global_flag": "collapse_of_rhodesia"
+            }
+          ]
+        }
+      ]
+    },
+    "366000": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ZMB"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "country_scope": {
+              "tag": "RHO",
+              "condition": {
+                "war_with": "ZIM"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "join_civil_war"
+            }
+          },
+          {
+            "has_country_flag": "support_zapu"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1967-01-01",
+        "latest": "1980-12-31"
+      },
+      "title": "EVTNAME366000",
+      "desc": "EVTDESC366000",
+      "picture": "1967_Rhodesia_Zambia_Joins_Civil_War",
+      "options": [
+        {
+          "name": "EVTOPTA366000",
+          "effects": [
+            {
+              "create_alliance": "ZIM"
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "ZMB"
+                  }
+                ]
+              }
+            },
+            {
+              "join_war": "ZIM"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB366000",
+          "historical": true,
+          "effects": [
+            {
+              "treasury": -1000
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "ZMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": []
+              }
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC366000",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        }
+      ]
+    },
+    "263000": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "MOZ"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "country_scope": {
+              "tag": "RHO",
+              "condition": {
+                "war_with": "ZIM"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "join_civil_war"
+            }
+          },
+          {
+            "has_country_flag": "support_zapu"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1967-01-01",
+        "latest": "1980-12-31"
+      },
+      "title": "EVTNAME263000",
+      "desc": "EVTDESC263000",
+      "picture": "1967_Rhodesia_Mozambique_Joins_Civil_War",
+      "options": [
+        {
+          "name": "EVTOPTA263000",
+          "effects": [
+            {
+              "create_alliance": "ZIM"
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "MOZ"
+                  }
+                ]
+              }
+            },
+            {
+              "join_war": "ZIM"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB263000",
+          "historical": true,
+          "effects": [
+            {
+              "supplies": -50
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "MOZ"
+                  },
+                  {
+                    "supplies": 50
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC263000",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        }
+      ]
+    },
+    "254000": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "MLW"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "country_scope": {
+              "tag": "RHO",
+              "condition": {
+                "war_with": "ZIM"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "join_civil_war"
+            }
+          },
+          {
+            "has_country_flag": "support_zapu"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1967-01-01",
+        "latest": "1980-12-31"
+      },
+      "title": "EVTNAME254000",
+      "desc": "EVTDESC254000",
+      "picture": "1967_Rhodesia_Zambia_Joins_Civil_War",
+      "options": [
+        {
+          "name": "EVTOPTA254000",
+          "effects": [
+            {
+              "create_alliance": "ZIM"
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "MLW"
+                  }
+                ]
+              }
+            },
+            {
+              "join_war": "ZIM"
+            },
+            {
+              "influence": 10
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTB254000",
+          "effects": [
+            {
+              "supplies": -50
+            },
+            {
+              "treasury": -1000
+            },
+            {
+              "military_access": "ZIM"
+            },
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "military_access": "MLW"
+                  },
+                  {
+                    "supplies": 50
+                  },
+                  {
+                    "treasury": 1000
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "create_revolt": {
+                      "of": 1,
+                      "provinces": [
+                        7064
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        },
+        {
+          "name": "EVTOPTC254000",
+          "effects": [
+            {
+              "militancy": 0.5
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "join_civil_war"
+            }
+          ]
+        }
+      ]
+    },
+    "366001": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "ZIM"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "country_scope": {
+              "tag": "RHO",
+              "condition": {
+                "all": [
+                  {
+                    "lost_national": {
+                      "at_least": 1
+                    }
+                  },
+                  {
+                    "war_with": "ZIM"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "annex_rho"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1967-01-01",
+        "latest": "1988-12-31"
+      },
+      "title": "EVTNAME181018",
+      "desc": "EVTDESC181018",
+      "picture": "1980_Zimbabwan_Independence",
+      "options": [
+        {
+          "name": "EVTOPTA181018",
+          "effects": [
+            {
+              "inherit": "RHO"
+            },
+            {
+              "end_war": "RHO"
+            },
+            {
+              "capital": 7466
+            },
+            {
+              "national_unity": 10
+            },
+            {
+              "militancy": -1.0
+            },
+            {
+              "set_country_flag": "annex_rho"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "ENG_establish_rhodesia": {
+      "category": "national",
+      "picture": "1953_Referendum_for_Rhodesian_Federation",
+      "potential": {
+        "all": [
+          {
+            "year": {
+              "at_least": 1964
+            }
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "rhodesia_referendum_1"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "rhodesia_referendum_2"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "rhodesia_referendum_3"
+                }
+              },
+              {
+                "not": {
+                  "has_country_flag": "establish_rhodesia_decision"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ZMB"
+                }
+              },
+              {
+                "not": {
+                  "exists": "ZIM"
+                }
+              },
+              {
+                "not": {
+                  "exists": "RHO"
+                }
+              }
+            ]
+          },
+          {
+            "owns": 7265
+          },
+          {
+            "owns": 7263
+          },
+          {
+            "owns": 7264
+          },
+          {
+            "owns": 7466
+          },
+          {
+            "owns": 7467
+          },
+          {
+            "owns": 7269
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 10,
+        "modifiers": [
+          {
+            "factor": 8,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "national_unity": {
+                      "at_least": 65
+                    }
+                  }
+                },
+                {
+                  "militancy": {
+                    "at_least": 0.5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "factor": 8,
+            "condition": {
+              "militancy": {
+                "at_least": 1.5
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "set_country_flag": "establish_rhodesia_decision"
+        },
+        {
+          "release_vassal": "RHO"
+        },
+        {
+          "militancy": -0.25
+        },
+        {
+          "fuel": 200
+        },
+        {
+          "national_unity": 5
+        }
+      ]
+    },
+    "ZMB_demand_independence": {
+      "category": "national",
+      "picture": "1964_Zambian_Referendum",
+      "potential": {
+        "all": [
+          {
+            "vassal_of": "ENG"
+          },
+          {
+            "tag": "ZMB"
+          },
+          {
+            "not": {
+              "has_country_flag": "demand_independence"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "militancy": {
+                          "at_least": 0.5
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "MLW",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "RHO",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181013
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "demand_independence"
+        }
+      ]
+    },
+    "MLW_demand_independence": {
+      "category": "national",
+      "picture": "1960_Nyasaland_Conference",
+      "potential": {
+        "all": [
+          {
+            "vassal_of": "ENG"
+          },
+          {
+            "tag": "MLW"
+          },
+          {
+            "not": {
+              "has_country_flag": "demand_independence"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "militancy": {
+                          "at_least": 0.5
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "ZMB",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "RHO",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181014
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "demand_independence"
+        }
+      ]
+    },
+    "RHO_independence_referendum": {
+      "category": "national",
+      "picture": "1964_Rhodesian_Independence_non-historical",
+      "potential": {
+        "all": [
+          {
+            "vassal_of": "ENG"
+          },
+          {
+            "tag": "RHO"
+          },
+          {
+            "any": [
+              {
+                "has_global_flag": "zambia_independence_global"
+              },
+              {
+                "exists": "ZMB"
+              },
+              {
+                "has_global_flag": "malawi_independence_global"
+              },
+              {
+                "exists": "MLW"
+              }
+            ]
+          },
+          {
+            "not": {
+              "has_country_flag": "independence_referendum"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.25
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "not": {
+                        "militancy": {
+                          "at_least": 0.5
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "factor": 10,
+            "condition": {
+              "all": [
+                {
+                  "country_scope": {
+                    "tag": "ENG",
+                    "condition": {
+                      "militancy": {
+                        "at_least": 1.0
+                      }
+                    }
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "country_scope": {
+                        "tag": "ZMB",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    },
+                    {
+                      "country_scope": {
+                        "tag": "MLW",
+                        "condition": {
+                          "is_subject": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181015
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "independence_referendum"
+        }
+      ]
+    },
+    "RHO_UDI": {
+      "category": "national",
+      "picture": "1964_Rhodesian_Independence",
+      "potential": {
+        "all": [
+          {
+            "tag": "RHO"
+          },
+          {
+            "country_scope": {
+              "tag": "ENG",
+              "condition": {
+                "has_country_flag": "rhodesia_referendum_2_2"
+              }
+            }
+          },
+          {
+            "not": {
+              "has_country_flag": "form_udi"
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 100,
+        "modifiers": [
+          {
+            "factor": 1,
+            "condition": {
+              "all": [
+                {
+                  "not": {
+                    "militancy": {
+                      "at_least": 0.5
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "country_scope": {
+            "tag": "ENG",
+            "effects": [
+              {
+                "country_event": 181016
+              }
+            ]
+          }
+        },
+        {
+          "scope": "any_owned",
+          "effects": [
+            {
+              "remove_core": "RHO"
+            }
+          ],
+          "limit": {
+            "any": [
+              {
+                "is_core": "ZMB"
+              },
+              {
+                "is_core": "MLW"
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "form_udi"
+        }
+      ]
+    },
+    "RHO_white_supremacy_ends": {
+      "category": "national",
+      "picture": "1979_Rhodesian_Referendum",
+      "potential": {
+        "all": [
+          {
+            "tag": "RHO"
+          },
+          {
+            "not": {
+              "has_global_flag": "collapse_of_rhodesia"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "not": {
+          "popularity": {
+            "at_least": 50
+          }
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "change_tag": "ZIM"
+        },
+        {
+          "government": "presidential_republic_gov"
+        },
+        {
+          "popularity": 5
+        },
+        {
+          "start_election": true
+        },
+        {
+          "country_scope": {
+            "tag": "ZIM",
+            "effects": [
+              {
+                "scope": "any_owned",
+                "effects": [
+                  {
+                    "remove_core": "RHO"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ZMB_support_zapu": {
+      "category": "national",
+      "picture": "1964_Civil_War_in_Mozambique",
+      "potential": {
+        "all": [
+          {
+            "tag": "ZMB"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "support_zapu"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "RHO"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "supplies": {
+              "at_least": 50
+            }
+          },
+          {
+            "treasury": {
+              "at_least": 1000
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 70,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "social_democrat_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "not": {
+                "militancy": {
+                  "at_least": 0.2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "supplies": -50
+        },
+        {
+          "treasury": -1000
+        },
+        {
+          "country_scope": {
+            "tag": "REB",
+            "effects": []
+          }
+        },
+        {
+          "country_scope": {
+            "tag": "RHO",
+            "effects": [
+              {
+                "add_country_modifier": {
+                  "name": "g_rebel_support",
+                  "duration": 3650
+                }
+              },
+              {
+                "militancy": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "support_zapu"
+        }
+      ]
+    },
+    "MOZ_support_zapu": {
+      "category": "national",
+      "picture": "1964_Civil_War_in_Mozambique",
+      "potential": {
+        "all": [
+          {
+            "tag": "MOZ"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "support_zapu"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "RHO"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "supplies": {
+              "at_least": 50
+            }
+          },
+          {
+            "treasury": {
+              "at_least": 1000
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 90,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "social_democrat_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "not": {
+                "militancy": {
+                  "at_least": 0.2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "supplies": -50
+        },
+        {
+          "treasury": -1000
+        },
+        {
+          "country_scope": {
+            "tag": "REB",
+            "effects": []
+          }
+        },
+        {
+          "country_scope": {
+            "tag": "RHO",
+            "effects": [
+              {
+                "add_country_modifier": {
+                  "name": "g_rebel_support",
+                  "duration": 3650
+                }
+              },
+              {
+                "militancy": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "support_zapu"
+        }
+      ]
+    },
+    "MLW_support_zapu": {
+      "category": "national",
+      "picture": "1964_Civil_War_in_Mozambique",
+      "potential": {
+        "all": [
+          {
+            "tag": "MLW"
+          },
+          {
+            "exists": "RHO"
+          },
+          {
+            "all": [
+              {
+                "not": {
+                  "has_country_flag": "support_zapu"
+                }
+              },
+              {
+                "not": {
+                  "war_with": "RHO"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allow": {
+        "all": [
+          {
+            "supplies": {
+              "at_least": 50
+            }
+          },
+          {
+            "treasury": {
+              "at_least": 1000
+            }
+          }
+        ]
+      },
+      "ai_will_do": {
+        "factor": 25,
+        "modifiers": [
+          {
+            "factor": 2,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "left_wing_radical_idolg"
+                },
+                {
+                  "ideology": "social_democrat_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 3,
+            "condition": {
+              "any": [
+                {
+                  "ideology": "maoist_idolg"
+                },
+                {
+                  "ideology": "communist_idolg"
+                }
+              ]
+            }
+          },
+          {
+            "factor": 2,
+            "condition": {
+              "not": {
+                "militancy": {
+                  "at_least": 0.2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "effect": [
+        {
+          "supplies": -50
+        },
+        {
+          "treasury": -1000
+        },
+        {
+          "country_scope": {
+            "tag": "REB",
+            "effects": []
+          }
+        },
+        {
+          "country_scope": {
+            "tag": "RHO",
+            "effects": [
+              {
+                "add_country_modifier": {
+                  "name": "g_rebel_support",
+                  "duration": 3650
+                }
+              },
+              {
+                "militancy": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "set_country_flag": "support_zapu"
+        }
+      ]
+    }
+  }
+}

@@ -46,6 +46,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final EconomyPanelPresenter economyPanelPresenter;
     private final CountryRankingPresenter countryRankingPresenter;
     private final PoliticsPanelPresenter politicsPanelPresenter;
+    private final EventWindowPresenter eventWindowPresenter;
     private final MenuMapPresenter menuMapPresenter;
     private final List<Presenter> presenters;
     private final Stage stage;
@@ -67,7 +68,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.cam.update();
         this.multiplexer = new InputMultiplexer();
         this.inputHandler = new GameInputHandler(this.cam, this);
-        this.uiResources.loadGameLocalisation(this.uiContext);
+        this.uiResources.loadGameLocalisation(this.uiContext, session.uiCatalog().catalog().events().themes());
         this.presenters = new ObjectList<>();
 
         AssetManager assetManager = uiContext.getAssetManager();
@@ -83,6 +84,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
+        this.eventWindowPresenter = new EventWindowPresenter(session, this.uiContext);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.initializeDebug();
 
@@ -94,6 +96,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.politicsPanelPresenter.initialize(this.stage);
         this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
+        this.eventWindowPresenter.initialize(this.stage);
         this.presenters.add(this.topBarPresenter);
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
@@ -101,6 +104,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.politicsPanelPresenter);
         this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
+        this.presenters.add(this.eventWindowPresenter);
         this.multiplexer.addProcessor(this.stage);
         this.multiplexer.addProcessor(this.inputHandler);
         Gdx.input.setInputProcessor(this.multiplexer);
