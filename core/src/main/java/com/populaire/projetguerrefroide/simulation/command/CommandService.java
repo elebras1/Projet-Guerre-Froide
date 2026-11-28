@@ -4,6 +4,7 @@ import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.*;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
+import com.populaire.projetguerrefroide.system.event.EventPreference;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
@@ -53,7 +54,16 @@ public final class CommandService {
             case EnactLawCommand enact -> this.enactLaw(enact.lawId());
             case ChooseEventOptionCommand choose -> this.economyPipelines.getEventEngine().choose(this.state.playerCountryId(), choose.pendingEventId(), choose.option());
             case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
+            case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
         };
+    }
+
+    private boolean setEventPreference(int preference) {
+        if (preference < 0 || preference > EventPreference.FREE.ordinal()) {
+            return false;
+        }
+        this.ecsWorld.obtainEntityView(this.ecsConstants.eventSettings()).<EventSettingsMutView>getMutView(EventSettings.class).preference(preference);
+        return true;
     }
 
     private boolean enactLaw(long lawId) {

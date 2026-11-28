@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.screen.presenter;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.populaire.projetguerrefroide.protocol.command.ChoosePlayerCountryCommand;
+import com.populaire.projetguerrefroide.protocol.command.SetEventPreferenceCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.response.CountrySummary;
 import com.populaire.projetguerrefroide.screen.GameSession;
@@ -69,6 +70,7 @@ public class HudPresenter extends RequestingPresenter implements LobbyListener {
             return;
         }
         this.session.uiState().playerCountry(countryIndex);
+        this.session.channel().send(new SetEventPreferenceCommand(this.lobby.eventPreference()));
         this.session.channel().send(new ChoosePlayerCountryCommand(this.session.uiCatalog().catalog().countries().entityId(countryIndex)));
         this.screenManager.showGameScreen();
     }

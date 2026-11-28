@@ -29,11 +29,7 @@ public final class CountrySummaryHandler extends RequestHandler<CountrySummary> 
             .iter(this::sumPopulation);
         this.allyRelations = new long[] {
             this.ecsConstants.alliedWith(),
-            this.ecsConstants.guarantees(),
-            this.ecsConstants.isGuaranteedBy(),
-            this.ecsConstants.isPuppetMasterOf(),
-            this.ecsConstants.isPuppetOf(),
-            this.ecsConstants.colonizes()
+            this.ecsConstants.isGuaranteedBy()
         };
     }
 

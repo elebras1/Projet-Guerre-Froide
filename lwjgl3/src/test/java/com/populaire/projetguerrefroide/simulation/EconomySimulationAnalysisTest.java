@@ -45,7 +45,8 @@ public class EconomySimulationAnalysisTest {
         "production", List.of("RGOEmploymentSystem", "RGOProductionSystem", "EconomyBuildingProductionSystem", "EconomyBuildingUtilizationSystem", "EconomyBuildingWorkingCapitalSystem", "ConstructionCompletionSystem"),
         "prices", List.of("GlobalMarketResolveSystem", "CountryLocalPriceSystem"),
         "factories", List.of("EconomyBuildingProductionSystem", "EconomyBuildingUtilizationSystem", "EconomyBuildingWorkingCapitalSystem", "ConstructionCompletionSystem"),
-        "investment", List.of("InvestmentDecisionSystem", "PublicWorksSystem", "RGOMechanizationDemandSystem"));
+        "investment", List.of("InvestmentDecisionSystem", "PublicWorksSystem", "RGOMechanizationDemandSystem"),
+        "events", List.of("EventSystem"));
 
     private static final float NEGATIVE_BALANCE_TOLERANCE = 1e-6f;
     private static final double MONEY_DRIFT_TOLERANCE = 1e-3;
@@ -262,7 +263,7 @@ public class EconomySimulationAnalysisTest {
                 }
             }
         });
-        assertEquals(951, formations[0]);
+        assertEquals(899, formations[0]);
         assertEquals(75, formations[1]);
 
         int[] unitInstances = new int[2];
@@ -278,7 +279,7 @@ public class EconomySimulationAnalysisTest {
                 }
             }
         });
-        assertEquals(4019, unitInstances[0]);
+        assertEquals(4785, unitInstances[0]);
         assertEquals(344, unitInstances[1]);
 
         int[] airWings = new int[1];

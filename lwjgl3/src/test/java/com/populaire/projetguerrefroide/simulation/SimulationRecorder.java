@@ -736,6 +736,8 @@ public class SimulationRecorder implements AutoCloseable {
         }
         this.writer("country/politics.csv").header(politicsHeader);
         this.writer("world/events.csv").header("tick", "date", "country", "kind", "theme", "id", "option", "historical", "pending_effects");
+        this.writer("world/events_summary.csv").header("kind", "theme", "id", "count");
+        this.writer("world/pending_effects.csv").header("effect", "count");
         this.writer("country/poor_life.csv").header("year", "date", "country", "adults", "poor_life");
         this.writer("country/development.csv").header("year", "date", "country", "output_ratio", "output_position", "literacy", "index", "research_factor",
             "research_efficiency", "acquired_production", "acquired_military", "acquired_society");
@@ -2297,10 +2299,78 @@ public class SimulationRecorder implements AutoCloseable {
     @Override
     public void close() throws IOException {
         this.writeMetaRows();
+        this.writeEventsSummary();
         for (CsvWriter writer : this.writers.values()) {
             writer.close();
         }
         this.writers.clear();
+    }
+
+    private void writeEventsSummary() {
+        CsvWriter summary = this.writer("world/events_summary.csv");
+        List<EventDefinition> events = this.eventRegistry.events();
+        int eventCount = events.size();
+        int[] eventCounts = new int[eventCount];
+        int fired = 0;
+        for (int e = 0; e < eventCount; e++) {
+            eventCounts[e] = this.eventRegistry.firedCount(e);
+            if (eventCounts[e] > 0) {
+                fired++;
+            }
+        }
+        int[] order = new int[fired];
+        int filled = 0;
+        for (int e = 0; e < eventCount; e++) {
+            if (eventCounts[e] > 0) {
+                order[filled++] = e;
+            }
+        }
+        sortDescByCount(order, filled, eventCounts);
+        for (int i = 0; i < filled; i++) {
+            int index = order[i];
+            EventDefinition event = events.get(index);
+            summary.row("event", event.theme(), event.id(), eventCounts[index]);
+        }
+        List<DecisionDefinition> decisions = this.eventRegistry.decisions();
+        int decisionCount = decisions.size();
+        int[] decisionCounts = new int[decisionCount];
+        int taken = 0;
+        for (int d = 0; d < decisionCount; d++) {
+            decisionCounts[d] = this.eventRegistry.takenCount(d);
+            if (decisionCounts[d] > 0) {
+                taken++;
+            }
+        }
+        order = new int[taken];
+        filled = 0;
+        for (int d = 0; d < decisionCount; d++) {
+            if (decisionCounts[d] > 0) {
+                order[filled++] = d;
+            }
+        }
+        sortDescByCount(order, filled, decisionCounts);
+        for (int i = 0; i < filled; i++) {
+            int index = order[i];
+            DecisionDefinition decision = decisions.get(index);
+            summary.row("decision", decision.theme(), decision.name(), decisionCounts[index]);
+        }
+        CsvWriter pending = this.writer("world/pending_effects.csv");
+        for (int p = 0; p < this.eventRegistry.pendingEffectNames().size(); p++) {
+            pending.row(this.eventRegistry.pendingEffectNames().get(p), this.eventRegistry.pendingEffectCount(p));
+        }
+    }
+
+    private static void sortDescByCount(int[] indexes, int count, int[] counts) {
+        for (int i = 1; i < count; i++) {
+            int index = indexes[i];
+            int value = counts[index];
+            int j = i - 1;
+            while (j >= 0 && counts[indexes[j]] < value) {
+                indexes[j + 1] = indexes[j];
+                j--;
+            }
+            indexes[j + 1] = index;
+        }
     }
 
     private static final class CsvWriter {

@@ -50,8 +50,8 @@ public class WorldDaoImplTest {
         assertFalse(this.worldDao.readPopulationTemplates().isEmpty());
 
         GoodsJson goods = this.worldDao.readGoods();
-        assertEquals(41, goods.resourceGoods().size() + goods.advancedGoods().size() + goods.serviceGoods().size() + goods.militaryGoods().size());
-        assertEquals(List.of("electricity", "transport", "communication"), List.copyOf(goods.serviceGoods().keySet()));
+        assertEquals(42, goods.resourceGoods().size() + goods.advancedGoods().size() + goods.serviceGoods().size() + goods.militaryGoods().size());
+        assertEquals(List.of("electricity", "transport", "communication", "services"), List.copyOf(goods.serviceGoods().keySet()));
 
         ProductionTypesJson productionTypes = this.worldDao.readProductionTypes();
         assertFalse(productionTypes.typesWorkers().isEmpty());
@@ -59,7 +59,7 @@ public class WorldDaoImplTest {
         assertFalse(productionTypes.typesRgo().isEmpty());
 
         BuildingsJson buildings = this.worldDao.readBuildings();
-        assertEquals(32, buildings.economyBuilding().size());
+        assertEquals(33, buildings.economyBuilding().size());
         assertEquals(12, buildings.specialBuilding().size());
         assertEquals(9, buildings.developmentBuilding().size());
 
@@ -139,8 +139,8 @@ public class WorldDaoImplTest {
             }
         }
 
-        assertEquals(951, armies);
-        assertEquals(3301, regiments);
+        assertEquals(899, armies);
+        assertEquals(4067, regiments);
         assertEquals(75, navies);
         assertEquals(374, ships);
         assertEquals(344, airWings);

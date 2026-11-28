@@ -9,7 +9,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.CharArray;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
+import com.populaire.projetguerrefroide.protocol.catalog.EventTable;
 import com.populaire.projetguerrefroide.protocol.catalog.LawTable;
+import com.populaire.projetguerrefroide.protocol.response.CountryEvents;
 import com.populaire.projetguerrefroide.protocol.response.PoliticsDetails;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.format.DateText;
@@ -63,7 +65,9 @@ public class PoliticsPanel extends UiWindow {
     private final int[] lawIndexes = new int[MAX_GROUP_LAWS];
     private final int[] voteOrder;
     private final Runnable[] enactActions = new Runnable[MAX_GROUP_LAWS];
+    private final PoliticsPanelListener listener;
     private int boundLawGroup = -1;
+    private int boundDecisionCount = -1;
     private int requestLawIndex = -1;
     private int requestStatus = REQUEST_NONE;
     private final Image bgPoliticsShadow;
@@ -78,7 +82,7 @@ public class PoliticsPanel extends UiWindow {
     private final Label electionLabel;
     private final Label voteTitle;
     private final VoteEntry[] voteEntries;
-    private final UiList<UiWindow> decisionsListbox;
+    private final UiList<DecisionEntry> decisionsListbox;
     private final MinisterEntry headOfState;
     private final MinisterEntry headOfGovernment;
     private final UiList<UiWindow> policiesList1;
@@ -100,6 +104,7 @@ public class PoliticsPanel extends UiWindow {
     private final Label ideasLabel;
     private final UiList<UiWindow> ideasListbox;
     private final Label situationLabel;
+    private final Label decisionsLabel;
     private final Label unityLabel;
     private final Label electorateLabel;
     private final Label militancyLabel;
@@ -121,6 +126,7 @@ public class PoliticsPanel extends UiWindow {
         this.uiCatalog = uiCatalog;
         this.dateText = dateText;
         this.textFormat = textFormat;
+        this.listener = listener;
         Skin ledgerSkin = ui.skin(Skins.UI_LEDGER);
         Skin politicsSkin = ui.skin(Skins.UI_POLITICS);
         Skin uiSkin = ui.skin(Skins.UI);
@@ -143,7 +149,9 @@ public class PoliticsPanel extends UiWindow {
         for (int i = 0; i < ideologyCount; i++) {
             this.voteEntries[i] = ui.add(this, new VoteEntry(ui), 70f + (i / VOTE_ROWS) * 152f, 630f + (i % VOTE_ROWS) * 14.5f, UiAnchor.UPPER_LEFT);
         }
-        this.decisionsListbox = ui.list(this, 54f, 597f, 311f, 99f, UiAnchor.UPPER_LEFT, 2f, 10f, 10f, UiWindow::new);
+        this.decisionsListbox = ui.list(this, 54f, 184f, 311f, 99f, UiAnchor.UPPER_LEFT, 2f, 10f, 10f, DecisionEntry::new);
+        this.decisionsListbox.setScrollStep(33f);
+        this.decisionsLabel = ui.label(this, "NATDECISION", FontsSkin.Styles.Label.JOCKEY_16, 54f, 158f, 311f, 20f, Align.center, UiAnchor.UPPER_LEFT);
         this.headOfState = ui.add(this, new MinisterEntry(ui), 63f, 72f, UiAnchor.UPPER_LEFT);
         this.headOfGovernment = ui.add(this, new MinisterEntry(ui), 401f, 72f, UiAnchor.UPPER_LEFT);
         this.policiesList1 = ui.list(this, 58f, 170f, 220f, 400f, UiAnchor.UPPER_LEFT, 2f, 0f, 0f, UiWindow::new);
@@ -193,7 +201,6 @@ public class PoliticsPanel extends UiWindow {
         this.policySelectionWindow.setVisible(false);
 
         this.bgCountryskin.setVisible(false);
-        this.decisionsListbox.setVisible(false);
         this.policiesList1.setVisible(false);
         this.policiesList2.setVisible(false);
         this.tape1.setVisible(false);
@@ -540,6 +547,28 @@ public class PoliticsPanel extends UiWindow {
             list.layout();
             list.setScrollY(0f);
             list.updateVisualScroll();
+        }
+    }
+
+    public void bindDecisions(CountryEvents events) {
+        if (!events.found()) {
+            return;
+        }
+        EventTable eventTable = this.uiCatalog.catalog().events();
+        int count = events.decisionCount();
+        this.decisionsListbox.setRowCount(count);
+        for (int d = 0; d < count; d++) {
+            int decisionIndex = events.decisionIndex(d);
+            DecisionEntry entry = this.decisionsListbox.row(d);
+            entry.setOnSelect(() -> this.listener.onTakeDecisionClicked(decisionIndex));
+            entry.setDecision(this.uiCatalog.localized(eventTable.decisionName(decisionIndex) + "_title"),
+                events.decisionState(d) == CountryEvents.DECISION_POSSIBLE);
+        }
+        if (this.boundDecisionCount != count) {
+            this.boundDecisionCount = count;
+            this.decisionsListbox.layout();
+            this.decisionsListbox.setScrollY(0f);
+            this.decisionsListbox.updateVisualScroll();
         }
     }
 

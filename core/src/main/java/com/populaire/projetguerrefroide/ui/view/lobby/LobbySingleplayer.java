@@ -70,9 +70,11 @@ public class LobbySingleplayer extends UiWindow {
         this.legendColor = ui.image(this, newGameSkin, UiNewgameSkin.Drawables.POLITICS_IDEOLOGY_LIGHT, 101f, 135f, UiAnchor.UPPER_LEFT);
         this.legendColorOverlay = ui.image(this, newGameSkin, UiNewgameSkin.Drawables.POLITICS_IDEOLOGY_LIGHT_OVERLAY, 101f, 135f, UiAnchor.UPPER_LEFT);
         this.warLabel = ui.label(this, "WARS", FontsSkin.Styles.Label.JOCKEY_14, 117f, 171f, 200f, 160f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.warsBox = ui.overlappingBox(this, 128f, 175f, 182f, 32f, -15f, true, UiAnchor.UPPER_LEFT);
+        float warsX = 117f + this.warLabel.getPrefWidth() + 6f;
+        this.warsBox = ui.overlappingBox(this, warsX, 175f, 286f - warsX, 32f, -15f, false, UiAnchor.UPPER_LEFT);
         this.allyLabel = ui.label(this, "ALLIES", FontsSkin.Styles.Label.JOCKEY_14, 117f, 188f, 200f, 160f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.alliesBox = ui.overlappingBox(this, 128f, 193f, 182f, 32f, -15f, true, UiAnchor.UPPER_LEFT);
+        float alliesX = 117f + this.allyLabel.getPrefWidth() + 6f;
+        this.alliesBox = ui.overlappingBox(this, alliesX, 193f, 286f - alliesX, 32f, -15f, false, UiAnchor.UPPER_LEFT);
         this.iconFactions.setVisible(false);
         this.legendColor.setVisible(false);
         this.legendColorOverlay.setVisible(false);

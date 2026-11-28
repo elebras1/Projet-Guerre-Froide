@@ -3,7 +3,9 @@ package com.populaire.projetguerrefroide.screen.presenter;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.populaire.projetguerrefroide.protocol.command.EnactLawCommand;
+import com.populaire.projetguerrefroide.protocol.command.TakeDecisionCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
+import com.populaire.projetguerrefroide.protocol.response.CountryEvents;
 import com.populaire.projetguerrefroide.protocol.response.PoliticsDetails;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiContext;
@@ -23,6 +25,7 @@ public class PoliticsPanelPresenter extends RequestingPresenter implements Polit
     private final TextFormat textFormat;
     private PoliticsPanel politicsPanel;
     private RequestWatch<PoliticsDetails> politicsWatch;
+    private RequestWatch<CountryEvents> decisionsWatch;
     private boolean opening;
     private int requestedLawIndex = -1;
     private int requestedRejections;
@@ -46,6 +49,8 @@ public class PoliticsPanelPresenter extends RequestingPresenter implements Polit
         UiState uiState = this.session.uiState();
         this.politicsWatch = this.watch(RequestKind.POLITICS_DETAILS, new PoliticsDetails(), new PoliticsDetails(),
             uiState::politicsPanelOpen, params -> params.index(uiState.lawGroup()), RequestWatch.Staleness.EVERY_REVISION, this::applyPolitics);
+        this.decisionsWatch = this.watch(RequestKind.COUNTRY_EVENTS, new CountryEvents(), new CountryEvents(),
+            uiState::politicsPanelOpen, params -> { }, RequestWatch.Staleness.EVERY_REVISION, this::applyDecisions);
     }
 
     public void open() {
@@ -56,6 +61,7 @@ public class PoliticsPanelPresenter extends RequestingPresenter implements Polit
         this.requestedLawIndex = -1;
         this.politicsPanel.setRequest(-1, PoliticsPanel.REQUEST_NONE);
         this.politicsWatch.invalidate();
+        this.decisionsWatch.invalidate();
     }
 
     public void close() {
@@ -98,6 +104,10 @@ public class PoliticsPanelPresenter extends RequestingPresenter implements Polit
         this.session.uiState().lawGroup(lawGroupIndex);
     }
 
+    private void applyDecisions(CountryEvents events) {
+        this.politicsPanel.bindDecisions(events);
+    }
+
     @Override
     public void onEnactLawClicked(int lawIndex) {
         this.requestedLawIndex = lawIndex;
@@ -105,6 +115,12 @@ public class PoliticsPanelPresenter extends RequestingPresenter implements Polit
         this.politicsPanel.setRequest(lawIndex, PoliticsPanel.REQUEST_SENT);
         this.session.channel().send(new EnactLawCommand(this.session.uiCatalog().catalog().laws().entityId(lawIndex)));
         this.politicsWatch.invalidate();
+    }
+
+    @Override
+    public void onTakeDecisionClicked(int decisionIndex) {
+        this.session.channel().send(new TakeDecisionCommand(this.session.uiCatalog().catalog().events().decisionId(decisionIndex)));
+        this.decisionsWatch.invalidate();
     }
 
     @Override

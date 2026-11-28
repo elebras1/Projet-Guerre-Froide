@@ -29,7 +29,7 @@ public class LocalisationDaoImplTest {
         assertEquals("UN", english.get("UN_short"));
         assertEquals("NATO", english.get("NATO_short"));
         assertEquals("Warsaw Pact", english.get("WP"));
-        assertEquals("Commonwealth of Nations", english.get("COMMONWEALTH"));
+        assertEquals("British Commonwealth of Nations", english.get("COMMONWEALTH"));
         assertEquals("French Union", english.get("FRENCH_UNION"));
         assertEquals("League of Arab States", english.get("ARAB_LEAGUE"));
         assertEquals("Organization of American States", english.get("OAS"));
@@ -41,7 +41,7 @@ public class LocalisationDaoImplTest {
         assertEquals("ONU", french.get("UN_short"));
         assertEquals("OTAN", french.get("NATO_short"));
         assertEquals("Pacte de Varsovie", french.get("WP"));
-        assertEquals("Commonwealth des nations", french.get("COMMONWEALTH"));
+        assertEquals("Commonwealth britannique des nations", french.get("COMMONWEALTH"));
         assertEquals("Union française", french.get("FRENCH_UNION"));
         assertEquals("Ligue des États arabes", french.get("ARAB_LEAGUE"));
         assertEquals("Organisation des États américains", french.get("OAS"));

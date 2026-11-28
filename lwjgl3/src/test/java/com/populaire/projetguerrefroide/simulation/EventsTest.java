@@ -4,12 +4,19 @@ import com.populaire.projetguerrefroide.TestGdxFiles;
 import com.populaire.projetguerrefroide.dao.impl.WorldDaoImpl;
 import com.populaire.projetguerrefroide.loader.WorldLoader;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
+import com.populaire.projetguerrefroide.component.EventSettings;
+import com.populaire.projetguerrefroide.component.EventSettingsView;
 import com.populaire.projetguerrefroide.component.PendingEvent;
 import com.populaire.projetguerrefroide.component.PendingEventView;
+import com.populaire.projetguerrefroide.protocol.command.SetEventPreferenceCommand;
+import com.populaire.projetguerrefroide.protocol.command.TakeDecisionCommand;
+import com.populaire.projetguerrefroide.simulation.command.CommandService;
 import com.populaire.projetguerrefroide.system.event.DecisionDefinition;
 import com.populaire.projetguerrefroide.system.event.EventDefinition;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
+import com.populaire.projetguerrefroide.system.event.EventPreference;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 import org.junit.jupiter.api.Test;
@@ -100,6 +107,38 @@ public class EventsTest {
         assertFalse(ecsWorld.isAlive(choices.get(0)));
         assertEquals(1, registry.firedCount(indochina.index()));
         assertEquals(1, registry.firedCount(answer.index()));
+    }
+
+    @Test
+    public void commandsCarryThePreferenceAndTheDecisions() {
+        TestGdxFiles.install();
+        World ecsWorld = new World();
+        ComponentRegistry.register(ecsWorld);
+        SimulationContext simulationContext = new SimulationContext(ecsWorld);
+        EconomyPipelines economyPipelines = new EconomyPipelines(simulationContext);
+        SimulationState state = new SimulationState();
+        CommandService commands = new CommandService(simulationContext, economyPipelines, state);
+        new WorldLoader(new WorldDaoImpl()).createWorld(simulationContext);
+        EcsConstants ecsConstants = simulationContext.getEcsConstants();
+        economyPipelines.initialize();
+
+        EntityView settings = ecsWorld.obtainEntityView(ecsConstants.eventSettings());
+        assertEquals(EventPreference.HISTORICAL.ordinal(), settings.<EventSettingsView>getView(EventSettings.class).preference());
+        assertTrue(commands.handle(new SetEventPreferenceCommand(EventPreference.FREE.ordinal())));
+        assertEquals(EventPreference.FREE.ordinal(), settings.<EventSettingsView>getView(EventSettings.class).preference());
+        assertFalse(commands.handle(new SetEventPreferenceCommand(EventPreference.FREE.ordinal() + 1)));
+        assertEquals(EventPreference.FREE.ordinal(), settings.<EventSettingsView>getView(EventSettings.class).preference());
+
+        long france = ecsWorld.lookup("FRA");
+        ecsWorld.obtainEntity(france).add(ecsConstants.player());
+        state.playerCountryId(france);
+        EventEngine engine = economyPipelines.getEventEngine();
+        DecisionDefinition rebellion = engine.registry().decisionOf(ecsWorld.lookup("decision_rebellion_indochina_FRA"));
+        assertEquals(EventEngine.DECISION_POSSIBLE, engine.decisionState(france, rebellion));
+        assertTrue(commands.handle(new TakeDecisionCommand(rebellion.entityId())));
+        assertEquals(1, engine.registry().takenCount(rebellion.index()));
+        assertFalse(commands.handle(new TakeDecisionCommand(rebellion.entityId())));
+        assertEquals(EventEngine.DECISION_HIDDEN, engine.decisionState(france, rebellion));
     }
 
     private static List<Long> waitingEvents(World ecsWorld, long countryId, long eventId) {

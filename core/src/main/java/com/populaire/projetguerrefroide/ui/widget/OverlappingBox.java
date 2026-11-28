@@ -16,6 +16,11 @@ public class OverlappingBox extends WidgetGroup {
     }
 
     @Override
+    public void addActor(Actor actor) {
+        this.addActorAt(0, actor);
+    }
+
+    @Override
     public void layout() {
         SnapshotArray<Actor> children = this.getChildren();
         int count = children.size;
@@ -31,7 +36,7 @@ public class OverlappingBox extends WidgetGroup {
         float start = this.alignRight ? this.getWidth() - used : 0f;
         for (int i = 0; i < count; i++) {
             Actor child = children.get(i);
-            child.setPosition(start + i * step, this.getHeight() - child.getHeight());
+            child.setPosition(start + (count - 1 - i) * step, this.getHeight() - child.getHeight());
         }
     }
 

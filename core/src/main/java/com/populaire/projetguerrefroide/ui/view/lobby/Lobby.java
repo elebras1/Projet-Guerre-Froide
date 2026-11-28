@@ -43,6 +43,7 @@ public class Lobby extends UiWindow {
     private final Label backLabel;
     private final Button playButton;
     private final Label playLabel;
+    private final LobbyOptions options;
     private final UiList<LobbyChatText> chatlog;
     private final boolean multiplayerMode;
 
@@ -71,6 +72,7 @@ public class Lobby extends UiWindow {
         this.saveGames.setVisible(false);
         this.bookmarks = ui.add(this, new LobbyBookmarks(ui), 0f, 1f, UiAnchor.UPPER_LEFT);
         this.bookmarks.setVisible(false);
+        this.options = ui.add(this, new LobbyOptions(ui), -290f, 200f, UiAnchor.UPPER_RIGHT);
         this.backButton = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.GEN_BTN, 304f, -53f, UiAnchor.CENTER_DOWN);
         this.backLabel = ui.buttonLabel(this.backButton, "BACK", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.playButton = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.PLAY_BTN, 281f, -177f, UiAnchor.CENTER_DOWN);
@@ -126,6 +128,10 @@ public class Lobby extends UiWindow {
         this.chatlog.row(index).setText(text);
         this.chatlog.layout();
         this.chatlog.setScrollPercentY(this.multiplayerMode ? 1f : 0f);
+    }
+
+    public int eventPreference() {
+        return this.options.eventPreference();
     }
 
     private void showBookmarks(boolean bookmarks) {

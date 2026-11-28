@@ -48,7 +48,7 @@ public class TechnologyLoadOrderTest {
 
         CountryProductionTechnologyView usaProduction = usa.getView(CountryProductionTechnology.class);
         assertEquals(0.10f, usaProduction.factoryProductivities(typeIndex(ecsWorld, "inorganic_chemicals_factory")), 1e-5f);
-        assertTrue(usaProduction.advancedRecipes(typeIndex(ecsWorld, "aluminium_factory")));
+        assertTrue(usaProduction.advancedRecipes(typeIndex(ecsWorld, "steel_factory")));
         int oil = goodIndex(ecsWorld, simulationContext, "oil");
 
         assertEquals(0.10f, usaProduction.factoryProductivities(typeIndex(ecsWorld, "refinery")), 1e-5f);
