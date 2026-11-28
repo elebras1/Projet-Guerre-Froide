@@ -13,6 +13,8 @@ public final class UiState {
     private boolean countryRankingOpen;
     private boolean politicsPanelOpen;
     private int lawGroup = -1;
+    private boolean diplomacyPanelOpen;
+    private int diplomacyCountry = -1;
     private SortType regionSort = SortType.DEFAULT;
     private int economyTab;
     private int buildRegion = -1;
@@ -102,6 +104,28 @@ public final class UiState {
     public void lawGroup(int lawGroupIndex) {
         if (this.lawGroup != lawGroupIndex) {
             this.lawGroup = lawGroupIndex;
+            this.changed();
+        }
+    }
+
+    public boolean diplomacyPanelOpen() {
+        return this.diplomacyPanelOpen;
+    }
+
+    public void diplomacyPanelOpen(boolean open) {
+        if (this.diplomacyPanelOpen != open) {
+            this.diplomacyPanelOpen = open;
+            this.changed();
+        }
+    }
+
+    public int diplomacyCountry() {
+        return this.diplomacyCountry;
+    }
+
+    public void diplomacyCountry(int countryIndex) {
+        if (this.diplomacyCountry != countryIndex) {
+            this.diplomacyCountry = countryIndex;
             this.changed();
         }
     }

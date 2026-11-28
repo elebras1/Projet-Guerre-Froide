@@ -304,6 +304,7 @@ public final class MapLoader {
         try {
             for(var continentEntry : continents.entrySet()) {
                 long continentId = this.ecsWorld.entity(continentEntry.getKey());
+                this.ecsWorld.obtainEntity(continentId).add(this.ecsConstants.continentTag());
                 for(int provinceId : continentEntry.getValue()) {
                     long provinceEntityId = this.ecsWorld.lookup(String.valueOf(provinceId));
                     EntityView province = this.ecsWorld.obtainEntityView(provinceEntityId);

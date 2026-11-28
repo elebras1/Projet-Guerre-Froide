@@ -155,7 +155,11 @@ public class UiBuilder {
     }
 
     public <T extends UiWindow> UiList<T> list(Group parent, float x, float y, float width, float height, UiAnchor anchor, float spacing, float borderWidth, float borderHeight, UiList.RowFactory<T> rows) {
-        return this.add(parent, new UiList<>(this, this.scrollbarSkin, UiScrollbarsSkin.Styles.Scrollpane.DEFAULT, width, height, spacing, borderWidth, borderHeight, rows), x, y, anchor);
+        return this.list(parent, UiScrollbarsSkin.Styles.Scrollpane.DEFAULT, x, y, width, height, anchor, spacing, borderWidth, borderHeight, rows);
+    }
+
+    public <T extends UiWindow> UiList<T> list(Group parent, String scrollbarStyle, float x, float y, float width, float height, UiAnchor anchor, float spacing, float borderWidth, float borderHeight, UiList.RowFactory<T> rows) {
+        return this.add(parent, new UiList<>(this, this.scrollbarSkin, scrollbarStyle, width, height, spacing, borderWidth, borderHeight, rows), x, y, anchor);
     }
 
     public void onClick(Actor actor, Runnable action) {

@@ -6,6 +6,7 @@ public final class Catalog {
     public static final int DEVELOPMENT_BUILDING = 2;
     private final ProvinceTable provinces;
     private final NamedTable regions;
+    private final NamedTable continents;
     private final NamedTable countries;
     private final NamedTable goods;
     private final NamedTable buildingTypes;
@@ -23,9 +24,10 @@ public final class Catalog {
     private final EventTable events;
     private final int[] borderPixels;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels) {
         this.provinces = provinces;
         this.regions = regions;
+        this.continents = continents;
         this.countries = countries;
         this.goods = goods;
         this.buildingTypes = buildingTypes;
@@ -50,6 +52,10 @@ public final class Catalog {
 
     public NamedTable regions() {
         return this.regions;
+    }
+
+    public NamedTable continents() {
+        return this.continents;
     }
 
     public NamedTable countries() {

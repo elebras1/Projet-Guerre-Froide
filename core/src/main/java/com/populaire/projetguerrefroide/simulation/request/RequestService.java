@@ -24,6 +24,7 @@ public final class RequestService {
     private final NationalMarketHandler nationalMarket;
     private final BuildableBuildingsHandler buildableBuildings;
     private final PoliticsDetailsHandler politicsDetails;
+    private final DiplomacyDetailsHandler diplomacyDetails;
     private final CountryEventsHandler countryEvents;
 
     public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header, EventEngine eventEngine) {
@@ -41,6 +42,7 @@ public final class RequestService {
         this.nationalMarket = new NationalMarketHandler(simulationContext, state, header);
         this.buildableBuildings = new BuildableBuildingsHandler(simulationContext, state, header);
         this.politicsDetails = new PoliticsDetailsHandler(simulationContext, state, header);
+        this.diplomacyDetails = new DiplomacyDetailsHandler(simulationContext, state, header, eventEngine);
         this.countryEvents = new CountryEventsHandler(simulationContext, state, header, eventEngine);
     }
 
@@ -59,6 +61,7 @@ public final class RequestService {
         this.nationalMarket.setCatalog(catalog);
         this.buildableBuildings.setCatalog(catalog);
         this.politicsDetails.setCatalog(catalog);
+        this.diplomacyDetails.setCatalog(catalog);
         this.countryEvents.setCatalog(catalog);
     }
 
@@ -92,6 +95,7 @@ public final class RequestService {
             case NATIONAL_MARKET -> this.nationalMarket.serve((Request<NationalMarket>) request);
             case BUILDABLE_BUILDINGS -> this.buildableBuildings.serve((Request<BuildableBuildings>) request);
             case POLITICS_DETAILS -> this.politicsDetails.serve((Request<PoliticsDetails>) request);
+            case DIPLOMACY_DETAILS -> this.diplomacyDetails.serve((Request<DiplomacyDetails>) request);
             case COUNTRY_EVENTS -> this.countryEvents.serve((Request<CountryEvents>) request);
         };
     }

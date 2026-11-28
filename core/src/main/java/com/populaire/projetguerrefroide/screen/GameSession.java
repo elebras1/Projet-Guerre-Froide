@@ -23,6 +23,8 @@ public final class GameSession implements Disposable {
     private final ObjectList<LawResult> pendingLawResults;
     private final ObjectList<WorldNews> pendingWorldNews;
     private final ObjectList<DiplomacyResult> pendingDiplomacyResults;
+    private DiplomacyResult lastDiplomacyResult;
+    private int diplomacyResultCount;
     private boolean countryEventsReceived;
     private int rejectedCommands;
     private UiCatalog uiCatalog;
@@ -75,7 +77,9 @@ public final class GameSession implements Disposable {
             } else if (kind == EventKind.COUNTRY_EVENT) {
                 this.countryEventsReceived = true;
             } else if (kind == EventKind.DIPLOMACY_RESULT) {
-                this.pendingDiplomacyResults.add(new DiplomacyResult(events.first(), DiplomaticAction.of((int) events.second()), events.value() > 0d));
+                this.lastDiplomacyResult = new DiplomacyResult(events.first(), DiplomaticAction.of((int) events.second()), events.value() > 0d);
+                this.pendingDiplomacyResults.add(this.lastDiplomacyResult);
+                this.diplomacyResultCount++;
             } else if (kind == EventKind.WORLD_NEWS) {
                 this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
             }
@@ -88,6 +92,14 @@ public final class GameSession implements Disposable {
 
     public ObjectList<LawResult> pendingLawResults() {
         return this.pendingLawResults;
+    }
+
+    public DiplomacyResult lastDiplomacyResult() {
+        return this.lastDiplomacyResult;
+    }
+
+    public int diplomacyResultCount() {
+        return this.diplomacyResultCount;
     }
 
     public ObjectList<DiplomacyResult> pendingDiplomacyResults() {

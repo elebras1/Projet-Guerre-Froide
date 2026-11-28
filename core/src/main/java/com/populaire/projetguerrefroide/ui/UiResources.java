@@ -91,6 +91,7 @@ public class UiResources {
         assetManager.load(Skins.UI_ECONOMY, Skin.class);
         assetManager.load(Skins.UI_POLITICS, Skin.class);
         assetManager.load(Skins.UI_EVENT, Skin.class);
+        assetManager.load(Skins.UI_DIPLOMACY, Skin.class);
         assetManager.load(Skins.EVENTS, Skin.class);
         assetManager.load(Skins.UI_LEDGER, Skin.class);
         assetManager.load(Skins.UI_GOTO, Skin.class);

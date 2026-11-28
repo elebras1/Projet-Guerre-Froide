@@ -46,6 +46,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final EconomyPanelPresenter economyPanelPresenter;
     private final CountryRankingPresenter countryRankingPresenter;
     private final PoliticsPanelPresenter politicsPanelPresenter;
+    private final DiplomacyPanelPresenter diplomacyPanelPresenter;
     private final EventWindowPresenter eventWindowPresenter;
     private final MenuMapPresenter menuMapPresenter;
     private final List<Presenter> presenters;
@@ -84,6 +85,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
+        this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);
         this.eventWindowPresenter = new EventWindowPresenter(session, this.uiContext);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.initializeDebug();
@@ -94,6 +96,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.tooltipPresenter.initialize(this.stage);
         this.economyPanelPresenter.initialize(this.stage);
         this.politicsPanelPresenter.initialize(this.stage);
+        this.diplomacyPanelPresenter.initialize(this.stage);
         this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
         this.eventWindowPresenter.initialize(this.stage);
@@ -102,6 +105,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.tooltipPresenter);
         this.presenters.add(this.economyPanelPresenter);
         this.presenters.add(this.politicsPanelPresenter);
+        this.presenters.add(this.diplomacyPanelPresenter);
         this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
         this.presenters.add(this.eventWindowPresenter);
@@ -267,6 +271,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     public void toggleEconomyPanel() {
         this.countryRankingPresenter.close();
         this.politicsPanelPresenter.close();
+        this.diplomacyPanelPresenter.close();
         this.economyPanelPresenter.open();
     }
 
@@ -274,6 +279,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     public void toggleCountryRankingPanel() {
         this.economyPanelPresenter.close();
         this.politicsPanelPresenter.close();
+        this.diplomacyPanelPresenter.close();
         this.countryRankingPresenter.toggle();
     }
 
@@ -281,7 +287,16 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     public void togglePoliticsPanel() {
         this.economyPanelPresenter.close();
         this.countryRankingPresenter.close();
+        this.diplomacyPanelPresenter.close();
         this.politicsPanelPresenter.open();
+    }
+
+    @Override
+    public void toggleDiplomacyPanel() {
+        this.economyPanelPresenter.close();
+        this.countryRankingPresenter.close();
+        this.politicsPanelPresenter.close();
+        this.diplomacyPanelPresenter.open();
     }
 
     private void setAllStageTouchable(boolean touchable) {

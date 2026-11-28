@@ -128,6 +128,11 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     }
 
     @Override
+    public void toggleDiplomacyPanel() {
+
+    }
+
+    @Override
     public void showTooltip(String content) {
 
     }

@@ -186,6 +186,7 @@ public class TopBar extends UiWindow {
         this.techProgress.setVisible(false);
         ui.onClick(this.topbarbuttonEconomy, listener::onEconomyClicked);
         ui.onClick(this.topbarbuttonPolitics, listener::onPoliticsClicked);
+        ui.onClick(this.topbarbuttonDiplo, listener::onDiplomacyClicked);
         ui.onClick(this.topbarbuttonStatistics, listener::onStatisticsClicked);
         ui.onClick(this.topbarMenubutton, listener::onMenuClicked);
         ui.onClick(this.pauseBg, () -> this.setSpeedState(listener.onTogglePause()));

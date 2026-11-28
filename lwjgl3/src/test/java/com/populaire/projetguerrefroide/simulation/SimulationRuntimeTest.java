@@ -6,6 +6,8 @@ import com.populaire.projetguerrefroide.protocol.LoadingStage;
 import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
 import com.populaire.projetguerrefroide.protocol.command.BuildBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.ChoosePlayerCountryCommand;
+import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
+import com.populaire.projetguerrefroide.protocol.command.DiplomaticActionCommand;
 import com.populaire.projetguerrefroide.protocol.command.EnactLawCommand;
 import com.populaire.projetguerrefroide.protocol.command.ExpandBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.SuspendBuildingCommand;
@@ -81,7 +83,8 @@ public class SimulationRuntimeTest {
             this.request(board, RequestKind.MAP_BUILDINGS, new MapBuildings(), new MapBuildings(), -1, 0, 0),
             this.request(board, RequestKind.STATE_FINANCES, new StateFinances(), new StateFinances(), -1, 0, 0),
             this.request(board, RequestKind.NATIONAL_MARKET, new NationalMarket(), new NationalMarket(), -1, 0, 0),
-            this.request(board, RequestKind.BUILDABLE_BUILDINGS, new BuildableBuildings(), new BuildableBuildings(), regions.response().regionIndex(0), 0, 0));
+            this.request(board, RequestKind.BUILDABLE_BUILDINGS, new BuildableBuildings(), new BuildableBuildings(), regions.response().regionIndex(0), 0, 0),
+            this.request(board, RequestKind.DIPLOMACY_DETAILS, new DiplomacyDetails(), new DiplomacyDetails(), this.countryIndex(catalog, "ENG"), 0, 0));
 
         com.sun.management.ThreadMXBean threads = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
         StringBuilder report = new StringBuilder("Bytes allocated per served request (after warm-up):");
@@ -158,6 +161,55 @@ public class SimulationRuntimeTest {
         runtime.pump();
         assertFalse(runtime.journal().entries().getLast().accepted());
         runtime.shutdown();
+    }
+
+    @Test
+    public void diplomacyPanelServesThePlayerCountry() {
+        FakeClock clock = new FakeClock();
+        SimulationRuntime runtime = SimulationRuntime.inline(START_DATE, false, clock::now);
+        runtime.start();
+        Catalog catalog = runtime.catalog();
+        int playerIndex = this.countryIndex(catalog, PLAYER_COUNTRY);
+        runtime.send(new ChoosePlayerCountryCommand(catalog.countries().entityId(playerIndex)));
+        runtime.pump();
+        int england = this.countryIndex(catalog, "ENG");
+        int communistChina = this.countryIndex(catalog, "CHC");
+        RequestBoard board = runtime.requests();
+        Request<DiplomacyDetails> diplomacy = this.request(board, RequestKind.DIPLOMACY_DETAILS, new DiplomacyDetails(), new DiplomacyDetails(), england, 0, 0);
+        this.serve(runtime, diplomacy);
+        DiplomacyDetails details = diplomacy.response();
+        assertTrue(details.found());
+        assertEquals(playerIndex, details.playerIndex());
+        assertEquals(6, catalog.continents().size());
+        assertEquals(england, details.selectedIndex());
+        assertEquals(135, details.selectedRelation());
+        assertTrue((details.selectedLinks() & DiplomacyDetails.LINK_OUR_ACCESS) != 0);
+        assertEquals(DiplomacyDetails.DEPENDENCY_NONE, details.selectedDependency());
+        assertTrue(details.selectedSubjectCount() > 30);
+        assertEquals(DiplomaticRefusal.NO_INFLUENCE.ordinal(), details.actionRefusal(DiplomaticAction.PROPOSE_ALLIANCE));
+        assertTrue(details.actionAccepts(DiplomaticAction.PROPOSE_ALLIANCE));
+        assertEquals(80, details.actionAcceptedChange(DiplomaticAction.PROPOSE_ALLIANCE));
+        assertEquals(-50, details.actionDeclinedChange(DiplomaticAction.PROPOSE_ALLIANCE));
+        assertEquals(DiplomaticRefusal.ALREADY_DONE.ordinal(), details.actionRefusal(DiplomaticAction.RECOGNISE));
+        for (int position = 1; position < details.relationCount(); position++) {
+            assertTrue(details.relationValue(position - 1) >= details.relationValue(position));
+        }
+        boolean chinaFound = false;
+        for (int row = 0; row < details.rowCount(); row++) {
+            assertTrue(details.rowCountry(row) != playerIndex);
+            if (details.rowCountry(row) == communistChina) {
+                chinaFound = true;
+                assertTrue((details.rowLinks(row) & DiplomacyDetails.LINK_WE_DO_NOT_RECOGNISE) != 0);
+            }
+        }
+        assertTrue(chinaFound);
+
+        Request<DiplomacyDetails> fallback = this.request(board, RequestKind.DIPLOMACY_DETAILS, new DiplomacyDetails(), new DiplomacyDetails(), -1, 0, 0);
+        this.serve(runtime, fallback);
+        assertTrue(fallback.response().selectedIndex() >= 0);
+        runtime.send(new DiplomaticActionCommand(DiplomaticAction.IMPROVE_RELATION, catalog.countries().entityId(england)));
+        runtime.pump();
+        assertFalse(runtime.journal().entries().getLast().accepted());
     }
 
     @Test

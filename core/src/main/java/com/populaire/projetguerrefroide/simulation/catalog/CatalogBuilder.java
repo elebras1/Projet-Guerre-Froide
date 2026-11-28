@@ -42,6 +42,7 @@ public final class CatalogBuilder {
 
     public Catalog build(WorldData worldData) {
         NamedTable regions = this.buildTagged(this.ecsConstants.regionTag(), true);
+        NamedTable continents = this.buildTagged(this.ecsConstants.continentTag(), false);
         NamedTable countries = this.buildColored(this.ecsWorld.query().with(Country.class).build());
         NamedTable goods = this.buildColored(this.ecsWorld.query().with(Good.class).build());
         NamedTable terrains = this.buildTerrains();
@@ -58,7 +59,7 @@ public final class CatalogBuilder {
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels());
+        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels());
     }
 
     private EventTable buildEvents() {

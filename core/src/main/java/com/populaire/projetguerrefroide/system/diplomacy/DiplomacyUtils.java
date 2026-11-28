@@ -134,6 +134,27 @@ public final class DiplomacyUtils {
         };
     }
 
+    public static int relationChange(DiplomaticAction action, boolean accepted) {
+        if (!accepted) {
+            return switch (action) {
+                case PROPOSE_ALLIANCE -> ALLIANCE_DECLINED_RELATION;
+                case ASK_MILITARY_ACCESS -> ACCESS_DECLINED_RELATION;
+                default -> 0;
+            };
+        }
+        return switch (action) {
+            case IMPROVE_RELATION -> IMPROVE_RELATION_CHANGE;
+            case WORSEN_RELATION -> WORSEN_RELATION_CHANGE;
+            case PROPOSE_ALLIANCE -> ALLIANCE_ACCEPTED_RELATION;
+            case CANCEL_ALLIANCE -> ALLIANCE_CANCELLED_RELATION;
+            case REVOKE_GUARANTEE -> GUARANTEE_REVOKED_RELATION;
+            case ASK_MILITARY_ACCESS -> ACCESS_ACCEPTED_RELATION;
+            case GIVE_MILITARY_ACCESS -> ACCESS_GIVEN_RELATION;
+            case REVOKE_MILITARY_ACCESS -> ACCESS_REVOKED_RELATION;
+            case GUARANTEE, RENOUNCE_MILITARY_ACCESS, RECOGNISE -> 0;
+        };
+    }
+
     public static DiplomaticRefusal refusal(World world, EcsConstants ecsConstants, long countryId, long targetId, DiplomaticAction action) {
         if (countryId == targetId) {
             return DiplomaticRefusal.SELF;
@@ -187,41 +208,22 @@ public final class DiplomacyUtils {
         CountryDiplomacyMutView diplomacy = world.obtainEntityView(countryId).getMutView(CountryDiplomacy.class);
         diplomacy.influence(diplomacy.influence() - cost(action));
         boolean accepted = accepts(world, targetId, countryId, action);
-        if (!accepted) {
-            changeRelation(world, countryId, targetId, action == DiplomaticAction.PROPOSE_ALLIANCE ? ALLIANCE_DECLINED_RELATION : ACCESS_DECLINED_RELATION);
-            return false;
+        if (accepted) {
+            switch (action) {
+                case IMPROVE_RELATION, WORSEN_RELATION -> {
+                }
+                case PROPOSE_ALLIANCE -> ally(world, ecsConstants, countryId, targetId);
+                case CANCEL_ALLIANCE -> breakAlliance(world, ecsConstants, countryId, targetId);
+                case GUARANTEE -> guarantee(world, ecsConstants, countryId, targetId);
+                case REVOKE_GUARANTEE -> revokeGuarantee(world, ecsConstants, countryId, targetId);
+                case ASK_MILITARY_ACCESS -> grantMilitaryAccess(world, ecsConstants, countryId, targetId);
+                case GIVE_MILITARY_ACCESS -> grantMilitaryAccess(world, ecsConstants, targetId, countryId);
+                case REVOKE_MILITARY_ACCESS -> removeMilitaryAccess(world, ecsConstants, targetId, countryId);
+                case RENOUNCE_MILITARY_ACCESS -> removeMilitaryAccess(world, ecsConstants, countryId, targetId);
+                case RECOGNISE -> recognise(world, ecsConstants, countryId, targetId);
+            }
         }
-        switch (action) {
-            case IMPROVE_RELATION -> changeRelation(world, countryId, targetId, IMPROVE_RELATION_CHANGE);
-            case WORSEN_RELATION -> changeRelation(world, countryId, targetId, WORSEN_RELATION_CHANGE);
-            case PROPOSE_ALLIANCE -> {
-                ally(world, ecsConstants, countryId, targetId);
-                changeRelation(world, countryId, targetId, ALLIANCE_ACCEPTED_RELATION);
-            }
-            case CANCEL_ALLIANCE -> {
-                breakAlliance(world, ecsConstants, countryId, targetId);
-                changeRelation(world, countryId, targetId, ALLIANCE_CANCELLED_RELATION);
-            }
-            case GUARANTEE -> guarantee(world, ecsConstants, countryId, targetId);
-            case REVOKE_GUARANTEE -> {
-                revokeGuarantee(world, ecsConstants, countryId, targetId);
-                changeRelation(world, countryId, targetId, GUARANTEE_REVOKED_RELATION);
-            }
-            case ASK_MILITARY_ACCESS -> {
-                grantMilitaryAccess(world, ecsConstants, countryId, targetId);
-                changeRelation(world, countryId, targetId, ACCESS_ACCEPTED_RELATION);
-            }
-            case GIVE_MILITARY_ACCESS -> {
-                grantMilitaryAccess(world, ecsConstants, targetId, countryId);
-                changeRelation(world, countryId, targetId, ACCESS_GIVEN_RELATION);
-            }
-            case REVOKE_MILITARY_ACCESS -> {
-                removeMilitaryAccess(world, ecsConstants, targetId, countryId);
-                changeRelation(world, countryId, targetId, ACCESS_REVOKED_RELATION);
-            }
-            case RENOUNCE_MILITARY_ACCESS -> removeMilitaryAccess(world, ecsConstants, countryId, targetId);
-            case RECOGNISE -> recognise(world, ecsConstants, countryId, targetId);
-        }
-        return true;
+        changeRelation(world, countryId, targetId, relationChange(action, accepted));
+        return accepted;
     }
 }

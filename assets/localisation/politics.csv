@@ -831,3 +831,99 @@ DIPLOMATIC_ACTION_GIVE_MILITARY_ACCESS;military access granted;accès militaire 
 DIPLOMATIC_ACTION_REVOKE_MILITARY_ACCESS;military access revoked;accès militaire retiré;Militärzugang entzogen;cofnięto dostęp wojskowy;acceso militar revocado;accesso militare revocato;militärt tillträde återkallat;vojenský přístup odebrán;katonai áthaladás visszavonva;militaire toegang ingetrokken;acesso militar revogado;военный доступ отозван;sotilaallinen pääsy peruttu;撤销军事通行
 DIPLOMATIC_ACTION_RENOUNCE_MILITARY_ACCESS;military access renounced;accès militaire abandonné;Militärzugang aufgegeben;rezygnacja z dostępu wojskowego;acceso militar abandonado;accesso militare rinunciato;militärt tillträde avstått;vzdání se vojenského přístupu;katonai áthaladásról lemondva;afstand van militaire toegang;acesso militar abandonado;отказ от военного доступа;sotilaallisesta pääsystä luovuttu;放弃军事通行
 DIPLOMATIC_ACTION_RECOGNISE;diplomatic recognition;reconnaissance diplomatique;diplomatische Anerkennung;uznanie dyplomatyczne;reconocimiento diplomático;riconoscimento diplomatico;diplomatiskt erkännande;diplomatické uznání;diplomáciai elismerés;diplomatieke erkenning;reconhecimento diplomático;дипломатическое признание;diplomaattinen tunnustus;外交承认
+headline_diplo;DIPLOMACY;DIPLOMATIE;DIPLOMATIE;DYPLOMACJA;DIPLOMACIA;DIPLOMAZIA;DIPLOMATI;DIPLOMACIE;DIPLOMÁCIA;DIPLOMATIE;DIPLOMACIA;ДИПЛОМАТИЯ;DIPLOMATIA;外交
+DIP_ACTIONS;Diplomatic actions;Actions diplomatiques;Diplomatische Aktionen;Działania dyplomatyczne;Acciones diplomáticas;Azioni diplomatiche;Diplomatiska åtgärder;Diplomatické akce;Diplomáciai lépések;Diplomatieke acties;Ações diplomáticas;Дипломатические действия;Diplomaattiset toimet;外交行动
+DIP_NAME_TITLE;Name;Nom;Name;Nazwa;Nombre;Nome;Namn;Název;Név;Naam;Nome;Название;Nimi;名称
+DIP_RELATIONS_TITLE;Rel.;Rel.;Bez.;Stos.;Rel.;Rel.;Rel.;Vzt.;Kapcs.;Rel.;Rel.;Отн.;Suht.;关系
+DIP_AGREEMENTS_TITLE;Agreements;Accords;Abkommen;Umowy;Acuerdos;Accordi;Avtal;Dohody;Megállapodások;Akkoorden;Acordos;Соглашения;Sopimukset;协议
+DIP_ALLIANCES_TITLE;Allies;Alliés;Verbündete;Sojusznicy;Aliados;Alleati;Allierade;Spojenci;Szövetségesek;Bondgenoten;Aliados;Союзники;Liittolaiset;盟友
+DIP_NEUTRALITY_TITLE;Neutr.;Neutr.;Neutr.;Neutr.;Neutr.;Neutr.;Neutr.;Neutr.;Seml.;Neutr.;Neutr.;Нейтр.;Puol.;中立
+DIP_DIPLOMACY;Diplomacy;Diplomatie;Diplomatie;Dyplomacja;Diplomacia;Diplomazia;Diplomati;Diplomacie;Diplomácia;Diplomatie;Diplomacia;Дипломатия;Diplomatia;外交
+DIP_LINKS;Links;Liens;Bindungen;Powiązania;Vínculos;Legami;Band;Vazby;Kapcsolatok;Banden;Vínculos;Связи;Siteet;联系
+DIP_UN_SHORT;UN;ONU;UNO;ONZ;ONU;ONU;FN;OSN;ENSZ;VN;ONU;ООН;YK;联合国
+DIP_ALL;All;Tous;Alle;Wszystkie;Todos;Tutti;Alla;Vše;Mind;Alle;Todos;Все;Kaikki;全部
+DIP_NEIGHBOURS;Neighbours;Voisins;Nachbarn;Sąsiedzi;Vecinos;Vicini;Grannar;Sousedé;Szomszédok;Buren;Vizinhos;Соседи;Naapurit;邻国
+DIP_NEUTRALS;Neutrals;Neutres;Neutrale;Neutralni;Neutrales;Neutrali;Neutrala;Neutrální;Semlegesek;Neutralen;Neutros;Нейтральные;Puolueettomat;中立国
+DIP_UNRECOGNISED;Unrecognised;Non reconnus;Nicht anerkannt;Nieuznani;No reconocidos;Non riconosciuti;Ej erkända;Neuznané;El nem ismert;Niet erkend;Não reconhecidos;Непризнанные;Tunnustamattomat;未承认
+DIP_SOVEREIGN;Sovereign;Souverains;Souverän;Suwerenne;Soberanos;Sovrani;Suveräna;Suverénní;Szuverén;Soeverein;Soberanos;Суверенные;Itsenäiset;主权国家
+DIP_CURRENT_RELATION;Relation;Relation;Beziehung;Stosunki;Relación;Relazione;Relation;Vztah;Kapcsolat;Relatie;Relação;Отношения;Suhde;关系
+DIP_OUR_INFLUENCE;Our influence;Notre influence;Unser Einfluss;Nasz wpływ;Nuestra influencia;Nostra influenza;Vårt inflytande;Náš vliv;Befolyásunk;Onze invloed;Nossa influência;Наше влияние;Vaikutusvaltamme;我方影响力
+DIP_ALLY_COUNT;Allies;Alliés;Verbündete;Sojusznicy;Aliados;Alleati;Allierade;Spojenci;Szövetségesek;Bondgenoten;Aliados;Союзники;Liittolaiset;盟友
+DIP_NEUTRALITY;Neutrality;Neutralité;Neutralität;Neutralność;Neutralidad;Neutralità;Neutralitet;Neutralita;Semlegesség;Neutraliteit;Neutralidade;Нейтралитет;Puolueettomuus;中立度
+DIP_OUR_NEUTRALITY;Our neutrality;Notre neutralité;Unsere Neutralität;Nasza neutralność;Nuestra neutralidad;Nostra neutralità;Vår neutralitet;Naše neutralita;Semlegességünk;Onze neutraliteit;Nossa neutralidade;Наш нейтралитет;Puolueettomuutemme;我方中立度
+DIP_STATUS;Status;Statut;Status;Status;Estatus;Status;Status;Status;Státusz;Status;Estatuto;Статус;Asema;地位
+DOMESTIC_NATION;Country;Pays;Land;Kraj;País;Paese;Land;Země;Ország;Land;País;Страна;Maa;国家
+DOMESTIC_RELATION;Relation;Relation;Beziehung;Stosunki;Relación;Relazione;Relation;Vztah;Kapcsolat;Relatie;Relação;Отношения;Suhde;关系
+PW_DIPLOMACY_ACTION;Action;Action;Aktion;Działanie;Acción;Azione;Åtgärd;Akce;Lépés;Actie;Ação;Действие;Toimi;行动
+europe;Europe;Europe;Europa;Europa;Europa;Europa;Europa;Evropa;Európa;Europa;Europa;Европа;Eurooppa;欧洲
+asia;Asia;Asie;Asien;Azja;Asia;Asia;Asien;Asie;Ázsia;Azië;Ásia;Азия;Aasia;亚洲
+africa;Africa;Afrique;Afrika;Afryka;África;Africa;Afrika;Afrika;Afrika;Afrika;África;Африка;Afrikka;非洲
+north_america;North America;Amérique du Nord;Nordamerika;Ameryka Płn.;Norteamérica;Nordamerica;Nordamerika;Sev. Amerika;Észak-Amerika;Noord-Amerika;América do Norte;Сев. Америка;Pohjois-Amerikka;北美洲
+south_america;South America;Amérique du Sud;Südamerika;Ameryka Płd.;Sudamérica;Sudamerica;Sydamerika;Již. Amerika;Dél-Amerika;Zuid-Amerika;América do Sul;Юж. Америка;Etelä-Amerikka;南美洲
+oceania;Oceania;Océanie;Ozeanien;Oceania;Oceanía;Oceania;Oceanien;Oceánie;Óceánia;Oceanië;Oceania;Океания;Oseania;大洋洲
+DIP_STATUS_SOVEREIGN;sovereign;souverain;souverän;suwerenny;soberano;sovrano;suverän;suverénní;szuverén;soeverein;soberano;суверенный;itsenäinen;主权
+DIP_STATUS_COLONY;colony;colonie;Kolonie;kolonia;colonia;colonia;koloni;kolonie;gyarmat;kolonie;colónia;колония;siirtomaa;殖民地
+DIP_STATUS_MANDATE;mandate;mandat;Mandat;mandat;mandato;mandato;mandat;mandát;mandátum;mandaat;mandato;мандат;mandaatti;托管地
+DIP_STATUS_PROTECTORATE;protectorate;protectorat;Protektorat;protektorat;protectorado;protettorato;protektorat;protektorát;protektorátus;protectoraat;protetorado;протекторат;protektoraatti;保护国
+DIP_LINE_ALLIED;Our ally;Notre allié;Unser Verbündeter;Nasz sojusznik;Nuestro aliado;Nostro alleato;Vår allierade;Náš spojenec;Szövetségesünk;Onze bondgenoot;Nosso aliado;Наш союзник;Liittolaisemme;我方盟友
+DIP_LINE_WE_GUARANTEE;We guarantee it;Nous le garantissons;Von uns garantiert;Gwarantujemy mu;Lo garantizamos;Lo garantiamo;Vi garanterar det;Ručíme za něj;Garantáljuk;Wij garanderen het;Garantimo-lo;Мы его гарантируем;Takaamme sen;我方担保
+DIP_LINE_GUARANTEES_US;Guarantees us;Nous garantit;Garantiert uns;Gwarantuje nam;Nos garantiza;Ci garantisce;Garanterar oss;Ručí za nás;Garantál minket;Garandeert ons;Garante-nos;Гарантирует нас;Takaa meidät;为我方担保
+DIP_LINE_OUR_ACCESS;Our access there;Notre accès chez lui;Unser Zugang dort;Nasz dostęp u niego;Nuestro acceso allí;Nostro accesso lì;Vårt tillträde där;Náš přístup u něj;Áthaladásunk nála;Onze toegang daar;Nosso acesso lá;Наш доступ к нему;Pääsymme sinne;我方通行权
+DIP_LINE_THEIR_ACCESS;Its access here;Son accès chez nous;Sein Zugang bei uns;Jego dostęp u nas;Su acceso aquí;Suo accesso da noi;Dess tillträde hos oss;Jeho přístup u nás;Áthaladása nálunk;Zijn toegang hier;Seu acesso aqui;Его доступ к нам;Sen pääsy meille;其通行权
+DIP_LINE_OUR_SUBJECT;Our dependency;Notre dépendant;Von uns abhängig;Nasza zależność;Nuestro dependiente;Nostro dipendente;Vårt beroende;Naše závislé území;Függő területünk;Onze afhankelijkheid;Nosso dependente;Наша зависимая территория;Alaisuutemme;我方附属
+DIP_LINE_OUR_OVERLORD;Our overlord;Notre suzerain;Unser Oberherr;Nasz suweren;Nuestro soberano;Nostro sovrano;Vår överherre;Náš suverén;Hűbérurunk;Onze opperheer;Nosso suserano;Наш сюзерен;Yliherramme;我方宗主
+DIP_LINE_WE_DO_NOT_RECOGNISE;Not recognised by us;Non reconnu par nous;Von uns nicht anerkannt;Nieuznany przez nas;No reconocido por nosotros;Non riconosciuto da noi;Ej erkänt av oss;Námi neuznaný;Általunk el nem ismert;Niet door ons erkend;Não reconhecido por nós;Не признан нами;Emme tunnusta;我方未承认
+DIP_LINE_THEY_DO_NOT_RECOGNISE;Does not recognise us;Ne nous reconnaît pas;Erkennt uns nicht an;Nie uznaje nas;No nos reconoce;Non ci riconosce;Erkänner inte oss;Neuznává nás;Nem ismer el minket;Erkent ons niet;Não nos reconhece;Не признаёт нас;Ei tunnusta meitä;不承认我方
+DIP_LINE_COLONY_OF;Colony of ;Colonie de ;Kolonie von ;Kolonia: ;Colonia de ;Colonia di ;Koloni under ;Kolonie: ;Gyarmata: ;Kolonie van ;Colónia de ;Колония: ;Siirtomaa: ;殖民地：
+DIP_LINE_MANDATE_OF;Mandate of ;Mandat de ;Mandat von ;Mandat: ;Mandato de ;Mandato di ;Mandat under ;Mandát: ;Mandátuma: ;Mandaat van ;Mandato de ;Мандат: ;Mandaatti: ;托管于：
+DIP_LINE_PROTECTORATE_OF;Protectorate of ;Protectorat de ;Protektorat von ;Protektorat: ;Protectorado de ;Protettorato di ;Protektorat under ;Protektorát: ;Protektorátusa: ;Protectoraat van ;Protetorado de ;Протекторат: ;Protektoraatti: ;保护国：
+DIP_LINE_SUBJECTS;Dependencies: ;Dépendants : ;Abhängige: ;Zależności: ;Dependientes: ;Dipendenti: ;Beroenden: ;Závislá území: ;Függő területek: ;Afhankelijkheden: ;Dependentes: ;Зависимые: ;Alaiset: ;附属：
+DIP_LINE_NONE;No link;Aucun lien;Keine Bindung;Brak powiązań;Sin vínculos;Nessun legame;Inga band;Žádná vazba;Nincs kapcsolat;Geen band;Sem vínculos;Нет связей;Ei siteitä;无联系
+DIP_ACTION_IMPROVE_RELATION;Improve relations;Améliorer les relations;Beziehungen verbessern;Poprawić stosunki;Mejorar relaciones;Migliorare relazioni;Förbättra relationer;Zlepšit vztahy;Kapcsolat javítása;Relaties verbeteren;Melhorar relações;Улучшить отношения;Paranna suhteita;改善关系
+DIP_ACTION_WORSEN_RELATION;Worsen relations;Dégrader les relations;Beziehungen verschlechtern;Pogorszyć stosunki;Empeorar relaciones;Peggiorare relazioni;Försämra relationer;Zhoršit vztahy;Kapcsolat rontása;Relaties verslechteren;Piorar relações;Ухудшить отношения;Huononna suhteita;恶化关系
+DIP_ACTION_PROPOSE_ALLIANCE;Propose alliance;Proposer une alliance;Bündnis anbieten;Zaproponować sojusz;Proponer alianza;Proporre alleanza;Föreslå allians;Navrhnout spojenectví;Szövetség ajánlása;Bondgenootschap voorstellen;Propor aliança;Предложить союз;Ehdota liittoa;提议结盟
+DIP_ACTION_CANCEL_ALLIANCE;Break alliance;Rompre l'alliance;Bündnis kündigen;Zerwać sojusz;Romper alianza;Rompere alleanza;Bryta alliansen;Zrušit spojenectví;Szövetség felbontása;Bondgenootschap verbreken;Romper aliança;Разорвать союз;Pura liitto;解除同盟
+DIP_ACTION_GUARANTEE;Guarantee independence;Garantir l'indépendance;Unabhängigkeit garantieren;Gwarantować niepodległość;Garantizar independencia;Garantire indipendenza;Garantera självständighet;Zaručit nezávislost;Függetlenség garantálása;Onafhankelijkheid garanderen;Garantir independência;Гарантировать независимость;Takaa itsenäisyys;担保独立
+DIP_ACTION_REVOKE_GUARANTEE;Revoke guarantee;Retirer la garantie;Garantie zurückziehen;Wycofać gwarancję;Retirar garantía;Revocare garanzia;Återkalla garanti;Odvolat záruku;Garancia visszavonása;Garantie intrekken;Retirar garantia;Отозвать гарантию;Peru takuu;撤销担保
+DIP_ACTION_ASK_MILITARY_ACCESS;Ask military access;Demander l'accès militaire;Militärzugang erbitten;Poprosić o dostęp;Pedir acceso militar;Chiedere accesso militare;Begära militärt tillträde;Požádat o přístup;Áthaladás kérése;Militaire toegang vragen;Pedir acesso militar;Запросить доступ;Pyydä kauttakulkua;请求军事通行
+DIP_ACTION_GIVE_MILITARY_ACCESS;Give military access;Accorder l'accès militaire;Militärzugang gewähren;Udzielić dostępu;Dar acceso militar;Concedere accesso militare;Ge militärt tillträde;Udělit přístup;Áthaladás engedélyezése;Militaire toegang geven;Dar acesso militar;Предоставить доступ;Anna kauttakulku;给予军事通行
+DIP_ACTION_REVOKE_MILITARY_ACCESS;Revoke access given;Retirer l'accès accordé;Gewährten Zugang entziehen;Cofnąć udzielony dostęp;Retirar acceso dado;Revocare accesso dato;Återkalla tillträde;Odebrat udělený přístup;Engedély visszavonása;Gegeven toegang intrekken;Retirar acesso dado;Отозвать данный доступ;Peru annettu pääsy;撤销给予的通行
+DIP_ACTION_RENOUNCE_MILITARY_ACCESS;Renounce our access;Renoncer à notre accès;Auf Zugang verzichten;Zrzec się dostępu;Renunciar a acceso;Rinunciare all'accesso;Avstå tillträde;Vzdát se přístupu;Lemondás az áthaladásról;Afzien van toegang;Renunciar ao acesso;Отказаться от доступа;Luovu pääsystä;放弃我方通行
+DIP_ACTION_RECOGNISE;Recognise;Reconnaître;Anerkennen;Uznać;Reconocer;Riconoscere;Erkänna;Uznat;Elismerés;Erkennen;Reconhecer;Признать;Tunnusta;承认
+DIP_RESULT_SENT;Sent:;Envoyée :;Gesendet:;Wysłano:;Enviada:;Inviata:;Skickad:;Odesláno:;Elküldve:;Verzonden:;Enviada:;Отправлено:;Lähetetty:;已发送：
+DIP_RESULT_ACCEPTED;Accepted:;Acceptée :;Angenommen:;Przyjęto:;Aceptada:;Accettata:;Accepterad:;Přijato:;Elfogadva:;Aanvaard:;Aceita:;Принято:;Hyväksytty:;已接受：
+DIP_RESULT_DECLINED;Declined:;Refusée :;Abgelehnt:;Odrzucono:;Rechazada:;Rifiutata:;Avböjd:;Odmítnuto:;Elutasítva:;Geweigerd:;Recusada:;Отклонено:;Hylätty:;已拒绝：
+DIP_RESULT_REFUSED;Not possible:;Impossible :;Nicht möglich:;Niemożliwe:;No posible:;Non possibile:;Inte möjligt:;Nelze:;Nem lehetséges:;Niet mogelijk:;Impossível:;Невозможно:;Ei mahdollista:;无法执行：
+DIP_ACTION_IMPROVE_RELATION_DESC;Diplomatic gestures towards this country.;Gestes diplomatiques envers ce pays.;;;;;;;;;;;;
+DIP_ACTION_WORSEN_RELATION_DESC;Diplomatic hostility towards this country.;Hostilité diplomatique envers ce pays.;;;;;;;;;;;;
+DIP_ACTION_PROPOSE_ALLIANCE_DESC;Mutual defence: each country commits to defend the other.;Défense mutuelle : chaque pays s'engage à défendre l'autre.;;;;;;;;;;;;
+DIP_ACTION_CANCEL_ALLIANCE_DESC;Ends the mutual defence commitment.;Met fin à l'engagement de défense mutuelle.;;;;;;;;;;;;
+DIP_ACTION_GUARANTEE_DESC;We commit to defend this country if it is attacked, no answer needed.;Nous nous engageons à défendre ce pays s'il est attaqué, sans réponse de sa part.;;;;;;;;;;;;
+DIP_ACTION_REVOKE_GUARANTEE_DESC;We withdraw our commitment to defend this country.;Nous retirons notre engagement à défendre ce pays.;;;;;;;;;;;;
+DIP_ACTION_ASK_MILITARY_ACCESS_DESC;Our forces may cross and be stationed in this country.;Nos forces pourront traverser ce pays et y stationner.;;;;;;;;;;;;
+DIP_ACTION_GIVE_MILITARY_ACCESS_DESC;Its forces may cross and be stationed in our country.;Ses forces pourront traverser notre pays et y stationner.;;;;;;;;;;;;
+DIP_ACTION_REVOKE_MILITARY_ACCESS_DESC;Withdraws the access we gave this country.;Retire l'accès que nous avions accordé à ce pays.;;;;;;;;;;;;
+DIP_ACTION_RENOUNCE_MILITARY_ACCESS_DESC;Gives up the access this country gave us.;Renonce à l'accès que ce pays nous avait accordé.;;;;;;;;;;;;
+DIP_ACTION_RECOGNISE_DESC;Diplomatic recognition: opens relations and treaties with this country.;Reconnaissance diplomatique : ouvre les relations et les traités avec ce pays.;;;;;;;;;;;;
+DIP_REFUSAL_NONE;;;;;;;;;;;;;;
+DIP_REFUSAL_SELF;this is our own country;c'est notre propre pays;;;;;;;;;;;;
+DIP_REFUSAL_NOT_SOVEREIGN;our country depends on an overlord;notre pays dépend d'un suzerain;;;;;;;;;;;;
+DIP_REFUSAL_TARGET_NOT_SOVEREIGN;this country depends on an overlord;ce pays dépend d'un suzerain;;;;;;;;;;;;
+DIP_REFUSAL_NOT_RECOGNISED;no mutual recognition;pas de reconnaissance mutuelle;;;;;;;;;;;;
+DIP_REFUSAL_NO_INFLUENCE;not enough influence;influence insuffisante;;;;;;;;;;;;
+DIP_REFUSAL_NEUTRALITY;our neutrality is too high (80 or more);notre neutralité est trop élevée (80 ou plus);;;;;;;;;;;;
+DIP_REFUSAL_ALREADY_DONE;already in place;déjà en place;;;;;;;;;;;;
+DIP_REFUSAL_NOTHING_TO_UNDO;nothing to undo;rien à annuler;;;;;;;;;;;;
+DIP_REFUSAL_RELATION_AT_LIMIT;relation already at its limit;relation déjà à sa limite;;;;;;;;;;;;
+DIP_DETAILS_CHOOSE;Select a country in the list, then point at an action to see its cost and the expected answer.;Choisissez un pays dans la liste, puis survolez une action pour voir son coût et la réponse attendue.;;;;;;;;;;;;
+DIP_DETAILS_INFLUENCE;Influence: ;Influence : ;;;;;;;;;;;;
+DIP_DETAILS_COST;Cost: ;Coût : ;;;;;;;;;;;;
+DIP_DETAILS_AVAILABLE;influence (available: ;influence (disponible : ;;;;;;;;;;;;
+DIP_DETAILS_BLOCKED;Not possible: ;Impossible : ;;;;;;;;;;;;
+DIP_DETAILS_WILL_ACCEPT;Expected answer: accepted;Réponse attendue : acceptée;;;;;;;;;;;;
+DIP_DETAILS_WILL_DECLINE;Expected answer: declined (;Réponse attendue : refusée (;;;;;;;;;;;;
+DIP_DETAILS_THEIR_NEUTRALITY;its neutrality ;sa neutralité ;;;;;;;;;;;;
+DIP_DETAILS_RELATION_NEEDED;relation ;relation ;;;;;;;;;;;;
+DIP_DETAILS_RELATION;Relation: ;Relation : ;;;;;;;;;;;;
+DIP_DETAILS_IF_ACCEPTED;if accepted;si acceptée;;;;;;;;;;;;
+DIP_DETAILS_IF_DECLINED;if declined;si refusée;;;;;;;;;;;;

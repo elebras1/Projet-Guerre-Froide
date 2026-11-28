@@ -2,6 +2,9 @@
   "com.badlogic.gdx.scenes.scene2d.ui.ScrollPane$ScrollPaneStyle": {
       "default": {
           "vScrollKnob": "slider_standard2"
+      },
+      "short": {
+          "vScrollKnob": "scroller_vertical_slider_short"
       }
   },
   "com.badlogic.gdx.scenes.scene2d.ui.Slider$SliderStyle": {
