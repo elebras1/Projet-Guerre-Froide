@@ -65,7 +65,7 @@ public class EventWindow extends UiWindow {
                 y + OPTION_NOTE_Y, OPTION_NOTE_WIDTH, OPTION_TEXT_HEIGHT, Align.right, UiAnchor.UPPER_LEFT);
             this.optionNames[o].setTouchable(Touchable.disabled);
             this.optionNotes[o].setTouchable(Touchable.disabled);
-            ui.onClick(this.options[o], () -> listener.onEventOptionClicked(option));
+            ui.onClick(this.options[o], () -> listener.onEventOptionClicked(this, option));
         }
         ui.draggable(this);
     }
