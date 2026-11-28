@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.system.event;
 
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import io.github.elebras1.flecs.Entity;
 import io.github.elebras1.flecs.EntityView;
@@ -388,6 +389,60 @@ public final class Effects {
             int value = Math.clamp(relation(context, context.country, otherId) + this.value, MIN_RELATION, MAX_RELATION);
             setRelation(context, context.country, otherId, value);
             setRelation(context, otherId, context.country, value);
+        }
+    }
+
+    public record Alliance(Target other, boolean create) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long otherId = this.other.resolve(context);
+            if (otherId == 0 || otherId == context.country) {
+                return;
+            }
+            if (this.create) {
+                DiplomacyUtils.ally(context.world, context.ecsConstants, context.country, otherId);
+            } else {
+                DiplomacyUtils.breakAlliance(context.world, context.ecsConstants, context.country, otherId);
+            }
+        }
+    }
+
+    public record Guarantee(Target other) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long otherId = this.other.resolve(context);
+            if (otherId != 0 && otherId != context.country) {
+                DiplomacyUtils.guarantee(context.world, context.ecsConstants, context.country, otherId);
+            }
+        }
+    }
+
+    public record MilitaryAccess(Target host) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long hostId = this.host.resolve(context);
+            if (hostId != 0 && hostId != context.country) {
+                DiplomacyUtils.grantMilitaryAccess(context.world, context.ecsConstants, context.country, hostId);
+            }
+        }
+    }
+
+    public record SubjectStatus(Target subject, boolean independence, int pendingIndex) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long subjectId = this.subject.resolve(context);
+            if (subjectId == 0 || !context.registry.exists(subjectId)) {
+                context.registry.countPendingEffect(this.pendingIndex);
+                return;
+            }
+            if (DiplomacyUtils.overlord(context.world, context.ecsConstants, subjectId) != context.country) {
+                return;
+            }
+            if (this.independence) {
+                DiplomacyUtils.free(context.world, context.ecsConstants, subjectId);
+            } else if (!context.world.obtainEntityView(subjectId).has(context.ecsConstants.isPuppetOf(), context.country)) {
+                DiplomacyUtils.makeProtectorate(context.world, context.ecsConstants, context.country, subjectId);
+            }
         }
     }
 

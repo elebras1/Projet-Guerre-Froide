@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.system.event;
 
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import io.github.elebras1.flecs.EntityView;
 
 public final class Conditions {
@@ -187,18 +188,24 @@ public final class Conditions {
     public record VassalOf(Target overlord) implements Condition {
         @Override
         public int test(EventContext context) {
-            EntityView country = context.world.obtainEntityView(context.country);
             long overlordId = this.overlord.resolve(context);
-            return Condition.of(country.has(context.ecsConstants.isPuppetOf(), overlordId) || country.has(context.ecsConstants.isColonyOf(), overlordId));
+            return Condition.of(overlordId != 0 && DiplomacyUtils.overlord(context.world, context.ecsConstants, context.country) == overlordId);
         }
     }
 
     public record IsSubject(boolean expected) implements Condition {
         @Override
         public int test(EventContext context) {
-            EntityView country = context.world.obtainEntityView(context.country);
-            boolean subject = country.target(context.ecsConstants.isPuppetOf(), 0) != 0 || country.target(context.ecsConstants.isColonyOf(), 0) != 0;
+            boolean subject = !DiplomacyUtils.sovereign(context.world, context.ecsConstants, context.country);
             return Condition.of(subject == this.expected);
+        }
+    }
+
+    public record HasMilitaryAccess(Target host) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            long hostId = this.host.resolve(context);
+            return Condition.of(hostId != 0 && DiplomacyUtils.hasMilitaryAccess(context.world, context.ecsConstants, context.country, hostId));
         }
     }
 

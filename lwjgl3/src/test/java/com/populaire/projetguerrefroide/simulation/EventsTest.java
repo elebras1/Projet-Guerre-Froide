@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.component.PendingEvent;
 import com.populaire.projetguerrefroide.component.PendingEventView;
 import com.populaire.projetguerrefroide.protocol.command.SetEventPreferenceCommand;
 import com.populaire.projetguerrefroide.protocol.command.TakeDecisionCommand;
+import com.populaire.projetguerrefroide.protocol.event.EventRing;
 import com.populaire.projetguerrefroide.simulation.command.CommandService;
 import com.populaire.projetguerrefroide.system.event.DecisionDefinition;
 import com.populaire.projetguerrefroide.system.event.EventDefinition;
@@ -117,7 +118,7 @@ public class EventsTest {
         SimulationContext simulationContext = new SimulationContext(ecsWorld);
         EconomyPipelines economyPipelines = new EconomyPipelines(simulationContext);
         SimulationState state = new SimulationState();
-        CommandService commands = new CommandService(simulationContext, economyPipelines, state);
+        CommandService commands = new CommandService(simulationContext, economyPipelines, state, new EventRing(16));
         new WorldLoader(new WorldDaoImpl()).createWorld(simulationContext);
         EcsConstants ecsConstants = simulationContext.getEcsConstants();
         economyPipelines.initialize();

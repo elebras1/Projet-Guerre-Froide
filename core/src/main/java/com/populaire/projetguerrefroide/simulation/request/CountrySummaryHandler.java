@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.CountrySummary;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.FlecsSystem;
@@ -49,7 +50,7 @@ public final class CountrySummaryHandler extends RequestHandler<CountrySummary> 
         CountryView countryData = country.getMutView(Country.class);
         long governmentId = countryData.governmentId();
         long headOfStateId = countryData.headOfStateId();
-        long colonizerId = country.target(this.ecsConstants.isColonyOf());
+        long colonizerId = DiplomacyUtils.administrator(this.ecsWorld, this.ecsConstants, this.countryId);
         if (colonizerId != 0) {
             headOfStateId = this.ecsWorld.obtainEntityView(colonizerId).<CountryMutView>getMutView(Country.class).headOfStateId();
         }

@@ -60,6 +60,11 @@ public class EcsConstants {
     private static final String IS_PUPPET_OF = "IsPuppetOf";
     private static final String COLONIZES = "Colonizes";
     private static final String IS_COLONY_OF = "IsColonyOf";
+    private static final String MANDATES = "Mandates";
+    private static final String IS_MANDATE_OF = "IsMandateOf";
+    private static final String HAS_MILITARY_ACCESS_IN = "HasMilitaryAccessIn";
+    private static final String GRANTS_MILITARY_ACCESS_TO = "GrantsMilitaryAccessTo";
+    private static final String DOES_NOT_RECOGNISE = "DoesNotRecognise";
     private static final String COUNTRY_FLAG = "CountryFlag";
     private static final String GLOBAL_FLAG_SET = "GlobalFlagSet";
     private static final String EVENT_FIRED = "EventFired";
@@ -110,6 +115,11 @@ public class EcsConstants {
     private final long isPuppetOf;
     private final long colonizes;
     private final long isColonyOf;
+    private final long mandates;
+    private final long isMandateOf;
+    private final long hasMilitaryAccessIn;
+    private final long grantsMilitaryAccessTo;
+    private final long doesNotRecognise;
     private final long countryFlag;
     private final long globalFlagSet;
     private final long eventFired;
@@ -210,6 +220,11 @@ public class EcsConstants {
         this.isPuppetOf = ecsWorld.entity(IS_PUPPET_OF);
         this.colonizes = ecsWorld.entity(COLONIZES);
         this.isColonyOf = ecsWorld.entity(IS_COLONY_OF);
+        this.mandates = ecsWorld.entity(MANDATES);
+        this.isMandateOf = ecsWorld.entity(IS_MANDATE_OF);
+        this.hasMilitaryAccessIn = ecsWorld.entity(HAS_MILITARY_ACCESS_IN);
+        this.grantsMilitaryAccessTo = ecsWorld.entity(GRANTS_MILITARY_ACCESS_TO);
+        this.doesNotRecognise = ecsWorld.entity(DOES_NOT_RECOGNISE);
         this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
         this.globalFlagSet = ecsWorld.entity(GLOBAL_FLAG_SET);
         this.eventFired = ecsWorld.entity(EVENT_FIRED);
@@ -835,6 +850,26 @@ public class EcsConstants {
         return this.isColonyOf;
     }
 
+    public long mandates() {
+        return this.mandates;
+    }
+
+    public long isMandateOf() {
+        return this.isMandateOf;
+    }
+
+    public long hasMilitaryAccessIn() {
+        return this.hasMilitaryAccessIn;
+    }
+
+    public long grantsMilitaryAccessTo() {
+        return this.grantsMilitaryAccessTo;
+    }
+
+    public long doesNotRecognise() {
+        return this.doesNotRecognise;
+    }
+
     public long ressourceGoodTag() {
         return this.ressourceGoodTag;
     }
@@ -949,6 +984,8 @@ public class EcsConstants {
             case "guarantee" -> isFirstCountry ? this.guarantees() : this.isGuaranteedBy();
             case "puppet_state" -> isFirstCountry ? this.isPuppetMasterOf() : this.isPuppetOf();
             case "colony" -> isFirstCountry ? this.colonizes() : this.isColonyOf();
+            case "mandate" -> isFirstCountry ? this.mandates() : this.isMandateOf();
+            case "military_access" -> isFirstCountry ? this.hasMilitaryAccessIn() : this.grantsMilitaryAccessTo();
             default -> throw new IllegalArgumentException("Invalid alliance type: " + type);
         };
     }

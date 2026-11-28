@@ -7,8 +7,8 @@ import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.MapModeColors;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.util.ColorUtils;
-import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
@@ -84,12 +84,8 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
     }
 
     private int countryColor(long countryId) {
-        EntityView country = this.ecsWorld.obtainEntityView(countryId);
-        long colonizerId = country.target(this.ecsConstants.isColonyOf());
-        if (colonizerId != 0) {
-            return this.ecsWorld.obtainEntityView(colonizerId).<ColorMutView>getMutView(Color.class).value();
-        }
-        return country.<ColorMutView>getMutView(Color.class).value();
+        long colonizerId = DiplomacyUtils.administrator(this.ecsWorld, this.ecsConstants, countryId);
+        return this.ecsWorld.obtainEntityView(colonizerId != 0 ? colonizerId : countryId).<ColorMutView>getMutView(Color.class).value();
     }
 
     private void colorIdeology(int provinceColor, long ownerId) {

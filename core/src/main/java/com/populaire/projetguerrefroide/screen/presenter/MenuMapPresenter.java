@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.CharArray;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
+import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
@@ -40,6 +41,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<Message> messages;
     private final TextFormat textFormat;
+    private static final String[] DIPLOMATIC_ACTION_KEYS = diplomaticActionKeys();
     private final CharArray lawText = new CharArray(96);
 
     private record Message(MessageCategory category, String text) {
@@ -95,6 +97,24 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
             }
             lawResults.clear();
+            this.refreshMessages();
+        }
+        ObjectList<GameSession.DiplomacyResult> diplomacyResults = this.session.pendingDiplomacyResults();
+        if (!diplomacyResults.isEmpty()) {
+            UiCatalog catalog = this.session.uiCatalog();
+            for (int i = 0; i < diplomacyResults.size(); i++) {
+                GameSession.DiplomacyResult result = diplomacyResults.get(i);
+                int countryIndex = catalog.catalog().countries().indexOf(result.countryId());
+                String actionKey = DIPLOMATIC_ACTION_KEYS[result.action().ordinal()];
+                String key = result.accepted() ? "LOG_DIPLOMACY_ACCEPTED" : "LOG_DIPLOMACY_DECLINED";
+                CharArray text = this.lawText;
+                text.clear();
+                text.append(this.uiContext.getLocalisation().getOrDefault(key, key)).append(' ')
+                    .append(this.uiContext.getLocalisation().getOrDefault(actionKey, actionKey)).append(" : ")
+                    .append(catalog.localized(catalog.catalog().countries().nameId(countryIndex)));
+                this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
+            }
+            diplomacyResults.clear();
             this.refreshMessages();
         }
         ObjectList<GameSession.WorldNews> worldNews = this.session.pendingWorldNews();
@@ -335,5 +355,14 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
         }
         list.layout();
         list.setScrollPercentY(1f);
+    }
+
+    private static String[] diplomaticActionKeys() {
+        DiplomaticAction[] actions = DiplomaticAction.values();
+        String[] keys = new String[actions.length];
+        for (int a = 0; a < actions.length; a++) {
+            keys[a] = "DIPLOMATIC_ACTION_" + actions[a].name();
+        }
+        return keys;
     }
 }

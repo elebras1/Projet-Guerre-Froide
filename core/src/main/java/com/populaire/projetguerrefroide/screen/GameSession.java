@@ -5,6 +5,7 @@ import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.LoadingStage;
 import com.populaire.projetguerrefroide.protocol.SimulationChannel;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
+import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.protocol.event.EventRing;
 import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
@@ -21,6 +22,7 @@ public final class GameSession implements Disposable {
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<LawResult> pendingLawResults;
     private final ObjectList<WorldNews> pendingWorldNews;
+    private final ObjectList<DiplomacyResult> pendingDiplomacyResults;
     private boolean countryEventsReceived;
     private int rejectedCommands;
     private UiCatalog uiCatalog;
@@ -34,6 +36,7 @@ public final class GameSession implements Disposable {
         this.pendingBuildingLevelUps = new ObjectList<>();
         this.pendingLawResults = new ObjectList<>();
         this.pendingWorldNews = new ObjectList<>();
+        this.pendingDiplomacyResults = new ObjectList<>();
     }
 
     public LoadingStage loadingStage() {
@@ -71,6 +74,8 @@ public final class GameSession implements Disposable {
                 this.pendingLawResults.add(new LawResult(events.first(), kind == EventKind.LAW_ENACTED, (float) events.value()));
             } else if (kind == EventKind.COUNTRY_EVENT) {
                 this.countryEventsReceived = true;
+            } else if (kind == EventKind.DIPLOMACY_RESULT) {
+                this.pendingDiplomacyResults.add(new DiplomacyResult(events.first(), DiplomaticAction.of((int) events.second()), events.value() > 0d));
             } else if (kind == EventKind.WORLD_NEWS) {
                 this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
             }
@@ -83,6 +88,10 @@ public final class GameSession implements Disposable {
 
     public ObjectList<LawResult> pendingLawResults() {
         return this.pendingLawResults;
+    }
+
+    public ObjectList<DiplomacyResult> pendingDiplomacyResults() {
+        return this.pendingDiplomacyResults;
     }
 
     public ObjectList<WorldNews> pendingWorldNews() {
@@ -147,6 +156,9 @@ public final class GameSession implements Disposable {
     }
 
     public record LawResult(long lawId, boolean passed, float support) {
+    }
+
+    public record DiplomacyResult(long countryId, DiplomaticAction action, boolean accepted) {
     }
 
     public record WorldNews(long eventId, long countryId) {

@@ -1,66 +1,6 @@
 {
     "alliances": [
         {
-            "country1": "USA",
-            "country2": "WBR",
-            "type": "standard"
-        },
-        {
-            "country1": "CSX",
-            "country2": "CHI",
-            "type": "standard"
-        },
-        {
-            "country1": "USA",
-            "country2": "ENG",
-            "type": "guarantee"
-        },
-        {
-            "country1": "USA",
-            "country2": "FRA",
-            "type": "guarantee"
-        },
-        {
-            "country1": "USA",
-            "country2": "FRG",
-            "type": "guarantee"
-        },
-        {
-            "country1": "USA",
-            "country2": "WBR",
-            "type": "guarantee"
-        },
-        {
-            "country1": "EGY",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
-            "country1": "JOR",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
-            "country1": "SYR",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
-            "country1": "LEB",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
-            "country1": "IRQ",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
-            "country1": "SAU",
-            "country2": "PAL",
-            "type": "guarantee"
-        },
-        {
             "country1": "FRA",
             "country2": "IDC",
             "type": "colony"
@@ -123,7 +63,7 @@
         {
             "country1": "AST",
             "country2": "PAG",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "ENG",
@@ -143,7 +83,7 @@
         {
             "country1": "ENG",
             "country2": "NRU",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "ENG",
@@ -153,12 +93,12 @@
         {
             "country1": "USA",
             "country2": "MAR",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "USA",
             "country2": "MIC",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "HOL",
@@ -223,7 +163,7 @@
         {
             "country1": "ENG",
             "country2": "JOR",
-            "type": "puppet_state"
+            "type": "mandate"
         },
         {
             "country1": "FRA",
@@ -237,23 +177,8 @@
         },
         {
             "country1": "ENG",
-            "country2": "KWT",
-            "type": "guarantee"
-        },
-        {
-            "country1": "ENG",
-            "country2": "BAH",
-            "type": "guarantee"
-        },
-        {
-            "country1": "ENG",
-            "country2": "QTR",
-            "type": "guarantee"
-        },
-        {
-            "country1": "ENG",
             "country2": "PAL",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "FRA",
@@ -308,7 +233,7 @@
         {
             "country1": "ENG",
             "country2": "TNG",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "ENG",
@@ -338,12 +263,12 @@
         {
             "country1": "BEL",
             "country2": "RWD",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "BEL",
             "country2": "BRD",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "FRA",
@@ -363,7 +288,7 @@
         {
             "country1": "FRA",
             "country2": "CAM",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "FRA",
@@ -383,7 +308,7 @@
         {
             "country1": "FRA",
             "country2": "TOG",
-            "type": "colony"
+            "type": "mandate"
         },
         {
             "country1": "FRA",
@@ -464,6 +389,171 @@
             "country1": "SPA",
             "country2": "IFN",
             "type": "colony"
+        },
+        {
+            "country1": "ENG",
+            "country2": "KWT",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "ENG",
+            "country2": "BAH",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "ENG",
+            "country2": "QTR",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "CHI",
+            "country2": "CSX",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "CHI",
+            "country2": "CGX",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "CHI",
+            "country2": "CXB",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "CHI",
+            "country2": "CYN",
+            "type": "puppet_state"
+        },
+        {
+            "country1": "ENG",
+            "country2": "POR",
+            "type": "standard"
+        },
+        {
+            "country1": "ENG",
+            "country2": "IRQ",
+            "type": "standard"
+        },
+        {
+            "country1": "CZE",
+            "country2": "SOV",
+            "type": "standard"
+        },
+        {
+            "country1": "SOV",
+            "country2": "MON",
+            "type": "standard"
+        },
+        {
+            "country1": "ENG",
+            "country2": "EGY",
+            "type": "standard"
+        },
+        {
+            "country1": "ENG",
+            "country2": "SOV",
+            "type": "standard"
+        },
+        {
+            "country1": "AST",
+            "country2": "NZL",
+            "type": "standard"
+        },
+        {
+            "country1": "FRA",
+            "country2": "SOV",
+            "type": "standard"
+        },
+        {
+            "country1": "YUG",
+            "country2": "SOV",
+            "type": "standard"
+        },
+        {
+            "country1": "POL",
+            "country2": "SOV",
+            "type": "standard"
+        },
+        {
+            "country1": "SOV",
+            "country2": "CHI",
+            "type": "standard"
+        },
+        {
+            "country1": "CAN",
+            "country2": "ENG",
+            "type": "military_access"
+        },
+        {
+            "country1": "CHC",
+            "country2": "SOV",
+            "type": "military_access"
+        },
+        {
+            "country1": "CHI",
+            "country2": "IDC",
+            "type": "military_access"
+        },
+        {
+            "country1": "ENG",
+            "country2": "AST",
+            "type": "military_access"
+        },
+        {
+            "country1": "ENG",
+            "country2": "FRA",
+            "type": "military_access"
+        },
+        {
+            "country1": "ENG",
+            "country2": "JAP",
+            "type": "military_access"
+        },
+        {
+            "country1": "SOV",
+            "country2": "BUL",
+            "type": "military_access"
+        },
+        {
+            "country1": "SOV",
+            "country2": "CZE",
+            "type": "military_access"
+        },
+        {
+            "country1": "SOV",
+            "country2": "HUN",
+            "type": "military_access"
+        },
+        {
+            "country1": "SOV",
+            "country2": "POL",
+            "type": "military_access"
+        },
+        {
+            "country1": "SOV",
+            "country2": "ROM",
+            "type": "military_access"
+        },
+        {
+            "country1": "USA",
+            "country2": "CHI",
+            "type": "military_access"
+        },
+        {
+            "country1": "USA",
+            "country2": "ENG",
+            "type": "military_access"
+        },
+        {
+            "country1": "USA",
+            "country2": "FRA",
+            "type": "military_access"
+        },
+        {
+            "country1": "USA",
+            "country2": "ITA",
+            "type": "military_access"
         }
     ]
 }

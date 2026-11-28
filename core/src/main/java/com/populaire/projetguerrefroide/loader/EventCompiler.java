@@ -19,13 +19,12 @@ final class EventCompiler {
     private static final Set<String> UNKNOWN_PREDICATES = Set.of("defcon", "num_of_centrifuges_greater", "num_of_warheads_greater",
         "total_amount_of_divisions", "total_amount_of_planes", "total_amount_of_ships", "total_amount_of_brigades", "treasury", "supplies",
         "fuel", "influence", "revolt_risk", "num_of_revolts", "revolt_percentage", "organisation", "is_org_member", "is_org_leader",
-        "same_faction", "same_culture", "same_religion", "military_access", "port", "country_units_in_province", "has_special_building",
+        "same_faction", "same_culture", "same_religion", "port", "country_units_in_province", "has_special_building",
         "check_variable");
     private static final Set<String> NULL_QUANTITIES = Set.of("war_exhaustion", "naval_battles_fought", "air_battles_fought", "total_sunk_by_us");
     private static final Set<String> NULL_RELATIONS = Set.of("war_with", "truce_with", "embargoed_by");
     private static final Set<String> PENDING_EFFECTS = Set.of("war", "end_war", "join_war", "limited_war", "war_exhaustion",
-        "create_alliance", "leave_alliance", "military_access", "non_aggression_pact", "guarantee", "influence", "release",
-        "release_vassal", "inherit", "change_tag", "create_vassal", "liberate_puppet", "secede_province", "add_core", "remove_core",
+        "influence", "inherit", "change_tag", "secede_province", "add_core", "remove_core",
         "capital", "create_revolt", "revolt_risk", "start_voting", "join_organisation", "outlaw_party", "government",
         "kill_random_leaders", "naval_base", "air_base", "anti_air", "infra", "treasury", "supplies", "fuel", "set_variable",
         "change_variable", "chg_global_var");
@@ -215,6 +214,7 @@ final class EventCompiler {
             }
             case "alliance_with" -> new Conditions.HasRelationship(this.ecsConstants.alliedWith(), this.target(value));
             case "guarantee" -> new Conditions.HasRelationship(this.ecsConstants.guarantees(), this.target(value));
+            case "military_access" -> new Conditions.HasMilitaryAccess(this.target(value));
             case "vassal_of" -> new Conditions.VassalOf(this.target(value));
             case "is_subject" -> new Conditions.IsSubject(this.bool(value));
             case "neighbour" -> new Conditions.Neighbour(this.target(value));
@@ -416,6 +416,13 @@ final class EventCompiler {
                 yield this.isMinister(id) ? new Effects.SetLeader(id, 0, headOfState) : new Effects.SetLeader(0, id, headOfState);
             }
             case "kill_leader" -> new Effects.KillLeader(this.entity(value, Minister.class));
+            case "create_alliance" -> new Effects.Alliance(this.target(value), true);
+            case "leave_alliance" -> new Effects.Alliance(this.target(value), false);
+            case "guarantee" -> new Effects.Guarantee(this.target(value));
+            case "military_access" -> new Effects.MilitaryAccess(this.target(value));
+            case "release", "liberate_puppet" -> new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key));
+            case "release_vassal", "create_vassal" -> new Effects.SubjectStatus(this.target(value), false, this.registry.pendingEffect(key));
+            case "non_aggression_pact" -> new Effects.EffectList(new Effect[0]);
             default -> throw this.error("effet " + key + " inconnu");
         };
     }

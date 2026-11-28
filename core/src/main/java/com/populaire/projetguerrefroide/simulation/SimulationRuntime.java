@@ -226,7 +226,7 @@ public final class SimulationRuntime implements SimulationChannel {
         this.state = new SimulationState();
         this.requestService = new RequestService(simulationContext, this.state, this.header, this.economyPipelines.getEventEngine());
         this.ecsConstants = simulationContext.getEcsConstants();
-        this.commandService = new CommandService(simulationContext, this.economyPipelines, this.state);
+        this.commandService = new CommandService(simulationContext, this.economyPipelines, this.state, this.events);
         this.clock = new SimulationClock();
         if (this.debugMode) {
             this.startRest();

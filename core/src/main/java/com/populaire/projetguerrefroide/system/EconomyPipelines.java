@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.system.building.*;
 import com.populaire.projetguerrefroide.system.construction.*;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyMonthlySystem;
 import com.populaire.projetguerrefroide.system.event.EventSystem;
 import com.populaire.projetguerrefroide.system.market.*;
 import com.populaire.projetguerrefroide.system.military.*;
@@ -393,6 +394,7 @@ public class EconomyPipelines {
         new LawEnactmentSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new ElectionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new LeaderSuccessionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new DiplomacyMonthlySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         this.eventEngine = new EventEngine(ecsWorld, simulationContext.getEcsConstants(), this.eventRegistry);
         new EventSystem(ecsWorld, this.eventEngine, phaseEvents);
         this.economyCalendarSystem = new EconomyCalendarSystem(ecsWorld, phaseCalendar);

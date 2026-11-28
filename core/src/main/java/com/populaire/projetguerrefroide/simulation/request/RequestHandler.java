@@ -8,6 +8,7 @@ import com.populaire.projetguerrefroide.protocol.request.Response;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import io.github.elebras1.flecs.World;
 
 public abstract class RequestHandler<R extends Response> {
@@ -50,7 +51,6 @@ public abstract class RequestHandler<R extends Response> {
         if (countryId == 0) {
             return -1;
         }
-        long colonizerId = this.ecsWorld.obtainEntityView(countryId).target(this.ecsConstants.isColonyOf());
-        return this.countryIndex(colonizerId);
+        return this.countryIndex(DiplomacyUtils.administrator(this.ecsWorld, this.ecsConstants, countryId));
     }
 }

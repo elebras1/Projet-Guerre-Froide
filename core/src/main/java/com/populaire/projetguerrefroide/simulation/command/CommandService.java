@@ -2,7 +2,11 @@ package com.populaire.projetguerrefroide.simulation.command;
 
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.*;
+import com.populaire.projetguerrefroide.protocol.event.EventKind;
+import com.populaire.projetguerrefroide.protocol.event.EventRing;
+import com.populaire.projetguerrefroide.protocol.response.DiplomaticRefusal;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
+import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventPreference;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
@@ -25,6 +29,7 @@ public final class CommandService {
     private final EcsConstants ecsConstants;
     private final EconomyPipelines economyPipelines;
     private final SimulationState state;
+    private final EventRing events;
     private final Query constructionSiteQuery;
     private final Query regionInstanceQuery;
     private final Query economyBuildingQuery;
@@ -33,11 +38,12 @@ public final class CommandService {
     private boolean typePresent;
     private final long[] lawIds = new long[LAW_GROUP_COUNT];
 
-    public CommandService(SimulationContext simulationContext, EconomyPipelines economyPipelines, SimulationState state) {
+    public CommandService(SimulationContext simulationContext, EconomyPipelines economyPipelines, SimulationState state, EventRing events) {
         this.ecsWorld = simulationContext.getEcsWorld();
         this.ecsConstants = simulationContext.getEcsConstants();
         this.economyPipelines = economyPipelines;
         this.state = state;
+        this.events = events;
         this.constructionSiteQuery = this.ecsWorld.query().with(ConstructionSite.class).build();
         this.regionInstanceQuery = this.ecsWorld.query().with(RegionInstance.class).build();
         this.economyBuildingQuery = this.ecsWorld.query().with(Building.class).with(EconomyBuilding.class).build();
@@ -55,7 +61,21 @@ public final class CommandService {
             case ChooseEventOptionCommand choose -> this.economyPipelines.getEventEngine().choose(this.state.playerCountryId(), choose.pendingEventId(), choose.option());
             case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
             case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
+            case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
         };
+    }
+
+    private boolean performDiplomaticAction(DiplomaticAction action, long targetId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || action == null || targetId == 0 || !this.ecsWorld.isAlive(targetId) || !this.ecsWorld.obtainEntityView(targetId).has(CountryDiplomacy.class)) {
+            return false;
+        }
+        if (DiplomacyUtils.refusal(this.ecsWorld, this.ecsConstants, countryId, targetId, action) != DiplomaticRefusal.NONE) {
+            return false;
+        }
+        boolean accepted = DiplomacyUtils.perform(this.ecsWorld, this.ecsConstants, countryId, targetId, action);
+        this.events.publish(EventKind.DIPLOMACY_RESULT, targetId, action.ordinal(), accepted ? 1d : 0d);
+        return true;
     }
 
     private boolean setEventPreference(int preference) {

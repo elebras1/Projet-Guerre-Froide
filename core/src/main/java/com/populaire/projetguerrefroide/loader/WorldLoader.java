@@ -45,6 +45,7 @@ public final class WorldLoader {
         country.loadCountries(this.worldDao.readCountries());
         country.loadRelations(this.worldDao.readRelations());
         country.loadAlliances(this.worldDao.readAlliances());
+        country.loadNonRecognitions(this.worldDao.readNonRecognitions());
         military.loadLeaders(this.worldDao.readLeaders());
         map.loadTerrains(this.worldDao.readTerrains());
         ProvinceBuildings provinceBuildings = map.loadProvinces(this.worldDao.readProvinces(), this.worldDao.readPopulationTemplates());

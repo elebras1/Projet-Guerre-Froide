@@ -3,5 +3,5 @@ package com.populaire.projetguerrefroide.component;
 import io.github.elebras1.flecs.annotation.Component;
 
 @Component
-public record CountryDiplomacy(float neutrality) {
+public record CountryDiplomacy(float neutrality, float influence) {
 }

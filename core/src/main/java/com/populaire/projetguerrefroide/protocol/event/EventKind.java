@@ -6,6 +6,7 @@ public enum EventKind {
     LAW_ENACTED,
     LAW_REJECTED,
     COUNTRY_EVENT,
+    DIPLOMACY_RESULT,
     WORLD_NEWS;
 
     private static final EventKind[] VALUES = values();
