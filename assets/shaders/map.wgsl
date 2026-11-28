@@ -18,6 +18,31 @@ struct VertexOutput {
     @location(0) texCoord: vec2<f32>,
 }
 
+struct Cell {
+    topLeft: u32,
+    topRight: u32,
+    bottomLeft: u32,
+    bottomRight: u32,
+    north: vec2<f32>,
+    south: vec2<f32>,
+    west: vec2<f32>,
+    east: vec2<f32>,
+    centre: vec2<f32>,
+    northActive: bool,
+    southActive: bool,
+    westActive: bool,
+    eastActive: bool,
+}
+
+struct Borders {
+    own: u32,
+    other: u32,
+    ownDistance: f32,
+    countryDistance: f32,
+    regionDistance: f32,
+    provinceDistance: f32,
+}
+
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var textureProvinces: texture_2d<f32>;
 @group(0) @binding(2) var textureProvincesSampler: sampler;
@@ -39,41 +64,25 @@ struct VertexOutput {
 @group(0) @binding(18) var textureStripesSampler: sampler;
 @group(0) @binding(19) var textureOverlayTile: texture_2d<f32>;
 @group(0) @binding(20) var textureOverlayTileSampler: sampler;
+@group(0) @binding(21) var textureProvincesData: texture_2d<f32>;
 
-// Constants terrain
 const MAP_SIZE: vec2<f32> = vec2<f32>(5616.0, 2160.0);
+const MAP_WIDTH: i32 = 5616;
+const MAP_HEIGHT: i32 = 2160;
 const XX: f32 = 1.0 / 5616.0;
 const YY: f32 = 1.0 / 2160.0;
 const PIX: vec2<f32> = vec2<f32>(XX, YY);
 
-// Constants hqx
-const ML: i32 = 0;
-const THRESHOLD: f32 = 0.02;
-const AA_SCALE: f32 = 18.0;
-const MAIN_LINE_THICKNESS: f32 = 0.38;
-const SUB_LINE_THICKNESS: f32 = 0.22;
-
-// Constants border
-const OFFSETS_PROVINCE: array<vec2<f32>, 4> = array<vec2<f32>, 4>(
-    vec2<f32>(0.1, 0.0),
-    vec2<f32>(-0.1, 0.0),
-    vec2<f32>(0.0, 0.1),
-    vec2<f32>(0.0, -0.1)
-);
-
-const OFFSETS_REGION: array<vec2<f32>, 4> = array<vec2<f32>, 4>(
-    vec2<f32>(0.2, 0.0),
-    vec2<f32>(-0.25, 0.0),
-    vec2<f32>(0.0, 0.25),
-    vec2<f32>(0.0, -0.25)
-);
-
-const OFFSETS_COUNTRY: array<vec2<f32>, 4> = array<vec2<f32>, 4>(
-    vec2<f32>(0.35, 0.0),
-    vec2<f32>(-0.35, 0.0),
-    vec2<f32>(0.0, 0.35),
-    vec2<f32>(0.0, -0.35)
-);
+const KNIGHT_SHIFT: f32 = 0.25;
+const NO_BORDER: f32 = 1.0e4;
+const CLOSE_ZOOM: f32 = 0.8;
+const PROVINCE_BORDER_ZOOM: f32 = 0.55;
+const COUNTRY_HALF_WIDTH: f32 = 0.35;
+const REGION_HALF_WIDTH: f32 = 0.23;
+const PROVINCE_HALF_WIDTH: f32 = 0.1;
+const COUNTRY_BORDER_COLOR: vec3<f32> = vec3<f32>(0.74, 0.26, 0.22);
+const REGION_BORDER_COLOR: vec3<f32> = vec3<f32>(0.13, 0.16, 0.20);
+const PROVINCE_BORDER_COLOR: vec3<f32> = vec3<f32>(0.13, 0.16, 0.20);
 
 const GREYIFY: vec3<f32> = vec3<f32>(0.212671, 0.715160, 0.072169);
 
@@ -94,59 +103,244 @@ fn vs_main(input: VertexInput) -> VertexOutput {
     return output;
 }
 
-fn diagSamples(sum: ptr<function, vec4<f32>>, uv: vec2<f32>, p1: vec2<f32>, p2: vec2<f32>, v1: vec4<f32>, v2: vec4<f32>, lineThickness: f32) -> bool {
-    let diff = v1 - v2;
-    if (dot(diff, diff) < THRESHOLD * THRESHOLD) {
-        let delta = p2 - p1;
-        let dir = normalize(vec2<f32>(delta.y, -delta.x));
-        let lp = uv - (floor(uv + p1) + 0.5);
-        let l = clamp((lineThickness - dot(lp, dir)) * AA_SCALE, 0.0, 1.0);
-
-        if (l > 0.5) {
-            *sum = v1;
-        }
-
-        return true;
-    }
-    return false;
+fn loadProvince(coord: vec2<i32>) -> u32 {
+    let x = (coord.x % MAP_WIDTH + MAP_WIDTH) % MAP_WIDTH;
+    let y = clamp(coord.y, 0, MAP_HEIGHT - 1);
+    return pack4x8unorm(textureLoad(textureProvinces, vec2<i32>(x, y), 0));
 }
 
-fn hqxFilter(uv: vec2<f32>, texture: texture_2d<f32>) -> vec4<f32> {
-    let base_coord = vec2<i32>(uv);
+fn provinceId(texel: u32) -> u32 {
+    return texel & 0xFFFFFFu;
+}
 
-    let upperLeft = textureLoad(texture, base_coord + vec2<i32>(-1, -1), ML);
-    let upper = textureLoad(texture, base_coord + vec2<i32>( 0, -1), ML);
-    let upperRight = textureLoad(texture, base_coord + vec2<i32>( 1, -1), ML);
-    let left = textureLoad(texture, base_coord + vec2<i32>(-1,  0), ML);
-    let center = textureLoad(texture, base_coord, ML);
-    let right = textureLoad(texture, base_coord + vec2<i32>( 1,  0), ML);
-    let lowerLeft = textureLoad(texture, base_coord + vec2<i32>(-1,  1), ML);
-    let lower = textureLoad(texture, base_coord + vec2<i32>( 0,  1), ML);
-    let lowerRight = textureLoad(texture, base_coord + vec2<i32>( 1,  1), ML);
+fn provinceKey(province: u32) -> vec2<i32> {
+    return vec2<i32>(i32(province & 0xFFu), i32((province >> 8u) & 0xFFu));
+}
 
-    var sum = center;
+fn edgeShift(texel: u32, offset: u32) -> f32 {
+    let code = (texel >> offset) & 3u;
+    return select(select(0.0, -KNIGHT_SHIFT, code == 1u), KNIGHT_SHIFT, code == 2u);
+}
 
-    if (diagSamples(&sum, uv, vec2<f32>(-1.0, 0.0), vec2<f32>(0.0, 1.0), left, lower, MAIN_LINE_THICKNESS)) {
-        _ = diagSamples(&sum, uv, vec2<f32>(-1.0, 0.0), vec2<f32>(1.0, 1.0), left, lowerRight, SUB_LINE_THICKNESS);
-        _ = diagSamples(&sum, uv, vec2<f32>(-1.0, -1.0), vec2<f32>(0.0, 1.0), upperLeft, lower, SUB_LINE_THICKNESS);
+fn cross2(a: vec2<f32>, b: vec2<f32>) -> f32 {
+    return a.x * b.y - a.y * b.x;
+}
+
+fn segmentDistance(position: vec2<f32>, start: vec2<f32>, end: vec2<f32>) -> f32 {
+    let segment = end - start;
+    let t = clamp(dot(position - start, segment) / dot(segment, segment), 0.0, 1.0);
+    return length(position - start - segment * t);
+}
+
+fn loadCell(corner: vec2<i32>, centre: vec2<f32>) -> Cell {
+    let topLeft = loadProvince(corner + vec2<i32>(-1, -1));
+    let topRight = loadProvince(corner + vec2<i32>(0, -1));
+    let bottomLeft = loadProvince(corner + vec2<i32>(-1, 0));
+    var cell: Cell;
+    cell.topLeft = provinceId(topLeft);
+    cell.topRight = provinceId(topRight);
+    cell.bottomLeft = provinceId(bottomLeft);
+    cell.bottomRight = provinceId(loadProvince(corner));
+    cell.northActive = cell.topLeft != cell.topRight;
+    cell.southActive = cell.bottomLeft != cell.bottomRight;
+    cell.westActive = cell.topLeft != cell.bottomLeft;
+    cell.eastActive = cell.topRight != cell.bottomRight;
+    cell.centre = centre;
+    cell.north = centre + vec2<f32>(edgeShift(topLeft, 24u), -0.5);
+    cell.south = centre + vec2<f32>(edgeShift(bottomLeft, 24u), 0.5);
+    cell.west = centre + vec2<f32>(-0.5, edgeShift(topLeft, 26u));
+    cell.east = centre + vec2<f32>(0.5, edgeShift(topRight, 26u));
+    return cell;
+}
+
+fn activeEdges(cell: Cell) -> i32 {
+    return i32(cell.northActive) + i32(cell.southActive) + i32(cell.westActive) + i32(cell.eastActive);
+}
+
+fn diagonalCell(cell: Cell) -> bool {
+    return activeEdges(cell) == 4 && (cell.topLeft == cell.bottomRight || cell.topRight == cell.bottomLeft);
+}
+
+fn mainDiagonalConnected(cell: Cell) -> bool {
+    return cell.topLeft == cell.bottomRight && (cell.topRight != cell.bottomLeft || cell.topLeft > cell.topRight);
+}
+
+fn sideOf(position: vec2<f32>, start: vec2<f32>, end: vec2<f32>, reference: vec2<f32>, inside: u32, outside: u32) -> u32 {
+    let direction = end - start;
+    return select(outside, inside, cross2(direction, position - start) * cross2(direction, reference - start) > 0.0);
+}
+
+fn cellProvince(cell: Cell, position: vec2<f32>) -> u32 {
+    let edges = activeEdges(cell);
+    let topLeftCentre = cell.centre + vec2<f32>(-0.5, -0.5);
+    let topRightCentre = cell.centre + vec2<f32>(0.5, -0.5);
+    let bottomLeftCentre = cell.centre + vec2<f32>(-0.5, 0.5);
+    let bottomRightCentre = cell.centre + vec2<f32>(0.5, 0.5);
+    if (edges == 0) {
+        return cell.topLeft;
     }
-
-    if (diagSamples(&sum, uv, vec2<f32>(0.0, 1.0), vec2<f32>(1.0, 0.0), lower, right, MAIN_LINE_THICKNESS)) {
-        _ = diagSamples(&sum, uv, vec2<f32>(0.0, 1.0), vec2<f32>(1.0, -1.0), lower, upperRight, SUB_LINE_THICKNESS);
-        _ = diagSamples(&sum, uv, vec2<f32>(-1.0, 1.0), vec2<f32>(1.0, 0.0), lowerLeft, right, SUB_LINE_THICKNESS);
+    if (edges == 2) {
+        if (cell.northActive && cell.eastActive) {
+            return sideOf(position, cell.north, cell.east, topRightCentre, cell.topRight, cell.topLeft);
+        }
+        if (cell.northActive && cell.westActive) {
+            return sideOf(position, cell.north, cell.west, topLeftCentre, cell.topLeft, cell.topRight);
+        }
+        if (cell.southActive && cell.westActive) {
+            return sideOf(position, cell.west, cell.south, bottomLeftCentre, cell.bottomLeft, cell.topLeft);
+        }
+        if (cell.southActive && cell.eastActive) {
+            return sideOf(position, cell.east, cell.south, bottomRightCentre, cell.bottomRight, cell.topLeft);
+        }
+        if (cell.northActive && cell.southActive) {
+            return sideOf(position, cell.north, cell.south, topLeftCentre, cell.topLeft, cell.topRight);
+        }
+        return sideOf(position, cell.west, cell.east, topLeftCentre, cell.topLeft, cell.bottomLeft);
     }
-
-    if (diagSamples(&sum, uv, vec2<f32>(1.0, 0.0), vec2<f32>(0.0, -1.0), right, upper, MAIN_LINE_THICKNESS)) {
-        _ = diagSamples(&sum, uv, vec2<f32>(1.0, 0.0), vec2<f32>(-1.0, -1.0), right, upperLeft, SUB_LINE_THICKNESS);
-        _ = diagSamples(&sum, uv, vec2<f32>(1.0, 1.0), vec2<f32>(0.0, -1.0), lowerRight, upper, SUB_LINE_THICKNESS);
+    if (diagonalCell(cell)) {
+        if (mainDiagonalConnected(cell)) {
+            let topRight = sideOf(position, cell.north, cell.east, topRightCentre, cell.topRight, cell.topLeft);
+            return sideOf(position, cell.west, cell.south, bottomLeftCentre, cell.bottomLeft, topRight);
+        }
+        let topLeft = sideOf(position, cell.north, cell.west, topLeftCentre, cell.topLeft, cell.topRight);
+        return sideOf(position, cell.east, cell.south, bottomRightCentre, cell.bottomRight, topLeft);
     }
-
-    if (diagSamples(&sum, uv, vec2<f32>(0.0, -1.0), vec2<f32>(-1.0, 0.0), upper, left, MAIN_LINE_THICKNESS)) {
-        _ = diagSamples(&sum, uv, vec2<f32>(0.0, -1.0), vec2<f32>(-1.0, 1.0), upper, lowerLeft, SUB_LINE_THICKNESS);
-        _ = diagSamples(&sum, uv, vec2<f32>(1.0, -1.0), vec2<f32>(-1.0, 0.0), upperRight, left, SUB_LINE_THICKNESS);
+    let offset = position - cell.centre;
+    let north = cross2(cell.north - cell.centre, offset);
+    let east = cross2(cell.east - cell.centre, offset);
+    let south = cross2(cell.south - cell.centre, offset);
+    let west = cross2(cell.west - cell.centre, offset);
+    if (cell.northActive && cell.eastActive && north > 0.0 && east < 0.0) {
+        return cell.topRight;
     }
+    if (cell.eastActive && cell.southActive && east >= 0.0 && south < 0.0) {
+        return cell.bottomRight;
+    }
+    if (cell.southActive && cell.westActive && south >= 0.0 && west < 0.0) {
+        return cell.bottomLeft;
+    }
+    if (cell.westActive && cell.northActive && west >= 0.0 && north <= 0.0) {
+        return cell.topLeft;
+    }
+    if (!cell.northActive || !cell.westActive) {
+        return cell.topLeft;
+    }
+    if (!cell.southActive) {
+        return cell.bottomLeft;
+    }
+    return cell.topRight;
+}
 
-    return sum;
+fn addSegment(borders: ptr<function, Borders>, position: vec2<f32>, start: vec2<f32>, end: vec2<f32>, first: u32, second: u32, reach: f32) {
+    let distance = segmentDistance(position, start, end);
+    let firstIsOwn = first == (*borders).own;
+    if ((firstIsOwn || second == (*borders).own) && distance < (*borders).ownDistance) {
+        (*borders).ownDistance = distance;
+        (*borders).other = select(first, second, firstIsOwn);
+    }
+    if (distance >= reach) {
+        return;
+    }
+    let firstData = pack4x8unorm(textureLoad(textureProvincesData, provinceKey(first), 0));
+    let secondData = pack4x8unorm(textureLoad(textureProvincesData, provinceKey(second), 0));
+    let firstOwner = firstData & 0xFFFFu;
+    let secondOwner = secondData & 0xFFFFu;
+    if (firstOwner == 0u && secondOwner == 0u) {
+        return;
+    }
+    if (firstOwner == 0u || secondOwner == 0u) {
+        (*borders).provinceDistance = min((*borders).provinceDistance, distance);
+    } else if (firstOwner != secondOwner) {
+        (*borders).countryDistance = min((*borders).countryDistance, distance);
+    } else if (firstData != secondData) {
+        (*borders).regionDistance = min((*borders).regionDistance, distance);
+    } else {
+        (*borders).provinceDistance = min((*borders).provinceDistance, distance);
+    }
+}
+
+fn addCellSegments(borders: ptr<function, Borders>, cell: Cell, position: vec2<f32>, reach: f32) {
+    let edges = activeEdges(cell);
+    if (edges == 0) {
+        return;
+    }
+    if (edges == 2) {
+        if (cell.northActive && cell.eastActive) {
+            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach);
+        } else if (cell.northActive && cell.westActive) {
+            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach);
+        } else if (cell.southActive && cell.westActive) {
+            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach);
+        } else if (cell.southActive && cell.eastActive) {
+            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topLeft, reach);
+        } else if (cell.northActive && cell.southActive) {
+            addSegment(borders, position, cell.north, cell.south, cell.topLeft, cell.topRight, reach);
+        } else {
+            addSegment(borders, position, cell.west, cell.east, cell.topLeft, cell.bottomLeft, reach);
+        }
+        return;
+    }
+    if (diagonalCell(cell)) {
+        if (mainDiagonalConnected(cell)) {
+            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach);
+            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach);
+        } else {
+            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach);
+            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topRight, reach);
+        }
+        return;
+    }
+    if (cell.northActive) {
+        addSegment(borders, position, cell.north, cell.centre, cell.topLeft, cell.topRight, reach);
+    }
+    if (cell.southActive) {
+        addSegment(borders, position, cell.south, cell.centre, cell.bottomLeft, cell.bottomRight, reach);
+    }
+    if (cell.westActive) {
+        addSegment(borders, position, cell.west, cell.centre, cell.topLeft, cell.bottomLeft, reach);
+    }
+    if (cell.eastActive) {
+        addSegment(borders, position, cell.east, cell.centre, cell.topRight, cell.bottomRight, reach);
+    }
+}
+
+fn findBorders(uv: vec2<f32>, reach: f32, pixel: f32) -> Borders {
+    let corner = vec2<i32>(floor(uv + vec2<f32>(0.5)));
+    let position = uv - vec2<f32>(corner);
+    let ownCell = loadCell(corner, vec2<f32>(0.0));
+
+    var borders: Borders;
+    borders.own = cellProvince(ownCell, position);
+    borders.other = borders.own;
+    borders.ownDistance = NO_BORDER;
+    borders.countryDistance = NO_BORDER;
+    borders.regionDistance = NO_BORDER;
+    borders.provinceDistance = NO_BORDER;
+
+    let radius = max(reach, 0.5 * pixel);
+    var low = vec2<i32>(-1);
+    var high = vec2<i32>(1);
+    if (radius <= 0.5) {
+        low = select(vec2<i32>(0), vec2<i32>(-1), position < vec2<f32>(0.0));
+        high = low + vec2<i32>(1);
+    }
+    for (var j: i32 = low.y; j <= high.y; j++) {
+        for (var i: i32 = low.x; i <= high.x; i++) {
+            let offset = vec2<i32>(i, j);
+            addCellSegments(&borders, loadCell(corner + offset, vec2<f32>(offset)), position, reach);
+        }
+    }
+    return borders;
+}
+
+fn countryHalfWidth(pixel: f32) -> f32 {
+    return min(COUNTRY_HALF_WIDTH, 0.5 - 0.5 * pixel);
+}
+
+fn lineCoverage(distance: f32, halfWidth: f32, pixel: f32) -> f32 {
+    let halfPixel = 0.5 * pixel;
+    let visibleHalfWidth = max(halfWidth, halfPixel);
+    return clamp((min(distance + visibleHalfWidth, halfPixel) - max(distance - visibleHalfWidth, -halfPixel)) / pixel, 0.0, 1.0);
 }
 
 fn getWaterClose(texCoord: vec2<f32>) -> vec4<f32> {
@@ -239,74 +433,65 @@ fn getTerrainMix(texCoord: vec2<f32>) -> vec4<f32> {
     return terrain;
 }
 
-fn getBorder(filteredColor: vec4<f32>, offsets: array<vec2<f32>, 4>, color: vec3<f32>, uv: vec2<f32>) -> vec4<f32> {
-    let thresholdSquared: f32 = THRESHOLD * THRESHOLD;
-    for (var i: i32 = 0; i < 4; i++) {
-        let filteredNeighbor: vec4<f32> = hqxFilter(uv + offsets[i], textureProvinces);
-        let deltaColor: vec3<f32> = filteredColor.rgb - filteredNeighbor.rgb;
-        if (dot(deltaColor, deltaColor) > thresholdSquared) {
-            return vec4<f32>(color, 1.0);
-        }
-    }
-
-    return vec4<f32>(0.0, 0.0, 0.0, 0.0);
+fn isSelected(province: u32) -> bool {
+    return province == provinceId(pack4x8unorm(uniforms.colorProvinceSelected));
 }
 
-fn getLandClose(colorProvince: vec4<f32>, colorMapMode: vec4<f32>, texCoord: vec2<f32>, uv: vec2<f32>) -> vec4<f32> {
-    var terrain: vec4<f32> = getTerrainMix(texCoord);
+fn applyStripes(political: vec3<f32>, province: u32, texCoord: vec2<f32>) -> vec3<f32> {
+    let stripeColor: vec4<f32> = textureLoad(textureProvincesStripes, provinceKey(province), 0);
+    if (stripeColor.a == 0.0) {
+        return political;
+    }
+    let stripeCoord: vec2<f32> = fract(texCoord * vec2<f32>(512.0, 512.0 * MAP_SIZE.y / MAP_SIZE.x));
+    let stripeFactor: f32 = textureSampleLevel(textureStripes, textureStripesSampler, stripeCoord, 0.0).a;
+    return clamp(mix(political, stripeColor.rgb, stripeFactor), vec3<f32>(0.0), vec3<f32>(1.0));
+}
+
+fn getPoliticalClose(province: u32, colorMapMode: vec4<f32>, terrain: vec3<f32>, grey: f32, texCoord: vec2<f32>) -> vec3<f32> {
     var political: vec3<f32> = colorMapMode.rgb;
 
     if (uniforms.showTerrain == 1.0) {
-        political = terrain.rgb;
+        political = terrain;
     }
 
-    let grey: f32 = dot(terrain.rgb, GREYIFY);
-    terrain = vec4<f32>(vec3<f32>(grey), terrain.a);
-
-    let deltaColor: vec3<f32> = colorProvince.rgb - uniforms.colorProvinceSelected.rgb;
-    if (dot(deltaColor, deltaColor) < 0.00000001) {
+    if (isSelected(province)) {
         political += vec3<f32>(0.20);
         political = clamp(political, vec3<f32>(0.0), vec3<f32>(1.0));
         political *= 1.3;
         political = mix(political, vec3<f32>(grey), 0.5);
     }
 
-    let stripeColor: vec4<f32> = textureSampleLevel(textureProvincesStripes, textureProvincesStripesSampler, colorProvince.rg, 0.0);
-    if (stripeColor.a > 0.0) {
-        let stripeCoord: vec2<f32> = fract(texCoord * vec2<f32>(512.0, 512.0 * MAP_SIZE.y / MAP_SIZE.x));
-        let stripeFactor: f32 = textureSampleLevel(textureStripes, textureStripesSampler, stripeCoord, 0.0).a;
-        political = clamp(mix(political, stripeColor.rgb, stripeFactor), vec3<f32>(0.0), vec3<f32>(1.0));
-    }
-
-    if (colorProvince.a < 1.0) {
-        var border: vec4<f32> = vec4<f32>(0.0);
-        if (colorProvince.a < 0.1) {
-            if (uniforms.zoom < 0.55) {
-                border = getBorder(colorProvince, OFFSETS_PROVINCE, vec3<f32>(0.13, 0.16, 0.20), uv);
-            }
-        } else if (colorProvince.a < 0.4) {
-            border = getBorder(colorProvince, OFFSETS_REGION, vec3<f32>(0.13, 0.16, 0.20), uv);
-        } else if (colorProvince.a < 0.7) {
-            border = getBorder(colorProvince, OFFSETS_COUNTRY, vec3<f32>(0.74, 0.26, 0.22), uv);
-        }
-        political = mix(political, border.rgb, step(0.01, border.a));
-    }
-
-    political = political - vec3<f32>(0.7);
-    terrain = vec4<f32>(mix(terrain.rgb, political, 0.3), terrain.a);
-    terrain = vec4<f32>(terrain.rgb * 1.5, colorMapMode.a);
-    return terrain;
+    return applyStripes(political, province, texCoord);
 }
 
-fn getLandFar(colorProvince: vec4<f32>, colorMapMode: vec4<f32>, texCoord: vec2<f32>, uv: vec2<f32>) -> vec4<f32> {
+fn getLandClose(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>, pixel: f32) -> vec3<f32> {
+    let terrain: vec4<f32> = getTerrainMix(texCoord);
+    let grey: f32 = dot(terrain.rgb, GREYIFY);
+
+    var political: vec3<f32> = getPoliticalClose(borders.own, ownMapMode, terrain.rgb, grey, texCoord) * ownWeight;
+    if (otherWeight > 0.0) {
+        political += getPoliticalClose(borders.other, otherMapMode, terrain.rgb, grey, texCoord) * otherWeight;
+    }
+    political /= ownWeight + otherWeight;
+
+    if (uniforms.zoom < PROVINCE_BORDER_ZOOM) {
+        political = mix(political, PROVINCE_BORDER_COLOR, lineCoverage(borders.provinceDistance, PROVINCE_HALF_WIDTH, pixel));
+    }
+    political = mix(political, REGION_BORDER_COLOR, lineCoverage(borders.regionDistance, REGION_HALF_WIDTH, pixel));
+    political = mix(political, COUNTRY_BORDER_COLOR, lineCoverage(borders.countryDistance, countryHalfWidth(pixel), pixel));
+
+    political = political - vec3<f32>(0.7);
+    return mix(vec3<f32>(grey), political, 0.3) * 1.5;
+}
+
+fn getPoliticalFar(province: u32, colorMapMode: vec4<f32>, terrain: vec4<f32>, overlayColor: vec4<f32>, texCoord: vec2<f32>) -> vec3<f32> {
     var political: vec4<f32> = colorMapMode;
 
     if (uniforms.showTerrain == 1.0) {
-        political = getTerrainMix(texCoord);
+        political = terrain;
     }
 
-    let deltaColor: vec3<f32> = colorProvince.rgb - uniforms.colorProvinceSelected.rgb;
-    if (dot(deltaColor, deltaColor) < 0.00000001) {
+    if (isSelected(province)) {
         political = vec4<f32>(political.rgb + vec3<f32>(0.20), political.a);
         political = vec4<f32>(clamp(political.rgb, vec3<f32>(0.0), vec3<f32>(1.0)), political.a);
         political = vec4<f32>(political.rgb * 1.3, political.a);
@@ -314,14 +499,8 @@ fn getLandFar(colorProvince: vec4<f32>, colorMapMode: vec4<f32>, texCoord: vec2<
         political = vec4<f32>(mix(political.rgb, vec3<f32>(grey), 0.5), political.a);
     }
 
-    let stripeColor: vec4<f32> = textureSampleLevel(textureProvincesStripes, textureProvincesStripesSampler, colorProvince.rg, 0.0);
-    if (stripeColor.a > 0.0) {
-        let stripeCoord: vec2<f32> = fract(texCoord * vec2<f32>(512.0, 512.0 * MAP_SIZE.y / MAP_SIZE.x));
-        let stripeFactor: f32 = textureSampleLevel(textureStripes, textureStripesSampler, stripeCoord, 0.0).a;
-        political = vec4<f32>(clamp(mix(political.rgb, stripeColor.rgb, stripeFactor), vec3<f32>(0.0), vec3<f32>(1.0)), political.a);
-    }
+    political = vec4<f32>(applyStripes(political.rgb, province, texCoord), political.a);
 
-    let overlayColor: vec4<f32> = textureSample(textureOverlayTile, textureOverlayTileSampler, texCoord * vec2<f32>(11.0, 11.0 * MAP_SIZE.y / MAP_SIZE.x));
     var finalPolitical: vec3<f32>;
     if (overlayColor.r < 0.5) {
         finalPolitical = 2.0 * overlayColor.rgb * political.rgb;
@@ -330,9 +509,21 @@ fn getLandFar(colorProvince: vec4<f32>, colorMapMode: vec4<f32>, texCoord: vec2<
     }
 
     let grey: f32 = dot(colorMapMode.rgb, GREYIFY);
-    let finalColor: vec3<f32> = mix(finalPolitical, vec3<f32>(grey), 0.3);
+    return mix(finalPolitical, vec3<f32>(grey), 0.3);
+}
 
-    return vec4<f32>(finalColor, colorMapMode.a);
+fn getLandFar(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>) -> vec3<f32> {
+    var terrain: vec4<f32> = vec4<f32>(0.0);
+    if (uniforms.showTerrain == 1.0) {
+        terrain = getTerrainMix(texCoord);
+    }
+    let overlayColor: vec4<f32> = textureSample(textureOverlayTile, textureOverlayTileSampler, texCoord * vec2<f32>(11.0, 11.0 * MAP_SIZE.y / MAP_SIZE.x));
+
+    var color: vec3<f32> = getPoliticalFar(borders.own, ownMapMode, terrain, overlayColor, texCoord) * ownWeight;
+    if (otherWeight > 0.0) {
+        color += getPoliticalFar(borders.other, otherMapMode, terrain, overlayColor, texCoord) * otherWeight;
+    }
+    return color / (ownWeight + otherWeight);
 }
 
 fn applyGamma(color: vec3<f32>) -> vec3<f32> {
@@ -342,29 +533,35 @@ fn applyGamma(color: vec3<f32>) -> vec3<f32> {
 @fragment
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let uv: vec2<f32> = input.texCoord * MAP_SIZE;
-    let colorProvince: vec4<f32> = hqxFilter(uv, textureProvinces);
-    let colorMapMode: vec4<f32> = textureSample(textureMapMode, textureMapModeSampler, colorProvince.rg);
+    let pixel: f32 = length(dpdx(uv));
+    let close: bool = uniforms.zoom <= CLOSE_ZOOM;
 
-    let isLand: bool = colorMapMode.a > 0.0;
+    let borders: Borders = findBorders(uv, select(0.0, countryHalfWidth(pixel) + 0.5 * pixel, close), pixel);
+    let coverage: f32 = clamp(0.5 + borders.ownDistance / pixel, 0.0, 1.0);
+    let ownMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.own), 0);
+    let otherMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.other), 0);
+    let ownWeight: f32 = coverage * ownMapMode.a;
+    let otherWeight: f32 = (1.0 - coverage) * otherMapMode.a;
+    let landWeight: f32 = ownWeight + otherWeight;
 
-    var terrain: vec4<f32> = vec4<f32>(0.0, 0.0, 0.0, 0.0);
-    var water: vec4<f32> = vec4<f32>(0.0, 0.0, 0.0, 0.0);
-
-    if (uniforms.zoom > 0.8) {
-        if(isLand) {
-            terrain = getLandFar(colorProvince, colorMapMode, input.texCoord, uv);
+    var land: vec3<f32> = vec3<f32>(0.0);
+    var water: vec3<f32> = vec3<f32>(0.0);
+    if (landWeight > 0.0) {
+        if (close) {
+            land = getLandClose(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord, pixel);
         } else {
-            water = getWaterFar(input.texCoord);
+            land = getLandFar(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord);
         }
-    } else {
-        if(isLand) {
-            terrain = getLandClose(colorProvince, colorMapMode, input.texCoord, uv);
+    }
+    if (landWeight < 1.0) {
+        if (close) {
+            water = getWaterClose(input.texCoord).rgb;
         } else {
-            water = getWaterClose(input.texCoord);
+            water = getWaterFar(input.texCoord).rgb;
         }
     }
 
-    var fragColor: vec3<f32> = mix(water.rgb, terrain.rgb, terrain.a);
+    var fragColor: vec3<f32> = mix(water, land, landWeight);
     fragColor = applyGamma(fragColor);
     return vec4<f32>(fragColor, 1.0);
 }

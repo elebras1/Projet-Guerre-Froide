@@ -40,6 +40,7 @@ public class MapRenderer implements Disposable {
     private final MapLabelMeshBuilder mapLabelMeshBuilder;
     private WgTexture mapModeTexture;
     private WgTexture provincesTexture;
+    private final WgTexture provincesDataTexture;
     private final WgTexture waterTexture;
     private final WgTexture colorMapWaterTexture;
     private final WgTexture provincesStripesTexture;
@@ -80,6 +81,7 @@ public class MapRenderer implements Disposable {
         this.mapModeTexture = mapTextures.mapModeTexture();
         this.provincesStripesTexture = mapTextures.provincesStripesTexture();
         this.provincesTexture = mapTextures.provincesTexture();
+        this.provincesDataTexture = mapTextures.provincesDataTexture();
         this.waterTexture = mapTextures.waterTexture();
         this.colorMapWaterTexture = mapTextures.colorMapWaterTexture();
         this.colorMapTexture = mapTextures.colorMapTexture();
@@ -431,6 +433,7 @@ public class MapRenderer implements Disposable {
         binder.defineBinding("textureStripesSampler", 0, 18);
         binder.defineBinding("textureOverlayTile", 0, 19);
         binder.defineBinding("textureOverlayTileSampler", 0, 20);
+        binder.defineBinding("textureProvincesData", 0, 21);
 
         int offset = 0;
         binder.defineUniform("projTrans", 0, 0, offset);
@@ -580,6 +583,7 @@ public class MapRenderer implements Disposable {
         layout.addSampler(18, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
         layout.addTexture(19, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
         layout.addSampler(20, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
+        layout.addTexture(21, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
         layout.end();
         return layout;
     }
@@ -695,6 +699,7 @@ public class MapRenderer implements Disposable {
         this.binderProvinces.setSampler("textureStripesSampler", this.stripesTexture.getSampler());
         this.binderProvinces.setTexture("textureOverlayTile", this.overlayTileTexture.getTextureView());
         this.binderProvinces.setSampler("textureOverlayTileSampler", this.overlayTileTexture.getSampler());
+        this.binderProvinces.setTexture("textureProvincesData", this.provincesDataTexture.getTextureView());
         this.binderProvinces.setUniform("worldWidth", (float) WORLD_WIDTH);
         this.binderProvinces.setUniform("colorProvinceSelected", this.selectedProvinceColor.set(0f, 0f, 0f, 0f));
 
@@ -729,8 +734,8 @@ public class MapRenderer implements Disposable {
         this.uniformBufferWorld.flush();
     }
 
-    public void updateProvincesTexture(Pixmap provincesPixmap) {
-        this.uploadPixmap(this.provincesTexture, provincesPixmap);
+    public void updateProvincesDataTexture(Pixmap provincesDataPixmap) {
+        this.uploadPixmap(this.provincesDataTexture, provincesDataPixmap);
     }
 
     public void updateProvincesStripesTexture(Pixmap provincesStripesPixmap) {
@@ -824,6 +829,7 @@ public class MapRenderer implements Disposable {
         this.waterTexture.dispose();
         this.colorMapWaterTexture.dispose();
         this.provincesTexture.dispose();
+        this.provincesDataTexture.dispose();
         this.mapModeTexture.dispose();
         this.provincesStripesTexture.dispose();
         this.terrainTexture.dispose();
