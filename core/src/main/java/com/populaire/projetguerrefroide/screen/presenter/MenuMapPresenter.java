@@ -126,17 +126,20 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 String key = switch (news.kind()) {
                     case WAR_DECLARED -> "war_declared";
                     case PEACE_OFFERED -> "peace_offered";
+                    case BATTLE_STARTED -> "battle_started";
+                    case BATTLE_ENDED -> news.value() > 0d ? "battle_won" : "battle_lost";
                     case PROVINCE_OCCUPIED -> "province_occupied";
                     default -> "peace_signed";
                 };
                 CharArray text = this.lawText;
                 text.clear();
                 text.append(this.uiContext.getLocalisation().getOrDefault(key, key));
-                int provinceIndex = news.kind() == EventKind.PROVINCE_OCCUPIED ? catalog.catalog().provinces().indexOf(news.entityId()) : -1;
+                boolean provinceNews = news.kind() == EventKind.BATTLE_STARTED || news.kind() == EventKind.BATTLE_ENDED || news.kind() == EventKind.PROVINCE_OCCUPIED;
+                int provinceIndex = provinceNews ? catalog.catalog().provinces().indexOf(news.entityId()) : -1;
                 if (provinceIndex >= 0) {
                     text.append(" : ").append(catalog.provinceName(provinceIndex));
                 }
-                int countryIndex = catalog.catalog().countries().indexOf(news.countryId());
+                int countryIndex = news.kind() == EventKind.BATTLE_STARTED || news.kind() == EventKind.BATTLE_ENDED ? -1 : catalog.catalog().countries().indexOf(news.countryId());
                 if (countryIndex >= 0) {
                     text.append(provinceIndex >= 0 ? " (" : " : ").append(catalog.localized(catalog.catalog().countries().nameId(countryIndex)));
                     if (provinceIndex >= 0) {

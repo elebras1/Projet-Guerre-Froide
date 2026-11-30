@@ -48,8 +48,12 @@ public final class PoliticalMapHandler extends RequestHandler<PoliticalMap> {
                 continue;
             }
             ProvinceView province = provinceField.getMutView(i);
-            this.response.setProvince(provinceIndex, this.countryIndex(province.ownerId()), this.countryIndex(province.controllerId()));
+            this.response.setProvince(provinceIndex, this.countryIndex(province.ownerId()), this.controllerIndex(province.controllerId()));
         }
+    }
+
+    private int controllerIndex(long controllerId) {
+        return controllerId == this.ecsConstants.rebels() ? PoliticalMap.REBELS : this.countryIndex(controllerId);
     }
 
     private void collectCountries(Iter iter) {

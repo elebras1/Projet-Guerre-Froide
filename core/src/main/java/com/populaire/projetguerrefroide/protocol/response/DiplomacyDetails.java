@@ -29,6 +29,7 @@ public final class DiplomacyDetails extends Response {
     private float warScore;
     private float warCost;
     private int warGoal;
+    private int warBattles;
     private long warSubjectId;
     private int playerIndex;
     private float influence;
@@ -133,12 +134,13 @@ public final class DiplomacyDetails extends Response {
         this.warRefusals[warAction] = refusal;
     }
 
-    public void setWar(long warId, float score, float cost, int goal, long subjectId) {
+    public void setWar(long warId, float score, float cost, int goal, long subjectId, int battles) {
         this.warId = warId;
         this.warSubjectId = subjectId;
         this.warScore = score;
         this.warCost = cost;
         this.warGoal = goal;
+        this.warBattles = battles;
     }
 
     public int warRefusal(int warAction) {
@@ -163,6 +165,10 @@ public final class DiplomacyDetails extends Response {
 
     public long warSubjectId() {
         return this.warSubjectId;
+    }
+
+    public int warBattles() {
+        return this.warBattles;
     }
 
     public void addRelation(int countryIndex, int value) {

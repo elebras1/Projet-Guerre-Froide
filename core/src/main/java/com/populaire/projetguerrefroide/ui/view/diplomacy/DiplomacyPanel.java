@@ -555,6 +555,7 @@ public class DiplomacyPanel extends UiWindow {
             this.textFormat.appendFixed(text, details.warScore(), 1).append('\n');
             text.append(this.ui.localise("war_peace_cost")).append(" : ");
             this.textFormat.appendFixed(text, details.warCost(), 1).append('\n');
+            text.append(this.ui.localise("war_battles")).append(" : ").append(details.warBattles()).append('\n');
         }
         int refusal = details.warRefusal(warAction);
         if (refusal != WarRefusal.NONE.ordinal()) {

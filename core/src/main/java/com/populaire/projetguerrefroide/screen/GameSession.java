@@ -90,7 +90,8 @@ public final class GameSession implements Disposable {
                 this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
             } else if (kind == EventKind.ALLY_CALLED) {
                 this.pendingAllyCalls.add(new WarNews(kind, events.first(), events.second(), events.value()));
-            } else if (kind == EventKind.WAR_DECLARED || kind == EventKind.PEACE_OFFERED || kind == EventKind.PEACE_SIGNED || kind == EventKind.PROVINCE_OCCUPIED) {
+            } else if (kind == EventKind.WAR_DECLARED || kind == EventKind.PEACE_OFFERED || kind == EventKind.PEACE_SIGNED
+                || kind == EventKind.BATTLE_STARTED || kind == EventKind.BATTLE_ENDED || kind == EventKind.PROVINCE_OCCUPIED) {
                 WarNews news = new WarNews(kind, events.first(), events.second(), events.value());
                 this.pendingWarNews.add(news);
                 if (kind == EventKind.PEACE_OFFERED) {

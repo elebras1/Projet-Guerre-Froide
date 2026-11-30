@@ -44,6 +44,10 @@ import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TECHNOLO
 import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_COST_GOODS;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_UPKEEP_GOODS;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_ASSAULT;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_INFANTRY;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_SPECIAL;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_SUPPORT;
 
 public class EcsConstants {
     private static final String SEA_PROVINCE_TAG = "SeaProvinceTag";
@@ -70,7 +74,11 @@ public class EcsConstants {
     private static final String WAR_DEFENDER = "WarDefender";
     private static final String OCCUPIED_BY_WAR = "OccupiedByWar";
     private static final String WAR_LEDGER = "WarLedger";
+    private static final String REBELS = "REB";
     private static final String WAR_WITHDRAWAL = "WarWithdrawal";
+    private static final String FORMATION_ROUTED = "FormationRouted";
+    private static final String ON_FRONT = "OnFront";
+    private static final String WAR_FRONT = "WarFront";
     private static final String COUNTRY_FLAG = "CountryFlag";
     private static final String GLOBAL_FLAG_SET = "GlobalFlagSet";
     private static final String EVENT_FIRED = "EventFired";
@@ -124,7 +132,15 @@ public class EcsConstants {
     private final long warDefender;
     private final long occupiedByWar;
     private final long warLedger;
+    private final long rebels;
     private final long warWithdrawal;
+    private final long formationRouted;
+    private final long onFront;
+    private final long warFront;
+    private long infantryTag;
+    private long assaultTag;
+    private long specialTag;
+    private long supportTag;
     private final long colonizes;
     private final long isColonyOf;
     private final long mandates;
@@ -242,7 +258,11 @@ public class EcsConstants {
         this.warDefender = ecsWorld.entity(WAR_DEFENDER);
         this.occupiedByWar = ecsWorld.entity(OCCUPIED_BY_WAR);
         this.warLedger = ecsWorld.entity(WAR_LEDGER);
+        this.rebels = ecsWorld.entity(REBELS);
         this.warWithdrawal = ecsWorld.entity(WAR_WITHDRAWAL);
+        this.formationRouted = ecsWorld.entity(FORMATION_ROUTED);
+        this.onFront = ecsWorld.entity(ON_FRONT);
+        this.warFront = ecsWorld.entity(WAR_FRONT);
         this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
         this.globalFlagSet = ecsWorld.entity(GLOBAL_FLAG_SET);
         this.eventFired = ecsWorld.entity(EVENT_FIRED);
@@ -314,6 +334,10 @@ public class EcsConstants {
         this.globalArtisanCrafts = ecsWorld.lookup(GLOBAL_ARTISAN_CRAFTS);
         this.economyCalendar = ecsWorld.lookup(ECONOMY_CALENDAR);
         this.eventSettings = ecsWorld.lookup(EVENT_SETTINGS);
+        this.infantryTag = ecsWorld.lookup(UNIT_TYPE_INFANTRY);
+        this.assaultTag = ecsWorld.lookup(UNIT_TYPE_ASSAULT);
+        this.specialTag = ecsWorld.lookup(UNIT_TYPE_SPECIAL);
+        this.supportTag = ecsWorld.lookup(UNIT_TYPE_SUPPORT);
         GlobalPopulationTypeView globalPopulationTypeData = ecsWorld.obtainEntityView(this.globalPopulationType).getView(GlobalPopulationType.class);
         this.statePostIndex = globalPopulationTypeData.statePostPopTypeIndex();
         for (int p = 0; p < POP_TYPE_COUNT; p++) {
@@ -882,6 +906,38 @@ public class EcsConstants {
 
     public long warWithdrawal() {
         return this.warWithdrawal;
+    }
+
+    public long formationRouted() {
+        return this.formationRouted;
+    }
+
+    public long onFront() {
+        return this.onFront;
+    }
+
+    public long warFront() {
+        return this.warFront;
+    }
+
+    public long rebels() {
+        return this.rebels;
+    }
+
+    public long infantryTag() {
+        return this.infantryTag;
+    }
+
+    public long assaultTag() {
+        return this.assaultTag;
+    }
+
+    public long specialTag() {
+        return this.specialTag;
+    }
+
+    public long supportTag() {
+        return this.supportTag;
     }
 
     public long colonizes() {

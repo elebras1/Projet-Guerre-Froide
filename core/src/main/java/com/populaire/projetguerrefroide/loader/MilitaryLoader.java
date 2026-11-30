@@ -207,7 +207,7 @@ public final class MilitaryLoader {
     }
 
     public void loadWars(WarsJson wars) {
-        this.ecsWorld.obtainEntityView(this.ecsConstants.warLedger()).set(new WarLedger(0, 0, 0, 0L, 0L, 0, 0L, 0L, 0, 0, 0L));
+        this.ecsWorld.obtainEntityView(this.ecsConstants.warLedger()).set(new WarLedger(0, 0, 0, 0, 0L, 0, 0L, false, 0, 0L, 0L, 0, 0L, 0L, 0, 0, 0L, 0, 0, -1));
         for (WarHistoryJson war : wars.wars()) {
             long attackerId = this.lookupCountry(war.attackers().getFirst());
             long defenderId = this.lookupCountry(war.defenders().getFirst());
@@ -233,6 +233,7 @@ public final class MilitaryLoader {
     private long createFormation(long countryId, long forceTypeTagId, long provinceId, long baseId, String nameId) {
         long formationId = this.ecsWorld.entity();
         this.ecsWorld.obtainEntityView(formationId).set(new Formation(countryId, forceTypeTagId, provinceId, baseId, nameId));
+        this.ecsWorld.obtainEntityView(formationId).set(new FormationStrength(0, 0f, 0f, 0f, 0f, new float[MAX_TERRAINS]));
         return formationId;
     }
 

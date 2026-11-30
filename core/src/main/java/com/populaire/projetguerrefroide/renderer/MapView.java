@@ -140,13 +140,13 @@ public final class MapView implements Disposable {
         for (int provinceIndex = 0; provinceIndex < provinces.size(); provinceIndex++) {
             int owner = politicalMap.owner(provinceIndex);
             int controller = politicalMap.controller(provinceIndex);
-            if (owner == controller || controller < 0) {
+            if (owner == controller || controller == -1) {
                 continue;
             }
             int color = provinces.color(provinceIndex);
             int red = (color >> 24) & 0xFF;
             int green = (color >> 16) & 0xFF;
-            this.stripesColors.put(green * 256 + red, this.catalog.countries().color(controller));
+            this.stripesColors.put(green * 256 + red, controller == PoliticalMap.REBELS ? this.catalog.rebelColor() : this.catalog.countries().color(controller));
         }
         if (this.mapRenderer != null) {
             this.mapRenderer.updateProvincesStripesTexture(this.provincesColorStripesPixmap);

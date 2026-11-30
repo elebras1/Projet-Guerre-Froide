@@ -4,6 +4,7 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.EXPERIENCE_COMBAT_BONUS;
 import static com.populaire.projetguerrefroide.simulation.Constants.INSTRUCTORS_PER_OFFICER;
 import static com.populaire.projetguerrefroide.simulation.Constants.UNTRAINED_ORGANISATION_SHARE;
 
@@ -50,6 +51,10 @@ public class MilitaryUtils {
             return 1f;
         }
         return Math.min(1f, countryMilitary.instructors() / (unitPosts * INSTRUCTORS_PER_OFFICER));
+    }
+
+    public static float experienceFactor(float experience) {
+        return 1f + EXPERIENCE_COMBAT_BONUS * experience;
     }
 
     public static float trainedOrganisationShare(float trainingCoverage) {

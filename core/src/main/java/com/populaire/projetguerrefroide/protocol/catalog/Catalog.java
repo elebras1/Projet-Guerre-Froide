@@ -23,8 +23,9 @@ public final class Catalog {
     private final LawTable lawTable;
     private final EventTable events;
     private final int[] borderPixels;
+    private final int rebelColor;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels, int rebelColor) {
         this.provinces = provinces;
         this.regions = regions;
         this.continents = continents;
@@ -44,6 +45,7 @@ public final class Catalog {
         this.lawTable = lawTable;
         this.events = events;
         this.borderPixels = borderPixels;
+        this.rebelColor = rebelColor;
     }
 
     public ProvinceTable provinces() {
@@ -116,6 +118,10 @@ public final class Catalog {
 
     public LawTable lawTable() {
         return this.lawTable;
+    }
+
+    public int rebelColor() {
+        return this.rebelColor;
     }
 
     public int[] borderPixels() {

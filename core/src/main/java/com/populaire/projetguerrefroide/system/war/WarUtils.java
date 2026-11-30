@@ -3,13 +3,22 @@ package com.populaire.projetguerrefroide.system.war;
 import com.populaire.projetguerrefroide.component.AllyCall;
 import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
+import com.populaire.projetguerrefroide.component.EventSettings;
+import com.populaire.projetguerrefroide.component.EventSettingsView;
+import com.populaire.projetguerrefroide.component.Country;
+import com.populaire.projetguerrefroide.component.CountryView;
+import com.populaire.projetguerrefroide.component.FormationAssignmentView;
 import com.populaire.projetguerrefroide.component.PeaceTreaty;
 import com.populaire.projetguerrefroide.component.PeaceTreatyMutView;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.Terrain;
+import com.populaire.projetguerrefroide.component.TerrainView;
 import com.populaire.projetguerrefroide.component.Truce;
 import com.populaire.projetguerrefroide.component.TruceView;
+import com.populaire.projetguerrefroide.component.UnitInstanceView;
+import com.populaire.projetguerrefroide.component.UnitView;
 import com.populaire.projetguerrefroide.component.War;
 import com.populaire.projetguerrefroide.component.WarLedger;
 import com.populaire.projetguerrefroide.component.WarLedgerMutView;
@@ -18,14 +27,18 @@ import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.protocol.response.WarRefusal;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
+import com.populaire.projetguerrefroide.system.event.EventRandom;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.ALLY_CALL_REFUSED_RELATION;
 import static com.populaire.projetguerrefroide.simulation.Constants.DECISIVE_WAR_SCORE;
+import static com.populaire.projetguerrefroide.simulation.Constants.DICE_DAYS;
+import static com.populaire.projetguerrefroide.simulation.Constants.DICE_FACES;
 import static com.populaire.projetguerrefroide.simulation.Constants.ENGAGEMENT_NEUTRALITY_LIMIT;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROTECTORATE_PEACE_COST;
+import static com.populaire.projetguerrefroide.simulation.Constants.RETREAT_ORGANISATION_SHARE;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_PER_YEAR;
 
@@ -33,6 +46,14 @@ public final class WarUtils {
     public static final int NO_SIDE = 0;
     public static final int ATTACKER = 1;
     public static final int DEFENDER = 2;
+    public static final int CANCELLED = 3;
+    public static final int ORDER_HOLD = 0;
+    public static final int ORDER_ADVANCE = 1;
+    public static final int PENDING = -1;
+    public static final int FORBIDDEN = 0;
+    public static final int ENTER = 1;
+    public static final int SAFE = 2;
+    public static final int UNREACHABLE = Integer.MAX_VALUE / 4;
     private static final WarGoal[] GOALS = WarGoal.values();
 
     private WarUtils() {
@@ -94,6 +115,21 @@ public final class WarUtils {
 
     public static boolean atWar(World world, EcsConstants ecsConstants, long countryId, long otherId) {
         return warBetween(world, ecsConstants, countryId, otherId) != 0;
+    }
+
+    public static boolean warAllies(World world, EcsConstants ecsConstants, long countryId, long otherId) {
+        if (countryId == otherId || countryId == 0 || otherId == 0) {
+            return false;
+        }
+        for (int i = 0; ; i++) {
+            long warId = war(world, ecsConstants, countryId, i);
+            if (warId == 0) {
+                return false;
+            }
+            if (side(world, ecsConstants, otherId, warId) == side(world, ecsConstants, countryId, warId)) {
+                return true;
+            }
+        }
     }
 
     public static boolean truce(World world, long countryId, long otherId, int today) {
@@ -179,7 +215,7 @@ public final class WarUtils {
             case PROTECTORATE -> PROTECTORATE_PEACE_COST;
             case LIBERATE, CEDE_CORES -> MAX_WAR_SCORE;
         };
-        world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
+        world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, 0f, 0f, 0, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
         return warId;
     }
 
@@ -309,6 +345,32 @@ public final class WarUtils {
         return (today - war.startDay() - WAR_FATIGUE_DAYS) * WAR_FATIGUE_PER_YEAR / WAR_FATIGUE_DAYS;
     }
 
+    public static int access(World world, EcsConstants ecsConstants, long countryId, long controllerId, long ownerId) {
+        if (controllerId == 0 || controllerId == ecsConstants.rebels()) {
+            return ownerId == countryId || DiplomacyUtils.overlord(world, ecsConstants, ownerId) == countryId || warAllies(world, ecsConstants, countryId, ownerId) ? ENTER : FORBIDDEN;
+        }
+        if (controllerId == countryId || warAllies(world, ecsConstants, countryId, controllerId)) {
+            return ENTER | SAFE;
+        }
+        if (atWar(world, ecsConstants, countryId, controllerId)) {
+            return ENTER;
+        }
+        return DiplomacyUtils.hasMilitaryAccess(world, ecsConstants, countryId, controllerId) ? ENTER | SAFE : FORBIDDEN;
+    }
+
+    public static int stepDays(float distance, float speed, float infrastructure) {
+        float effectiveSpeed = speed * (1f + infrastructure);
+        if (effectiveSpeed <= 0f) {
+            return UNREACHABLE;
+        }
+        return Math.max(1, (int) Math.ceil(distance / effectiveSpeed));
+    }
+
+    public static int terrainIndex(World world, long provinceId) {
+        long terrainId = world.obtainEntityView(provinceId).<ProvinceView>getView(Province.class).terrainId();
+        return world.obtainEntityView(terrainId).<TerrainView>getView(Terrain.class).index();
+    }
+
     public static void occupy(World world, EcsConstants ecsConstants, long provinceId, long controllerId) {
         ProvinceMutView province = world.obtainEntityView(provinceId).getMutView(Province.class);
         long previousId = province.controllerId();
@@ -329,6 +391,46 @@ public final class WarUtils {
             ledger.lastOccupiedProvinceId(provinceId);
             ledger.lastOccupierId(controllerId);
         }
+    }
+
+    public static long seed(World world, EcsConstants ecsConstants) {
+        return world.obtainEntityView(ecsConstants.eventSettings()).<EventSettingsView>getView(EventSettings.class).seed();
+    }
+
+    public static int dice(long seed, long provinceKey, int side, int today) {
+        return (int) Long.remainderUnsigned(EventRandom.mix(EventRandom.key(seed, provinceKey) + side + (long) (today / DICE_DAYS) * 1_000_003L), DICE_FACES);
+    }
+
+    public static int siegeRoll(long seed, long provinceKey, int today, int faces) {
+        return (int) Long.remainderUnsigned(EventRandom.mix(EventRandom.key(seed, provinceKey) * 17L + today), faces);
+    }
+
+    public static boolean eligible(UnitInstanceView unit, UnitView type) {
+        return unit.strength() > 0f && (type.defaultOrganisation() == 0 || unit.organisation() >= RETREAT_ORGANISATION_SHARE * type.defaultOrganisation());
+    }
+
+    public static double draw(long seed, long provinceKey, int today) {
+        return ((EventRandom.mix(EventRandom.key(seed, provinceKey) * 31L + today) >>> 11) + 1L) * 0x1.0p-53;
+    }
+
+    public static boolean arrived(FormationAssignmentView assignment, long provinceId, int today) {
+        return assignment.arrivalDay() != PENDING && assignment.arrivalDay() <= today && assignment.destinationId() == provinceId;
+    }
+
+    public static boolean goalProvince(WarView war, int side, ProvinceView province) {
+        if (side != ATTACKER) {
+            return false;
+        }
+        return switch (goal(war.goalType())) {
+            case CEDE_CORES -> province.ownerId() == war.goalTargetId() && hasCore(province, war.attackerId());
+            case LIBERATE -> hasCore(province, war.goalSubjectId());
+            case PROTECTORATE, STATUS_QUO -> false;
+        };
+    }
+
+    public static long capitalRegion(World world, long countryId) {
+        long capitalId = world.obtainEntityView(countryId).<CountryView>getView(Country.class).capitalId();
+        return capitalId == 0 ? 0L : world.obtainEntityView(capitalId).<ProvinceView>getView(Province.class).regionId();
     }
 
     public static boolean player(World world, EcsConstants ecsConstants, long countryId) {

@@ -24,6 +24,8 @@ public final class WarNotifier {
     private long countryId;
     private int controlChanges;
     private int ownershipChanges;
+    private int battles;
+    private int battleResults;
     private int occupations;
     private int offers;
     private int calls;
@@ -42,6 +44,14 @@ public final class WarNotifier {
         if (ledger.ownershipChanges() != this.ownershipChanges) {
             this.ownershipChanges = ledger.ownershipChanges();
             this.header.publishOwnershipChange();
+        }
+        if (ledger.playerBattles() != this.battles) {
+            this.battles = ledger.playerBattles();
+            this.events.publish(EventKind.BATTLE_STARTED, ledger.lastBattleProvinceId(), playerCountryId, 0d);
+        }
+        if (ledger.playerBattleResults() != this.battleResults) {
+            this.battleResults = ledger.playerBattleResults();
+            this.events.publish(EventKind.BATTLE_ENDED, ledger.lastResultProvinceId(), playerCountryId, ledger.lastResultWon() ? 1d : 0d);
         }
         if (ledger.playerOccupations() != this.occupations) {
             this.occupations = ledger.playerOccupations();

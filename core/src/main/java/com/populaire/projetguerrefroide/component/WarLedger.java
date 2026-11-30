@@ -6,6 +6,12 @@ import io.github.elebras1.flecs.annotation.Component;
 public record WarLedger(
     int controlChanges,
     int ownershipChanges,
+    int casualtyDay,
+    int playerBattles,
+    long lastBattleProvinceId,
+    int playerBattleResults,
+    long lastResultProvinceId,
+    boolean lastResultWon,
     int playerOccupations,
     long lastOccupiedProvinceId,
     long lastOccupierId,
@@ -14,5 +20,8 @@ public record WarLedger(
     long lastOfferFromId,
     int lastOfferGoal,
     int playerCalls,
-    long lastCallId) {
+    long lastCallId,
+    int frontControlChanges,
+    int frontOwnershipChanges,
+    int frontParticipations) {
 }

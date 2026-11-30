@@ -6,6 +6,7 @@ import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_BATTLE_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROTECTORATE_PEACE_COST;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROVINCE_PEACE_COST;
@@ -30,7 +31,8 @@ public class WarScoreSystem {
             if (war.attackerValue() > 0f) {
                 occupation -= MAX_WAR_SCORE * war.attackerOccupied() / war.attackerValue();
             }
-            war.score(Math.clamp(occupation, -MAX_WAR_SCORE, MAX_WAR_SCORE));
+            float battles = Math.clamp(war.attackerBattleScore() - war.defenderBattleScore(), -MAX_BATTLE_SCORE, MAX_BATTLE_SCORE);
+            war.score(Math.clamp(occupation + battles, -MAX_WAR_SCORE, MAX_WAR_SCORE));
             war.cost(switch (WarUtils.goal(war.goalType())) {
                 case STATUS_QUO -> 0f;
                 case PROTECTORATE -> PROTECTORATE_PEACE_COST;

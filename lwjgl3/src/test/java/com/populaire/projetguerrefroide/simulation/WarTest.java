@@ -1,15 +1,22 @@
 package com.populaire.projetguerrefroide.simulation;
 
+import com.populaire.projetguerrefroide.component.UnitInstanceMutView;
+import com.populaire.projetguerrefroide.component.CountryMilitaryView;
+import com.populaire.projetguerrefroide.component.CountryMilitary;
 import com.github.tommyettinger.ds.LongList;
 import com.populaire.projetguerrefroide.TestGdxFiles;
+import com.populaire.projetguerrefroide.component.AirWing;
 import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationMutView;
+import com.populaire.projetguerrefroide.component.FormationView;
 import com.populaire.projetguerrefroide.component.PeaceOffer;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.Truce;
+import com.populaire.projetguerrefroide.component.UnitInstance;
+import com.populaire.projetguerrefroide.component.UnitInstanceView;
 import com.populaire.projetguerrefroide.component.War;
 import com.populaire.projetguerrefroide.component.WarLedger;
 import com.populaire.projetguerrefroide.component.WarLedgerView;
@@ -28,14 +35,23 @@ import com.populaire.projetguerrefroide.simulation.command.CommandService;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
+import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.function.Consumer;
+
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_CALENDAR_MONTH;
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEAR;
+import static com.populaire.projetguerrefroide.simulation.Constants.EXPERIENCE_PEACE_DECAY;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_HOME_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_SPEED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -104,6 +120,7 @@ public class WarTest {
 
         WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
         assertEquals(0f, war.score(), 0f);
+        assertEquals(0, war.battles());
         assertEquals(WarGoal.STATUS_QUO, WarUtils.goal(war.goalType()));
 
         assertTrue(this.occupiedProvinces() > 90);
@@ -386,6 +403,42 @@ public class WarTest {
     }
 
     @Test
+    public void experienceFadesInPeaceGrowsInCombatAndHelpsTheUnit() {
+        this.load();
+        long sov = this.ecsWorld.lookup("SOV");
+        long chi = this.ecsWorld.lookup("CHI");
+        long chc = this.ecsWorld.lookup("CHC");
+        float sovStart = this.experience(sov);
+        float chinaStart = Math.max(this.maxExperience(chi), this.maxExperience(chc));
+        for (int day = 0; day < 365; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(0.9f, this.experience(sov) / sovStart, 0.02f);
+        assertTrue(Math.max(this.maxExperience(chi), this.maxExperience(chc)) > chinaStart);
+        assertEquals(1f, MilitaryUtils.experienceFactor(0f), 0f);
+        assertEquals(1.5f, MilitaryUtils.experienceFactor(1f), 0f);
+    }
+
+    @Test
+    public void aDamagedUnitAtHomeReinforcesAndItsRecruitsDiluteItsExperience() {
+        this.load();
+        long usa = this.ecsWorld.lookup("USA");
+        long unitId = this.unitAtHome(usa);
+        UnitInstanceMutView unit = this.ecsWorld.obtainEntityView(unitId).getMutView(UnitInstance.class);
+        unit.strength(0.5f);
+        unit.experience(0.4f);
+        this.economyPipelines.advanceDay();
+        CountryMilitaryView military = this.ecsWorld.obtainEntityView(usa).getView(CountryMilitary.class);
+        float supply = Math.clamp(military.supplySatisfaction(), 0f, 1f);
+        float expected = 0.5f + (float) (REINFORCE_SPEED * REINFORCE_HOME_FACTOR * supply / DAYS_PER_CALENDAR_MONTH);
+        assertTrue(supply > 0f);
+        assertTrue(MilitaryUtils.fillRatio(military) > expected);
+        UnitInstanceView after = this.ecsWorld.obtainEntityView(unitId).getView(UnitInstance.class);
+        assertEquals(expected, after.strength(), 1e-6f);
+        assertEquals(0.2f * (1f - EXPERIENCE_PEACE_DECAY / DAYS_PER_YEAR), after.strength() * after.experience(), 1e-6f);
+    }
+
+    @Test
     public void expiredTrucesAreRemoved() {
         this.load();
         long swe = this.ecsWorld.lookup("SWE");
@@ -396,5 +449,53 @@ public class WarTest {
             this.economyPipelines.advanceDay();
         }
         assertFalse(this.ecsWorld.obtainEntityView(swe).has(Truce.class, tur));
+    }
+
+    private float experience(long countryId) {
+        float[] sum = new float[2];
+        this.units(countryId, value -> {
+            sum[0] += value;
+            sum[1]++;
+        });
+        return sum[0] / sum[1];
+    }
+
+    private float maxExperience(long countryId) {
+        float[] max = new float[1];
+        this.units(countryId, value -> max[0] = Math.max(max[0], value));
+        return max[0];
+    }
+
+    private long unitAtHome(long countryId) {
+        long[] found = new long[1];
+        Query query = this.ecsWorld.query().with(UnitInstance.class).without(AirWing.class).build();
+        query.iter(iter -> {
+            Field<UnitInstance> field = iter.field(UnitInstance.class, 0);
+            for (int i = 0; i < iter.count() && found[0] == 0; i++) {
+                FormationView formation = this.ecsWorld.obtainEntityView(field.<UnitInstanceMutView>getMutView(i).formationId()).getView(Formation.class);
+                ProvinceView province = this.ecsWorld.obtainEntityView(formation.provinceId()).getView(Province.class);
+                if (formation.countryId() == countryId && formation.forceTypeTagId() == this.ecsConstants.landForceTag() && province.ownerId() == countryId && province.controllerId() == countryId) {
+                    found[0] = iter.entity(i);
+                }
+            }
+        });
+        query.destruct();
+        return found[0];
+    }
+
+    private void units(long countryId, Consumer<Float> reader) {
+        Query query = this.ecsWorld.query().with(UnitInstance.class).without(AirWing.class).build();
+        query.iter(iter -> {
+            Field<UnitInstance> field = iter.field(UnitInstance.class, 0);
+            for (int i = 0; i < iter.count(); i++) {
+                UnitInstanceView unit = field.getMutView(i);
+                long formationId = unit.formationId();
+                float value = unit.experience();
+                if (this.ecsWorld.obtainEntityView(formationId).<FormationView>getView(Formation.class).countryId() == countryId) {
+                    reader.accept(value);
+                }
+            }
+        });
+        query.destruct();
     }
 }

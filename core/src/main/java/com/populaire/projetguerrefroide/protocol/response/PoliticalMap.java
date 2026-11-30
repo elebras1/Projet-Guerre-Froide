@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.protocol.response;
 import com.populaire.projetguerrefroide.protocol.request.Response;
 
 public final class PoliticalMap extends Response {
+    public static final int REBELS = -2;
     private int[] owners = new int[0];
     private int[] controllers = new int[0];
     private int[] colonizers = new int[0];

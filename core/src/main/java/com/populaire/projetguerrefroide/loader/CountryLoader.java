@@ -206,6 +206,8 @@ public final class CountryLoader {
             country.set(new CountryCulturePolicy(0f, 0f, 0f, 0f));
             country.set(this.politics(countryHistory, governmentId));
             country.set(new CountryDiplomacy((float) countryHistory.neutrality(), 0f));
+            country.set(new CountryCasualties(new float[POP_TYPE_COUNT]));
+            country.set(new CountryRebellion(0, 0L));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }
