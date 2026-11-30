@@ -17,7 +17,19 @@ public final class DiplomacyDetails extends Response {
     public static final int DEPENDENCY_COLONY = 1;
     public static final int DEPENDENCY_MANDATE = 2;
     public static final int DEPENDENCY_PROTECTORATE = 3;
+    public static final int WAR_DECLARE_CEDE_CORES = 0;
+    public static final int WAR_DECLARE_PROTECTORATE = 1;
+    public static final int WAR_DECLARE_LIBERATE = 2;
+    public static final int WAR_WHITE_PEACE = 3;
+    public static final int WAR_DEMAND_GOAL = 4;
+    public static final int WAR_ACTION_COUNT = 5;
     private static final int ACTION_COUNT = DiplomaticAction.values().length;
+    private final int[] warRefusals = new int[WAR_ACTION_COUNT];
+    private long warId;
+    private float warScore;
+    private float warCost;
+    private int warGoal;
+    private long warSubjectId;
     private int playerIndex;
     private float influence;
     private float neutrality;
@@ -115,6 +127,42 @@ public final class DiplomacyDetails extends Response {
         this.actionCosts[action.ordinal()] = cost;
         this.actionAcceptedChanges[action.ordinal()] = acceptedChange;
         this.actionDeclinedChanges[action.ordinal()] = declinedChange;
+    }
+
+    public void setWarAction(int warAction, int refusal) {
+        this.warRefusals[warAction] = refusal;
+    }
+
+    public void setWar(long warId, float score, float cost, int goal, long subjectId) {
+        this.warId = warId;
+        this.warSubjectId = subjectId;
+        this.warScore = score;
+        this.warCost = cost;
+        this.warGoal = goal;
+    }
+
+    public int warRefusal(int warAction) {
+        return this.warRefusals[warAction];
+    }
+
+    public long warId() {
+        return this.warId;
+    }
+
+    public float warScore() {
+        return this.warScore;
+    }
+
+    public float warCost() {
+        return this.warCost;
+    }
+
+    public int warGoal() {
+        return this.warGoal;
+    }
+
+    public long warSubjectId() {
+        return this.warSubjectId;
     }
 
     public void addRelation(int countryIndex, int value) {

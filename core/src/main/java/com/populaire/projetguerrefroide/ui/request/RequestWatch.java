@@ -86,6 +86,7 @@ public final class RequestWatch<R extends Response> {
     public interface Staleness {
         Staleness EVERY_REVISION = (response, header) -> response.revision() < header.revision();
         Staleness OWNERSHIP = (response, header) -> response.ownershipVersion() < header.ownershipVersion();
+        Staleness OWNERSHIP_OR_CONTROL = (response, header) -> OWNERSHIP.stale(response, header) || response.controlVersion() < header.controlVersion();
         Staleness NEVER = (response, header) -> false;
         Staleness MONTHLY = (response, header) -> CalendarUtils.monthKey(header.startEpochDay() + response.tick()) != CalendarUtils.monthKey(header.epochDay());
         Staleness OWNERSHIP_OR_MONTHLY = (response, header) -> OWNERSHIP.stale(response, header) || MONTHLY.stale(response, header);

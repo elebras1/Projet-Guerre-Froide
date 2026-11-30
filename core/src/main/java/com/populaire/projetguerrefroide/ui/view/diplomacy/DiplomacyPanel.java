@@ -11,6 +11,7 @@ import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
 import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.response.DiplomacyDetails;
 import com.populaire.projetguerrefroide.protocol.response.DiplomaticRefusal;
+import com.populaire.projetguerrefroide.protocol.response.WarRefusal;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
@@ -89,6 +90,11 @@ public class DiplomacyPanel extends UiWindow {
     private final String[] actionLabels = new String[ACTIONS.length];
     private final String[] actionDescriptions = new String[ACTIONS.length];
     private final String[] refusalTexts;
+    private static final String[] WAR_ACTION_NAMES = {"declare_cede_cores", "declare_protectorate", "declare_liberate", "white_peace", "demand_goal"};
+    private final String[] warActionLabels = new String[DiplomacyDetails.WAR_ACTION_COUNT];
+    private final String[] warActionDescriptions = new String[DiplomacyDetails.WAR_ACTION_COUNT];
+    private final String[] warRefusalTexts;
+    private int hoveredWarAction = -1;
     private final Label.LabelStyle resultStyle;
     private final Label.LabelStyle acceptedStyle;
     private final Label.LabelStyle declinedStyle;
@@ -179,13 +185,30 @@ public class DiplomacyPanel extends UiWindow {
         for (int r = 0; r < refusals.length; r++) {
             this.refusalTexts[r] = ui.localise("DIP_REFUSAL_" + refusals[r].name());
         }
-        this.diploactionList.setRowCount(ACTIONS.length);
+        WarRefusal[] warRefusals = WarRefusal.values();
+        this.warRefusalTexts = new String[warRefusals.length];
+        for (int r = 0; r < warRefusals.length; r++) {
+            this.warRefusalTexts[r] = ui.localise("war_refusal_" + warRefusals[r].name().toLowerCase());
+        }
+        this.diploactionList.setRowCount(ACTIONS.length + DiplomacyDetails.WAR_ACTION_COUNT);
         for (int a = 0; a < ACTIONS.length; a++) {
             DiplomaticAction action = ACTIONS[a];
             this.actionLabels[a] = ui.localise("DIP_ACTION_" + action.name());
             this.actionDescriptions[a] = ui.localise("DIP_ACTION_" + action.name() + "_DESC");
             this.diploactionList.row(a).setCallbacks(() -> this.listener.onDiplomaticActionClicked(action), () -> {
                 this.hoveredAction = action;
+                this.hoveredWarAction = -1;
+                this.refreshActionDetails();
+            });
+        }
+        for (int w = 0; w < DiplomacyDetails.WAR_ACTION_COUNT; w++) {
+            int warAction = w;
+            this.warActionLabels[w] = ui.localise("war_action_" + WAR_ACTION_NAMES[w]);
+            this.warActionDescriptions[w] = ui.localise("war_action_" + WAR_ACTION_NAMES[w] + "_desc");
+            this.diploactionList.row(ACTIONS.length + w).setCallbacks(() -> this.listener.onWarActionClicked(warAction), () -> {
+                this.hoveredAction = null;
+        this.hoveredWarAction = -1;
+                this.hoveredWarAction = warAction;
                 this.refreshActionDetails();
             });
         }
@@ -455,6 +478,9 @@ public class DiplomacyPanel extends UiWindow {
             DiplomaticAction action = ACTIONS[a];
             this.diploactionList.row(a).setAction(this.actionLabels[a], details.selectedIndex() >= 0 && details.actionRefusal(action) == DiplomaticRefusal.NONE.ordinal());
         }
+        for (int w = 0; w < DiplomacyDetails.WAR_ACTION_COUNT; w++) {
+            this.diploactionList.row(ACTIONS.length + w).setAction(this.warActionLabels[w], details.selectedIndex() >= 0 && details.warRefusal(w) == WarRefusal.NONE.ordinal());
+        }
     }
 
     private void refreshActionDetails() {
@@ -464,6 +490,10 @@ public class DiplomacyPanel extends UiWindow {
         }
         CharArray text = this.text;
         text.clear();
+        if (this.hoveredWarAction >= 0 && details.selectedIndex() >= 0) {
+            this.refreshWarActionDetails(details, text);
+            return;
+        }
         DiplomaticAction action = this.hoveredAction;
         if (action == null || details.selectedIndex() < 0) {
             this.actionTitle.setText(this.ui.localise("DIP_ACTIONS"));
@@ -514,6 +544,27 @@ public class DiplomacyPanel extends UiWindow {
             }
         }
         this.actionDetails.setText(text);
+    }
+
+    private void refreshWarActionDetails(DiplomacyDetails details, CharArray text) {
+        int warAction = this.hoveredWarAction;
+        this.actionTitle.setText(this.warActionLabels[warAction]);
+        text.append(this.warActionDescriptions[warAction]).append('\n');
+        if (details.warId() != 0) {
+            text.append(this.ui.localise("war_score")).append(" : ");
+            this.textFormat.appendFixed(text, details.warScore(), 1).append('\n');
+            text.append(this.ui.localise("war_peace_cost")).append(" : ");
+            this.textFormat.appendFixed(text, details.warCost(), 1).append('\n');
+        }
+        int refusal = details.warRefusal(warAction);
+        if (refusal != WarRefusal.NONE.ordinal()) {
+            text.append(this.ui.localise("DIP_DETAILS_BLOCKED")).append(this.warRefusalTexts[refusal]);
+        }
+        this.actionDetails.setText(text);
+    }
+
+    public String warActionLabel(int warAction) {
+        return this.warActionLabels[warAction];
     }
 
     private static void appendSigned(CharArray text, int value) {

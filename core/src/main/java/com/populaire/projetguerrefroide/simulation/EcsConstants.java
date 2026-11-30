@@ -66,6 +66,11 @@ public class EcsConstants {
     private static final String HAS_MILITARY_ACCESS_IN = "HasMilitaryAccessIn";
     private static final String GRANTS_MILITARY_ACCESS_TO = "GrantsMilitaryAccessTo";
     private static final String DOES_NOT_RECOGNISE = "DoesNotRecognise";
+    private static final String WAR_ATTACKER = "WarAttacker";
+    private static final String WAR_DEFENDER = "WarDefender";
+    private static final String OCCUPIED_BY_WAR = "OccupiedByWar";
+    private static final String WAR_LEDGER = "WarLedger";
+    private static final String WAR_WITHDRAWAL = "WarWithdrawal";
     private static final String COUNTRY_FLAG = "CountryFlag";
     private static final String GLOBAL_FLAG_SET = "GlobalFlagSet";
     private static final String EVENT_FIRED = "EventFired";
@@ -115,6 +120,11 @@ public class EcsConstants {
     private final long isGuaranteedBy;
     private final long isPuppetMasterOf;
     private final long isPuppetOf;
+    private final long warAttacker;
+    private final long warDefender;
+    private final long occupiedByWar;
+    private final long warLedger;
+    private final long warWithdrawal;
     private final long colonizes;
     private final long isColonyOf;
     private final long mandates;
@@ -228,6 +238,11 @@ public class EcsConstants {
         this.hasMilitaryAccessIn = ecsWorld.entity(HAS_MILITARY_ACCESS_IN);
         this.grantsMilitaryAccessTo = ecsWorld.entity(GRANTS_MILITARY_ACCESS_TO);
         this.doesNotRecognise = ecsWorld.entity(DOES_NOT_RECOGNISE);
+        this.warAttacker = ecsWorld.entity(WAR_ATTACKER);
+        this.warDefender = ecsWorld.entity(WAR_DEFENDER);
+        this.occupiedByWar = ecsWorld.entity(OCCUPIED_BY_WAR);
+        this.warLedger = ecsWorld.entity(WAR_LEDGER);
+        this.warWithdrawal = ecsWorld.entity(WAR_WITHDRAWAL);
         this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
         this.globalFlagSet = ecsWorld.entity(GLOBAL_FLAG_SET);
         this.eventFired = ecsWorld.entity(EVENT_FIRED);
@@ -847,6 +862,26 @@ public class EcsConstants {
 
     public long isPuppetOf() {
         return this.isPuppetOf;
+    }
+
+    public long warAttacker() {
+        return this.warAttacker;
+    }
+
+    public long warDefender() {
+        return this.warDefender;
+    }
+
+    public long occupiedByWar() {
+        return this.occupiedByWar;
+    }
+
+    public long warLedger() {
+        return this.warLedger;
+    }
+
+    public long warWithdrawal() {
+        return this.warWithdrawal;
     }
 
     public long colonizes() {

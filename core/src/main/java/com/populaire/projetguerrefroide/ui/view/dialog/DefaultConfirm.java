@@ -39,4 +39,8 @@ public class DefaultConfirm extends UiWindow {
         ui.onClick(this.agreeButton, listener::onOkClicked);
         ui.onClick(this.declineButton, listener::onCancelClicked);
     }
+
+    public void setDescription(CharSequence text) {
+        this.description.setText(text);
+    }
 }

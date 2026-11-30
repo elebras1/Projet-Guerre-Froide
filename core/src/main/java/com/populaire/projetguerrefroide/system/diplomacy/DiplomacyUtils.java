@@ -5,6 +5,8 @@ import com.populaire.projetguerrefroide.component.CountryDiplomacyMutView;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
 import com.populaire.projetguerrefroide.component.DiplomaticRelation;
 import com.populaire.projetguerrefroide.component.DiplomaticRelationView;
+import com.populaire.projetguerrefroide.component.WarLedger;
+import com.populaire.projetguerrefroide.component.WarLedgerMutView;
 import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.response.DiplomaticRefusal;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
@@ -113,6 +115,12 @@ public final class DiplomacyUtils {
             .remove(ecsConstants.isPuppetOf(), overlordId);
         world.obtainEntity(overlordId).remove(ecsConstants.colonizes(), subjectId).remove(ecsConstants.mandates(), subjectId)
             .remove(ecsConstants.isPuppetMasterOf(), subjectId);
+        ownershipChanged(world, ecsConstants);
+    }
+
+    public static void ownershipChanged(World world, EcsConstants ecsConstants) {
+        WarLedgerMutView ledger = world.obtainEntityView(ecsConstants.warLedger()).getMutView(WarLedger.class);
+        ledger.ownershipChanges(ledger.ownershipChanges() + 1);
     }
 
     public static void makeProtectorate(World world, EcsConstants ecsConstants, long overlordId, long subjectId) {

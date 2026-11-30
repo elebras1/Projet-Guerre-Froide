@@ -5,6 +5,9 @@ import com.populaire.projetguerrefroide.dao.json.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
+import com.populaire.projetguerrefroide.protocol.command.WarGoal;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -201,6 +204,30 @@ public final class MilitaryLoader {
                 this.ecsWorld.obtainEntityView(airWingId).set(new AirWing(countryId, baseId));
             }
         }
+    }
+
+    public void loadWars(WarsJson wars) {
+        this.ecsWorld.obtainEntityView(this.ecsConstants.warLedger()).set(new WarLedger(0, 0, 0, 0L, 0L, 0, 0L, 0L, 0, 0, 0L));
+        for (WarHistoryJson war : wars.wars()) {
+            long attackerId = this.lookupCountry(war.attackers().getFirst());
+            long defenderId = this.lookupCountry(war.defenders().getFirst());
+            int startDay = (int) LocalDate.parse(war.startDate(), this.context.dateFormatter()).toEpochDay();
+            long warId = WarUtils.create(this.ecsWorld, attackerId, defenderId, startDay, WarGoal.STATUS_QUO, 0L, war.id());
+            for (String attacker : war.attackers()) {
+                WarUtils.join(this.ecsWorld, this.ecsConstants, warId, this.lookupCountry(attacker), WarUtils.ATTACKER);
+            }
+            for (String defender : war.defenders()) {
+                WarUtils.join(this.ecsWorld, this.ecsConstants, warId, this.lookupCountry(defender), WarUtils.DEFENDER);
+            }
+        }
+    }
+
+    private long lookupCountry(String countryNameId) {
+        long countryId = this.ecsWorld.lookup(countryNameId);
+        if (countryId == 0 || !this.ecsWorld.obtainEntityView(countryId).has(Country.class)) {
+            throw new IllegalArgumentException("Unknown country " + countryNameId);
+        }
+        return countryId;
     }
 
     private long createFormation(long countryId, long forceTypeTagId, long provinceId, long baseId, String nameId) {

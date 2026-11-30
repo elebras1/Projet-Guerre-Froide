@@ -236,6 +236,17 @@ public class Constants {
     public static final float MONTHLY_INFLUENCE = 0.3f;
     public static final float MAX_INFLUENCE = 9f;
     public static final float ENGAGEMENT_NEUTRALITY_LIMIT = 80f;
+    public static final int TRUCE_MONTHS = 12;
+    public static final float MAX_WAR_SCORE = 100f;
+    public static final float PROVINCE_PEACE_COST = 280f;
+    public static final float PROTECTORATE_PEACE_COST = 85f;
+    public static final float CAPITAL_PROVINCE_VALUE = 3f;
+    public static final int MILITARY_AI_DAYS = 7;
+    public static final float DECISIVE_WAR_SCORE = 50f;
+    public static final int WAR_FATIGUE_DAYS = 365;
+    public static final float WAR_FATIGUE_PER_YEAR = 10f;
+    public static final int AI_PEACE_OFFER_DAYS = 28;
+    public static final int ALLY_CALL_REFUSED_RELATION = -40;
     public static final int ACCEPTANCE_RELATION = 50;
     public static final float IMPROVE_RELATION_COST = 2f;
     public static final float WORSEN_RELATION_COST = 1f;

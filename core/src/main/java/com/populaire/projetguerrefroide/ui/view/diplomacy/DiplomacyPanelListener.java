@@ -6,4 +6,5 @@ public interface DiplomacyPanelListener {
     void onCloseDiplomacyPanelClicked();
     void onDiplomacyCountrySelected(int countryIndex);
     void onDiplomaticActionClicked(DiplomaticAction action);
+    void onWarActionClicked(int warAction);
 }

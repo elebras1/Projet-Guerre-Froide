@@ -49,6 +49,8 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final DiplomacyPanelPresenter diplomacyPanelPresenter;
     private final EventWindowPresenter eventWindowPresenter;
     private final MenuMapPresenter menuMapPresenter;
+    private final PeaceOfferPresenter peaceOfferPresenter;
+    private final AllyCallPresenter allyCallPresenter;
     private final List<Presenter> presenters;
     private final Stage stage;
     private float time;
@@ -88,6 +90,8 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);
         this.eventWindowPresenter = new EventWindowPresenter(session, this.uiContext);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
+        this.peaceOfferPresenter = new PeaceOfferPresenter(session, this.uiContext);
+        this.allyCallPresenter = new AllyCallPresenter(session, this.uiContext);
         this.initializeDebug();
 
         this.mainMenuInGamePresenter.initialize(this.stage);
@@ -100,6 +104,8 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
         this.eventWindowPresenter.initialize(this.stage);
+        this.peaceOfferPresenter.initialize(this.stage);
+        this.allyCallPresenter.initialize(this.stage);
         this.presenters.add(this.topBarPresenter);
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
@@ -109,6 +115,8 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
         this.presenters.add(this.eventWindowPresenter);
+        this.presenters.add(this.peaceOfferPresenter);
+        this.presenters.add(this.allyCallPresenter);
         this.multiplexer.addProcessor(this.stage);
         this.multiplexer.addProcessor(this.inputHandler);
         Gdx.input.setInputProcessor(this.multiplexer);

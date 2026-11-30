@@ -5,6 +5,7 @@ public abstract class Response {
     private long revision;
     private int tick;
     private long ownershipVersion;
+    private long controlVersion;
     private boolean found;
 
     public RequestParams params() {
@@ -23,15 +24,20 @@ public abstract class Response {
         return this.ownershipVersion;
     }
 
+    public long controlVersion() {
+        return this.controlVersion;
+    }
+
     public boolean found() {
         return this.found;
     }
 
-    public void stamp(RequestParams params, long revision, int tick, long ownershipVersion) {
+    public void stamp(RequestParams params, long revision, int tick, long ownershipVersion, long controlVersion) {
         this.params.copyFrom(params);
         this.revision = revision;
         this.tick = tick;
         this.ownershipVersion = ownershipVersion;
+        this.controlVersion = controlVersion;
         this.found = true;
     }
 

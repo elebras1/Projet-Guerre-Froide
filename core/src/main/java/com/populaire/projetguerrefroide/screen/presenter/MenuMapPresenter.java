@@ -12,6 +12,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.screen.GameFlowHandler;
+import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
@@ -115,6 +116,36 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
             }
             diplomacyResults.clear();
+            this.refreshMessages();
+        }
+        ObjectList<GameSession.WarNews> warNews = this.session.pendingWarNews();
+        if (!warNews.isEmpty()) {
+            UiCatalog catalog = this.session.uiCatalog();
+            for (int i = 0; i < warNews.size(); i++) {
+                GameSession.WarNews news = warNews.get(i);
+                String key = switch (news.kind()) {
+                    case WAR_DECLARED -> "war_declared";
+                    case PEACE_OFFERED -> "peace_offered";
+                    case PROVINCE_OCCUPIED -> "province_occupied";
+                    default -> "peace_signed";
+                };
+                CharArray text = this.lawText;
+                text.clear();
+                text.append(this.uiContext.getLocalisation().getOrDefault(key, key));
+                int provinceIndex = news.kind() == EventKind.PROVINCE_OCCUPIED ? catalog.catalog().provinces().indexOf(news.entityId()) : -1;
+                if (provinceIndex >= 0) {
+                    text.append(" : ").append(catalog.provinceName(provinceIndex));
+                }
+                int countryIndex = catalog.catalog().countries().indexOf(news.countryId());
+                if (countryIndex >= 0) {
+                    text.append(provinceIndex >= 0 ? " (" : " : ").append(catalog.localized(catalog.catalog().countries().nameId(countryIndex)));
+                    if (provinceIndex >= 0) {
+                        text.append(')');
+                    }
+                }
+                this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
+            }
+            warNews.clear();
             this.refreshMessages();
         }
         ObjectList<GameSession.WorldNews> worldNews = this.session.pendingWorldNews();

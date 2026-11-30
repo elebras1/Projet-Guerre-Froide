@@ -22,6 +22,9 @@ public final class GameSession implements Disposable {
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<LawResult> pendingLawResults;
     private final ObjectList<WorldNews> pendingWorldNews;
+    private final ObjectList<WarNews> pendingWarNews;
+    private final ObjectList<WarNews> pendingPeaceOffers;
+    private final ObjectList<WarNews> pendingAllyCalls;
     private final ObjectList<DiplomacyResult> pendingDiplomacyResults;
     private DiplomacyResult lastDiplomacyResult;
     private int diplomacyResultCount;
@@ -38,6 +41,9 @@ public final class GameSession implements Disposable {
         this.pendingBuildingLevelUps = new ObjectList<>();
         this.pendingLawResults = new ObjectList<>();
         this.pendingWorldNews = new ObjectList<>();
+        this.pendingWarNews = new ObjectList<>();
+        this.pendingPeaceOffers = new ObjectList<>();
+        this.pendingAllyCalls = new ObjectList<>();
         this.pendingDiplomacyResults = new ObjectList<>();
     }
 
@@ -82,6 +88,14 @@ public final class GameSession implements Disposable {
                 this.diplomacyResultCount++;
             } else if (kind == EventKind.WORLD_NEWS) {
                 this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
+            } else if (kind == EventKind.ALLY_CALLED) {
+                this.pendingAllyCalls.add(new WarNews(kind, events.first(), events.second(), events.value()));
+            } else if (kind == EventKind.WAR_DECLARED || kind == EventKind.PEACE_OFFERED || kind == EventKind.PEACE_SIGNED || kind == EventKind.PROVINCE_OCCUPIED) {
+                WarNews news = new WarNews(kind, events.first(), events.second(), events.value());
+                this.pendingWarNews.add(news);
+                if (kind == EventKind.PEACE_OFFERED) {
+                    this.pendingPeaceOffers.add(news);
+                }
             }
         }
     }
@@ -108,6 +122,18 @@ public final class GameSession implements Disposable {
 
     public ObjectList<WorldNews> pendingWorldNews() {
         return this.pendingWorldNews;
+    }
+
+    public ObjectList<WarNews> pendingWarNews() {
+        return this.pendingWarNews;
+    }
+
+    public ObjectList<WarNews> pendingAllyCalls() {
+        return this.pendingAllyCalls;
+    }
+
+    public ObjectList<WarNews> pendingPeaceOffers() {
+        return this.pendingPeaceOffers;
     }
 
     public boolean takeCountryEventsReceived() {
@@ -171,6 +197,9 @@ public final class GameSession implements Disposable {
     }
 
     public record DiplomacyResult(long countryId, DiplomaticAction action, boolean accepted) {
+    }
+
+    public record WarNews(EventKind kind, long entityId, long countryId, double value) {
     }
 
     public record WorldNews(long eventId, long countryId) {

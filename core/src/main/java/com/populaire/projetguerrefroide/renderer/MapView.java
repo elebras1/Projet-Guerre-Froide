@@ -51,6 +51,7 @@ public final class MapView implements Disposable {
     private MapRenderer mapRenderer;
     private MapMode appliedMapMode;
     private boolean politicalMapApplied;
+    private long appliedOwnershipVersion;
     private boolean buildingsApplied;
     private boolean mapModeApplied;
 
@@ -68,7 +69,7 @@ public final class MapView implements Disposable {
         this.appliedBuildings = new MapBuildings();
         this.politicalMapWatch = new RequestWatch<>(new Request<>(RequestKind.POLITICAL_MAP, new PoliticalMap(), new PoliticalMap()), channel.requests(), channel.header(),
             () -> true, params -> {
-            }, RequestWatch.Staleness.OWNERSHIP, this::applyPoliticalMap);
+            }, RequestWatch.Staleness.OWNERSHIP_OR_CONTROL, this::applyPoliticalMap);
         this.mapBuildingsWatch = new RequestWatch<>(new Request<>(RequestKind.MAP_BUILDINGS, new MapBuildings(), new MapBuildings()), channel.requests(), channel.header(),
             () -> true, params -> {
             }, RequestWatch.Staleness.OWNERSHIP_OR_MONTHLY, this::applyMapBuildings);
@@ -149,10 +150,13 @@ public final class MapView implements Disposable {
         }
         if (this.mapRenderer != null) {
             this.mapRenderer.updateProvincesStripesTexture(this.provincesColorStripesPixmap);
-            this.mapRenderer.rebuildLabels(politicalMap, this.uiCatalog::countryName);
-            this.mapRenderer.rebuildBuildings(politicalMap, this.appliedBuildings);
-            this.updateProvincesData(politicalMap);
+            if (politicalMap.ownershipVersion() != this.appliedOwnershipVersion) {
+                this.mapRenderer.rebuildLabels(politicalMap, this.uiCatalog::countryName);
+                this.mapRenderer.rebuildBuildings(politicalMap, this.appliedBuildings);
+                this.updateProvincesData(politicalMap);
+            }
         }
+        this.appliedOwnershipVersion = politicalMap.ownershipVersion();
         this.politicalMapApplied = true;
     }
 

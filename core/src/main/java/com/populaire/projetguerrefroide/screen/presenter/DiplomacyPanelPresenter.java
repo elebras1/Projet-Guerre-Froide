@@ -1,5 +1,9 @@
 package com.populaire.projetguerrefroide.screen.presenter;
 
+import com.populaire.projetguerrefroide.protocol.command.WarGoal;
+import com.populaire.projetguerrefroide.protocol.command.OfferPeaceCommand;
+import com.populaire.projetguerrefroide.protocol.command.DeclareWarCommand;
+import com.populaire.projetguerrefroide.protocol.command.GameCommand;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.utils.CharArray;
@@ -136,6 +140,31 @@ public class DiplomacyPanelPresenter extends RequestingPresenter implements Dipl
         this.requestedResults = this.session.diplomacyResultCount();
         this.showResult(action, countryIndex, DiplomacyPanel.RESULT_SENT);
         this.session.channel().send(new DiplomaticActionCommand(action, this.session.uiCatalog().catalog().countries().entityId(countryIndex)));
+        this.diplomacyWatch.invalidate();
+    }
+
+    @Override
+    public void onWarActionClicked(int warAction) {
+        DiplomacyDetails details = this.diplomacyWatch.response();
+        int countryIndex = details != null ? details.selectedIndex() : -1;
+        if (countryIndex < 0) {
+            return;
+        }
+        long countryId = this.session.uiCatalog().catalog().countries().entityId(countryIndex);
+        GameCommand command = switch (warAction) {
+            case DiplomacyDetails.WAR_DECLARE_CEDE_CORES -> new DeclareWarCommand(countryId, WarGoal.CEDE_CORES, 0L);
+            case DiplomacyDetails.WAR_DECLARE_PROTECTORATE -> new DeclareWarCommand(countryId, WarGoal.PROTECTORATE, 0L);
+            case DiplomacyDetails.WAR_DECLARE_LIBERATE -> new DeclareWarCommand(countryId, WarGoal.LIBERATE, countryId);
+            case DiplomacyDetails.WAR_WHITE_PEACE -> new OfferPeaceCommand(details.warId(), null, 0L);
+            default -> new OfferPeaceCommand(details.warId(), WarGoal.values()[details.warGoal()], details.warSubjectId());
+        };
+        this.requestedAction = null;
+        CharArray text = this.resultText;
+        text.clear();
+        text.append(this.uiContext.getLocalisation().getOrDefault("DIP_RESULT_SENT", "DIP_RESULT_SENT")).append(' ').append(this.diplomacyPanel.warActionLabel(warAction))
+            .append(" - ").append(this.session.uiCatalog().countryName(countryIndex));
+        this.diplomacyPanel.setResult(text, DiplomacyPanel.RESULT_SENT);
+        this.session.channel().send(command);
         this.diplomacyWatch.invalidate();
     }
 

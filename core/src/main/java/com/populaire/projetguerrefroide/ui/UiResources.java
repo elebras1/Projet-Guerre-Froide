@@ -139,6 +139,7 @@ public class UiResources {
         uiContext.putAllLocalisation(this.localisationDao.readEconomy());
         uiContext.putAllLocalisation(this.localisationDao.readOrganisations());
         uiContext.putAllLocalisation(this.localisationDao.readTechnology());
+        uiContext.putAllLocalisation(this.localisationDao.readWar());
     }
 
     private void setLanguage(UiContext uiContext) {

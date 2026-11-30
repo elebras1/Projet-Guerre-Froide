@@ -179,6 +179,7 @@ public class EconomyPipelines {
         long phaseRevenue = ecsWorld.entity("PhaseRevenue");
         long phaseIncome = ecsWorld.entity("PhaseIncome");
         long phaseState = ecsWorld.entity("PhaseState");
+        long phaseWar = ecsWorld.entity("PhaseWar");
         long phaseInitTreasury = ecsWorld.entity("PhaseInitTreasury");
         long phaseInitAvailability = ecsWorld.entity("PhaseInitAvailability");
         long phaseInitStock = ecsWorld.entity("PhaseInitStock");
@@ -258,6 +259,7 @@ public class EconomyPipelines {
             .with(phaseIncome).or()
             .with(phasePromotion).or()
             .with(phaseState).or()
+            .with(phaseWar).or()
             .with(phasePolitics).or()
             .with(phaseEvents).or()
             .with(phaseCalendar)
@@ -388,6 +390,15 @@ public class EconomyPipelines {
         this.stateDepositSystem = new StateDepositSystem(ecsWorld, phaseState);
         new ProvinceMilitaryInitializationSystem(ecsWorld, phaseInit);
         new RegionMilitaryInitializationSystem(ecsWorld, phaseInit);
+        new WarValueSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new WarScoreSystem(ecsWorld, phaseWar);
+        new AiPeaceSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new PeaceOfferExpirySystem(ecsWorld, phaseWar);
+        new AllyCallExpirySystem(ecsWorld, phaseWar);
+        new PeaceTreatySystem(ecsWorld, this.ecsConstants, phaseWar);
+        new WarExitSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new OccupationReleaseSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new TruceExpirySystem(ecsWorld, this.ecsConstants, phaseWar);
         new PoliticsResetSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationConsciousnessSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationMilitancySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);

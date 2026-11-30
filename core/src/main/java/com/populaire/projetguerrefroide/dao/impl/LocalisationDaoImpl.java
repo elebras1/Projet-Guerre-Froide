@@ -29,6 +29,7 @@ public class LocalisationDaoImpl implements LocalisationDao {
     private final String unitsCsvFile = this.localisationPath + "units.csv";
     private final String creditsCsvFile = this.localisationPath + "credits.csv";
     private final String technologyCsvFile = this.localisationPath + "technology.csv";
+    private final String warCsvFile = this.localisationPath + "war.csv";
     private final String defaultLanguage = "ENGLISH";
     private String language = this.defaultLanguage;
 
@@ -125,6 +126,11 @@ public class LocalisationDaoImpl implements LocalisationDao {
     @Override
     public Map<String, String> readTechnology() {
         return this.readLocalisationCsv(this.language, this.technologyCsvFile);
+    }
+
+    @Override
+    public Map<String, String> readWar() {
+        return this.readLocalisationCsv(this.language, this.warCsvFile);
     }
 
     private Map<String, String> readLocalisationCsv(String language, String filename) {

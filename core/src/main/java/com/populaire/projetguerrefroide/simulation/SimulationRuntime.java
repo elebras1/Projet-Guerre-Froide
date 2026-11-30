@@ -16,6 +16,7 @@ import com.populaire.projetguerrefroide.simulation.request.RequestService;
 import com.populaire.projetguerrefroide.simulation.event.BuildingLevelUpNotificationSystem;
 import com.populaire.projetguerrefroide.simulation.event.CountryEventNotifier;
 import com.populaire.projetguerrefroide.simulation.event.LawEnactmentNotifier;
+import com.populaire.projetguerrefroide.simulation.event.WarNotifier;
 import com.populaire.projetguerrefroide.simulation.catalog.CatalogBuilder;
 import com.populaire.projetguerrefroide.simulation.command.CommandJournal;
 import com.populaire.projetguerrefroide.simulation.command.CommandService;
@@ -44,6 +45,7 @@ public final class SimulationRuntime implements SimulationChannel {
     private final EventRing events;
     private final LawEnactmentNotifier lawEnactmentNotifier;
     private final CountryEventNotifier countryEventNotifier;
+    private final WarNotifier warNotifier;
     private final ArrayBlockingQueue<GameCommand> inbox;
     private final AtomicInteger requestedSpeed;
     private final AtomicBoolean requestedPaused;
@@ -71,6 +73,7 @@ public final class SimulationRuntime implements SimulationChannel {
         this.events = new EventRing(EVENT_CAPACITY);
         this.lawEnactmentNotifier = new LawEnactmentNotifier(this.events);
         this.countryEventNotifier = new CountryEventNotifier(this.events);
+        this.warNotifier = new WarNotifier(this.events, this.header);
         this.inbox = new ArrayBlockingQueue<>(INBOX_CAPACITY);
         this.requestedSpeed = new AtomicInteger(SimulationClock.MIN_SPEED);
         this.requestedPaused = new AtomicBoolean(true);
@@ -266,6 +269,7 @@ public final class SimulationRuntime implements SimulationChannel {
             this.economyPipelines.advanceDay();
             this.lawEnactmentNotifier.check(this.ecsWorld, this.state.playerCountryId());
             this.countryEventNotifier.check(this.ecsWorld, this.ecsConstants.eventSettings(), this.state.playerCountryId());
+            this.warNotifier.check(this.ecsWorld, this.ecsConstants, this.state.playerCountryId());
             this.clock.ticked(now, this.nanoTime.getAsLong());
             this.header.publishTick(this.clock.tick());
         }

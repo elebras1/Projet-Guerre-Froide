@@ -33,7 +33,7 @@ public abstract class RequestHandler<R extends Response> {
         R response = request.filling();
         RequestParams params = request.pendingParams();
         boolean found = this.fill(params, response);
-        response.stamp(params, this.header.revision(), this.header.tick(), this.header.ownershipVersion());
+        response.stamp(params, this.header.revision(), this.header.tick(), this.header.ownershipVersion(), this.header.controlVersion());
         if (!found) {
             response.notFound();
         }

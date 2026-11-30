@@ -94,8 +94,14 @@ public final class ComponentRegistry {
         ecsWorld.component(EventType.class);
         ecsWorld.component(DecisionType.class);
         ecsWorld.component(EventSettings.class);
+        ecsWorld.component(War.class);
+        ecsWorld.component(Truce.class);
         ecsWorld.component(Routes.class);
         ecsWorld.component(ProvinceMilitary.class);
         ecsWorld.component(RegionMilitary.class);
+        ecsWorld.component(WarLedger.class);
+        ecsWorld.component(PeaceOffer.class);
+        ecsWorld.component(AllyCall.class);
+        ecsWorld.component(PeaceTreaty.class);
     }
 }

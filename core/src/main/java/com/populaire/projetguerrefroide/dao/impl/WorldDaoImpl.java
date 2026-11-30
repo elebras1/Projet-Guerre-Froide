@@ -51,6 +51,7 @@ public class WorldDaoImpl implements WorldDao {
     private final String relationJsonFile = this.diplomacyPath + "relation.json";
     private final String alliancesJsonFile = this.diplomacyPath + "alliances.json";
     private final String nonRecognitionJsonFile = this.diplomacyPath + "non_recognition.json";
+    private final String warsJsonFile = this.diplomacyPath + "wars.json";
     private final String traitsJsonFile = this.commonPath + "traits.json";
     private final String stateConsumptionJsonFile = this.commonPath + "state_consumption.json";
     private final String unitsJsonFile = this.commonPath + "units.json";
@@ -175,6 +176,11 @@ public class WorldDaoImpl implements WorldDao {
     @Override
     public NonRecognitionsJson readNonRecognitions() {
         return this.readJson(this.nonRecognitionJsonFile, NonRecognitionsJson.class);
+    }
+
+    @Override
+    public WarsJson readWars() {
+        return this.readJson(this.warsJsonFile, WarsJson.class);
     }
 
     @Override

@@ -21,6 +21,8 @@ public interface LocalisationDao {
     Map<String, String> readOrganisations();
 
     Map<String, String> readTechnology();
+
+    Map<String, String> readWar();
     Map<String, String> readCredits();
 
     Map<String, String> readEvents(String theme);

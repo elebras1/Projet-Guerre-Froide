@@ -49,6 +49,8 @@ public interface WorldDao {
 
     NonRecognitionsJson readNonRecognitions();
 
+    WarsJson readWars();
+
     List<LeadersJson> readLeaders();
 
     Map<String, TerrainJson> readTerrains();

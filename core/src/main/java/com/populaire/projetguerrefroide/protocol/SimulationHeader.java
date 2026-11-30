@@ -8,6 +8,7 @@ public final class SimulationHeader {
     private volatile int speed;
     private volatile boolean paused;
     private volatile long ownershipVersion;
+    private volatile long controlVersion;
     private volatile long revision;
 
     public SimulationHeader(long startEpochDay) {
@@ -15,6 +16,7 @@ public final class SimulationHeader {
         this.speed = 1;
         this.paused = true;
         this.ownershipVersion = 1;
+        this.controlVersion = 1;
     }
 
     public long startEpochDay() {
@@ -41,6 +43,10 @@ public final class SimulationHeader {
         return this.ownershipVersion;
     }
 
+    public long controlVersion() {
+        return this.controlVersion;
+    }
+
     public long revision() {
         return this.revision;
     }
@@ -57,6 +63,11 @@ public final class SimulationHeader {
 
     public void publishOwnershipChange() {
         this.ownershipVersion = this.ownershipVersion + 1;
+        this.revision = this.revision + 1;
+    }
+
+    public void publishControlChange() {
+        this.controlVersion = this.controlVersion + 1;
         this.revision = this.revision + 1;
     }
 

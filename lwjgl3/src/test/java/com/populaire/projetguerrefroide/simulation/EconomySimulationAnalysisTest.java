@@ -369,7 +369,7 @@ public class EconomySimulationAnalysisTest {
             long start = System.nanoTime();
             for (int tick = 0; tick < totalTicks; tick++) {
                 long tickStart = System.nanoTime();
-                this.ecsWorld.runPipeline(this.economyPipelines.getMainPipeline().id(), 1f);
+                this.economyPipelines.advanceDay();
                 long tickNanos = System.nanoTime() - tickStart;
                 if (tick == 0) {
                     calibration = CalibrationReport.measure(this.ecsWorld);

@@ -64,6 +64,7 @@ public final class WorldLoader {
         map.loadPositions(this.worldDao.readPositions());
         map.loadRoutes(this.worldDao.readStraits());
         military.loadForces(countriesHistory);
+        military.loadWars(this.worldDao.readWars());
         Set<String> organisations = this.worldDao.readOrganisations().organisations().stream().map(OrganisationJson::id).collect(Collectors.toSet());
         events.loadEvents(this.worldDao.readEvents(), organisations);
         events.loadHistory(countriesHistory);

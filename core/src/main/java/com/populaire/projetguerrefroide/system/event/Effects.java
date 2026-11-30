@@ -1,8 +1,10 @@
 package com.populaire.projetguerrefroide.system.event;
 
 import com.populaire.projetguerrefroide.component.*;
+import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Entity;
 import io.github.elebras1.flecs.EntityView;
 
@@ -413,6 +415,40 @@ public final class Effects {
             long otherId = this.other.resolve(context);
             if (otherId != 0 && otherId != context.country) {
                 DiplomacyUtils.guarantee(context.world, context.ecsConstants, context.country, otherId);
+            }
+        }
+    }
+
+    public record DeclareWar(Target enemy) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long enemyId = this.enemy.resolve(context);
+            if (enemyId == 0 || enemyId == context.country || !context.registry.exists(enemyId)
+                || WarUtils.warBetween(context.world, context.ecsConstants, context.country, enemyId) != 0) {
+                return;
+            }
+            WarUtils.declare(context.world, context.ecsConstants, context.country, enemyId, WarGoal.STATUS_QUO, 0, context.today);
+        }
+    }
+
+    public record EndWar(Target enemy) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long enemyId = this.enemy.resolve(context);
+            long warId = enemyId == 0 ? 0 : WarUtils.warBetween(context.world, context.ecsConstants, context.country, enemyId);
+            if (warId != 0) {
+                long leavingId = WarUtils.leader(context.world, warId, context.country) ? enemyId : context.country;
+                WarUtils.withdraw(context.world, context.ecsConstants, warId, leavingId);
+            }
+        }
+    }
+
+    public record JoinWar(Target ally) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long allyId = this.ally.resolve(context);
+            if (allyId != 0 && allyId != context.country && context.registry.exists(allyId)) {
+                WarUtils.joinAlongside(context.world, context.ecsConstants, context.country, allyId);
             }
         }
     }

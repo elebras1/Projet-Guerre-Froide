@@ -22,8 +22,8 @@ final class EventCompiler {
         "same_faction", "same_culture", "same_religion", "port", "country_units_in_province", "has_special_building",
         "check_variable");
     private static final Set<String> NULL_QUANTITIES = Set.of("war_exhaustion", "naval_battles_fought", "air_battles_fought", "total_sunk_by_us");
-    private static final Set<String> NULL_RELATIONS = Set.of("war_with", "truce_with", "embargoed_by");
-    private static final Set<String> PENDING_EFFECTS = Set.of("war", "end_war", "join_war", "limited_war", "war_exhaustion",
+    private static final Set<String> NULL_RELATIONS = Set.of("truce_with", "embargoed_by");
+    private static final Set<String> PENDING_EFFECTS = Set.of("limited_war", "war_exhaustion",
         "influence", "inherit", "change_tag", "secede_province", "add_core", "remove_core",
         "capital", "create_revolt", "revolt_risk", "start_voting", "join_organisation", "outlaw_party", "government",
         "kill_random_leaders", "naval_base", "air_base", "anti_air", "infra", "treasury", "supplies", "fuel", "set_variable",
@@ -181,7 +181,8 @@ final class EventCompiler {
             case "year" -> new Conditions.YearAtLeast((int) this.atLeast(value));
             case "month" -> new Conditions.MonthAtLeast((int) this.atLeast(value));
             case "has_global_flag" -> new Conditions.HasGlobalFlag(this.globalFlag(this.string(value)));
-            case "war", "is_embargoed" -> this.bool(value) ? Conditions.NEVER : Conditions.ALWAYS;
+            case "war" -> new Conditions.AtWar(this.bool(value));
+            case "is_embargoed" -> this.bool(value) ? Conditions.NEVER : Conditions.ALWAYS;
             default -> {
                 if (PROVINCE_PREDICATES.contains(key)) {
                     this.require(scope, Scope.PROVINCE, Scope.PROVINCE, key);
@@ -213,6 +214,7 @@ final class EventCompiler {
                 yield new Conditions.RelationAtLeast(this.target(map.get("who")), (int) this.number(map.get("at_least")));
             }
             case "alliance_with" -> new Conditions.HasRelationship(this.ecsConstants.alliedWith(), this.target(value));
+            case "war_with" -> new Conditions.AtWarWith(this.target(value));
             case "guarantee" -> new Conditions.HasRelationship(this.ecsConstants.guarantees(), this.target(value));
             case "military_access" -> new Conditions.HasMilitaryAccess(this.target(value));
             case "vassal_of" -> new Conditions.VassalOf(this.target(value));
@@ -420,6 +422,9 @@ final class EventCompiler {
             case "leave_alliance" -> new Effects.Alliance(this.target(value), false);
             case "guarantee" -> new Effects.Guarantee(this.target(value));
             case "military_access" -> new Effects.MilitaryAccess(this.target(value));
+            case "war" -> new Effects.DeclareWar(this.target(value));
+            case "end_war" -> new Effects.EndWar(this.target(value));
+            case "join_war" -> new Effects.JoinWar(this.target(value));
             case "release", "liberate_puppet" -> new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key));
             case "release_vassal", "create_vassal" -> new Effects.SubjectStatus(this.target(value), false, this.registry.pendingEffect(key));
             case "non_aggression_pact" -> new Effects.EffectList(new Effect[0]);

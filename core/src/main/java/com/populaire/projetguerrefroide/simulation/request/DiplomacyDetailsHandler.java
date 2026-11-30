@@ -1,6 +1,9 @@
 package com.populaire.projetguerrefroide.simulation.request;
 
 import com.populaire.projetguerrefroide.component.Country;
+import com.populaire.projetguerrefroide.component.PeaceTreaty;
+import com.populaire.projetguerrefroide.component.War;
+import com.populaire.projetguerrefroide.component.WarView;
 import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
 import com.populaire.projetguerrefroide.component.CountryView;
@@ -8,14 +11,21 @@ import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
+import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.DiplomacyDetails;
+import com.populaire.projetguerrefroide.protocol.response.WarRefusal;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.EntityView;
+import io.github.elebras1.flecs.Field;
+import io.github.elebras1.flecs.FlecsSystem;
+import io.github.elebras1.flecs.Iter;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.ACCEPTANCE_RELATION;
 import static com.populaire.projetguerrefroide.simulation.Constants.ENGAGEMENT_NEUTRALITY_LIMIT;
@@ -24,10 +34,18 @@ import static com.populaire.projetguerrefroide.simulation.Constants.MAX_INFLUENC
 public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetails> {
     private static final DiplomaticAction[] ACTIONS = DiplomaticAction.values();
     private final EventRegistry registry;
+    private final FlecsSystem claimSystem;
+    private long claimantId;
+    private long claimedOwnerId;
+    private boolean claimFound;
 
     public DiplomacyDetailsHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header, EventEngine eventEngine) {
         super(simulationContext, state, header);
         this.registry = eventEngine.registry();
+        this.claimSystem = this.ecsWorld.system("DiplomacyClaimRequest")
+            .kind(0)
+            .with(Province.class)
+            .iter(this::findClaims);
     }
 
     @Override
@@ -86,6 +104,7 @@ public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetai
                 DiplomacyUtils.accepts(this.ecsWorld, selectedId, playerId, action), DiplomacyUtils.cost(action),
                 DiplomacyUtils.relationChange(action, true), DiplomacyUtils.relationChange(action, false));
         }
+        this.fillWar(response, playerId, selectedId);
         for (int c = 0; c < countryCount; c++) {
             long countryId = this.catalog.countries().entityId(c);
             if (countryId == selectedId || !this.registry.exists(countryId)) {
@@ -98,6 +117,56 @@ public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetai
         }
         response.sortRelations();
         return true;
+    }
+
+    private void fillWar(DiplomacyDetails response, long playerId, long selectedId) {
+        long enemyId = selectedId;
+        long overlordId;
+        while ((overlordId = DiplomacyUtils.overlord(this.ecsWorld, this.ecsConstants, enemyId)) != 0) {
+            enemyId = overlordId;
+        }
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        response.setWarAction(DiplomacyDetails.WAR_DECLARE_CEDE_CORES,
+            WarUtils.refusal(this.ecsWorld, this.ecsConstants, playerId, enemyId, WarGoal.CEDE_CORES, 0L, this.claims(playerId, enemyId), today).ordinal());
+        response.setWarAction(DiplomacyDetails.WAR_DECLARE_PROTECTORATE,
+            WarUtils.refusal(this.ecsWorld, this.ecsConstants, playerId, enemyId, WarGoal.PROTECTORATE, 0L, false, today).ordinal());
+        response.setWarAction(DiplomacyDetails.WAR_DECLARE_LIBERATE,
+            WarUtils.refusal(this.ecsWorld, this.ecsConstants, playerId, enemyId, WarGoal.LIBERATE, selectedId, false, today).ordinal());
+        long warId = WarUtils.warBetween(this.ecsWorld, this.ecsConstants, playerId, selectedId);
+        if (warId == 0) {
+            response.setWar(0L, 0f, 0f, WarGoal.STATUS_QUO.ordinal(), 0L);
+            response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, WarRefusal.NOT_AT_WAR.ordinal());
+            response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, WarRefusal.NOT_AT_WAR.ordinal());
+            return;
+        }
+        WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
+        int side = WarUtils.side(this.ecsWorld, this.ecsConstants, playerId, warId);
+        float score = side == WarUtils.ATTACKER ? war.score() : -war.score();
+        boolean leader = WarUtils.leader(this.ecsWorld, warId, playerId);
+        boolean pending = this.ecsWorld.obtainEntityView(warId).has(PeaceTreaty.class);
+        response.setWar(warId, score, war.cost(), war.goalType(), war.goalSubjectId());
+        WarRefusal white = pending ? WarRefusal.PEACE_PENDING : leader && !WarUtils.whitePeaceAccepted(war, WarUtils.opposite(side), today) ? WarRefusal.INSUFFICIENT_SCORE : WarRefusal.NONE;
+        WarRefusal demand = pending ? WarRefusal.PEACE_PENDING : !leader ? WarRefusal.NOT_LEADER
+            : side != WarUtils.ATTACKER || war.goalType() == WarGoal.STATUS_QUO.ordinal() ? WarRefusal.INVALID_GOAL
+            : !WarUtils.goalCovered(war, today) ? WarRefusal.INSUFFICIENT_SCORE : WarRefusal.NONE;
+        response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, white.ordinal());
+        response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, demand.ordinal());
+    }
+
+    private boolean claims(long claimantId, long ownerId) {
+        this.claimantId = claimantId;
+        this.claimedOwnerId = ownerId;
+        this.claimFound = false;
+        this.claimSystem.run();
+        return this.claimFound;
+    }
+
+    private void findClaims(Iter iter) {
+        Field<Province> provinceField = iter.field(Province.class, 0);
+        for (int i = 0; i < iter.count() && !this.claimFound; i++) {
+            ProvinceView province = provinceField.getMutView(i);
+            this.claimFound = province.ownerId() == this.claimedOwnerId && WarUtils.hasCore(province, this.claimantId);
+        }
     }
 
     private int links(long playerId, long countryId) {

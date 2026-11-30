@@ -2,7 +2,7 @@ package com.populaire.projetguerrefroide.system.event;
 
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
-import io.github.elebras1.flecs.EntityView;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 
 public final class Conditions {
     public static final Condition ALWAYS = new Constant(Condition.TRUE);
@@ -182,6 +182,23 @@ public final class Conditions {
         @Override
         public int test(EventContext context) {
             return Condition.of(context.world.obtainEntityView(context.country).has(this.relationship, this.other.resolve(context)));
+        }
+    }
+
+    public record AtWar(boolean expected) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            boolean atWar = WarUtils.atWar(context.world, context.ecsConstants, context.country);
+            return Condition.of(atWar == this.expected);
+        }
+    }
+
+    public record AtWarWith(Target other) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            long otherId = this.other.resolve(context);
+            return Condition.of(otherId != 0 && context.registry.exists(otherId)
+                && WarUtils.atWar(context.world, context.ecsConstants, context.country, otherId));
         }
     }
 

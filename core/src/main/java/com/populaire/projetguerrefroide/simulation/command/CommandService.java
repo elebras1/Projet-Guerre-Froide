@@ -5,12 +5,14 @@ import com.populaire.projetguerrefroide.protocol.command.*;
 import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.protocol.event.EventRing;
 import com.populaire.projetguerrefroide.protocol.response.DiplomaticRefusal;
+import com.populaire.projetguerrefroide.protocol.response.WarRefusal;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventPreference;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
@@ -33,6 +35,10 @@ public final class CommandService {
     private final Query constructionSiteQuery;
     private final Query regionInstanceQuery;
     private final Query economyBuildingQuery;
+    private final Query provinceQuery;
+    private long claimantId;
+    private long claimedOwnerId;
+    private boolean claimFound;
     private int levelsQueued;
     private long regionInstanceId;
     private boolean typePresent;
@@ -47,6 +53,7 @@ public final class CommandService {
         this.constructionSiteQuery = this.ecsWorld.query().with(ConstructionSite.class).build();
         this.regionInstanceQuery = this.ecsWorld.query().with(RegionInstance.class).build();
         this.economyBuildingQuery = this.ecsWorld.query().with(Building.class).with(EconomyBuilding.class).build();
+        this.provinceQuery = this.ecsWorld.query().with(Province.class).build();
     }
 
     public boolean handle(GameCommand command) {
@@ -62,7 +69,111 @@ public final class CommandService {
             case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
             case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
             case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
+            case DeclareWarCommand declare -> this.declareWar(declare.targetId(), declare.goal(), declare.subjectId());
+            case OfferPeaceCommand offer -> this.offerPeace(offer.warId(), offer.goal(), offer.subjectId());
+            case AnswerPeaceCommand answer -> this.answerPeace(answer.offerId(), answer.accept());
+            case AnswerAllyCallCommand answer -> this.answerAllyCall(answer.callId(), answer.accept());
         };
+    }
+
+    private boolean declareWar(long targetId, WarGoal goal, long subjectId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || goal == null || targetId == 0 || !this.ecsWorld.isAlive(targetId) || !this.ecsWorld.obtainEntityView(targetId).has(CountryDiplomacy.class)) {
+            return false;
+        }
+        long enemyId = targetId;
+        long overlordId;
+        while ((overlordId = DiplomacyUtils.overlord(this.ecsWorld, this.ecsConstants, enemyId)) != 0) {
+            enemyId = overlordId;
+        }
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        boolean claims = goal == WarGoal.CEDE_CORES && this.claims(countryId, enemyId);
+        if (WarUtils.refusal(this.ecsWorld, this.ecsConstants, countryId, enemyId, goal, subjectId, claims, today) != WarRefusal.NONE) {
+            return false;
+        }
+        WarUtils.declare(this.ecsWorld, this.ecsConstants, countryId, enemyId, goal, subjectId, today);
+        return true;
+    }
+
+    private boolean claims(long claimantId, long ownerId) {
+        this.claimantId = claimantId;
+        this.claimedOwnerId = ownerId;
+        this.claimFound = false;
+        this.provinceQuery.iter(iter -> {
+            Field<Province> provinceField = iter.field(Province.class, 0);
+            for (int i = 0; i < iter.count() && !this.claimFound; i++) {
+                ProvinceView province = provinceField.getMutView(i);
+                this.claimFound = province.ownerId() == this.claimedOwnerId && WarUtils.hasCore(province, this.claimantId);
+            }
+        });
+        return this.claimFound;
+    }
+
+    private boolean offerPeace(long warId, WarGoal goal, long subjectId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || warId == 0 || !this.ecsWorld.isAlive(warId) || !this.ecsWorld.obtainEntityView(warId).has(War.class)
+            || this.ecsWorld.obtainEntityView(warId).has(PeaceTreaty.class)) {
+            return false;
+        }
+        int side = WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, warId);
+        if (side == WarUtils.NO_SIDE) {
+            return false;
+        }
+        if (!WarUtils.leader(this.ecsWorld, warId, countryId)) {
+            if (goal != null) {
+                return false;
+            }
+            WarUtils.withdraw(this.ecsWorld, this.ecsConstants, warId, countryId);
+            return true;
+        }
+        WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
+        if (goal != null && (side != WarUtils.ATTACKER || goal.ordinal() != war.goalType() || subjectId != war.goalSubjectId())) {
+            return false;
+        }
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        if (goal == null ? !WarUtils.whitePeaceAccepted(war, WarUtils.opposite(side), today) : !WarUtils.goalCovered(war, today)) {
+            return false;
+        }
+        WarUtils.sign(this.ecsWorld, warId, goal == null ? WarGoal.STATUS_QUO.ordinal() : goal.ordinal(), goal == null ? 0L : subjectId);
+        return true;
+    }
+
+    private boolean answerPeace(long offerId, boolean accept) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || offerId == 0 || !this.ecsWorld.isAlive(offerId) || !this.ecsWorld.obtainEntityView(offerId).has(PeaceOffer.class)) {
+            return false;
+        }
+        PeaceOfferView offer = this.ecsWorld.obtainEntityView(offerId).getView(PeaceOffer.class);
+        long warId = offer.warId();
+        int goalType = offer.goalType();
+        long subjectId = offer.subjectId();
+        if (this.ecsWorld.isAlive(warId)) {
+            this.ecsWorld.obtainEntityView(warId).<WarMutView>getMutView(War.class).offerFromId(0L);
+            if (accept) {
+                WarUtils.sign(this.ecsWorld, warId, goalType, subjectId);
+            }
+        }
+        this.ecsWorld.obtainEntity(offerId).destruct();
+        return true;
+    }
+
+    private boolean answerAllyCall(long callId, boolean accept) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || callId == 0 || !this.ecsWorld.isAlive(callId) || !this.ecsWorld.obtainEntityView(callId).has(AllyCall.class)) {
+            return false;
+        }
+        AllyCallView call = this.ecsWorld.obtainEntityView(callId).getView(AllyCall.class);
+        long warId = call.warId();
+        long defenderId = call.defenderId();
+        if (call.allyId() != countryId) {
+            return false;
+        }
+        this.ecsWorld.obtainEntity(callId).destruct();
+        if (!this.ecsWorld.isAlive(warId) || this.ecsWorld.obtainEntityView(warId).has(PeaceTreaty.class)) {
+            return false;
+        }
+        WarUtils.answerCall(this.ecsWorld, this.ecsConstants, warId, countryId, defenderId, accept);
+        return true;
     }
 
     private boolean performDiplomaticAction(DiplomaticAction action, long targetId) {
