@@ -593,15 +593,37 @@ public final class Effects {
         if (!province.has(Adjacencies.class)) {
             return 0;
         }
-        AdjacenciesView adjacencies = province.getView(Adjacencies.class);
         int count = 0;
-        while (count < adjacencies.provinceIdsLength() && adjacencies.provinceIds(count) != 0) {
-            count++;
+        for (int a = 0; ; a++) {
+            long neighborId = adjacentProvince(context, provinceId, a);
+            if (neighborId < 0) {
+                return count;
+            }
+            if (neighborId != 0) {
+                count++;
+            }
         }
-        return count;
     }
 
     static long adjacency(EventContext context, long provinceId, int index) {
-        return context.world.obtainEntityView(provinceId).<AdjacenciesView>getView(Adjacencies.class).provinceIds(index);
+        int seen = 0;
+        for (int a = 0; ; a++) {
+            long neighborId = adjacentProvince(context, provinceId, a);
+            if (neighborId < 0) {
+                return 0;
+            }
+            if (neighborId != 0 && seen++ == index) {
+                return neighborId;
+            }
+        }
+    }
+
+    private static long adjacentProvince(EventContext context, long provinceId, int slot) {
+        AdjacenciesView adjacencies = context.world.obtainEntityView(provinceId).getView(Adjacencies.class);
+        if (slot >= adjacencies.provinceIdsLength() || adjacencies.provinceIds(slot) == 0) {
+            return -1;
+        }
+        long neighborId = adjacencies.provinceIds(slot);
+        return context.world.obtainEntityView(neighborId).has(Province.class) ? neighborId : 0;
     }
 }

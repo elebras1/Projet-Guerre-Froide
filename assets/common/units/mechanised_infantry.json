@@ -24,5 +24,85 @@
   "crew": {
     "soldiers": 3060,
     "officers": 340
+  },
+  "terrain": {
+    "plains": {
+      "attack": -0.15,
+      "defence": 0.0,
+      "movement": -0.02,
+      "attrition": 0.0
+    },
+    "woods": {
+      "attack": -0.1,
+      "defence": 0.06,
+      "movement": -0.32,
+      "attrition": 0.0
+    },
+    "forest": {
+      "attack": -0.31,
+      "defence": 0.06,
+      "movement": -0.56,
+      "attrition": 2.0
+    },
+    "jungle": {
+      "attack": -0.49,
+      "defence": -0.24,
+      "movement": -0.72,
+      "attrition": 4.65
+    },
+    "hills": {
+      "attack": -0.21,
+      "defence": 0.05,
+      "movement": -0.36,
+      "attrition": 0.65
+    },
+    "mountains": {
+      "attack": -0.43,
+      "defence": 0.05,
+      "movement": -0.7,
+      "attrition": 3.0
+    },
+    "high_mountains": {
+      "attack": -0.6,
+      "defence": 0.0,
+      "movement": -0.85,
+      "attrition": 5.0
+    },
+    "desert": {
+      "attack": -0.19,
+      "defence": 0.06,
+      "movement": -0.07,
+      "attrition": 3.65
+    },
+    "marsh": {
+      "attack": -0.56,
+      "defence": -0.02,
+      "movement": -0.62,
+      "attrition": 4.54
+    },
+    "arctic": {
+      "attack": -0.34,
+      "defence": 0.06,
+      "movement": -0.4,
+      "attrition": 4.0
+    },
+    "river": {
+      "attack": -0.51,
+      "defence": 0.08,
+      "movement": -0.39,
+      "attrition": 0.0
+    },
+    "fort": {
+      "attack": 0.0,
+      "defence": 0.05,
+      "movement": 0.0,
+      "attrition": 0.0
+    },
+    "amphibious": {
+      "attack": -0.29,
+      "defence": -0.04,
+      "movement": 0.0,
+      "attrition": 0.0
+    }
   }
 }

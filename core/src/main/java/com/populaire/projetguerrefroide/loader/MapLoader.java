@@ -10,6 +10,7 @@ import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import io.github.elebras1.flecs.Entity;
 import io.github.elebras1.flecs.EntityView;
+import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,10 @@ public final class MapLoader {
     private final WorldLoadingContext context;
     private final World ecsWorld;
     private final EcsConstants ecsConstants;
+    private int terrainCount;
+    private int landProvinceCount;
+    private int mapWidth;
+    private int mapHeight;
 
     public MapLoader(WorldLoadingContext context) {
         this.context = context;
@@ -39,7 +44,7 @@ public final class MapLoader {
 
                 long entityTerrainId = this.ecsWorld.entity(terrainEntry.getKey());
                 EntityView entityTerrain = this.ecsWorld.obtainEntityView(entityTerrainId);
-                entityTerrain.set(new Terrain(movementCost, temperature, humidity, precipitation, color));
+                entityTerrain.set(new Terrain(movementCost, temperature, humidity, precipitation, color, this.terrainCount++));
             }
         } catch (Exception exception) {
             throw new RuntimeException(exception);
@@ -128,6 +133,8 @@ public final class MapLoader {
             }
 
             province.set(new ProvinceInfrastructure(0f));
+            province.set(new ProvinceMilitary(0f, 0, provinceNameId));
+            province.set(new Routes(this.landProvinceCount++, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES]));
             province.set(new Province(coreIds, countryOwnerId, countryControllerId, terrainId, 0, 0, 0, childrenAmount, popsAmount, seniorsAmount, cultures.first(), cultures.second(), religions.first(), religions.second()));
             province.set(new ProvinceDemography(childrenPerAdult, 0f, 0f, 0f, 0f));
             province.set(new Demographics(0, 0, 0, 0f, 0f, 0f, 0f, 0f, 0f, new int[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0, 0));
@@ -257,6 +264,8 @@ public final class MapLoader {
 
         int height = provincesPixmap.getHeight();
         int width = provincesPixmap.getWidth();
+        this.mapWidth = width;
+        this.mapHeight = height;
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -350,5 +359,80 @@ public final class MapLoader {
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }
+    }
+
+    public void loadRoutes(List<StraitJson> straits) {
+        IntObjectMap<IntList> straitsByProvince = new IntObjectMap<>();
+        for (StraitJson strait : straits) {
+            this.addStrait(straitsByProvince, strait.from(), strait.to(), strait.through());
+            this.addStrait(straitsByProvince, strait.to(), strait.from(), strait.through());
+        }
+        Query query = this.ecsWorld.query().with(Routes.class).with(Adjacencies.class).build();
+        query.each((long provinceId) -> this.loadRoute(provinceId, straitsByProvince));
+        query.destruct();
+    }
+
+    private void addStrait(IntObjectMap<IntList> straitsByProvince, int provinceNameId, int otherNameId, int throughNameId) {
+        this.lookupProvince(provinceNameId);
+        this.lookupProvince(otherNameId);
+        IntList provinceStraits = straitsByProvince.get(provinceNameId);
+        if (provinceStraits == null) {
+            provinceStraits = new IntList();
+            straitsByProvince.put(provinceNameId, provinceStraits);
+        }
+        provinceStraits.add(otherNameId);
+        provinceStraits.add(throughNameId);
+    }
+
+    private void loadRoute(long provinceId, IntObjectMap<IntList> straitsByProvince) {
+        EntityView province = this.ecsWorld.obtainEntityView(provinceId);
+        String name = province.name();
+        AdjacenciesView adjacencies = province.getView(Adjacencies.class);
+        long[] neighborIds = new long[MAX_ROUTES];
+        long[] throughIds = new long[MAX_ROUTES];
+        int count = 0;
+        for (int i = 0; i < adjacencies.provinceIdsLength(); i++) {
+            long neighborId = adjacencies.provinceIds(i);
+            if (neighborId != 0 && neighborId != provinceId && this.ecsWorld.obtainEntityView(neighborId).has(Routes.class)) {
+                neighborIds[count++] = neighborId;
+            }
+        }
+        IntList provinceStraits = straitsByProvince.get(Integer.parseInt(name));
+        if (provinceStraits != null) {
+            for (int i = 0; i < provinceStraits.size(); i += 2) {
+                neighborIds[count] = this.lookupProvince(provinceStraits.get(i));
+                throughIds[count] = this.ecsWorld.lookup(String.valueOf(provinceStraits.get(i + 1)));
+                count++;
+            }
+        }
+        double[] origin = this.spherePosition(name);
+        RoutesMutView routes = province.getMutView(Routes.class);
+        routes.count(count);
+        for (int k = 0; k < count; k++) {
+            EntityView neighbor = this.ecsWorld.obtainEntityView(neighborIds[k]);
+            double[] target = this.spherePosition(neighbor.name());
+            int neighborIndex = neighbor.<RoutesView>getView(Routes.class).index();
+            double dot = Math.clamp(origin[0] * target[0] + origin[1] * target[1] + origin[2] * target[2], -1d, 1d);
+            RoutesMutView provinceRoutes = this.ecsWorld.obtainEntityView(provinceId).getMutView(Routes.class);
+            provinceRoutes.provinceIds(k, neighborIds[k]);
+            provinceRoutes.provinceIndexes(k, neighborIndex);
+            provinceRoutes.distances(k, (float) (Math.acos(dot) * WORLD_CIRCUMFERENCE / (2d * Math.PI)));
+            provinceRoutes.throughIds(k, throughIds[k]);
+        }
+    }
+
+    private double[] spherePosition(String provinceName) {
+        PositionView position = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup("province_" + provinceName + "_pos_default")).getView(Position.class);
+        double longitude = 2d * Math.PI * position.x() / this.mapWidth;
+        double colatitude = Math.PI * position.y() / this.mapHeight;
+        return new double[]{Math.cos(longitude) * Math.sin(colatitude), Math.sin(longitude) * Math.sin(colatitude), Math.cos(colatitude)};
+    }
+
+    private long lookupProvince(int provinceNameId) {
+        long provinceId = this.ecsWorld.lookup(String.valueOf(provinceNameId));
+        if (provinceId == 0 || !this.ecsWorld.obtainEntityView(provinceId).has(Province.class)) {
+            throw new IllegalArgumentException("Unknown land province " + provinceNameId);
+        }
+        return provinceId;
     }
 }

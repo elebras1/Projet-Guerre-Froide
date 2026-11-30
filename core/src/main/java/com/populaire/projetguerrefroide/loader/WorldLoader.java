@@ -4,6 +4,7 @@ import com.github.tommyettinger.ds.IntLongMap;
 import com.populaire.projetguerrefroide.dao.WorldDao;
 import com.populaire.projetguerrefroide.dao.json.CountryHistoryJson;
 import com.populaire.projetguerrefroide.dao.json.OrganisationJson;
+import com.populaire.projetguerrefroide.dao.json.UnitJson;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 
 import java.util.Map;
@@ -41,13 +42,15 @@ public final class WorldLoader {
         economy.loadRgoModes(this.worldDao.readRgoModes());
         economy.loadStateConsumption(this.worldDao.readStateConsumption());
         military.loadTraits(this.worldDao.readTraits());
-        military.loadUnits(this.worldDao.readUnits());
+        Map<String, UnitJson> units = this.worldDao.readUnits();
+        military.loadUnits(units);
         country.loadCountries(this.worldDao.readCountries());
         country.loadRelations(this.worldDao.readRelations());
         country.loadAlliances(this.worldDao.readAlliances());
         country.loadNonRecognitions(this.worldDao.readNonRecognitions());
         military.loadLeaders(this.worldDao.readLeaders());
         map.loadTerrains(this.worldDao.readTerrains());
+        military.loadUnitTerrains(units);
         ProvinceBuildings provinceBuildings = map.loadProvinces(this.worldDao.readProvinces(), this.worldDao.readPopulationTemplates());
         map.loadRegions(this.worldDao.readRegions(), provinceBuildings);
         IntLongMap provinces = map.loadProvinceDefinitions(this.worldDao.readProvinceDefinitions());
@@ -59,6 +62,7 @@ public final class WorldLoader {
         map.loadContinents(this.worldDao.readContinents());
         map.loadAdjacencies(this.worldDao.readAdjacencies());
         map.loadPositions(this.worldDao.readPositions());
+        map.loadRoutes(this.worldDao.readStraits());
         military.loadForces(countriesHistory);
         Set<String> organisations = this.worldDao.readOrganisations().organisations().stream().map(OrganisationJson::id).collect(Collectors.toSet());
         events.loadEvents(this.worldDao.readEvents(), organisations);

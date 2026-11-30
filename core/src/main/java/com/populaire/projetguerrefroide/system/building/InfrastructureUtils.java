@@ -5,6 +5,8 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.FORT_LEVEL;
+import static com.populaire.projetguerrefroide.simulation.Constants.INFRASTRUCTURE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PRODUCTION_MODIFIER;
 
 public class InfrastructureUtils {
@@ -20,6 +22,7 @@ public class InfrastructureUtils {
         building.add(ecsConstants.leveledUp());
         float productionModifier = productionModifier(world, buildingTypeId);
         EntityView province = world.obtainEntityView(buildingData.parentId());
+        military(world, province, buildingTypeId, 1);
         if (productionModifier <= 0f || !province.has(ProvinceInfrastructure.class)) {
             return;
         }
@@ -41,6 +44,7 @@ public class InfrastructureUtils {
         buildingData.size(buildingData.size() - 1);
         float productionModifier = productionModifier(world, buildingTypeId);
         EntityView province = world.obtainEntityView(buildingData.parentId());
+        military(world, province, buildingTypeId, -1);
         if (productionModifier <= 0f || !province.has(ProvinceInfrastructure.class)) {
             return;
         }
@@ -51,5 +55,20 @@ public class InfrastructureUtils {
             RegionInstanceMutView regionInstance = world.obtainEntityView(provinceData.regionInstanceId()).getMutView(RegionInstance.class);
             regionInstance.infrastructureBonusSum(regionInstance.infrastructureBonusSum() - productionModifier);
         }
+    }
+
+    private static void military(World world, EntityView province, long buildingTypeId, int levels) {
+        if (!province.has(ProvinceMilitary.class)) {
+            return;
+        }
+        EntityView type = world.obtainEntityView(buildingTypeId);
+        float infrastructure = ModifierUtils.value(type, world.lookup(INFRASTRUCTURE));
+        int fort = (int) ModifierUtils.value(type, world.lookup(FORT_LEVEL));
+        if (infrastructure == 0f && fort == 0) {
+            return;
+        }
+        ProvinceMilitaryMutView military = province.getMutView(ProvinceMilitary.class);
+        military.infrastructure(military.infrastructure() + levels * infrastructure);
+        military.fortLevel(military.fortLevel() + levels * fort);
     }
 }

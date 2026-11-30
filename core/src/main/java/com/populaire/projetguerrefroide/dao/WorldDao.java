@@ -69,6 +69,8 @@ public interface WorldDao {
 
     Map<String, int[]> readAdjacencies();
 
+    List<StraitJson> readStraits();
+
     Map<String, Map<String, PositionJson>> readPositions();
 
     Map<String, EventFileJson> readEvents();

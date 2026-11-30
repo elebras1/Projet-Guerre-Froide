@@ -34,6 +34,7 @@ public class WorldDaoImpl implements WorldDao {
     private final String continentJsonFile = this.mapPath + "continent.json";
     private final String positionsJsonFile = this.mapPath + "positions.json";
     private final String adjacenciesJsonFile = this.mapPath + "adjacencies.json";
+    private final String straitsJsonFile = this.mapPath + "straits.json";
     private final String terrainJsonFile = this.mapPath + "terrain.json";
     private final String governmentJsonFile = this.commonPath + "governments.json";
     private final String ideologiesJsonFile = this.commonPath + "ideologies.json";
@@ -68,6 +69,7 @@ public class WorldDaoImpl implements WorldDao {
     private final Type resourceProductionsType = new TypeDefinition<Map<String, ResourceProductionJson>>() {}.type;
     private final Type populationTemplatesType = new TypeDefinition<Map<String, PopulationTemplateJson>>() {}.type;
     private final Type provinceListsType = new TypeDefinition<Map<String, int[]>>() {}.type;
+    private final Type straitsType = new TypeDefinition<List<StraitJson>>() {}.type;
     private final Type positionsType = new TypeDefinition<Map<String, Map<String, PositionJson>>>() {}.type;
 
     @Override
@@ -240,6 +242,11 @@ public class WorldDaoImpl implements WorldDao {
     @Override
     public Map<String, int[]> readAdjacencies() {
         return this.readJson(this.adjacenciesJsonFile, this.provinceListsType);
+    }
+
+    @Override
+    public List<StraitJson> readStraits() {
+        return this.readJson(this.straitsJsonFile, this.straitsType);
     }
 
     @Override

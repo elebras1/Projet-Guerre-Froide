@@ -20,5 +20,6 @@ public record UnitJson(
     @JsonAttribute(name = "max_strength", mandatory = true) double maxStrength,
     @JsonAttribute(name = "build_cost", mandatory = true) Map<String, Double> buildCost,
     @JsonAttribute(name = "supply_cost", mandatory = true) Map<String, Double> supplyCost,
-    @JsonAttribute(name = "crew") Map<String, Double> crew) {
+    @JsonAttribute(name = "crew") Map<String, Double> crew,
+    @JsonAttribute(name = "terrain") Map<String, TerrainModifierJson> terrain) {
 }

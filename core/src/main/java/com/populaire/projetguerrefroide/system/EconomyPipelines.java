@@ -20,6 +20,7 @@ import com.populaire.projetguerrefroide.system.region.*;
 import com.populaire.projetguerrefroide.system.rgo.*;
 import com.populaire.projetguerrefroide.system.state.*;
 import com.populaire.projetguerrefroide.system.technology.*;
+import com.populaire.projetguerrefroide.system.war.*;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.INITIAL_SAVINGS_PASSES;
 
@@ -385,6 +386,8 @@ public class EconomyPipelines {
         this.economyBuildingRecipeSystem = new EconomyBuildingRecipeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.rgoModeSystem = new RGOModeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState, false);
         this.stateDepositSystem = new StateDepositSystem(ecsWorld, phaseState);
+        new ProvinceMilitaryInitializationSystem(ecsWorld, phaseInit);
+        new RegionMilitaryInitializationSystem(ecsWorld, phaseInit);
         new PoliticsResetSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationConsciousnessSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationMilitancySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);

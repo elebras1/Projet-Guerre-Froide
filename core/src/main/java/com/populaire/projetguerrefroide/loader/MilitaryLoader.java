@@ -91,9 +91,40 @@ public final class MilitaryLoader {
                 }
             }
 
-            unit.set(new Unit(forceTypeId, unitTypeId, (int) unitJson.attack(), (int) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (int) unitJson.maximumSpeed(), (int) unitJson.maxStrength(), buildCostIds, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts));
+            unit.set(new Unit(forceTypeId, unitTypeId, (float) unitJson.attack(), (float) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (float) unitJson.maximumSpeed(), (float) unitJson.maxStrength(), buildCostIds, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts, new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], 0f, 0f));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
+        }
+    }
+
+    public void loadUnitTerrains(Map<String, UnitJson> units) {
+        for (Map.Entry<String, UnitJson> unitEntry : units.entrySet()) {
+            Map<String, TerrainModifierJson> terrains = unitEntry.getValue().terrain();
+            if (terrains == null) {
+                continue;
+            }
+            UnitMutView unit = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(unitEntry.getKey())).getMutView(Unit.class);
+            for (Map.Entry<String, TerrainModifierJson> terrainEntry : terrains.entrySet()) {
+                TerrainModifierJson modifier = terrainEntry.getValue();
+                String terrainName = terrainEntry.getKey();
+                if (FORT_TERRAIN.equals(terrainName)) {
+                    unit.fortAttack((float) modifier.attack());
+                    unit.fortDefence((float) modifier.defence());
+                    continue;
+                }
+                if (RIVER_TERRAIN.equals(terrainName) || AMPHIBIOUS_TERRAIN.equals(terrainName)) {
+                    continue;
+                }
+                long terrainId = this.ecsWorld.lookup(terrainName);
+                if (terrainId == 0 || !this.ecsWorld.obtainEntityView(terrainId).has(Terrain.class)) {
+                    throw new IllegalArgumentException("Unknown terrain " + terrainName + " for unit " + unitEntry.getKey());
+                }
+                int index = this.ecsWorld.obtainEntityView(terrainId).<TerrainView>getView(Terrain.class).index();
+                unit.terrainAttack(index, (float) modifier.attack());
+                unit.terrainDefence(index, (float) modifier.defence());
+                unit.terrainMovement(index, (float) modifier.movement());
+                unit.terrainAttrition(index, (float) modifier.attrition());
+            }
         }
     }
 

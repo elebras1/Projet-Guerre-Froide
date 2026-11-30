@@ -12,6 +12,15 @@ public class Constants {
     public static final int MAX_ADJACENCIES = 32;
     public static final int MAX_GOODS = 8;
     public static final int MAX_CREW_TYPES = 4;
+    public static final int MAX_TERRAINS = 16;
+    public static final int MAX_STRAITS = 8;
+    public static final int MAX_ROUTES = MAX_ADJACENCIES + MAX_STRAITS;
+    public static final double WORLD_CIRCUMFERENCE = 4007.5d;
+    public static final String FORT_LEVEL = "fort_level";
+    public static final String INFRASTRUCTURE = "infrastructure";
+    public static final String FORT_TERRAIN = "fort";
+    public static final String RIVER_TERRAIN = "river";
+    public static final String AMPHIBIOUS_TERRAIN = "amphibious";
     public static final int MAX_ARTISAN_CRAFTS = 16;
     public static final int MAX_POPS = 4;
     public static final int MAX_GOVERNMENT_ASSOCIATED_IDEOLOGIES = 4;

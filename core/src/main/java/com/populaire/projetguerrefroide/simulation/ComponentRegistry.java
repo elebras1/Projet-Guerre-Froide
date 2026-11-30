@@ -94,5 +94,8 @@ public final class ComponentRegistry {
         ecsWorld.component(EventType.class);
         ecsWorld.component(DecisionType.class);
         ecsWorld.component(EventSettings.class);
+        ecsWorld.component(Routes.class);
+        ecsWorld.component(ProvinceMilitary.class);
+        ecsWorld.component(RegionMilitary.class);
     }
 }
