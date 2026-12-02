@@ -24,7 +24,7 @@ final class EventCompiler {
     private static final Set<String> NULL_QUANTITIES = Set.of("war_exhaustion", "naval_battles_fought", "air_battles_fought", "total_sunk_by_us");
     private static final Set<String> NULL_RELATIONS = Set.of("truce_with", "embargoed_by");
     private static final Set<String> PENDING_EFFECTS = Set.of("limited_war", "war_exhaustion",
-        "influence", "inherit", "change_tag", "secede_province", "add_core", "remove_core",
+        "influence", "inherit", "change_tag",
         "capital", "create_revolt", "revolt_risk", "start_voting", "join_organisation", "outlaw_party", "government",
         "kill_random_leaders", "naval_base", "air_base", "anti_air", "infra", "treasury", "supplies", "fuel", "set_variable",
         "change_variable", "chg_global_var");
@@ -357,6 +357,24 @@ final class EventCompiler {
             case "clr_global_flag" -> {
                 return new Effects.SetGlobalFlag(this.globalFlag(this.string(value)), false);
             }
+            case "add_core", "remove_core" -> {
+                boolean added = key.equals("add_core");
+                if (value instanceof Map<?, ?>) {
+                    Map<String, Object> map = this.map(value);
+                    return new Effects.Cores(this.provinces(map.get("provinces")), this.target(map.get("of")), added);
+                }
+                this.require(scope, Scope.PROVINCE, Scope.PROVINCE, key);
+                return new Effects.Cores(null, this.target(value), added);
+            }
+            case "secede_province" -> {
+                int pending = this.registry.pendingEffect(key);
+                if (value instanceof Map<?, ?>) {
+                    Map<String, Object> map = this.map(value);
+                    return new Effects.SecedeProvinces(this.provinces(map.get("provinces")), this.target(map.get("to")), pending);
+                }
+                this.require(scope, Scope.PROVINCE, Scope.PROVINCE, key);
+                return new Effects.SecedeProvinces(null, this.target(value), pending);
+            }
             case "add_province_modifier" -> {
                 this.require(scope, Scope.PROVINCE, Scope.PROVINCE, key);
                 Map<String, Object> map = this.map(value);
@@ -425,8 +443,10 @@ final class EventCompiler {
             case "war" -> new Effects.DeclareWar(this.target(value));
             case "end_war" -> new Effects.EndWar(this.target(value));
             case "join_war" -> new Effects.JoinWar(this.target(value));
-            case "release", "liberate_puppet" -> new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key));
-            case "release_vassal", "create_vassal" -> new Effects.SubjectStatus(this.target(value), false, this.registry.pendingEffect(key));
+            case "release" -> new Effects.Release(new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key)));
+            case "release_vassal" -> new Effects.Release(new Effects.SubjectStatus(this.target(value), false, this.registry.pendingEffect(key)));
+            case "liberate_puppet" -> new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key));
+            case "create_vassal" -> new Effects.SubjectStatus(this.target(value), false, this.registry.pendingEffect(key));
             case "non_aggression_pact" -> new Effects.EffectList(new Effect[0]);
             default -> throw this.error("effet " + key + " inconnu");
         };
@@ -457,6 +477,15 @@ final class EventCompiler {
             throw this.error("pays inconnu " + tag);
         }
         return new Target(Target.ENTITY, countryId);
+    }
+
+    private long[] provinces(Object value) {
+        List<?> ids = this.list(value);
+        long[] provinceIds = new long[ids.size()];
+        for (int p = 0; p < provinceIds.length; p++) {
+            provinceIds[p] = this.province(ids.get(p));
+        }
+        return provinceIds;
     }
 
     private long province(Object value) {

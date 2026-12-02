@@ -38,6 +38,7 @@ import com.populaire.projetguerrefroide.system.event.EventRegistry;
 import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
+import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.Query;
@@ -211,6 +212,7 @@ public class WarTest {
         this.play(chc);
         int claimed = this.countProvinces(chi, chc);
         assertTrue(claimed > 400);
+        int ownedBefore = this.countProvinces(chc, chc);
         assertTrue(this.commands.handle(new DeclareWarCommand(chi, WarGoal.CEDE_CORES, 0L)));
         long warId = WarUtils.warBetween(this.ecsWorld, this.ecsConstants, chc, chi);
         assertTrue(warId != 0);
@@ -220,6 +222,8 @@ public class WarTest {
         assertTrue(this.commands.handle(new OfferPeaceCommand(warId, WarGoal.CEDE_CORES, 0L)));
         this.economyPipelines.advanceDay();
         assertEquals(0L, WarUtils.warBetween(this.ecsWorld, this.ecsConstants, chc, chi));
+        assertEquals(0, this.countProvinces(chi, chc));
+        assertEquals(ownedBefore + claimed, this.countProvinces(chc, chc));
         assertTrue(WarUtils.truce(this.ecsWorld, chc, chi, this.today()));
         assertFalse(this.commands.handle(new DeclareWarCommand(chi, WarGoal.CEDE_CORES, 0L)));
 
@@ -344,6 +348,28 @@ public class WarTest {
         assertTrue(WarUtils.whitePeaceAccepted(war, WarUtils.ATTACKER, today + 365 * 2));
     }
 
+    @Test
+    public void cedingOccupiedProvincesPublishesTheOwnershipChange() {
+        this.load();
+        long chc = this.ecsWorld.lookup("CHC");
+        long chi = this.ecsWorld.lookup("CHI");
+        this.play(chc);
+        long warId = WarUtils.declare(this.ecsWorld, this.ecsConstants, chc, chi, WarGoal.CEDE_CORES, 0L, this.today());
+        LongList claimed = this.occupyClaims(chi, chc);
+        int before = this.ownershipChanges();
+        WarUtils.sign(this.ecsWorld, warId, WarGoal.CEDE_CORES.ordinal(), 0L);
+        this.economyPipelines.advanceDay();
+
+        int dependents = 4;
+        assertEquals(before + claimed.size() + dependents, this.ownershipChanges());
+        assertEquals(0L, DiplomacyUtils.overlord(this.ecsWorld, this.ecsConstants, this.ecsWorld.lookup("CSX")));
+        for (int i = 0; i < claimed.size(); i++) {
+            EntityView province = this.ecsWorld.obtainEntityView(claimed.get(i));
+            assertFalse(province.has(this.ecsConstants.occupiedByWar()));
+            assertEquals(chc, province.<ProvinceView>getView(Province.class).controllerId());
+        }
+    }
+
     private LongList occupyClaims(long ownerId, long claimantId) {
         LongList claimed = new LongList();
         Query query = this.ecsWorld.query().with(Province.class).build();
@@ -368,6 +394,10 @@ public class WarTest {
         });
         formations.destruct();
         return claimed;
+    }
+
+    private int ownershipChanges() {
+        return this.ecsWorld.obtainEntityView(this.ecsConstants.warLedger()).<WarLedgerView>getView(WarLedger.class).ownershipChanges();
     }
 
     @Test

@@ -312,7 +312,8 @@ public final class Conditions {
     public record Owns(long provinceId) implements Condition {
         @Override
         public int test(EventContext context) {
-            return Condition.of(province(context, this.provinceId).ownerId() == context.country);
+            long ownerId = province(context, this.provinceId).ownerId();
+            return Condition.of(ownerId == context.country || DiplomacyUtils.administrator(context.world, context.ecsConstants, ownerId) == context.country);
         }
     }
 

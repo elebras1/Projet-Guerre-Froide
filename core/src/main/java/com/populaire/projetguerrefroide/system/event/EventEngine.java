@@ -1,5 +1,7 @@
 package com.populaire.projetguerrefroide.system.event;
 
+import com.populaire.projetguerrefroide.component.WarLedger;
+import com.populaire.projetguerrefroide.component.WarLedgerView;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
@@ -34,6 +36,8 @@ public final class EventEngine {
     private boolean[] pendingWaiting = new boolean[64];
     private boolean[] pendingResolved = new boolean[64];
     private int pendingCount;
+    private int ownershipChanges;
+    private int controlChanges;
     private double[] weights = new double[8];
 
     public EventEngine(World world, EcsConstants ecsConstants, EventRegistry registry) {
@@ -55,7 +59,19 @@ public final class EventEngine {
         this.world.obtainEntityView(this.ecsConstants.eventSettings()).<EventSettingsMutView>getMutView(EventSettings.class).seed(seed);
     }
 
+    private void refreshOwnership() {
+        WarLedgerView ledger = this.world.obtainEntityView(this.ecsConstants.warLedger()).getView(WarLedger.class);
+        int ownershipChanges = ledger.ownershipChanges();
+        int controlChanges = ledger.controlChanges();
+        if (ownershipChanges != this.ownershipChanges || (controlChanges != this.controlChanges && PoliticsUtils.isPoliticsDay(this.world, this.ecsConstants))) {
+            this.ownershipChanges = ownershipChanges;
+            this.controlChanges = controlChanges;
+            this.registry.buildTables(this.world);
+        }
+    }
+
     public void runDay() {
+        this.refreshOwnership();
         int preference = this.prepareDay();
         if (PoliticsUtils.isPoliticsDay(this.world, this.ecsConstants)) {
             this.sweepModifiers();

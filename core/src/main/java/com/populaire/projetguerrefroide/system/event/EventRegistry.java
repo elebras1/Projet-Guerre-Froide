@@ -182,6 +182,7 @@ public final class EventRegistry {
         LongList countries = new LongList();
         Query countryQuery = world.query().with(Country.class).build();
         countryQuery.each((long id) -> countries.add(id));
+        countryQuery.destruct();
         int countryCount = countries.size();
         this.countryIds = countries.toArray();
         this.countryKeys = new long[countryCount];
@@ -194,6 +195,8 @@ public final class EventRegistry {
         LongList provinces = new LongList();
         Query provinceQuery = world.query().with(Province.class).build();
         provinceQuery.each((long id) -> provinces.add(id));
+        provinceQuery.destruct();
+        this.regionIndexes.clear();
         this.ownedCounts = new int[countryCount];
         this.ownedStarts = new int[countryCount];
         int[] coreCounts = new int[countryCount];

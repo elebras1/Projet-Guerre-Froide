@@ -109,6 +109,9 @@ public final class ComponentRegistry {
         ecsWorld.component(WarLedger.class);
         ecsWorld.component(PeaceOffer.class);
         ecsWorld.component(AllyCall.class);
+        ecsWorld.component(ProvinceTransfer.class);
+        ecsWorld.component(RegionTransfer.class);
+        ecsWorld.component(CountryDissolution.class);
         ecsWorld.component(CountryRebellion.class);
         ecsWorld.component(PeaceTreaty.class);
         ecsWorld.component(CountryCasualties.class);

@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.system.war;
 
 import com.populaire.projetguerrefroide.component.Province;
+import com.populaire.projetguerrefroide.component.ProvinceTransfer;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import io.github.elebras1.flecs.Field;
@@ -16,6 +17,7 @@ public class OccupationReleaseSystem {
             .kind(phaseId)
             .with(Province.class)
             .with(ecsConstants.occupiedByWar())
+            .without(ProvinceTransfer.class)
             .iter(this::release);
     }
 

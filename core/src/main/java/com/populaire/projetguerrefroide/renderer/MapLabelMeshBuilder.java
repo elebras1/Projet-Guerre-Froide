@@ -6,6 +6,7 @@ import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.ObjectList;
 import com.github.tommyettinger.ds.ShortList;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class MapLabelMeshBuilder {
@@ -44,103 +45,37 @@ public class MapLabelMeshBuilder {
         short maxPixelX = (short) (maxPixelInt >> 16);
         short maxPixelY = (short) (maxPixelInt & 0xFFFF);
 
-        for (int x = minPixelX; x <= maxPixelX; x += step) {
-            int minYIndex = this.getMinYIndexInRange(borderPixels, x, x + step);
-            int maxYIndex = this.getMaxYIndexInRange(borderPixels, x, x + step);
-
-            if (minYIndex != -1) {
-                approximateBorder.add(borderPixels.get(minYIndex));
-                approximateBorder.add(borderPixels.get(minYIndex + 1));
-            }
-            if (maxYIndex != -1) {
-                approximateBorder.add(borderPixels.get(maxYIndex));
-                approximateBorder.add(borderPixels.get(maxYIndex + 1));
-            }
-        }
-
-        for (int y = minPixelY; y <= maxPixelY; y += step) {
-            int minXIndex = this.getMinXIndexInRange(borderPixels, y, y + step);
-            int maxXIndex = this.getMaxXIndexInRange(borderPixels, y, y + step);
-
-            if (minXIndex != -1) {
-                approximateBorder.add(borderPixels.get(minXIndex));
-                approximateBorder.add(borderPixels.get(minXIndex + 1));
-            }
-            if (maxXIndex != -1) {
-                approximateBorder.add(borderPixels.get(maxXIndex));
-                approximateBorder.add(borderPixels.get(maxXIndex + 1));
-            }
-        }
+        this.addExtremes(borderPixels, 0, 1, minPixelX, maxPixelX, step, approximateBorder);
+        this.addExtremes(borderPixels, 1, 0, minPixelY, maxPixelY, step, approximateBorder);
 
         return approximateBorder;
     }
 
-    private int getMinYIndexInRange(IntList pixels, int xStart, int xEnd) {
-        int index = -1;
-        int minY = Integer.MAX_VALUE;
+    private void addExtremes(IntList pixels, int rangeOffset, int valueOffset, int rangeMin, int rangeMax, int step, IntList extremes) {
+        int rangeCount = rangeMax < rangeMin ? 0 : (rangeMax - rangeMin) / step + 1;
+        int[] minIndexes = new int[rangeCount];
+        int[] maxIndexes = new int[rangeCount];
+        Arrays.fill(minIndexes, -1);
+        Arrays.fill(maxIndexes, -1);
         for (int i = 0; i < pixels.size(); i += 2) {
-            int pixelX = pixels.get(i);
-            int pixelY = pixels.get(i + 1);
-
-            if (pixelX >= xStart && pixelX < xEnd) {
-                if (pixelY < minY) {
-                    minY = pixelY;
-                    index = i;
-                }
+            int range = (pixels.get(i + rangeOffset) - rangeMin) / step;
+            int value = pixels.get(i + valueOffset);
+            if (minIndexes[range] < 0 || value < pixels.get(minIndexes[range] + valueOffset)) {
+                minIndexes[range] = i;
+            }
+            if (maxIndexes[range] < 0 || value > pixels.get(maxIndexes[range] + valueOffset)) {
+                maxIndexes[range] = i;
             }
         }
-        return index;
-    }
-
-    private int getMaxYIndexInRange(IntList pixels, int xStart, int xEnd) {
-        int index = -1;
-        int maxY = -1;
-        for (int i = 0; i < pixels.size(); i += 2) {
-            int pixelX = pixels.get(i);
-            int pixelY = pixels.get(i + 1);
-
-            if (pixelX >= xStart && pixelX < xEnd) {
-                if (pixelY > maxY) {
-                    maxY = pixelY;
-                    index = i;
-                }
+        for (int range = 0; range < rangeCount; range++) {
+            if (minIndexes[range] < 0) {
+                continue;
             }
+            extremes.add(pixels.get(minIndexes[range]));
+            extremes.add(pixels.get(minIndexes[range] + 1));
+            extremes.add(pixels.get(maxIndexes[range]));
+            extremes.add(pixels.get(maxIndexes[range] + 1));
         }
-        return index;
-    }
-
-    private int getMinXIndexInRange(IntList pixels, int yStart, int yEnd) {
-        int index = -1;
-        int minX = Integer.MAX_VALUE;
-        for (int i = 0; i < pixels.size(); i += 2) {
-            int pixelX = pixels.get(i);
-            int pixelY = pixels.get(i + 1);
-
-            if (pixelY >= yStart && pixelY < yEnd) {
-                if (pixelX < minX) {
-                    minX = pixelX;
-                    index = i;
-                }
-            }
-        }
-        return index;
-    }
-
-    private int getMaxXIndexInRange(IntList pixels, int yStart, int yEnd) {
-        int index = -1;
-        int maxX = -1;
-        for (int i = 0; i < pixels.size(); i += 2) {
-            int pixelX = pixels.get(i);
-            int pixelY = pixels.get(i + 1);
-
-            if (pixelY >= yStart && pixelY < yEnd) {
-                if (pixelX > maxX) {
-                    maxX = pixelX;
-                    index = i;
-                }
-            }
-        }
-        return index;
     }
 
     private int getMinPixel(IntList pixels) {
@@ -212,7 +147,7 @@ public class MapLabelMeshBuilder {
     }
 
     private int[] getFarthestPoints(IntList pixels) {
-        double maxDistance = 0;
+        long maxDistance = 0;
         int farthestPoint1 = -1;
         int farthestPoint2 = -1;
 
@@ -224,7 +159,9 @@ public class MapLabelMeshBuilder {
                 int pixelX2 = pixels.get(j);
                 int pixelY2 = pixels.get(j + 1);
 
-                double distance = Math.sqrt(Math.pow(pixelX2 - pixelX1, 2) + Math.pow(pixelY2 - pixelY1, 2));
+                long distanceX = pixelX2 - pixelX1;
+                long distanceY = pixelY2 - pixelY1;
+                long distance = distanceX * distanceX + distanceY * distanceY;
 
                 if (distance > maxDistance) {
                     maxDistance = distance;

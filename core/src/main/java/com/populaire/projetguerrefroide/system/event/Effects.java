@@ -4,6 +4,7 @@ import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
+import com.populaire.projetguerrefroide.system.territory.TerritoryUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Entity;
 import io.github.elebras1.flecs.EntityView;
@@ -373,9 +374,6 @@ public final class Effects {
     public record CountryEvent(EventDefinition event) implements Effect {
         @Override
         public void apply(EventContext context) {
-            if (!context.registry.exists(context.country)) {
-                return;
-            }
             long pendingId = context.world.entity();
             context.world.obtainEntity(pendingId).set(new PendingEvent(context.country, this.event.entityId(), context.root, context.today, 0, 0, false, false));
         }
@@ -459,6 +457,87 @@ public final class Effects {
             long hostId = this.host.resolve(context);
             if (hostId != 0 && hostId != context.country) {
                 DiplomacyUtils.grantMilitaryAccess(context.world, context.ecsConstants, context.country, hostId);
+            }
+        }
+    }
+
+    public record SecedeProvinces(long[] provinceIds, Target owner, int pendingIndex) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long ownerId = this.owner.resolve(context);
+            if (ownerId == 0 || !context.world.obtainEntityView(ownerId).has(CountryMarket.class)) {
+                context.registry.countPendingEffect(this.pendingIndex);
+                return;
+            }
+            if (this.provinceIds == null) {
+                TerritoryUtils.transfer(context.world, context.province, ownerId);
+                return;
+            }
+            for (long provinceId : this.provinceIds) {
+                TerritoryUtils.transfer(context.world, provinceId, ownerId);
+            }
+        }
+    }
+
+    public record Cores(long[] provinceIds, Target country, boolean added) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long countryId = this.country.resolve(context);
+            if (this.provinceIds == null) {
+                this.change(context, context.province, countryId);
+                return;
+            }
+            for (long provinceId : this.provinceIds) {
+                this.change(context, provinceId, countryId);
+            }
+        }
+
+        private void change(EventContext context, long provinceId, long countryId) {
+            ProvinceMutView province = context.world.obtainEntityView(provinceId).getMutView(Province.class);
+            int free = -1;
+            for (int k = 0; k < province.coreIdsLength(); k++) {
+                if (province.coreIds(k) == countryId) {
+                    if (!this.added) {
+                        province.coreIds(k, 0L);
+                    }
+                    return;
+                }
+                if (free < 0 && province.coreIds(k) == 0) {
+                    free = k;
+                }
+            }
+            if (this.added) {
+                province.coreIds(free, countryId);
+            }
+        }
+    }
+
+    public record Release(SubjectStatus status) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long subjectId = this.status.subject().resolve(context);
+            if (context.registry.exists(subjectId) || !context.world.obtainEntityView(subjectId).has(CountryMarket.class)) {
+                this.status.apply(context);
+                return;
+            }
+            boolean born = false;
+            for (int c = 0; c < context.registry.countryCount(); c++) {
+                long ownerId = context.registry.countryId(c);
+                if (ownerId != context.country && DiplomacyUtils.administrator(context.world, context.ecsConstants, ownerId) != context.country) {
+                    continue;
+                }
+                for (int k = 0; k < context.registry.ownedCount(c); k++) {
+                    long provinceId = context.registry.ownedProvince(c, k);
+                    if (WarUtils.hasCore(context.world.obtainEntityView(provinceId).getView(Province.class), subjectId)) {
+                        TerritoryUtils.transfer(context.world, provinceId, subjectId);
+                        born = true;
+                    }
+                }
+            }
+            if (!born) {
+                this.status.apply(context);
+            } else if (!this.status.independence()) {
+                DiplomacyUtils.makeProtectorate(context.world, context.ecsConstants, context.country, subjectId);
             }
         }
     }

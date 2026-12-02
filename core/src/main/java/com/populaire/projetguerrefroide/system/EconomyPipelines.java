@@ -20,6 +20,7 @@ import com.populaire.projetguerrefroide.system.region.*;
 import com.populaire.projetguerrefroide.system.rgo.*;
 import com.populaire.projetguerrefroide.system.state.*;
 import com.populaire.projetguerrefroide.system.technology.*;
+import com.populaire.projetguerrefroide.system.territory.*;
 import com.populaire.projetguerrefroide.system.war.*;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.INITIAL_SAVINGS_PASSES;
@@ -190,6 +191,7 @@ public class EconomyPipelines {
         long phasePromotion = ecsWorld.entity("PhasePromotion");
         long phasePolitics = ecsWorld.entity("PhasePolitics");
         long phaseEvents = ecsWorld.entity("PhaseEvents");
+        long phaseTerritory = ecsWorld.entity("PhaseTerritory");
         long phaseCalendar = ecsWorld.entity("PhaseCalendar");
 
         this.initPipeline = ecsWorld.pipeline("InitEconomyPipeline")
@@ -262,6 +264,7 @@ public class EconomyPipelines {
             .with(phaseWar).or()
             .with(phasePolitics).or()
             .with(phaseEvents).or()
+            .with(phaseTerritory).or()
             .with(phaseCalendar)
             .build();
 
@@ -425,6 +428,7 @@ public class EconomyPipelines {
         new PeaceOfferExpirySystem(ecsWorld, phaseWar);
         new AllyCallExpirySystem(ecsWorld, phaseWar);
         new PeaceTreatySystem(ecsWorld, this.ecsConstants, phaseWar);
+        new ProvinceCessionSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarExitSystem(ecsWorld, this.ecsConstants, phaseWar);
         new OccupationReleaseSystem(ecsWorld, this.ecsConstants, phaseWar);
         new TruceExpirySystem(ecsWorld, this.ecsConstants, phaseWar);
@@ -441,6 +445,16 @@ public class EconomyPipelines {
         new DiplomacyMonthlySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         this.eventEngine = new EventEngine(ecsWorld, simulationContext.getEcsConstants(), this.eventRegistry);
         new EventSystem(ecsWorld, this.eventEngine, phaseEvents);
+        new ProvinceTransferSystem(ecsWorld, this.ecsConstants, phaseTerritory);
+        new PopulationTerritorySystem(ecsWorld, phaseTerritory);
+        new ConstructionTerritorySystem(ecsWorld, this.ecsConstants, phaseTerritory);
+        new BuildingTerritorySystem(ecsWorld, this.ecsConstants, phaseTerritory);
+        new BankTerritorySystem(ecsWorld, phaseTerritory);
+        new RegionTerritorySystem(ecsWorld, phaseTerritory);
+        new CapitalSystem(ecsWorld, phaseTerritory);
+        new UnitDissolutionSystem(ecsWorld, phaseTerritory);
+        new CountryDissolutionSystem(ecsWorld, this.ecsConstants, phaseTerritory);
+        new ProvinceTransferEndSystem(ecsWorld, phaseTerritory);
         this.economyCalendarSystem = new EconomyCalendarSystem(ecsWorld, phaseCalendar);
     }
 
