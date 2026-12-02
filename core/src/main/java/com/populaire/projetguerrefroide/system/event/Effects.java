@@ -561,6 +561,14 @@ public final class Effects {
         }
     }
 
+    public record WarExhaustion(float value) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            CountryExhaustionMutView exhaustion = context.world.obtainEntityView(context.country).getMutView(CountryExhaustion.class);
+            exhaustion.value(Math.clamp(exhaustion.value() + this.value, 0f, MAX_WAR_EXHAUSTION));
+        }
+    }
+
     public record Militancy(float value) implements Effect {
         @Override
         public void apply(EventContext context) {

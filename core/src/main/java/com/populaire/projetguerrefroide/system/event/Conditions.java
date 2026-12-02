@@ -148,6 +148,13 @@ public final class Conditions {
         }
     }
 
+    public record WarExhaustionAtLeast(float value) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            return Condition.of(context.world.obtainEntityView(context.country).<CountryExhaustionView>getView(CountryExhaustion.class).value() >= this.value);
+        }
+    }
+
     public record MilitancyAtLeast(float value) implements Condition {
         @Override
         public int test(EventContext context) {

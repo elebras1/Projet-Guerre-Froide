@@ -7,6 +7,8 @@ import com.github.tommyettinger.ds.LongList;
 import com.populaire.projetguerrefroide.TestGdxFiles;
 import com.populaire.projetguerrefroide.component.AirWing;
 import com.populaire.projetguerrefroide.component.Country;
+import com.populaire.projetguerrefroide.component.CountryExhaustion;
+import com.populaire.projetguerrefroide.component.CountryExhaustionView;
 import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationMutView;
@@ -129,6 +131,7 @@ public class WarTest {
         assertEquals(0, this.pending("end_war"));
         assertEquals(0, this.pending("join_war"));
         assertTrue(this.pending("limited_war") > 0);
+        assertEquals(0, this.pending("war_exhaustion"));
     }
 
     private int pending(String effect) {
@@ -433,6 +436,30 @@ public class WarTest {
     }
 
     @Test
+    public void exhaustionRisesInWarFadesInPeaceAndWeakensTheArmy() {
+        this.load();
+        long sov = this.ecsWorld.lookup("SOV");
+        long swe = this.ecsWorld.lookup("SWE");
+        long tur = this.ecsWorld.lookup("TUR");
+        assertEquals(58f, this.exhaustion(sov), 0f);
+        assertEquals(0f, this.exhaustion(swe), 0f);
+        for (int day = 0; day < 30; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        float peace = this.exhaustion(sov);
+        assertTrue(peace < 58f);
+        WarUtils.declare(this.ecsWorld, this.ecsConstants, sov, tur, WarGoal.PROTECTORATE, 0L, this.today());
+        for (int day = 0; day < 30; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertTrue(this.exhaustion(sov) > peace);
+        assertTrue(this.exhaustion(tur) > 0f);
+        assertEquals(1f, MilitaryUtils.morale(0f, 100f), 0f);
+        assertEquals(0.7f, MilitaryUtils.morale(100f, 100f), 1e-6f);
+        assertEquals(0.8f, MilitaryUtils.morale(0f, 0f), 1e-6f);
+    }
+
+    @Test
     public void experienceFadesInPeaceGrowsInCombatAndHelpsTheUnit() {
         this.load();
         long sov = this.ecsWorld.lookup("SOV");
@@ -527,5 +554,9 @@ public class WarTest {
             }
         });
         query.destruct();
+    }
+
+    private float exhaustion(long countryId) {
+        return this.ecsWorld.obtainEntityView(countryId).<CountryExhaustionView>getView(CountryExhaustion.class).value();
     }
 }

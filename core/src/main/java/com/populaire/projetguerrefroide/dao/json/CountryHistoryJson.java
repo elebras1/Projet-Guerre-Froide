@@ -25,6 +25,7 @@ public record CountryHistoryJson(
     @JsonAttribute(name = "rgo_modes") List<String> rgoModes,
     Map<String, Double> popularity,
     @JsonAttribute(name = "national_unity") Double nationalUnity,
+    @JsonAttribute(name = "war_exhaustion") Double warExhaustion,
     @JsonAttribute(name = "next_election") String nextElection,
     @JsonAttribute(name = "election_term") Long electionTerm,
     @JsonAttribute(mandatory = true) double neutrality,

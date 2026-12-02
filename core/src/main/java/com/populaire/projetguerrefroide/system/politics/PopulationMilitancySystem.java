@@ -33,6 +33,7 @@ public class PopulationMilitancySystem {
         long countryId = 0;
         int rulingIndex = -1;
         float pressure = 1f;
+        float exhaustion = 0f;
         boolean reform = false;
         for (int i = 0; i < iter.count(); i++) {
             PopulationMutView population = populationField.getMutView(i);
@@ -45,6 +46,7 @@ public class PopulationMilitancySystem {
                 rulingIndex = this.ecsConstants.ideologyIndex(country.<CountryView>getView(Country.class).ideologyId());
                 CountryPoliticalPolicyView policy = country.getView(CountryPoliticalPolicy.class);
                 pressure = Math.max(0f, 1f + policy.politicalRadicalism() - policy.suppression());
+                exhaustion = MIL_WAR_EXHAUSTION * pressure * country.<CountryExhaustionView>getView(CountryExhaustion.class).value();
                 long oppositionLawId = country.<CountryPoliticsView>getView(CountryPolitics.class).pendingOppositionLawId();
                 reform = oppositionLawId != 0;
                 if (reform) {
@@ -64,6 +66,7 @@ public class PopulationMilitancySystem {
                 + MIL_RULING_PARTY * rulingShare;
             float input = rising * pressure - easing;
             float militancy = equilibrium ? input / (1f - POLITICAL_PERSISTENCE) : POLITICAL_PERSISTENCE * population.militancy() + input;
+            militancy += exhaustion;
             if (reform) {
                 float opposition = 0f;
                 for (int k = 0; k < IDEOLOGY_COUNT; k++) {

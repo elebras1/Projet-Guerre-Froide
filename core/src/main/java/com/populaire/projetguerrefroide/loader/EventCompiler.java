@@ -21,9 +21,9 @@ final class EventCompiler {
         "fuel", "influence", "revolt_risk", "num_of_revolts", "revolt_percentage", "organisation", "is_org_member", "is_org_leader",
         "same_faction", "same_culture", "same_religion", "port", "country_units_in_province", "has_special_building",
         "check_variable");
-    private static final Set<String> NULL_QUANTITIES = Set.of("war_exhaustion", "naval_battles_fought", "air_battles_fought", "total_sunk_by_us");
+    private static final Set<String> NULL_QUANTITIES = Set.of("naval_battles_fought", "air_battles_fought", "total_sunk_by_us");
     private static final Set<String> NULL_RELATIONS = Set.of("truce_with", "embargoed_by");
-    private static final Set<String> PENDING_EFFECTS = Set.of("limited_war", "war_exhaustion",
+    private static final Set<String> PENDING_EFFECTS = Set.of("limited_war",
         "influence", "inherit", "change_tag",
         "capital", "create_revolt", "revolt_risk", "start_voting", "join_organisation", "outlaw_party", "government",
         "kill_random_leaders", "naval_base", "air_base", "anti_air", "infra", "treasury", "supplies", "fuel", "set_variable",
@@ -206,6 +206,7 @@ final class EventCompiler {
             case "national_identity" -> new Conditions.IdentityIs(this.idea(value));
             case "national_attitude" -> new Conditions.AttitudeIs(this.idea(value));
             case "national_unity" -> new Conditions.NationalUnityAtLeast((float) this.atLeast(value));
+            case "war_exhaustion" -> new Conditions.WarExhaustionAtLeast((float) this.atLeast(value));
             case "militancy" -> new Conditions.MilitancyAtLeast((float) this.atLeast(value));
             case "popularity" -> new Conditions.PopularityAtLeast((float) this.atLeast(value));
             case "neutrality" -> new Conditions.NeutralityAtLeast((float) this.atLeast(value));
@@ -420,6 +421,7 @@ final class EventCompiler {
                 }
                 yield new Effects.Relation(this.target(who), (int) this.number(map.get("value")));
             }
+            case "war_exhaustion" -> new Effects.WarExhaustion((float) this.number(value));
             case "militancy" -> new Effects.Militancy((float) this.number(value));
             case "national_unity" -> new Effects.NationalUnity((float) this.number(value));
             case "popularity" -> new Effects.Popularity((float) this.number(value));

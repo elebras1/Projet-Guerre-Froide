@@ -267,6 +267,14 @@ public class Constants {
     public static final float BATTLE_SITE_CAPITAL_WEIGHT = 2f;
     public static final float BATTLE_SITE_GOAL_WEIGHT = 1f;
     public static final float DECISIVE_WAR_SCORE = 50f;
+    public static final float MAX_WAR_EXHAUSTION = 100f;
+    public static final float EXHAUSTION_PER_WAR_YEAR = 5f;
+    public static final float EXHAUSTION_PER_OCCUPATION_YEAR = 5f;
+    public static final float EXHAUSTION_PER_DEATH_PERCENT = 3f;
+    public static final float EXHAUSTION_PEACE_DECAY = 0.223f;
+    public static final float EXHAUSTION_ORGANISATION_LOSS = 0.3f;
+    public static final float DISUNITY_ORGANISATION_LOSS = 0.2f;
+    public static final float MIL_WAR_EXHAUSTION = 0.005f;
     public static final float EXPERIENCE_COMBAT_BONUS = 0.5f;
     public static final float EXPERIENCE_GAIN_PER_COMBAT_DAY = 0.0033f;
     public static final float EXPERIENCE_PEACE_DECAY = 0.105f;

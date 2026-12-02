@@ -35,18 +35,21 @@ public class MilitaryOrganisationSystem {
         long countryId = 0;
         CountryMilitaryView countryMilitary = null;
         float trainedShare = 1f;
+        float morale = 1f;
         for (int i = 0; i < iter.count(); i++) {
             UnitInstanceMutView unitInstance = unitInstanceField.getMutView(i);
             long unitCountryId = MilitaryUtils.countryId(world, unitInstance, airWings ? airWingField.getMutView(i) : null);
             if (unitCountryId != countryId) {
                 countryId = unitCountryId;
-                countryMilitary = world.obtainEntityView(countryId).getView(CountryMilitary.class);
+                EntityView country = world.obtainEntityView(countryId);
+                countryMilitary = country.getView(CountryMilitary.class);
+                morale = MilitaryUtils.morale(country.<CountryExhaustionView>getView(CountryExhaustion.class).value(), country.<CountryPoliticsView>getView(CountryPolitics.class).nationalUnity());
                 trainedShare = MilitaryUtils.trainedOrganisationShare(MilitaryUtils.trainingCoverage(countryMilitary, academyStaffIndex));
             }
 
             UnitView unit = world.obtainEntityView(unitInstance.typeId()).getView(Unit.class);
             float coverage = MilitaryUtils.baseCoverage(countryMilitary, unit.forceTypeTagId(), this.ecsConstants);
-            float target = unit.defaultOrganisation() * Math.clamp(countryMilitary.supplySatisfaction(), 0f, 1f) * coverage * trainedShare;
+            float target = unit.defaultOrganisation() * Math.clamp(countryMilitary.supplySatisfaction(), 0f, 1f) * coverage * trainedShare * morale;
             float organisation = unitInstance.organisation();
             unitInstance.organisation(organisation + (target - organisation) / ORGANISATION_ADJUSTMENT_DAYS);
         }

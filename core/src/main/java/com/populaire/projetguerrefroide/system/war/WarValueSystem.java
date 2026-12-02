@@ -1,6 +1,8 @@
 package com.populaire.projetguerrefroide.system.war;
 
 import com.populaire.projetguerrefroide.component.Country;
+import com.populaire.projetguerrefroide.component.CountryExhaustion;
+import com.populaire.projetguerrefroide.component.CountryExhaustionMutView;
 import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceMilitary;
@@ -46,6 +48,11 @@ public class WarValueSystem {
             float value = (float) ((long) province.childrenAmount() + province.adultsAmount() + province.seniorsAmount());
             if (capitalId == provinceId) {
                 value *= CAPITAL_PROVINCE_VALUE;
+            }
+            CountryExhaustionMutView exhaustion = world.obtainEntityView(ownerId).getMutView(CountryExhaustion.class);
+            exhaustion.ownedValue(exhaustion.ownedValue() + value);
+            if (controllerId != ownerId && WarUtils.atWar(world, this.ecsConstants, ownerId, controllerId)) {
+                exhaustion.occupiedValue(exhaustion.occupiedValue() + value);
             }
             for (int w = 0; ; w++) {
                 long warId = WarUtils.war(world, this.ecsConstants, ownerId, w);

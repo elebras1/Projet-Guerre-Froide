@@ -4,8 +4,12 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.DISUNITY_ORGANISATION_LOSS;
+import static com.populaire.projetguerrefroide.simulation.Constants.EXHAUSTION_ORGANISATION_LOSS;
 import static com.populaire.projetguerrefroide.simulation.Constants.EXPERIENCE_COMBAT_BONUS;
 import static com.populaire.projetguerrefroide.simulation.Constants.INSTRUCTORS_PER_OFFICER;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_NATIONAL_UNITY;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_EXHAUSTION;
 import static com.populaire.projetguerrefroide.simulation.Constants.UNTRAINED_ORGANISATION_SHARE;
 
 public class MilitaryUtils {
@@ -55,6 +59,10 @@ public class MilitaryUtils {
 
     public static float experienceFactor(float experience) {
         return 1f + EXPERIENCE_COMBAT_BONUS * experience;
+    }
+
+    public static float morale(float exhaustion, float nationalUnity) {
+        return (1f - EXHAUSTION_ORGANISATION_LOSS * exhaustion / MAX_WAR_EXHAUSTION) * (1f - DISUNITY_ORGANISATION_LOSS * (1f - nationalUnity / MAX_NATIONAL_UNITY));
     }
 
     public static float trainedOrganisationShare(float trainingCoverage) {

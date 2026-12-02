@@ -419,6 +419,7 @@ public class EconomyPipelines {
         new BattleEndSystem(ecsWorld, this.ecsConstants, phaseWar);
         new ProvinceCaptureSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarCasualtySystem(ecsWorld, this.ecsConstants, phaseWar);
+        new CountryExhaustionSystem(ecsWorld, this.ecsConstants, phaseWar);
         new CountryCasualtyResetSystem(ecsWorld, phaseWar);
         new WarValueSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarScoreSystem(ecsWorld, phaseWar);

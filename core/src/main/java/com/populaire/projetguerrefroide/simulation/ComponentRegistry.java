@@ -113,6 +113,7 @@ public final class ComponentRegistry {
         ecsWorld.component(RegionTransfer.class);
         ecsWorld.component(CountryDissolution.class);
         ecsWorld.component(CountryRebellion.class);
+        ecsWorld.component(CountryExhaustion.class);
         ecsWorld.component(PeaceTreaty.class);
         ecsWorld.component(CountryCasualties.class);
     }
