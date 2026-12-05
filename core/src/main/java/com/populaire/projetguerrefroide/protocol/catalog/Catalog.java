@@ -12,6 +12,7 @@ public final class Catalog {
     private final NamedTable buildingTypes;
     private final int[] buildingTypeKinds;
     private final NamedTable terrains;
+    private final NamedTable modifiers;
     private final NamedTable cultures;
     private final NamedTable religions;
     private final NamedTable governments;
@@ -25,7 +26,7 @@ public final class Catalog {
     private final int[] borderPixels;
     private final int rebelColor;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels, int rebelColor) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable terrains, NamedTable modifiers, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels, int rebelColor) {
         this.provinces = provinces;
         this.regions = regions;
         this.continents = continents;
@@ -34,6 +35,7 @@ public final class Catalog {
         this.buildingTypes = buildingTypes;
         this.buildingTypeKinds = buildingTypeKinds;
         this.terrains = terrains;
+        this.modifiers = modifiers;
         this.cultures = cultures;
         this.religions = religions;
         this.governments = governments;
@@ -78,6 +80,10 @@ public final class Catalog {
 
     public NamedTable terrains() {
         return this.terrains;
+    }
+
+    public NamedTable modifiers() {
+        return this.modifiers;
     }
 
     public NamedTable cultures() {

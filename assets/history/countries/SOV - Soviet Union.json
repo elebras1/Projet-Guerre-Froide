@@ -23,10 +23,16 @@
         "communist_idolg": 95
     },
     "set_country_flag": "flag_SOV_operation_paperclip_large",
-    "add_country_modifier": {
-        "name": "mod_Global_operation_paperclip_large",
-        "duration": 730
-    },
+    "add_country_modifier": [
+        {
+            "name": "mod_Global_operation_paperclip_large",
+            "duration": 730
+        },
+        {
+            "name": "victory_1945",
+            "duration": 1461
+        }
+    ],
     "laws": {
         "governance_principles": "concil_republic",
         "distribution_of_power": "single_party_state",

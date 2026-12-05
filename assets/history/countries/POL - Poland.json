@@ -20,6 +20,12 @@
     },
     "head_of_state": "Wladyslaw_Gomulka_1",
     "head_of_government": "Edward_OsbkaMorawski_1",
+    "add_country_modifier": [
+        {
+            "name": "victory_1945_minor",
+            "duration": 1461
+        }
+    ],
     "laws": {
         "governance_principles": "concil_republic",
         "distribution_of_power": "single_party_state",

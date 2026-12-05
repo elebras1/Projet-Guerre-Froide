@@ -195,6 +195,10 @@ public class MenuBar extends UiWindow {
         return this.gotoWindow;
     }
 
+    public ModifierWindow modifierWindow() {
+        return this.modifierWindow;
+    }
+
     public void checkMapMode(String mapMode) {
         Button button = this.mapModeButtons.get(mapMode);
         if (button != null) {

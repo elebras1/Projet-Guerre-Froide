@@ -46,6 +46,7 @@ public final class CatalogBuilder {
         NamedTable countries = this.buildColored(this.ecsWorld.query().with(Country.class).build());
         NamedTable goods = this.buildColored(this.ecsWorld.query().with(Good.class).build());
         NamedTable terrains = this.buildTerrains();
+        NamedTable modifiers = this.buildModifiers();
         NamedTable cultures = this.buildTagged(this.ecsConstants.cultureTag(), false);
         NamedTable religions = this.buildTagged(this.ecsConstants.religionTag(), false);
         IntList buildingTypeKinds = new IntList();
@@ -59,7 +60,7 @@ public final class CatalogBuilder {
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
+        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
             this.ecsWorld.obtainEntityView(this.ecsConstants.rebels()).<ColorView>getView(Color.class).value());
     }
 
@@ -150,6 +151,14 @@ public final class CatalogBuilder {
             int color = entity.<TerrainMutView>getMutView(Terrain.class).color();
             builder.add(entityId, name, color);
         });
+        query.destruct();
+        return builder.build();
+    }
+
+    private NamedTable buildModifiers() {
+        NamedTable.Builder builder = new NamedTable.Builder();
+        Query query = this.ecsWorld.query().with(EventModifierType.class).build();
+        query.each(entityId -> builder.add(entityId, this.ecsWorld.obtainEntityView(entityId).name(), 0));
         query.destruct();
         return builder.build();
     }

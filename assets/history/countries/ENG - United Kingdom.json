@@ -27,10 +27,16 @@
         "colonial_army_tech",
         "flag_ENG_operation_paperclip_moderate"
     ],
-    "add_country_modifier": {
-        "name": "mod_Global_operation_paperclip_moderate",
-        "duration": 730
-    },
+    "add_country_modifier": [
+        {
+            "name": "mod_Global_operation_paperclip_moderate",
+            "duration": 730
+        },
+        {
+            "name": "victory_1945",
+            "duration": 1461
+        }
+    ],
     "laws": {
         "governance_principles": "monarchy",
         "distribution_of_power": "universal_suffrage",

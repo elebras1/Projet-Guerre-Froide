@@ -79,6 +79,16 @@ public class EventLoader {
         }
     }
 
+    public void loadModifiers(Map<String, Map<String, Double>> modifiers) {
+        for (Map.Entry<String, Map<String, Double>> entry : modifiers.entrySet()) {
+            Map<String, Double> effects = entry.getValue();
+            this.ecsWorld.obtainEntity(this.compiler.countryModifier(entry.getKey())).set(new EventModifierType(
+                effects.getOrDefault("organisation", 0d).floatValue(),
+                effects.getOrDefault("exhaustion_militancy", 0d).floatValue(),
+                effects.getOrDefault("fade_days", 0d).intValue()));
+        }
+    }
+
     public void loadHistory(Map<String, CountryHistoryJson> countriesHistory) {
         for (Map.Entry<String, CountryHistoryJson> entry : countriesHistory.entrySet()) {
             CountryHistoryJson history = entry.getValue();

@@ -20,6 +20,16 @@
         "maoist_idolg": 10,
         "communist_idolg": 0
     },
+    "add_country_modifier": [
+        {
+            "name": "victory_1945",
+            "duration": 1461
+        },
+        {
+            "name": "disorganized_nationalist_army",
+            "duration": 1461
+        }
+    ],
     "laws": {
         "governance_principles": "presidential_republic",
         "distribution_of_power": "single_party_state",

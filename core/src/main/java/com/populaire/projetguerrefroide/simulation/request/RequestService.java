@@ -26,6 +26,7 @@ public final class RequestService {
     private final PoliticsDetailsHandler politicsDetails;
     private final DiplomacyDetailsHandler diplomacyDetails;
     private final CountryEventsHandler countryEvents;
+    private final CountryModifiersHandler countryModifiers;
 
     public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header, EventEngine eventEngine) {
         this.countryOverview = new CountryOverviewHandler(simulationContext, state, header);
@@ -44,6 +45,7 @@ public final class RequestService {
         this.politicsDetails = new PoliticsDetailsHandler(simulationContext, state, header);
         this.diplomacyDetails = new DiplomacyDetailsHandler(simulationContext, state, header, eventEngine);
         this.countryEvents = new CountryEventsHandler(simulationContext, state, header, eventEngine);
+        this.countryModifiers = new CountryModifiersHandler(simulationContext, state, header);
     }
 
     public void setCatalog(Catalog catalog) {
@@ -63,6 +65,7 @@ public final class RequestService {
         this.politicsDetails.setCatalog(catalog);
         this.diplomacyDetails.setCatalog(catalog);
         this.countryEvents.setCatalog(catalog);
+        this.countryModifiers.setCatalog(catalog);
     }
 
     public int serve(RequestBoard board, long publishedBatch) {
@@ -97,6 +100,7 @@ public final class RequestService {
             case POLITICS_DETAILS -> this.politicsDetails.serve((Request<PoliticsDetails>) request);
             case DIPLOMACY_DETAILS -> this.diplomacyDetails.serve((Request<DiplomacyDetails>) request);
             case COUNTRY_EVENTS -> this.countryEvents.serve((Request<CountryEvents>) request);
+            case COUNTRY_MODIFIERS -> this.countryModifiers.serve((Request<CountryModifiers>) request);
         };
     }
 }

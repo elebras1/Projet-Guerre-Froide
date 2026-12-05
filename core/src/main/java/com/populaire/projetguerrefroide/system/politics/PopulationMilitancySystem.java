@@ -46,7 +46,8 @@ public class PopulationMilitancySystem {
                 rulingIndex = this.ecsConstants.ideologyIndex(country.<CountryView>getView(Country.class).ideologyId());
                 CountryPoliticalPolicyView policy = country.getView(CountryPoliticalPolicy.class);
                 pressure = Math.max(0f, 1f + policy.politicalRadicalism() - policy.suppression());
-                exhaustion = MIL_WAR_EXHAUSTION * pressure * country.<CountryExhaustionView>getView(CountryExhaustion.class).value();
+                exhaustion = MIL_WAR_EXHAUSTION * pressure * country.<CountryExhaustionView>getView(CountryExhaustion.class).value()
+                    * Math.max(0f, 1f + country.<CountryModifierEffectsView>getView(CountryModifierEffects.class).exhaustionMilitancy());
                 long oppositionLawId = country.<CountryPoliticsView>getView(CountryPolitics.class).pendingOppositionLawId();
                 reform = oppositionLawId != 0;
                 if (reform) {

@@ -58,6 +58,7 @@ public class WorldDaoImpl implements WorldDao {
     private final String technologiesJsonFile = this.commonPath + "technologies.json";
     private final String bookmarkJsonFile = this.commonPath + "bookmark.json";
     private final String eventsJsonFile = this.commonPath + "events.json";
+    private final String eventModifiersJsonFile = this.commonPath + "event_modifiers.json";
     private final String organisationsJsonFile = this.commonPath + "organisations.json";
     private final DslJson<Object> dslJson = new DslJson<>(Settings.withRuntime().includeServiceLoader());
     private final Type pathsType = new TypeDefinition<Map<String, String>>() {}.type;
@@ -96,6 +97,11 @@ public class WorldDaoImpl implements WorldDao {
     @Override
     public Map<String, Map<String, Double>> readMinisterTypes() {
         return this.readJson(this.ministerTypesJsonFile, this.modifiersType);
+    }
+
+    @Override
+    public Map<String, Map<String, Double>> readEventModifiers() {
+        return this.readJson(this.eventModifiersJsonFile, this.modifiersType);
     }
 
     @Override

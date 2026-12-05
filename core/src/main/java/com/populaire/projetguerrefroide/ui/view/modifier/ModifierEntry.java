@@ -35,4 +35,10 @@ public class ModifierEntry extends UiWindow {
         this.modifierProgressOverlay = ui.image(this, modifierSkin, UiModifierSkin.Drawables.MODIFIER_PROGRESS_OVERLAY, 449f, 7f, UiAnchor.UPPER_LEFT);
         this.modifierStatus = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 386f, 14f, 70f, 20f, Align.top, UiAnchor.UPPER_LEFT);
     }
+
+    public void setText(CharSequence name, CharSequence effect, CharSequence status) {
+        this.modifierName.setText(name);
+        this.modifierEffect.setText(effect);
+        this.modifierStatus.setText(status);
+    }
 }

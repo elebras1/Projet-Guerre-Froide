@@ -43,7 +43,8 @@ public class MilitaryOrganisationSystem {
                 countryId = unitCountryId;
                 EntityView country = world.obtainEntityView(countryId);
                 countryMilitary = country.getView(CountryMilitary.class);
-                morale = MilitaryUtils.morale(country.<CountryExhaustionView>getView(CountryExhaustion.class).value(), country.<CountryPoliticsView>getView(CountryPolitics.class).nationalUnity());
+                morale = MilitaryUtils.morale(country.<CountryExhaustionView>getView(CountryExhaustion.class).value(), country.<CountryPoliticsView>getView(CountryPolitics.class).nationalUnity())
+                    * Math.max(0f, 1f + country.<CountryModifierEffectsView>getView(CountryModifierEffects.class).organisation());
                 trainedShare = MilitaryUtils.trainedOrganisationShare(MilitaryUtils.trainingCoverage(countryMilitary, academyStaffIndex));
             }
 

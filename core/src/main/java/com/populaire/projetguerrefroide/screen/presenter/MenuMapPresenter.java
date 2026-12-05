@@ -10,15 +10,19 @@ import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
+import com.populaire.projetguerrefroide.protocol.response.CountryModifiers;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
+import com.populaire.projetguerrefroide.ui.format.DateText;
+import com.populaire.projetguerrefroide.ui.format.LocaleUtils;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.request.RequestWatch;
 import com.populaire.projetguerrefroide.ui.view.gotobox.GotoWindow;
+import com.populaire.projetguerrefroide.ui.view.modifier.ModifierEntry;
 import com.populaire.projetguerrefroide.ui.view.gotobox.ProvinceGotoEntry;
 import com.populaire.projetguerrefroide.ui.view.menubar.ChatEntry;
 import com.populaire.projetguerrefroide.ui.view.menubar.LogText;
@@ -29,6 +33,8 @@ import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiList;
 
+import java.util.Map;
+
 public class MenuMapPresenter extends RequestingPresenter implements MenuBarListener {
     private static final int MAX_GOTO_RESULTS = 50;
     private static final int MAX_MESSAGES = 100;
@@ -38,12 +44,16 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
     private MenuBar menuBar;
     private UiList<ChatEntry> chatlog;
     private RequestWatch<RegionsBuildings> regionsWatch;
+    private RequestWatch<CountryModifiers> modifiersWatch;
     private final IntList gotoProvinces;
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<Message> messages;
     private final TextFormat textFormat;
     private static final String[] DIPLOMATIC_ACTION_KEYS = diplomaticActionKeys();
     private final CharArray lawText = new CharArray(96);
+    private final CharArray modifierEffect = new CharArray(160);
+    private final CharArray modifierStatus = new CharArray(32);
+    private DateText dateText;
 
     private record Message(MessageCategory category, String text) {
     }
@@ -70,6 +80,10 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
         this.regionsWatch = this.watch(RequestKind.REGIONS_BUILDINGS, new RegionsBuildings(), new RegionsBuildings(),
             () -> !this.pendingBuildingLevelUps.isEmpty(), params -> params.option(SortType.DEFAULT.ordinal()),
             RequestWatch.Staleness.NEVER, this::applyRegions);
+        this.dateText = new DateText(this.uiContext.getLocalisation().get("DATE_FORMAT"), LocaleUtils.getLocale(this.uiContext.getSettings().getLanguage()));
+        this.modifiersWatch = this.watch(RequestKind.COUNTRY_MODIFIERS, new CountryModifiers(), new CountryModifiers(),
+            () -> this.menuBar.modifierWindow().isVisible(), params -> {
+            }, RequestWatch.Staleness.EVERY_REVISION, this::applyModifiers);
     }
 
     @Override
@@ -317,6 +331,46 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             entry.setOnSelect(() -> window.select(index));
         }
         window.clearSelection();
+        list.layout();
+    }
+
+    private void applyModifiers(CountryModifiers modifiers) {
+        UiList<ModifierEntry> list = this.menuBar.modifierWindow().modifiers();
+        int count = modifiers.found() ? modifiers.count() : 0;
+        list.setRowCount(count);
+        UiCatalog catalog = this.session.uiCatalog();
+        Map<String, String> localisation = this.uiContext.getLocalisation();
+        for (int row = 0; row < count; row++) {
+            int modifierIndex = modifiers.modifierIndex(row);
+            String nameId = catalog.catalog().modifiers().nameId(modifierIndex);
+            String name = localisation.getOrDefault(nameId, nameId);
+            CharArray effect = this.modifierEffect;
+            effect.clear();
+            float organisation = modifiers.organisation(row);
+            float exhaustionMilitancy = modifiers.exhaustionMilitancy(row);
+            boolean hasEffect = false;
+            if (organisation != 0f) {
+                effect.append(localisation.getOrDefault("MODIFIER_EFFECT_ORGANISATION", "MODIFIER_EFFECT_ORGANISATION")).append(" : ");
+                this.textFormat.appendSignedPercent(effect, organisation, 1);
+                hasEffect = true;
+            }
+            if (exhaustionMilitancy != 0f) {
+                if (hasEffect) {
+                    effect.append('\n');
+                }
+                effect.append(localisation.getOrDefault("MODIFIER_EFFECT_EXHAUSTION_MILITANCY", "MODIFIER_EFFECT_EXHAUSTION_MILITANCY")).append(" : ");
+                this.textFormat.appendSignedPercent(effect, exhaustionMilitancy, 1);
+            }
+            CharArray status = this.modifierStatus;
+            int endDay = modifiers.endDay(row);
+            if (endDay == Integer.MAX_VALUE) {
+                status.clear();
+                status.append(localisation.getOrDefault("MODIFIER_PERMANENT", "MODIFIER_PERMANENT"));
+            } else {
+                this.dateText.format(status, endDay);
+            }
+            list.row(row).setText(name, effect, status);
+        }
         list.layout();
     }
 

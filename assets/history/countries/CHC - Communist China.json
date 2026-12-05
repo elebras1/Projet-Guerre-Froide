@@ -21,6 +21,12 @@
         "communist_idolg": 10
     },
     "set_country_flag": "invade_tibet_CHC_done",
+    "add_country_modifier": [
+        {
+            "name": "victory_1945",
+            "duration": 1461
+        }
+    ],
     "laws": {
         "governance_principles": "concil_republic",
         "distribution_of_power": "single_party_state",

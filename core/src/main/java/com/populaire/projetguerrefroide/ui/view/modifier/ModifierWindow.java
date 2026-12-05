@@ -51,6 +51,13 @@ public class ModifierWindow extends UiWindow {
         ui.buttonLabel(this.sortBtnGoalsLeft, "MODIFIER_WINDOW_GOALS_LEFT", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.sortBtnPercentCompleted = ui.button(this, modifierSkin, UiModifierSkin.Styles.Button.MODIFIER_SORT_BTN_CLOSE_COMPLETING_BTN, 344f, 38f, UiAnchor.UPPER_LEFT);
         ui.buttonLabel(this.sortBtnPercentCompleted, "MODIFIER_WINDOW_PERCENT_COMPLETED", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        this.sortBtnName.setVisible(false);
+        this.sortBtnGoalsLeft.setVisible(false);
+        this.sortBtnPercentCompleted.setVisible(false);
+    }
+
+    public UiList<ModifierEntry> modifiers() {
+        return this.modifierList;
     }
 
     public void onClose(Runnable onClose) {

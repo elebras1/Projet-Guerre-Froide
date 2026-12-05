@@ -8,6 +8,7 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.artisan.*;
 import com.populaire.projetguerrefroide.system.building.*;
 import com.populaire.projetguerrefroide.system.construction.*;
+import com.populaire.projetguerrefroide.system.event.CountryModifierSystem;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyMonthlySystem;
@@ -434,6 +435,7 @@ public class EconomyPipelines {
         new OccupationReleaseSystem(ecsWorld, this.ecsConstants, phaseWar);
         new TruceExpirySystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontCleanupSystem(ecsWorld, phaseWar);
+        new CountryModifierSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PoliticsResetSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationConsciousnessSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new PopulationMilitancySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);

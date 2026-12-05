@@ -9,6 +9,8 @@ import com.populaire.projetguerrefroide.component.AirWing;
 import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryExhaustion;
 import com.populaire.projetguerrefroide.component.CountryExhaustionView;
+import com.populaire.projetguerrefroide.component.CountryModifierEffects;
+import com.populaire.projetguerrefroide.component.CountryModifierEffectsView;
 import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationMutView;
@@ -27,13 +29,21 @@ import com.populaire.projetguerrefroide.component.WarView;
 import com.populaire.projetguerrefroide.dao.impl.WorldDaoImpl;
 import com.populaire.projetguerrefroide.loader.WorldData;
 import com.populaire.projetguerrefroide.loader.WorldLoader;
+import com.populaire.projetguerrefroide.protocol.SimulationHeader;
+import com.populaire.projetguerrefroide.protocol.catalog.Catalog;
 import com.populaire.projetguerrefroide.protocol.command.AnswerAllyCallCommand;
 import com.populaire.projetguerrefroide.protocol.command.AnswerPeaceCommand;
 import com.populaire.projetguerrefroide.protocol.command.DeclareWarCommand;
 import com.populaire.projetguerrefroide.protocol.command.OfferPeaceCommand;
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.protocol.event.EventRing;
+import com.populaire.projetguerrefroide.protocol.request.Request;
+import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
+import com.populaire.projetguerrefroide.protocol.request.RequestKind;
+import com.populaire.projetguerrefroide.protocol.response.CountryModifiers;
+import com.populaire.projetguerrefroide.simulation.catalog.CatalogBuilder;
 import com.populaire.projetguerrefroide.simulation.command.CommandService;
+import com.populaire.projetguerrefroide.simulation.request.RequestService;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
@@ -48,6 +58,7 @@ import io.github.elebras1.flecs.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.function.Consumer;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_CALENDAR_MONTH;
@@ -493,6 +504,61 @@ public class WarTest {
         UnitInstanceView after = this.ecsWorld.obtainEntityView(unitId).getView(UnitInstance.class);
         assertEquals(expected, after.strength(), 1e-6f);
         assertEquals(0.2f * (1f - EXPERIENCE_PEACE_DECAY / DAYS_PER_YEAR), after.strength() * after.experience(), 1e-6f);
+    }
+
+    @Test
+    public void theVictoryOf1945FadesAndTheNationalistArmyStaysDisorganised() {
+        this.load();
+        long usa = this.ecsWorld.lookup("USA");
+        long pol = this.ecsWorld.lookup("POL");
+        long chi = this.ecsWorld.lookup("CHI");
+        long swe = this.ecsWorld.lookup("SWE");
+        this.economyPipelines.advanceDay();
+        assertEquals(0.05f, this.modifierEffects(usa).organisation(), 1e-3f);
+        assertEquals(-0.5f, this.modifierEffects(usa).exhaustionMilitancy(), 1e-2f);
+        assertEquals(0.025f, this.modifierEffects(pol).organisation(), 1e-3f);
+        assertEquals(-0.1f, this.modifierEffects(chi).organisation(), 1e-3f);
+        assertEquals(0f, this.modifierEffects(swe).organisation(), 0f);
+        for (int day = 0; day < 365; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(0.0375f, this.modifierEffects(usa).organisation(), 1e-3f);
+        assertEquals(-0.1125f, this.modifierEffects(chi).organisation(), 1e-3f);
+    }
+
+    private CountryModifierEffectsView modifierEffects(long countryId) {
+        return this.ecsWorld.obtainEntityView(countryId).getView(CountryModifierEffects.class);
+    }
+
+    @Test
+    public void countryModifiersRequestReturnsTheVictoryOf1945AtDayOne() {
+        this.load();
+        long usa = this.ecsWorld.lookup("USA");
+        this.play(usa);
+        this.state.markEconomyInitialized();
+        this.economyPipelines.advanceDay();
+        Catalog catalog = new CatalogBuilder(this.simulationContext).build(this.worldData);
+        SimulationHeader header = new SimulationHeader(LocalDate.of(1946, 1, 1).toEpochDay());
+        RequestService service = new RequestService(this.simulationContext, this.state, header, this.economyPipelines.getEventEngine());
+        service.setCatalog(catalog);
+        RequestBoard board = new RequestBoard(() -> {
+        });
+        Request<CountryModifiers> request = board.register(new Request<>(RequestKind.COUNTRY_MODIFIERS, new CountryModifiers(), new CountryModifiers()));
+        assertTrue(board.submit(request));
+        board.flush();
+        assertEquals(1, service.serve(board, board.publishedBatch()));
+        assertTrue(request.receive());
+
+        CountryModifiers response = request.response();
+        int row = -1;
+        for (int i = 0; i < response.count(); i++) {
+            if ("event_modifier_victory_1945".equals(catalog.modifiers().nameId(response.modifierIndex(i)))) {
+                row = i;
+                break;
+            }
+        }
+        assertTrue(row >= 0);
+        assertEquals(0.05f, response.organisation(row), 1e-3f);
     }
 
     @Test
