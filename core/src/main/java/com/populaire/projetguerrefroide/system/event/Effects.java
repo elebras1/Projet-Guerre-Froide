@@ -1,9 +1,11 @@
 package com.populaire.projetguerrefroide.system.event;
 
+import com.github.tommyettinger.ds.LongSet;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
+import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import com.populaire.projetguerrefroide.system.territory.TerritoryUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Entity;
@@ -417,7 +419,51 @@ public final class Effects {
         }
     }
 
-    public record DeclareWar(Target enemy) implements Effect {
+    public record Reinforce(Reinforcement reinforcement) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            for (Reinforcement.Force force : this.reinforcement.forces()) {
+                long formationId = MilitaryUtils.createFormation(context.world, context.country, force.forceTypeTagId(), this.location(context, force), force.baseId(), force.nameId());
+                for (Reinforcement.Troop troop : force.troops()) {
+                    this.create(context, formationId, troop);
+                }
+            }
+            for (Reinforcement.Wing wing : this.reinforcement.wings()) {
+                context.world.obtainEntityView(this.create(context, 0L, wing.troop())).set(new AirWing(context.country, wing.baseId()));
+            }
+        }
+
+        private long location(EventContext context, Reinforcement.Force force) {
+            boolean land = force.forceTypeTagId() == context.ecsConstants.landForceTag();
+            return !land || WarUtils.canEnter(context.world, context.ecsConstants, context.country, force.provinceId())
+                ? force.provinceId() : Conditions.country(context, context.country).capitalId();
+        }
+
+        private long create(EventContext context, long formationId, Reinforcement.Troop troop) {
+            return MilitaryUtils.createUnit(context.world, formationId, troop.typeId(), troop.strength(), troop.organisation(), troop.experience(), troop.nameId());
+        }
+    }
+
+    public record CedeClaimed(Target claimant, LongSet except) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            long claimantId = this.claimant.resolve(context);
+            for (int c = 0; c < context.registry.countryCount(); c++) {
+                long ownerId = context.registry.countryId(c);
+                if (ownerId != context.country && DiplomacyUtils.overlord(context.world, context.ecsConstants, ownerId) != context.country) {
+                    continue;
+                }
+                for (int k = 0; k < context.registry.ownedCount(c); k++) {
+                    long provinceId = context.registry.ownedProvince(c, k);
+                    if (!this.except.contains(provinceId) && WarUtils.hasCore(Conditions.province(context, provinceId), claimantId)) {
+                        TerritoryUtils.transfer(context.world, provinceId, claimantId);
+                    }
+                }
+            }
+        }
+    }
+
+    public record DeclareWar(Target enemy, WarGoal goal) implements Effect {
         @Override
         public void apply(EventContext context) {
             long enemyId = this.enemy.resolve(context);
@@ -425,7 +471,7 @@ public final class Effects {
                 || WarUtils.warBetween(context.world, context.ecsConstants, context.country, enemyId) != 0) {
                 return;
             }
-            WarUtils.declare(context.world, context.ecsConstants, context.country, enemyId, WarGoal.STATUS_QUO, 0, context.today);
+            WarUtils.declare(context.world, context.ecsConstants, context.country, enemyId, this.goal, 0, context.today);
         }
     }
 

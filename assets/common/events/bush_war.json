@@ -403,6 +403,16 @@
           "historical": true,
           "effects": [
             {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_ZMB"
+                  }
+                ]
+              }
+            },
+            {
               "scope": "any_owned",
               "effects": [
                 {
@@ -545,6 +555,16 @@
         {
           "name": "EVTOPTB181011",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_ZMB"
+                  }
+                ]
+              }
+            },
             {
               "scope": "any_owned",
               "effects": [
@@ -791,6 +811,16 @@
           "historical": true,
           "effects": [
             {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_MLW"
+                  }
+                ]
+              }
+            },
+            {
               "scope": "any_owned",
               "effects": [
                 {
@@ -933,6 +963,16 @@
         {
           "name": "EVTOPTB181012",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_MLW"
+                  }
+                ]
+              }
+            },
             {
               "scope": "any_owned",
               "effects": [
@@ -1613,6 +1653,16 @@
           "effects": [
             {
               "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "reinforcements": "181016_OPT3_RHO"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
                 "tag": "ENG",
                 "effects": [
                   {
@@ -1668,6 +1718,16 @@
           "effects": [
             {
               "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "reinforcements": "181016_OPT3_RHO"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
                 "tag": "ENG",
                 "effects": [
                   {
@@ -1715,6 +1775,16 @@
         {
           "name": "EVTOPTC181016",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "RHO",
+                "effects": [
+                  {
+                    "reinforcements": "181016_OPT3_RHO"
+                  }
+                ]
+              }
+            },
             {
               "country_scope": {
                 "tag": "ENG",
@@ -1916,6 +1986,16 @@
         {
           "name": "EVTOPTA289000",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "MOZ",
+                "effects": [
+                  {
+                    "reinforcements": "289000_OPT1_MOZ"
+                  }
+                ]
+              }
+            },
             {
               "scope": "any_owned",
               "effects": [
@@ -2236,6 +2316,36 @@
         {
           "name": "EVTOPTA181017",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "ZIM",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_ZIM"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ZMB",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_ZMB"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "MLW",
+                "effects": [
+                  {
+                    "reinforcements": "181017_OPT1_MLW"
+                  }
+                ]
+              }
+            },
             {
               "secede_province": {
                 "to": "ZIM",

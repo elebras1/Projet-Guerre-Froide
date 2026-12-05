@@ -10,9 +10,23 @@ import static com.populaire.projetguerrefroide.simulation.Constants.EXPERIENCE_C
 import static com.populaire.projetguerrefroide.simulation.Constants.INSTRUCTORS_PER_OFFICER;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_NATIONAL_UNITY;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_EXHAUSTION;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TERRAINS;
 import static com.populaire.projetguerrefroide.simulation.Constants.UNTRAINED_ORGANISATION_SHARE;
 
 public class MilitaryUtils {
+
+    public static long createFormation(World world, long countryId, long forceTypeTagId, long provinceId, long baseId, String nameId) {
+        long formationId = world.entity();
+        world.obtainEntityView(formationId).set(new Formation(countryId, forceTypeTagId, provinceId, baseId, nameId));
+        world.obtainEntityView(formationId).set(new FormationStrength(0, 0f, 0f, 0f, 0f, new float[MAX_TERRAINS]));
+        return formationId;
+    }
+
+    public static long createUnit(World world, long formationId, long typeId, float strength, float organisation, float experience, String nameId) {
+        long unitId = world.entity();
+        world.obtainEntityView(unitId).set(new UnitInstance(formationId, typeId, strength, organisation, experience, nameId));
+        return unitId;
+    }
 
     public static long countryId(World world, UnitInstanceView unitInstance, AirWingView airWing) {
         if (airWing != null) {

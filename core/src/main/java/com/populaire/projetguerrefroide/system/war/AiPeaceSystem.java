@@ -41,6 +41,9 @@ public class AiPeaceSystem {
         for (int i = 0; i < iter.count(); i++) {
             long warId = iter.entity(i);
             WarMutView war = warField.getMutView(i);
+            if (WarUtils.civilWar(war)) {
+                continue;
+            }
             long attackerId = war.attackerId();
             long defenderId = war.defenderId();
             boolean attackerPlayer = WarUtils.player(world, this.ecsConstants, attackerId);

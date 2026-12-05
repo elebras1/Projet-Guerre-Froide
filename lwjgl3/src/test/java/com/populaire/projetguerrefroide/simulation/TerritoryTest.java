@@ -205,6 +205,64 @@ public class TerritoryTest {
     }
 
     @Test
+    public void theSovietUnionHandsManchuriaOverOnceTheNationalistsAreLosing() {
+        this.load();
+        long chc = this.ecsWorld.lookup("CHC");
+        long chi = this.ecsWorld.lookup("CHI");
+        long sov = this.ecsWorld.lookup("SOV");
+        long manchuriaId = this.ecsWorld.lookup("13357");
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        WarUtils.declare(this.ecsWorld, this.ecsConstants, chc, chi, WarGoal.CEDE_CORES, 0L, today);
+        assertEquals(sov, this.ecsWorld.obtainEntityView(manchuriaId).<ProvinceView>getView(Province.class).ownerId());
+        long capitalRegionId = WarUtils.capitalRegion(this.ecsWorld, chi);
+        for (String tag : new String[]{"CHI", "CSX", "CXB", "CYN", "CGX"}) {
+            LongList provinces = this.provincesOf(this.ecsWorld.lookup(tag));
+            for (int p = 0; p < provinces.size(); p++) {
+                if (this.ecsWorld.obtainEntityView(provinces.get(p)).<ProvinceView>getView(Province.class).regionId() != capitalRegionId) {
+                    WarUtils.occupy(this.ecsWorld, this.ecsConstants, provinces.get(p), chc);
+                }
+            }
+        }
+        double before = this.money();
+        for (int day = 0; day < 120 && this.ecsWorld.obtainEntityView(manchuriaId).<ProvinceView>getView(Province.class).ownerId() == sov; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(chc, this.ecsWorld.obtainEntityView(manchuriaId).<ProvinceView>getView(Province.class).ownerId());
+        assertEquals(1d, this.money() / before, 1e-4);
+        this.checkOwnership();
+    }
+
+    @Test
+    public void theRedArmyLeavesTheNorthOfManchuriaToTheCommunistsAndTheSouthToTheNationalists() {
+        this.load();
+        long chc = this.ecsWorld.lookup("CHC");
+        long chi = this.ecsWorld.lookup("CHI");
+        long sov = this.ecsWorld.lookup("SOV");
+        this.fire(326005, sov);
+        this.economyPipelines.advanceDay();
+        this.economyPipelines.advanceDay();
+        assertEquals(chc, this.owner("13357"));
+        assertEquals(chc, this.owner("13476"));
+        assertEquals(chi, this.owner("13306"));
+        assertEquals(chi, this.owner("13416"));
+        assertEquals(sov, this.owner("13248"));
+        int[] stranded = new int[1];
+        this.each(Formation.class, (iter, i) -> {
+            FormationMutView formation = iter.field(Formation.class, 0).getMutView(i);
+            long ownerId = this.ecsWorld.obtainEntityView(formation.provinceId()).<ProvinceView>getView(Province.class).ownerId();
+            if (formation.countryId() == sov && (ownerId == chc || ownerId == chi)) {
+                stranded[0]++;
+            }
+        });
+        assertEquals(0, stranded[0]);
+        this.checkOwnership();
+    }
+
+    private long owner(String provinceName) {
+        return this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(provinceName)).<ProvinceView>getView(Province.class).ownerId();
+    }
+
+    @Test
     public void theOwnerRetakesAProvinceHeldByRebels() {
         this.load();
         long idc = this.ecsWorld.lookup("IDC");
@@ -237,6 +295,122 @@ public class TerritoryTest {
         assertTrue(this.provincesOf(pal).size() > 0);
         assertEquals(0L, DiplomacyUtils.overlord(this.ecsWorld, this.ecsConstants, pal));
         assertTrue(war);
+        this.checkOwnership();
+        assertTrue(this.landFormations(isr) > 0);
+        assertTrue(this.landFormations(pal) > 0);
+    }
+
+    private int landFormations(long countryId) {
+        int[] formations = new int[1];
+        this.each(Formation.class, (iter, i) -> {
+            FormationMutView formation = iter.field(Formation.class, 0).getMutView(i);
+            if (formation.countryId() == countryId && formation.forceTypeTagId() == this.ecsConstants.landForceTag()) {
+                formations[0]++;
+            }
+        });
+        return formations[0];
+    }
+
+    private void fire(int eventId, long countryId) {
+        for (EventDefinition event : this.economyPipelines.getEventEngine().registry().events()) {
+            if (event.id() == eventId) {
+                this.ecsWorld.obtainEntityView(this.ecsWorld.entity()).set(new PendingEvent(countryId, event.entityId(), 0L, PoliticsUtils.today(this.ecsWorld, this.ecsConstants), 0, 0, false, false));
+            }
+        }
+    }
+
+    private long warBetween(long countryId, long otherId) {
+        return WarUtils.warBetween(this.ecsWorld, this.ecsConstants, countryId, otherId);
+    }
+
+    @Test
+    public void theEndOfTheTruceStartsACivilWarThatEndsOnlyWhenOneSideHoldsNothingOnTheMainland() {
+        this.load();
+        long chi = this.ecsWorld.lookup("CHI");
+        long chc = this.ecsWorld.lookup("CHC");
+        this.fire(152120, chi);
+        this.economyPipelines.advanceDay();
+        long warId = this.warBetween(chi, chc);
+        assertTrue(warId != 0);
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        WarMutView war = this.ecsWorld.obtainEntityView(warId).getMutView(War.class);
+        assertEquals(WarGoal.CIVIL_WAR, WarUtils.goal(war.goalType()));
+        war.score(-60f);
+        assertFalse(WarUtils.whitePeaceAccepted(war, WarUtils.ATTACKER, today + 3650));
+        assertFalse(WarUtils.whitePeaceAccepted(war, WarUtils.DEFENDER, today + 3650));
+
+        LongList provinces = this.provincesOf(chi);
+        LongList taiwan = new LongList();
+        LongList unoccupied = new LongList();
+        LongList mainland = new LongList();
+        long taiwanId = this.ecsWorld.lookup("2967");
+        long taiwanRegionId = this.ecsWorld.obtainEntityView(taiwanId).<ProvinceView>getView(Province.class).regionId();
+        int taiwanLandmass = this.ecsWorld.obtainEntityView(taiwanId).<RoutesView>getView(Routes.class).landmass();
+        int chinaLandmass = this.ecsWorld.obtainEntityView(this.ecsWorld.obtainEntityView(chc).<CountryView>getView(Country.class).capitalId()).<RoutesView>getView(Routes.class).landmass();
+        assertNotEquals(chinaLandmass, taiwanLandmass);
+        long capitalId = this.ecsWorld.obtainEntityView(chi).<CountryView>getView(Country.class).capitalId();
+        long capitalRegionId = this.ecsWorld.obtainEntityView(capitalId).<ProvinceView>getView(Province.class).regionId();
+        for (int p = 0; p < provinces.size(); p++) {
+            long regionId = this.ecsWorld.obtainEntityView(provinces.get(p)).<ProvinceView>getView(Province.class).regionId();
+            if (regionId == taiwanRegionId) {
+                taiwan.add(provinces.get(p));
+            } else if (regionId == capitalRegionId) {
+                unoccupied.add(provinces.get(p));
+            }
+        }
+        this.each(Province.class, (iter, i) -> {
+            long controllerId = iter.field(Province.class, 0).<ProvinceMutView>getMutView(i).controllerId();
+            long provinceId = iter.entity(i);
+            boolean mainlandProvince = this.ecsWorld.obtainEntityView(provinceId).<RoutesView>getView(Routes.class).landmass() == chinaLandmass;
+            if (controllerId != 0 && mainlandProvince && !unoccupied.contains(provinceId) && WarUtils.side(this.ecsWorld, this.ecsConstants, controllerId, warId) == WarUtils.side(this.ecsWorld, this.ecsConstants, chi, warId)) {
+                mainland.add(provinceId);
+            }
+        });
+        for (int p = 0; p < mainland.size(); p++) {
+            WarUtils.occupy(this.ecsWorld, this.ecsConstants, mainland.get(p), chc);
+        }
+        assertTrue(taiwan.size() > 0);
+        assertTrue(unoccupied.size() > 0);
+        for (int day = 0; day < 8; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(warId, this.warBetween(chi, chc));
+        for (int p = 0; p < unoccupied.size(); p++) {
+            WarUtils.occupy(this.ecsWorld, this.ecsConstants, unoccupied.get(p), chc);
+        }
+        for (int day = 0; day < 8 && this.warBetween(chi, chc) != 0; day++) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(0L, this.warBetween(chi, chc));
+        for (int p = 0; p < taiwan.size(); p++) {
+            assertEquals(chi, this.ecsWorld.obtainEntityView(taiwan.get(p)).<ProvinceView>getView(Province.class).ownerId());
+        }
+        for (int p = 0; p < unoccupied.size(); p++) {
+            assertEquals(chc, this.ecsWorld.obtainEntityView(unoccupied.get(p)).<ProvinceView>getView(Province.class).ownerId());
+        }
+        assertTrue(this.provincesOf(chi).size() < provinces.size() / 2);
+        this.checkOwnership();
+    }
+
+
+    @Test
+    public void theCommunistsMayMergeIntoTheNationalArmy() {
+        this.load();
+        long chi = this.ecsWorld.lookup("CHI");
+        long chc = this.ecsWorld.lookup("CHC");
+        this.fire(151120, chc);
+        this.ecsWorld.obtainEntity(chc).add(this.ecsConstants.player());
+        this.economyPipelines.advanceDay();
+        long[] pendingId = new long[1];
+        this.each(PendingEvent.class, (iter, i) -> {
+            if (iter.field(PendingEvent.class, 0).<PendingEventMutView>getMutView(i).countryId() == chc) {
+                pendingId[0] = iter.entity(i);
+            }
+        });
+        assertTrue(this.economyPipelines.getEventEngine().choose(chc, pendingId[0], 1));
+        this.economyPipelines.advanceDay();
+        assertEquals(0, this.provincesOf(chc).size());
+        assertTrue(this.provincesOf(chi).size() > 500);
         this.checkOwnership();
     }
 

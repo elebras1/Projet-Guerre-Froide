@@ -135,7 +135,7 @@ public final class MapLoader {
 
             province.set(new ProvinceInfrastructure(0f));
             province.set(new ProvinceMilitary(0f, 0, provinceNameId));
-            province.set(new Routes(this.landProvinceCount++, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES]));
+            province.set(new Routes(this.landProvinceCount++, 0, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES]));
             province.set(new Province(coreIds, countryOwnerId, countryControllerId, terrainId, 0, 0, 0, childrenAmount, popsAmount, seniorsAmount, cultures.first(), cultures.second(), religions.first(), religions.second()));
             province.set(new ProvinceDemography(childrenPerAdult, 0f, 0f, 0f, 0f));
             province.set(new Demographics(0, 0, 0, 0f, 0f, 0f, 0f, 0f, 0f, new int[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0, 0));
@@ -361,8 +361,41 @@ public final class MapLoader {
             this.addStrait(straitsByProvince, strait.to(), strait.from(), strait.through());
         }
         Query query = this.ecsWorld.query().with(Routes.class).with(Adjacencies.class).build();
-        query.each((long provinceId) -> this.loadRoute(provinceId, straitsByProvince));
+        LongList provinceIds = new LongList();
+        query.each((long provinceId) -> {
+            this.loadRoute(provinceId, straitsByProvince);
+            provinceIds.add(provinceId);
+        });
         query.destruct();
+        this.loadLandmasses(provinceIds);
+    }
+
+    private void loadLandmasses(LongList provinceIds) {
+        boolean[] reached = new boolean[provinceIds.size()];
+        LongList queue = new LongList();
+        int landmass = 0;
+        for (int p = 0; p < provinceIds.size(); p++) {
+            long startId = provinceIds.get(p);
+            int startIndex = this.ecsWorld.obtainEntityView(startId).<RoutesView>getView(Routes.class).index();
+            if (reached[startIndex]) {
+                continue;
+            }
+            landmass++;
+            reached[startIndex] = true;
+            queue.clear();
+            queue.add(startId);
+            for (int head = 0; head < queue.size(); head++) {
+                RoutesMutView routes = this.ecsWorld.obtainEntityView(queue.get(head)).getMutView(Routes.class);
+                routes.landmass(landmass);
+                for (int k = 0; k < routes.count(); k++) {
+                    int next = routes.provinceIndexes(k);
+                    if (!reached[next]) {
+                        reached[next] = true;
+                        queue.add(routes.provinceIds(k));
+                    }
+                }
+            }
+        }
     }
 
     private void addStrait(IntObjectMap<IntList> straitsByProvince, int provinceNameId, int otherNameId, int throughNameId) {

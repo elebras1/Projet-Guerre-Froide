@@ -1139,6 +1139,384 @@
           ]
         }
       ]
+    },
+    "326005": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "SOV"
+          },
+          {
+            "controls": 13357
+          },
+          {
+            "exists": "CHC"
+          },
+          {
+            "exists": "CHI"
+          }
+        ]
+      },
+      "fire_only_once": true,
+      "mean_time_to_happen": {
+        "days": 7
+      },
+      "window": {
+        "earliest": "1946-04-15",
+        "latest": "1946-12-31"
+      },
+      "title": "EVTNAME326005",
+      "desc": "EVTDESC326005",
+      "picture": "1945_Sino-Soviet_Treaty",
+      "options": [
+        {
+          "name": "EVTOPTA326005",
+          "historical": true,
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Manchukuo_Hulunbuir",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Xingan",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Daxinganling",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Heihe",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Daqing",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Harbin",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North-East_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_East_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Mudanjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_East_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHC"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Tongliao",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Liaoning",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_South_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "CHI",
+                "provinces": [
+                  13246,
+                  13247,
+                  13307,
+                  13308,
+                  13363,
+                  13364,
+                  13418,
+                  13419
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          }
+        },
+        {
+          "name": "EVTOPTB326005",
+          "effects": [
+            {
+              "region_scope": {
+                "region": "Manchukuo_Hulunbuir",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Xingan",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Daxinganling",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Heihe",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Daqing",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Harbin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North-East_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_East_Heilongjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Mudanjiang",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_East_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_Tongliao",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Liaoning",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_North_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "region_scope": {
+                "region": "Manchukuo_South_Jilin",
+                "effects": [
+                  {
+                    "secede_province": "CHI"
+                  }
+                ]
+              }
+            },
+            {
+              "secede_province": {
+                "to": "CHI",
+                "provinces": [
+                  13246,
+                  13247,
+                  13307,
+                  13308,
+                  13363,
+                  13364,
+                  13418,
+                  13419
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
     }
   },
   "decisions": {

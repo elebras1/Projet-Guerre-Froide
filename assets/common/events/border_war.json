@@ -210,6 +210,16 @@
                 "tag": "ANG",
                 "effects": [
                   {
+                    "reinforcements": "289011_OPT1_ANG"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
                     "relation": {
                       "who": "POR",
                       "value": -300
@@ -695,6 +705,16 @@
                 "tag": "NAM",
                 "effects": [
                   {
+                    "reinforcements": "302001_OPT1_NAM"
+                  }
+                ]
+              }
+            },
+            {
+              "country_scope": {
+                "tag": "NAM",
+                "effects": [
+                  {
                     "relation": {
                       "who": "SAF",
                       "value": -300
@@ -912,6 +932,16 @@
           "name": "EVTOPTA113000",
           "historical": true,
           "effects": [
+            {
+              "country_scope": {
+                "tag": "ANG",
+                "effects": [
+                  {
+                    "reinforcements": "113000_OPT1_ANG"
+                  }
+                ]
+              }
+            },
             {
               "country_scope": {
                 "tag": "REB",
@@ -1869,6 +1899,9 @@
           "name": "EVTOPTA113001",
           "effects": [
             {
+              "reinforcements": "BorderWar_SOVexp"
+            },
+            {
               "national_unity": 5
             },
             {
@@ -1890,6 +1923,9 @@
         {
           "name": "EVTOPTA113006",
           "effects": [
+            {
+              "reinforcements": "BorderWar_DDRexp"
+            },
             {
               "national_unity": 5
             },
@@ -1913,6 +1949,9 @@
           "name": "EVTOPTA113002",
           "effects": [
             {
+              "reinforcements": "BorderWar_CUBexp"
+            },
+            {
               "national_unity": 5
             },
             {
@@ -1934,6 +1973,9 @@
         {
           "name": "EVTOPTA113003",
           "effects": [
+            {
+              "reinforcements": "BorderWar_MOZexp"
+            },
             {
               "national_unity": 5
             },
@@ -1957,6 +1999,9 @@
           "name": "EVTOPTA113004",
           "effects": [
             {
+              "reinforcements": "BorderWar_ZMBexp"
+            },
+            {
               "national_unity": 5
             },
             {
@@ -1978,6 +2023,9 @@
         {
           "name": "EVTOPTA113005",
           "effects": [
+            {
+              "reinforcements": "BorderWar_NAMexp"
+            },
             {
               "national_unity": 5
             },
@@ -2001,6 +2049,9 @@
           "name": "EVTOPTA302010",
           "effects": [
             {
+              "reinforcements": "BorderWar_USAexp"
+            },
+            {
               "national_unity": 5
             },
             {
@@ -2022,6 +2073,9 @@
         {
           "name": "EVTOPTA302011",
           "effects": [
+            {
+              "reinforcements": "BorderWar_USAexp"
+            },
             {
               "national_unity": 5
             },
@@ -2045,6 +2099,9 @@
           "name": "EVTOPTA302012",
           "effects": [
             {
+              "reinforcements": "BorderWar_MOZexp"
+            },
+            {
               "national_unity": 5
             },
             {
@@ -2066,6 +2123,9 @@
         {
           "name": "EVTOPTA302013",
           "effects": [
+            {
+              "reinforcements": "BorderWar_KONexp"
+            },
             {
               "national_unity": 5
             },

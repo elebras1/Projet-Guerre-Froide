@@ -9,6 +9,7 @@ import static com.populaire.projetguerrefroide.simulation.Constants.MAX_ROUTES;
 public record Routes(
     int index,
     int count,
+    int landmass,
     @FixedArray(length = MAX_ROUTES) long[] provinceIds,
     @FixedArray(length = MAX_ROUTES) int[] provinceIndexes,
     @FixedArray(length = MAX_ROUTES) float[] distances,

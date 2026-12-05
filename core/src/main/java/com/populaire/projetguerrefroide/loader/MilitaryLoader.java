@@ -3,12 +3,16 @@ package com.populaire.projetguerrefroide.loader;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.dao.json.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.event.Reinforcement;
+import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -179,7 +183,7 @@ public final class MilitaryLoader {
         if(countryHistory.armies() != null) {
             for(ArmyJson army : countryHistory.armies()) {
                 long provinceId = this.lookupProvince(army.province(), army.nameId());
-                long armyId = this.createFormation(countryId, landForceTag, provinceId, 0, army.nameId());
+                long armyId = MilitaryUtils.createFormation(this.ecsWorld, countryId, landForceTag, provinceId, 0, army.nameId());
                 for(UnitInstanceJson regiment : army.regiments()) {
                     this.createUnitInstance(armyId, landForceTag, regiment.type(), regiment.strength(), regiment.experience(), regiment.nameId());
                 }
@@ -190,7 +194,7 @@ public final class MilitaryLoader {
             for(NavyJson navy : countryHistory.navies()) {
                 long provinceId = this.lookupProvince(navy.province(), navy.nameId());
                 long baseId = this.lookupProvince(navy.base(), navy.nameId());
-                long navyId = this.createFormation(countryId, seaForceTag, provinceId, baseId, navy.nameId());
+                long navyId = MilitaryUtils.createFormation(this.ecsWorld, countryId, seaForceTag, provinceId, baseId, navy.nameId());
                 for(UnitInstanceJson ship : navy.ships()) {
                     this.createUnitInstance(navyId, seaForceTag, ship.type(), ship.strength(), ship.experience(), ship.nameId());
                 }
@@ -204,6 +208,53 @@ public final class MilitaryLoader {
                 this.ecsWorld.obtainEntityView(airWingId).set(new AirWing(countryId, baseId));
             }
         }
+    }
+
+    public Map<String, Reinforcement> reinforcements(Map<String, ReinforcementJson> reinforcements) {
+        Map<String, Reinforcement> byName = new LinkedHashMap<>();
+        for (Map.Entry<String, ReinforcementJson> entry : reinforcements.entrySet()) {
+            byName.put(entry.getKey(), this.reinforcement(entry.getValue()));
+        }
+        return byName;
+    }
+
+    private Reinforcement reinforcement(ReinforcementJson json) {
+        long landForceTag = this.ecsConstants.landForceTag();
+        long seaForceTag = this.ecsConstants.seaForceTag();
+        List<Reinforcement.Force> forces = new ArrayList<>();
+        if (json.armies() != null) {
+            for (ArmyJson army : json.armies()) {
+                forces.add(new Reinforcement.Force(landForceTag, this.lookupProvince(army.province(), army.nameId()), 0L, army.nameId(), this.troops(army.regiments(), landForceTag)));
+            }
+        }
+        if (json.navies() != null) {
+            for (NavyJson navy : json.navies()) {
+                forces.add(new Reinforcement.Force(seaForceTag, this.lookupProvince(navy.province(), navy.nameId()), this.lookupProvince(navy.base(), navy.nameId()), navy.nameId(), this.troops(navy.ships(), seaForceTag)));
+            }
+        }
+        List<Reinforcement.Wing> wings = new ArrayList<>();
+        if (json.airWings() != null) {
+            for (AirWingJson airWing : json.airWings()) {
+                wings.add(new Reinforcement.Wing(this.lookupProvince(airWing.base(), airWing.nameId()),
+                    this.troop(airWing.type(), this.ecsConstants.airForceTag(), airWing.strength(), airWing.experience(), airWing.nameId())));
+            }
+        }
+        return new Reinforcement(forces.toArray(new Reinforcement.Force[0]), wings.toArray(new Reinforcement.Wing[0]));
+    }
+
+    private Reinforcement.Troop[] troops(List<UnitInstanceJson> units, long forceTypeTagId) {
+        Reinforcement.Troop[] troops = new Reinforcement.Troop[units.size()];
+        for (int u = 0; u < troops.length; u++) {
+            UnitInstanceJson unit = units.get(u);
+            troops[u] = this.troop(unit.type(), forceTypeTagId, unit.strength(), unit.experience(), unit.nameId());
+        }
+        return troops;
+    }
+
+    private Reinforcement.Troop troop(String typeName, long forceTypeTagId, double strength, double experience, String nameId) {
+        long typeId = this.ecsWorld.lookup(typeName);
+        Unit unit = this.unit(typeId, typeName, forceTypeTagId, nameId);
+        return new Reinforcement.Troop(typeId, (float) strength, unit.defaultOrganisation(), (float) experience, nameId);
     }
 
     public void loadWars(WarsJson wars) {
@@ -230,15 +281,13 @@ public final class MilitaryLoader {
         return countryId;
     }
 
-    private long createFormation(long countryId, long forceTypeTagId, long provinceId, long baseId, String nameId) {
-        long formationId = this.ecsWorld.entity();
-        this.ecsWorld.obtainEntityView(formationId).set(new Formation(countryId, forceTypeTagId, provinceId, baseId, nameId));
-        this.ecsWorld.obtainEntityView(formationId).set(new FormationStrength(0, 0f, 0f, 0f, 0f, new float[MAX_TERRAINS]));
-        return formationId;
-    }
-
     private long createUnitInstance(long formationId, long forceTypeTagId, String typeName, double strength, double experience, String nameId) {
         long typeId = this.ecsWorld.lookup(typeName);
+        Unit unit = this.unit(typeId, typeName, forceTypeTagId, nameId);
+        return MilitaryUtils.createUnit(this.ecsWorld, formationId, typeId, (float) strength, unit.defaultOrganisation(), (float) experience, nameId);
+    }
+
+    private Unit unit(long typeId, String typeName, long forceTypeTagId, String nameId) {
         if(typeId == 0) {
             throw new IllegalArgumentException("Unknown unit type " + typeName + " for " + nameId);
         }
@@ -246,9 +295,7 @@ public final class MilitaryLoader {
         if(unit.forceTypeTagId() != forceTypeTagId) {
             throw new IllegalArgumentException("Unit type " + typeName + " does not belong to the force of " + nameId);
         }
-        long unitInstanceId = this.ecsWorld.entity();
-        this.ecsWorld.obtainEntityView(unitInstanceId).set(new UnitInstance(formationId, typeId, (float) strength, unit.defaultOrganisation(), (float) experience, nameId));
-        return unitInstanceId;
+        return unit;
     }
 
     private long lookupProvince(long provinceNameId, String nameId) {

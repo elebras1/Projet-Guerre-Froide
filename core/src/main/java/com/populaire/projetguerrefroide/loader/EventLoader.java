@@ -31,7 +31,7 @@ public class EventLoader {
         this.registry = registry;
     }
 
-    public void loadEvents(Map<String, EventFileJson> files, Set<String> organisations) {
+    public void loadEvents(Map<String, EventFileJson> files, Set<String> organisations, Map<String, Reinforcement> reinforcements) {
         long settingsId = this.ecsWorld.entity(EcsConstants.EVENT_SETTINGS);
         this.ecsWorld.obtainEntity(settingsId).set(new EventSettings(0L, EventPreference.HISTORICAL.ordinal(), 0, 0L, 0, 0L, 0L));
         IntObjectMap<EventDefinition> eventsById = new IntObjectMap<>();
@@ -70,7 +70,7 @@ public class EventLoader {
                 decisionJsons.add(json);
             }
         }
-        this.compiler = new EventCompiler(this.ecsWorld, this.ecsConstants, this.registry, eventsById, organisations);
+        this.compiler = new EventCompiler(this.ecsWorld, this.ecsConstants, this.registry, eventsById, organisations, reinforcements);
         for (int e = 0; e < eventJsons.size(); e++) {
             this.define(this.registry.events().get(e), eventJsons.get(e));
         }

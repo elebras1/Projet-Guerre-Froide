@@ -31,11 +31,12 @@ public class WarScoreSystem {
             if (war.attackerValue() > 0f) {
                 occupation -= MAX_WAR_SCORE * war.attackerOccupied() / war.attackerValue();
             }
-            float battles = Math.clamp(war.attackerBattleScore() - war.defenderBattleScore(), -MAX_BATTLE_SCORE, MAX_BATTLE_SCORE);
+            float battles = WarUtils.civilWar(war) ? 0f : Math.clamp(war.attackerBattleScore() - war.defenderBattleScore(), -MAX_BATTLE_SCORE, MAX_BATTLE_SCORE);
             war.score(Math.clamp(occupation + battles, -MAX_WAR_SCORE, MAX_WAR_SCORE));
             war.cost(switch (WarUtils.goal(war.goalType())) {
                 case STATUS_QUO -> 0f;
                 case PROTECTORATE -> PROTECTORATE_PEACE_COST;
+                case CIVIL_WAR -> MAX_WAR_SCORE;
                 case LIBERATE -> cost(war.goalValue(), war.defenderValue() + war.dependentsValue());
                 case CEDE_CORES -> cost(war.goalValue(), war.defenderValue());
             });

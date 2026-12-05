@@ -546,6 +546,16 @@
           "name": "EVTOPTA186005",
           "effects": [
             {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": [
+                  {
+                    "reinforcements": "ERI_1946"
+                  }
+                ]
+              }
+            },
+            {
               "militancy": 0.5
             },
             {
@@ -577,6 +587,16 @@
         {
           "name": "EVTOPTB186005",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": [
+                  {
+                    "reinforcements": "ERI_1946"
+                  }
+                ]
+              }
+            },
             {
               "militancy": 0.5
             },
@@ -670,6 +690,16 @@
           "name": "EVTOPTA186006",
           "effects": [
             {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": [
+                  {
+                    "reinforcements": "ERI_1946"
+                  }
+                ]
+              }
+            },
+            {
               "militancy": -1.0
             },
             {
@@ -702,6 +732,16 @@
         {
           "name": "EVTOPTB186006",
           "effects": [
+            {
+              "country_scope": {
+                "tag": "ERI",
+                "effects": [
+                  {
+                    "reinforcements": "ERI_1946"
+                  }
+                ]
+              }
+            },
             {
               "militancy": 0.5
             },

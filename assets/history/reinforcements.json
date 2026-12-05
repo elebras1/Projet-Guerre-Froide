@@ -1,0 +1,1461 @@
+{
+    "ISR_1948": {
+        "armies": [
+            {
+                "name_id": "ISR_1948_A1",
+                "province": 6231,
+                "regiments": [
+                    {
+                        "type": "combat_support",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.06,
+                        "name_id": "ISR_1948_U2"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.04,
+                        "name_id": "ISR_1948_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_A2",
+                "province": 7800,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.925,
+                        "experience": 0.04,
+                        "name_id": "ISR_1948_U4"
+                    },
+                    {
+                        "type": "mechanised_infantry",
+                        "strength": 0.8649,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_U5"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_A3",
+                "province": 7800,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.925,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_U6"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_U7"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_A4",
+                "province": 5955,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.04,
+                        "name_id": "ISR_1948_U8"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.825,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_U9"
+                    },
+                    {
+                        "type": "tank",
+                        "strength": 0.88,
+                        "experience": 0.02,
+                        "name_id": "ISR_1948_U10"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_A5",
+                "province": 14112,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.04,
+                        "name_id": "ISR_1948_U11"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_A6",
+                "province": 7801,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.04,
+                        "name_id": "ISR_1948_U12"
+                    }
+                ]
+            }
+        ],
+        "air_wings": [
+            {
+                "type": "interceptor_fighter",
+                "base": 7800,
+                "strength": 0.31,
+                "experience": 0.0,
+                "name_id": "ISR_1948_U13"
+            }
+        ]
+    },
+    "ISR_1948_veteran_troops": {
+        "armies": [
+            {
+                "name_id": "ISR_1948_veteran_troops_A1",
+                "province": 7800,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_veteran_troops_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_veteran_troops_U2"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "ISR_1948_veteran_troops_U3"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.75,
+                        "experience": 0.0,
+                        "name_id": "ISR_1948_veteran_troops_U4"
+                    }
+                ]
+            },
+            {
+                "name_id": "ISR_1948_veteran_troops_A2",
+                "province": 14112,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.03,
+                        "name_id": "ISR_1948_veteran_troops_U5"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.25,
+                        "experience": 0.07,
+                        "name_id": "ISR_1948_veteran_troops_U6"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.375,
+                        "experience": 0.0,
+                        "name_id": "ISR_1948_veteran_troops_U7"
+                    }
+                ]
+            }
+        ]
+    },
+    "JOR_1946_Arab_Legion": {
+        "armies": [
+            {
+                "name_id": "JOR_1946_Arab_Legion_A1",
+                "province": 7892,
+                "regiments": [
+                    {
+                        "type": "mechanised_infantry",
+                        "strength": 0.8649,
+                        "experience": 0.04,
+                        "name_id": "JOR_1946_Arab_Legion_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.03,
+                        "name_id": "JOR_1946_Arab_Legion_U2"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.03,
+                        "name_id": "JOR_1946_Arab_Legion_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "JOR_1946_Arab_Legion_A2",
+                "province": 7895,
+                "regiments": [
+                    {
+                        "type": "heavy_infantry",
+                        "strength": 0.75,
+                        "experience": 0.02,
+                        "name_id": "JOR_1946_Arab_Legion_U4"
+                    }
+                ]
+            }
+        ]
+    },
+    "PAL_1948_Army_of_the_Holy": {
+        "armies": [
+            {
+                "name_id": "PAL_1948_Army_of_the_Holy_A1",
+                "province": 14881,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.75,
+                        "experience": 0.0,
+                        "name_id": "PAL_1948_Army_of_the_Holy_U1"
+                    }
+                ]
+            },
+            {
+                "name_id": "PAL_1948_Army_of_the_Holy_A2",
+                "province": 6520,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "PAL_1948_Army_of_the_Holy_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "PAL_1948_Army_of_the_Holy_A3",
+                "province": 14879,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "PAL_1948_Army_of_the_Holy_U3"
+                    }
+                ]
+            }
+        ]
+    },
+    "ALG_1954_rebel": {
+        "armies": [
+            {
+                "name_id": "ALG_1954_rebel_A1",
+                "province": 5071,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.9,
+                        "experience": 0.05,
+                        "name_id": "ALG_1954_rebel_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.95,
+                        "experience": 0.04,
+                        "name_id": "ALG_1954_rebel_U2"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.85,
+                        "experience": 0.05,
+                        "name_id": "ALG_1954_rebel_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "ALG_1954_rebel_A2",
+                "province": 5071,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.9,
+                        "experience": 0.03,
+                        "name_id": "ALG_1954_rebel_U4"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.925,
+                        "experience": 0.04,
+                        "name_id": "ALG_1954_rebel_U5"
+                    }
+                ]
+            },
+            {
+                "name_id": "ALG_1954_rebel_A3",
+                "province": 5071,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.9,
+                        "experience": 0.03,
+                        "name_id": "ALG_1954_rebel_U6"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.95,
+                        "experience": 0.04,
+                        "name_id": "ALG_1954_rebel_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.85,
+                        "experience": 0.07,
+                        "name_id": "ALG_1954_rebel_U8"
+                    }
+                ]
+            },
+            {
+                "name_id": "ALG_1954_rebel_A4",
+                "province": 5071,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.95,
+                        "experience": 0.05,
+                        "name_id": "ALG_1954_rebel_U9"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.925,
+                        "experience": 0.04,
+                        "name_id": "ALG_1954_rebel_U10"
+                    }
+                ]
+            }
+        ]
+    },
+    "289011_OPT1_ANG": {
+        "armies": [
+            {
+                "name_id": "289011_OPT1_ANG_A1",
+                "province": 5773,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "289011_OPT1_ANG_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "289011_OPT1_ANG_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "289011_OPT1_ANG_A2",
+                "province": 5948,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.02,
+                        "name_id": "289011_OPT1_ANG_U3"
+                    },
+                    {
+                        "type": "artillery",
+                        "strength": 0.88,
+                        "experience": 0.02,
+                        "name_id": "289011_OPT1_ANG_U4"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.95,
+                        "experience": 0.01,
+                        "name_id": "289011_OPT1_ANG_U5"
+                    }
+                ]
+            },
+            {
+                "name_id": "289011_OPT1_ANG_A3",
+                "province": 6228,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "289011_OPT1_ANG_U6"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "289011_OPT1_ANG_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "289011_OPT1_ANG_U8"
+                    }
+                ]
+            },
+            {
+                "name_id": "289011_OPT1_ANG_A4",
+                "province": 6049,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.02,
+                        "name_id": "289011_OPT1_ANG_U9"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.02,
+                        "name_id": "289011_OPT1_ANG_U10"
+                    }
+                ]
+            },
+            {
+                "name_id": "289011_OPT1_ANG_A5",
+                "province": 5952,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "289011_OPT1_ANG_U11"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "289011_OPT1_ANG_U12"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "289011_OPT1_ANG_U13"
+                    }
+                ]
+            }
+        ]
+    },
+    "302001_OPT1_NAM": {
+        "armies": [
+            {
+                "name_id": "302001_OPT1_NAM_A1",
+                "province": 6061,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U2"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "302001_OPT1_NAM_A2",
+                "province": 5962,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U4"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U5"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U6"
+                    }
+                ]
+            },
+            {
+                "name_id": "302001_OPT1_NAM_A3",
+                "province": 6239,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U8"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U9"
+                    }
+                ]
+            },
+            {
+                "name_id": "302001_OPT1_NAM_A4",
+                "province": 6064,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U10"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U11"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U12"
+                    }
+                ]
+            },
+            {
+                "name_id": "302001_OPT1_NAM_A5",
+                "province": 6245,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U13"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U14"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.02,
+                        "name_id": "302001_OPT1_NAM_U15"
+                    }
+                ]
+            }
+        ]
+    },
+    "113000_OPT1_ANG": {
+        "armies": [
+            {
+                "name_id": "113000_OPT1_ANG_A1",
+                "province": 5773,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "113000_OPT1_ANG_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "113000_OPT1_ANG_U2"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "113000_OPT1_ANG_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "113000_OPT1_ANG_A2",
+                "province": 5952,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.02,
+                        "name_id": "113000_OPT1_ANG_U4"
+                    },
+                    {
+                        "type": "artillery",
+                        "strength": 0.88,
+                        "experience": 0.02,
+                        "name_id": "113000_OPT1_ANG_U5"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.95,
+                        "experience": 0.01,
+                        "name_id": "113000_OPT1_ANG_U6"
+                    }
+                ]
+            },
+            {
+                "name_id": "113000_OPT1_ANG_A3",
+                "province": 6139,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "113000_OPT1_ANG_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "113000_OPT1_ANG_U8"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "113000_OPT1_ANG_U9"
+                    }
+                ]
+            },
+            {
+                "name_id": "113000_OPT1_ANG_A4",
+                "province": 5862,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.02,
+                        "name_id": "113000_OPT1_ANG_U10"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.02,
+                        "name_id": "113000_OPT1_ANG_U11"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_SOVexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_SOVexp_A1",
+                "province": 6521,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.12,
+                        "name_id": "BorderWar_SOVexp_U1"
+                    },
+                    {
+                        "type": "mechanised_infantry",
+                        "strength": 1.0,
+                        "experience": 0.09,
+                        "name_id": "BorderWar_SOVexp_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "BorderWar_SOVexp_A2",
+                "province": 6524,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.12,
+                        "name_id": "BorderWar_SOVexp_U3"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.12,
+                        "name_id": "BorderWar_SOVexp_U4"
+                    }
+                ]
+            },
+            {
+                "name_id": "BorderWar_SOVexp_A3",
+                "province": 6636,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.15,
+                        "name_id": "BorderWar_SOVexp_U5"
+                    },
+                    {
+                        "type": "tank",
+                        "strength": 1.0,
+                        "experience": 0.1,
+                        "name_id": "BorderWar_SOVexp_U6"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_DDRexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_DDRexp_A1",
+                "province": 5857,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.825,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_DDRexp_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.95,
+                        "experience": 0.07,
+                        "name_id": "BorderWar_DDRexp_U2"
+                    },
+                    {
+                        "type": "artillery",
+                        "strength": 1.0,
+                        "experience": 0.08,
+                        "name_id": "BorderWar_DDRexp_U3"
+                    },
+                    {
+                        "type": "mechanised_infantry",
+                        "strength": 0.9459,
+                        "experience": 0.09,
+                        "name_id": "BorderWar_DDRexp_U4"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_CUBexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_CUBexp_A1",
+                "province": 5773,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.8,
+                        "experience": 0.08,
+                        "name_id": "BorderWar_CUBexp_U1"
+                    },
+                    {
+                        "type": "artillery",
+                        "strength": 0.92,
+                        "experience": 0.1,
+                        "name_id": "BorderWar_CUBexp_U2"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.825,
+                        "experience": 0.08,
+                        "name_id": "BorderWar_CUBexp_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "BorderWar_CUBexp_A2",
+                "province": 5772,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.08,
+                        "name_id": "BorderWar_CUBexp_U4"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.09,
+                        "name_id": "BorderWar_CUBexp_U5"
+                    }
+                ]
+            },
+            {
+                "name_id": "BorderWar_CUBexp_A3",
+                "province": 5687,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.85,
+                        "experience": 0.09,
+                        "name_id": "BorderWar_CUBexp_U6"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.5,
+                        "experience": 0.1,
+                        "name_id": "BorderWar_CUBexp_U7"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_MOZexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_MOZexp_A1",
+                "province": 6527,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.8,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_MOZexp_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.75,
+                        "experience": 0.06,
+                        "name_id": "BorderWar_MOZexp_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_ZMBexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_ZMBexp_A1",
+                "province": 6526,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.8,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_ZMBexp_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.75,
+                        "experience": 0.06,
+                        "name_id": "BorderWar_ZMBexp_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_NAMexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_NAMexp_A1",
+                "province": 5779,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.85,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_NAMexp_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.65,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_NAMexp_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_USAexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_USAexp_A1",
+                "province": 5874,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.15,
+                        "name_id": "BorderWar_USAexp_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.15,
+                        "name_id": "BorderWar_USAexp_U2"
+                    },
+                    {
+                        "type": "artillery",
+                        "strength": 1.0,
+                        "experience": 0.1,
+                        "name_id": "BorderWar_USAexp_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "BorderWar_USAexp_A2",
+                "province": 6243,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.15,
+                        "name_id": "BorderWar_USAexp_U4"
+                    },
+                    {
+                        "type": "tank",
+                        "strength": 1.0,
+                        "experience": 0.1,
+                        "name_id": "BorderWar_USAexp_U5"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.15,
+                        "name_id": "BorderWar_USAexp_U6"
+                    }
+                ]
+            }
+        ]
+    },
+    "BorderWar_KONexp": {
+        "armies": [
+            {
+                "name_id": "BorderWar_KONexp_A1",
+                "province": 5857,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.8,
+                        "experience": 0.05,
+                        "name_id": "BorderWar_KONexp_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.75,
+                        "experience": 0.06,
+                        "name_id": "BorderWar_KONexp_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "181017_OPT1_ZMB": {
+        "armies": [
+            {
+                "name_id": "181017_OPT1_ZMB_A1",
+                "province": 7265,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_ZMB_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_ZMB_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZMB_A2",
+                "province": 7263,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "181017_OPT1_ZMB_U3"
+                    },
+                    {
+                        "type": "combat_support",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "181017_OPT1_ZMB_U4"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZMB_A3",
+                "province": 7263,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_ZMB_U5"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_ZMB_U6"
+                    }
+                ]
+            }
+        ]
+    },
+    "181017_OPT1_MLW": {
+        "armies": [
+            {
+                "name_id": "181017_OPT1_MLW_A1",
+                "province": 7753,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_MLW_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.95,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_MLW_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_MLW_A2",
+                "province": 7753,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.05,
+                        "name_id": "181017_OPT1_MLW_U3"
+                    }
+                ]
+            }
+        ]
+    },
+    "181016_OPT3_RHO": {
+        "armies": [
+            {
+                "name_id": "181016_OPT3_RHO_A1",
+                "province": 7466,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.04,
+                        "name_id": "181016_OPT3_RHO_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.9524,
+                        "experience": 0.04,
+                        "name_id": "181016_OPT3_RHO_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "181016_OPT3_RHO_A2",
+                "province": 7466,
+                "regiments": [
+                    {
+                        "type": "special_forces",
+                        "strength": 1.0,
+                        "experience": 0.04,
+                        "name_id": "181016_OPT3_RHO_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "181016_OPT3_RHO_A3",
+                "province": 7269,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.04,
+                        "name_id": "181016_OPT3_RHO_U4"
+                    },
+                    {
+                        "type": "heavy_infantry",
+                        "strength": 0.975,
+                        "experience": 0.04,
+                        "name_id": "181016_OPT3_RHO_U5"
+                    }
+                ]
+            },
+            {
+                "name_id": "181016_OPT3_RHO_A4",
+                "province": 7661,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "181016_OPT3_RHO_U6"
+                    }
+                ]
+            },
+            {
+                "name_id": "181016_OPT3_RHO_A5",
+                "province": 7466,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "181016_OPT3_RHO_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.875,
+                        "experience": 0.05,
+                        "name_id": "181016_OPT3_RHO_U8"
+                    }
+                ]
+            }
+        ],
+        "air_wings": [
+            {
+                "type": "multirole_fighter",
+                "base": 7466,
+                "strength": 0.3,
+                "experience": 0.0,
+                "name_id": "181016_OPT3_RHO_U9"
+            }
+        ]
+    },
+    "289000_OPT1_MOZ": {
+        "armies": [
+            {
+                "name_id": "289000_OPT1_MOZ_A1",
+                "province": 7571,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.825,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.85,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "289000_OPT1_MOZ_A2",
+                "province": 7851,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.825,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U3"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.85,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U4"
+                    }
+                ]
+            },
+            {
+                "name_id": "289000_OPT1_MOZ_A3",
+                "province": 8019,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.825,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U5"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.85,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U6"
+                    }
+                ]
+            },
+            {
+                "name_id": "289000_OPT1_MOZ_A4",
+                "province": 8101,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.825,
+                        "experience": 0.02,
+                        "name_id": "289000_OPT1_MOZ_U7"
+                    }
+                ]
+            }
+        ]
+    },
+    "181017_OPT1_ZIM": {
+        "armies": [
+            {
+                "name_id": "181017_OPT1_ZIM_A1",
+                "province": 7562,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.08,
+                        "name_id": "181017_OPT1_ZIM_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZIM_A2",
+                "province": 7267,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 1.0,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U3"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U4"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZIM_A3",
+                "province": 7564,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.08,
+                        "name_id": "181017_OPT1_ZIM_U5"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U6"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZIM_A4",
+                "province": 7465,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 1.0,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U7"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U8"
+                    }
+                ]
+            },
+            {
+                "name_id": "181017_OPT1_ZIM_A5",
+                "province": 7164,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.08,
+                        "name_id": "181017_OPT1_ZIM_U9"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.975,
+                        "experience": 0.09,
+                        "name_id": "181017_OPT1_ZIM_U10"
+                    }
+                ]
+            }
+        ]
+    },
+    "ERI_1946": {
+        "armies": [
+            {
+                "name_id": "ERI_1946_A1",
+                "province": 8073,
+                "regiments": [
+                    {
+                        "type": "irregular",
+                        "strength": 0.95,
+                        "experience": 0.05,
+                        "name_id": "ERI_1946_U1"
+                    },
+                    {
+                        "type": "irregular",
+                        "strength": 0.975,
+                        "experience": 0.05,
+                        "name_id": "ERI_1946_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "IDC_1946_French_arrive_saigon": {
+        "armies": [
+            {
+                "name_id": "IDC_1946_French_arrive_saigon_A1",
+                "province": 12296,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.25,
+                        "name_id": "IDC_1946_French_arrive_saigon_U1"
+                    }
+                ]
+            },
+            {
+                "name_id": "IDC_1946_French_arrive_saigon_A2",
+                "province": 12352,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.95,
+                        "experience": 0.31,
+                        "name_id": "IDC_1946_French_arrive_saigon_U2"
+                    }
+                ]
+            },
+            {
+                "name_id": "IDC_1946_French_arrive_saigon_A3",
+                "province": 12353,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.8,
+                        "experience": 0.22,
+                        "name_id": "IDC_1946_French_arrive_saigon_U3"
+                    }
+                ]
+            },
+            {
+                "name_id": "IDC_1946_French_arrive_saigon_A4",
+                "province": 12296,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.875,
+                        "experience": 0.55,
+                        "name_id": "IDC_1946_French_arrive_saigon_U4"
+                    }
+                ]
+            }
+        ]
+    },
+    "IDC_1946_French_invade_hanoi": {
+        "armies": [
+            {
+                "name_id": "IDC_1946_French_invade_hanoi_A1",
+                "province": 12289,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.825,
+                        "experience": 0.29,
+                        "name_id": "IDC_1946_French_invade_hanoi_U1"
+                    }
+                ]
+            },
+            {
+                "name_id": "IDC_1946_French_invade_hanoi_A2",
+                "province": 12289,
+                "regiments": [
+                    {
+                        "type": "tank",
+                        "strength": 0.88,
+                        "experience": 0.35,
+                        "name_id": "IDC_1946_French_invade_hanoi_U2"
+                    }
+                ]
+            }
+        ]
+    },
+    "PHI_1948": {
+        "armies": [
+            {
+                "name_id": "PHI_1948_A1",
+                "province": 13195,
+                "regiments": [
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.85,
+                        "experience": 0.05,
+                        "name_id": "PHI_1948_U1"
+                    },
+                    {
+                        "type": "light_infantry",
+                        "strength": 0.9,
+                        "experience": 0.05,
+                        "name_id": "PHI_1948_U2"
+                    }
+                ]
+            }
+        ],
+        "navies": [
+            {
+                "name_id": "PHI_1948_N1",
+                "province": 13195,
+                "base": 13195,
+                "ships": [
+                    {
+                        "type": "destroyer",
+                        "strength": 1.0,
+                        "experience": 0.0,
+                        "name_id": "PHI_1948_U3"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -180,7 +180,7 @@ public final class WarUtils {
             return false;
         }
         return switch (goal) {
-            case STATUS_QUO -> false;
+            case STATUS_QUO, CIVIL_WAR -> false;
             case LIBERATE -> subjectId != 0 && subjectId != declarerId && DiplomacyUtils.overlord(world, ecsConstants, subjectId) == targetId;
             case PROTECTORATE -> subjectId == 0 && DiplomacyUtils.overlord(world, ecsConstants, targetId) == 0;
             case CEDE_CORES -> subjectId == 0 && claims;
@@ -213,7 +213,7 @@ public final class WarUtils {
         float cost = switch (goal) {
             case STATUS_QUO -> 0f;
             case PROTECTORATE -> PROTECTORATE_PEACE_COST;
-            case LIBERATE, CEDE_CORES -> MAX_WAR_SCORE;
+            case LIBERATE, CEDE_CORES, CIVIL_WAR -> MAX_WAR_SCORE;
         };
         world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, 0f, 0f, 0, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
         return warId;
@@ -316,13 +316,23 @@ public final class WarUtils {
         world.obtainEntity(countryId).add(ecsConstants.warWithdrawal(), warId);
     }
 
+    public static boolean civilWar(WarView war) {
+        return goal(war.goalType()) == WarGoal.CIVIL_WAR;
+    }
+
     public static boolean goalCovered(WarView war, int today) {
+        if (civilWar(war)) {
+            return false;
+        }
         float score = war.score();
         float cost = war.cost();
         return score >= cost || (score > 0f && fatigue(war, today) > 0f && score / 2f > cost - fatigue(war, today));
     }
 
     public static boolean whitePeaceWanted(WarView war, int side, int today) {
+        if (civilWar(war)) {
+            return false;
+        }
         float score = side == ATTACKER ? war.score() : -war.score();
         boolean decided = demands(war, side) ? score <= -DECISIVE_WAR_SCORE : Math.abs(score) >= (goal(war.goalType()) == WarGoal.STATUS_QUO ? MAX_WAR_SCORE : DECISIVE_WAR_SCORE);
         return decided || stalemate(war, today);
@@ -333,7 +343,7 @@ public final class WarUtils {
     }
 
     private static boolean demands(WarView war, int side) {
-        return side == ATTACKER && war.cost() > 0f;
+        return civilWar(war) || (side == ATTACKER && war.cost() > 0f);
     }
 
     private static boolean stalemate(WarView war, int today) {
@@ -356,6 +366,11 @@ public final class WarUtils {
             return ENTER;
         }
         return DiplomacyUtils.hasMilitaryAccess(world, ecsConstants, countryId, controllerId) ? ENTER | SAFE : FORBIDDEN;
+    }
+
+    public static boolean canEnter(World world, EcsConstants ecsConstants, long countryId, long provinceId) {
+        ProvinceView province = world.obtainEntityView(provinceId).getView(Province.class);
+        return (access(world, ecsConstants, countryId, province.controllerId(), province.ownerId()) & ENTER) != 0;
     }
 
     public static int stepDays(float distance, float speed, float infrastructure) {
@@ -424,6 +439,7 @@ public final class WarUtils {
         return switch (goal(war.goalType())) {
             case CEDE_CORES -> province.ownerId() == war.goalTargetId() && hasCore(province, war.attackerId());
             case LIBERATE -> hasCore(province, war.goalSubjectId());
+            case CIVIL_WAR -> province.ownerId() == war.goalTargetId();
             case PROTECTORATE, STATUS_QUO -> false;
         };
     }

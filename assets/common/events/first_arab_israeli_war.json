@@ -1694,6 +1694,9 @@
           "historical": true,
           "effects": [
             {
+              "reinforcements": "ISR_1948"
+            },
+            {
               "add_core": {
                 "of": "ISR",
                 "provinces": [
@@ -1844,6 +1847,9 @@
           "name": "EVTOPTA222001",
           "historical": true,
           "effects": [
+            {
+              "reinforcements": "ISR_1948_veteran_troops"
+            },
             {
               "supplies": 1500
             },
@@ -3146,6 +3152,9 @@
           "historical": true,
           "effects": [
             {
+              "reinforcements": "JOR_1946_Arab_Legion"
+            },
+            {
               "add_core": {
                 "of": "JOR",
                 "provinces": [
@@ -3306,6 +3315,9 @@
           "name": "EVTOPTA283000",
           "historical": true,
           "effects": [
+            {
+              "reinforcements": "PAL_1948_Army_of_the_Holy"
+            },
             {
               "add_core": {
                 "of": "PAL",

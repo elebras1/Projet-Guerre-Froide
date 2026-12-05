@@ -75,6 +75,8 @@ public interface WorldDao {
 
     List<StraitJson> readStraits();
 
+    Map<String, ReinforcementJson> readReinforcements();
+
     Map<String, Map<String, PositionJson>> readPositions();
 
     Map<String, EventFileJson> readEvents();

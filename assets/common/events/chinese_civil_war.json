@@ -1,0 +1,338 @@
+{
+  "events": {
+    "152120": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "exists": "CHC"
+          },
+          {
+            "not": {
+              "war_with": "CHC"
+            }
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-06-26",
+        "latest": "1946-08-31"
+      },
+      "fire_only_once": true,
+      "title": "EVTNAME152120",
+      "desc": "EVTDESC152120",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA152120",
+          "effects": [
+            {
+              "civil_war": "CHC"
+            },
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "country_event": 151120
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB152120",
+          "effects": [
+            {
+              "relation": {
+                "who": "USA",
+                "value": 15
+              }
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "chinese_truce_extended_once"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC152120",
+          "effects": [
+            {
+              "cede_claimed": {
+                "to": "CHC",
+                "except": [
+                  2818,
+                  2967,
+                  2977,
+                  13125,
+                  13189,
+                  13190
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "152121": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "exists": "CHC"
+          },
+          {
+            "not": {
+              "war_with": "CHC"
+            }
+          },
+          {
+            "has_country_flag": "chinese_truce_extended_once"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-09-26",
+        "latest": "1946-11-30"
+      },
+      "fire_only_once": true,
+      "title": "EVTNAME152121",
+      "desc": "EVTDESC152121",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA152121",
+          "effects": [
+            {
+              "civil_war": "CHC"
+            },
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "country_event": 151120
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTB152121",
+          "effects": [
+            {
+              "relation": {
+                "who": "USA",
+                "value": 15
+              }
+            },
+            {
+              "national_unity": -5
+            },
+            {
+              "set_country_flag": "chinese_truce_extended_twice"
+            }
+          ],
+          "ai_chance": {
+            "factor": 10
+          }
+        },
+        {
+          "name": "EVTOPTC152121",
+          "effects": [
+            {
+              "cede_claimed": {
+                "to": "CHC",
+                "except": [
+                  2818,
+                  2967,
+                  2977,
+                  13125,
+                  13189,
+                  13190
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "152122": {
+      "trigger": {
+        "all": [
+          {
+            "tag": "CHI"
+          },
+          {
+            "exists": "CHC"
+          },
+          {
+            "not": {
+              "war_with": "CHC"
+            }
+          },
+          {
+            "has_country_flag": "chinese_truce_extended_twice"
+          }
+        ]
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-12-26",
+        "latest": "1947-02-28"
+      },
+      "fire_only_once": true,
+      "title": "EVTNAME152122",
+      "desc": "EVTDESC152122",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA152122",
+          "effects": [
+            {
+              "civil_war": "CHC"
+            },
+            {
+              "country_scope": {
+                "tag": "CHC",
+                "effects": [
+                  {
+                    "country_event": 151120
+                  }
+                ]
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 90
+          }
+        },
+        {
+          "name": "EVTOPTC152122",
+          "effects": [
+            {
+              "cede_claimed": {
+                "to": "CHC",
+                "except": [
+                  2818,
+                  2967,
+                  2977,
+                  13125,
+                  13189,
+                  13190
+                ]
+              }
+            },
+            {
+              "relation": {
+                "who": "CHC",
+                "value": 100
+              }
+            },
+            {
+              "relation": {
+                "who": "USA",
+                "value": -50
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "151120": {
+      "is_triggered_only": true,
+      "title": "EVTNAME151120",
+      "desc": "EVTDESC151120",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA151120",
+          "effects": [
+            {
+              "national_unity": 5
+            }
+          ],
+          "ai_chance": {
+            "factor": 100
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB151120",
+          "effects": [
+            {
+              "cede_claimed": {
+                "to": "CHI",
+                "except": []
+              }
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {}
+}

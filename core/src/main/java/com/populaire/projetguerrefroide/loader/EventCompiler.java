@@ -1,11 +1,13 @@
 package com.populaire.projetguerrefroide.loader;
 
 import com.github.tommyettinger.ds.IntObjectMap;
+import com.github.tommyettinger.ds.LongSet;
 import com.github.tommyettinger.ds.ObjectList;
 import com.github.tommyettinger.ds.ObjectLongMap;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.dao.json.EventFactorJson;
 import com.populaire.projetguerrefroide.dao.json.EventWeightJson;
+import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.event.*;
 import io.github.elebras1.flecs.EntityView;
@@ -42,6 +44,7 @@ final class EventCompiler {
     private final EventRegistry registry;
     private final IntObjectMap<EventDefinition> eventsById;
     private final Set<String> organisations;
+    private final Map<String, Reinforcement> reinforcements;
     private final ObjectLongMap<String> countryFlags = new ObjectLongMap<>();
     private final ObjectLongMap<String> globalFlags = new ObjectLongMap<>();
     private final ObjectLongMap<String> countryModifiers = new ObjectLongMap<>();
@@ -49,12 +52,13 @@ final class EventCompiler {
     private String where;
     private int pendingEffects;
 
-    EventCompiler(World ecsWorld, EcsConstants ecsConstants, EventRegistry registry, IntObjectMap<EventDefinition> eventsById, Set<String> organisations) {
+    EventCompiler(World ecsWorld, EcsConstants ecsConstants, EventRegistry registry, IntObjectMap<EventDefinition> eventsById, Set<String> organisations, Map<String, Reinforcement> reinforcements) {
         this.ecsWorld = ecsWorld;
         this.ecsConstants = ecsConstants;
         this.registry = registry;
         this.eventsById = eventsById;
         this.organisations = organisations;
+        this.reinforcements = reinforcements;
     }
 
     void where(String where) {
@@ -442,7 +446,19 @@ final class EventCompiler {
             case "leave_alliance" -> new Effects.Alliance(this.target(value), false);
             case "guarantee" -> new Effects.Guarantee(this.target(value));
             case "military_access" -> new Effects.MilitaryAccess(this.target(value));
-            case "war" -> new Effects.DeclareWar(this.target(value));
+            case "war" -> new Effects.DeclareWar(this.target(value), WarGoal.STATUS_QUO);
+            case "civil_war" -> new Effects.DeclareWar(this.target(value), WarGoal.CIVIL_WAR);
+            case "reinforcements" -> {
+                Reinforcement reinforcement = this.reinforcements.get(this.string(value));
+                if (reinforcement == null) {
+                    throw this.error("renfort inconnu " + value);
+                }
+                yield new Effects.Reinforce(reinforcement);
+            }
+            case "cede_claimed" -> {
+                Map<String, Object> map = this.map(value);
+                yield new Effects.CedeClaimed(this.target(map.get("to")), new LongSet(this.provinces(map.get("except"))));
+            }
             case "end_war" -> new Effects.EndWar(this.target(value));
             case "join_war" -> new Effects.JoinWar(this.target(value));
             case "release" -> new Effects.Release(new Effects.SubjectStatus(this.target(value), true, this.registry.pendingEffect(key)));

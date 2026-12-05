@@ -426,6 +426,7 @@ public class EconomyPipelines {
         new WarScoreSystem(ecsWorld, phaseWar);
         new CountryRebellionResetSystem(ecsWorld, this.ecsConstants, phaseWar);
         new CountryRebellionSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new CivilWarEndSystem(ecsWorld, this.ecsConstants, phaseWar);
         new AiPeaceSystem(ecsWorld, this.ecsConstants, phaseWar);
         new PeaceOfferExpirySystem(ecsWorld, phaseWar);
         new AllyCallExpirySystem(ecsWorld, phaseWar);

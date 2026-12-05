@@ -224,7 +224,12 @@
       "picture": "1946_Roxas_McArthur_Philippines_Independence",
       "options": [
         {
-          "name": "EVTOPTA287001"
+          "name": "EVTOPTA287001",
+          "effects": [
+            {
+              "reinforcements": "PHI_1948"
+            }
+          ]
         }
       ]
     },
@@ -236,6 +241,11 @@
       "options": [
         {
           "name": "EVTOPTA287002",
+          "effects": [
+            {
+              "reinforcements": "PHI_1948"
+            }
+          ],
           "historical": true
         }
       ]
