@@ -12,6 +12,8 @@ import com.populaire.projetguerrefroide.component.CountryExhaustionView;
 import com.populaire.projetguerrefroide.component.CountryModifierEffects;
 import com.populaire.projetguerrefroide.component.CountryModifierEffectsView;
 import com.populaire.projetguerrefroide.component.CountryView;
+import com.populaire.projetguerrefroide.component.CountryWarSupport;
+import com.populaire.projetguerrefroide.component.CountryWarSupportView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationMutView;
 import com.populaire.projetguerrefroide.component.FormationView;
@@ -66,6 +68,11 @@ import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEA
 import static com.populaire.projetguerrefroide.simulation.Constants.EXPERIENCE_PEACE_DECAY;
 import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_HOME_FACTOR;
 import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_SPEED;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SUPPORT;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_CAPITAL_LOSS;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_DAYS;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_EXHAUSTION;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_WEEKLY_LOSS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -104,6 +111,10 @@ public class WarTest {
 
     private int today() {
         return PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+    }
+
+    private float warSupport(long countryId) {
+        return this.ecsWorld.obtainEntityView(countryId).<CountryWarSupportView>getView(CountryWarSupport.class).value();
     }
 
     @Test
@@ -332,6 +343,31 @@ public class WarTest {
         }
         assertFalse(WarUtils.atWar(this.ecsWorld, this.ecsConstants, sik, chi));
         assertTrue(WarUtils.truce(this.ecsWorld, sik, chi, this.today()));
+    }
+
+    @Test
+    public void warSupportFallsEachWeekWithDurationAndExhaustionAndOnceWhenTheCapitalFalls() {
+        this.load();
+        long mex = this.ecsWorld.lookup("MEX");
+        long swe = this.ecsWorld.lookup("SWE");
+        long warId = WarUtils.create(this.ecsWorld, mex, swe, this.today(), WarGoal.STATUS_QUO, 0L, "");
+        WarUtils.join(this.ecsWorld, this.ecsConstants, warId, mex, WarUtils.ATTACKER);
+        WarUtils.join(this.ecsWorld, this.ecsConstants, warId, swe, WarUtils.DEFENDER);
+        while (this.today() % WAR_SUPPORT_DAYS != 0) {
+            this.economyPipelines.advanceDay();
+            assertEquals(MAX_WAR_SUPPORT, this.warSupport(swe));
+        }
+        this.economyPipelines.advanceDay();
+        float exhaustion = this.ecsWorld.obtainEntityView(swe).<CountryExhaustionView>getView(CountryExhaustion.class).value();
+        float expected = MAX_WAR_SUPPORT - WAR_SUPPORT_WEEKLY_LOSS - WAR_SUPPORT_PER_EXHAUSTION * exhaustion;
+        assertEquals(expected, this.warSupport(swe), 1e-4f);
+
+        long capitalId = this.ecsWorld.obtainEntityView(swe).<CountryView>getView(Country.class).capitalId();
+        WarUtils.occupy(this.ecsWorld, this.ecsConstants, capitalId, mex);
+        this.economyPipelines.advanceDay();
+        assertEquals(expected - WAR_SUPPORT_CAPITAL_LOSS, this.warSupport(swe), 1e-4f);
+        this.economyPipelines.advanceDay();
+        assertEquals(expected - WAR_SUPPORT_CAPITAL_LOSS, this.warSupport(swe), 1e-4f);
     }
 
     @Test

@@ -15,6 +15,7 @@ public record Battle(
     int attackerDice,
     int defenderDice,
     long nextBattleProvinceId,
+    boolean guerrilla,
     int engagedAttackerUnits,
     int engagedDefenderUnits,
     float attackerLosses,

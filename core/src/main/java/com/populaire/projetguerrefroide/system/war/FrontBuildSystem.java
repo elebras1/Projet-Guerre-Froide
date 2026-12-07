@@ -6,6 +6,8 @@ import com.populaire.projetguerrefroide.component.Front;
 import com.populaire.projetguerrefroide.component.FrontMutView;
 import com.populaire.projetguerrefroide.component.FrontView;
 import com.populaire.projetguerrefroide.component.Province;
+import com.populaire.projetguerrefroide.component.ProvinceMilitary;
+import com.populaire.projetguerrefroide.component.ProvinceMilitaryView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.Routes;
 import com.populaire.projetguerrefroide.component.RoutesView;
@@ -126,7 +128,9 @@ public class FrontBuildSystem {
             long provinceId = iter.entity(i);
             ProvinceView province = provinceField.getMutView(i);
             this.provinceIds[index] = provinceId;
-            this.controllerIds[index] = province.controllerId();
+            long controllerId = province.controllerId();
+            long guerrillaId = world.obtainEntityView(provinceId).<ProvinceMilitaryView>getView(ProvinceMilitary.class).guerrillaId();
+            this.controllerIds[index] = WarUtils.guerrillaHeld(guerrillaId, controllerId) ? 0L : controllerId;
             this.populations[index] = (long) province.childrenAmount() + province.adultsAmount() + province.seniorsAmount();
             int count = 0;
             for (int k = 0; k < routes.count(); k++) {

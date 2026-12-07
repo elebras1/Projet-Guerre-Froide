@@ -43,8 +43,12 @@ public class FormationArrivalSystem {
             ProvinceView destination = world.obtainEntityView(destinationId).getView(Province.class);
             long controllerId = destination.controllerId();
             int access = WarUtils.access(world, this.ecsConstants, formation.countryId(), controllerId, destination.ownerId());
+            boolean guerrilla = assignment.order() == WarUtils.ORDER_GUERRILLA;
             if ((access & WarUtils.SAFE) != 0 || (controllerId == rebels && access == WarUtils.ENTER)) {
                 formation.provinceId(destinationId);
+            } else if (guerrilla && access == WarUtils.ENTER) {
+                formation.provinceId(destinationId);
+                WarUtils.rise(world, this.ecsConstants, destinationId, formation.countryId());
             } else {
                 assignment.arrivalDay(WarUtils.PENDING);
                 assignment.destinationId(0L);

@@ -108,6 +108,7 @@ public final class ComponentRegistry {
         ecsWorld.component(Routes.class);
         ecsWorld.component(ProvinceMilitary.class);
         ecsWorld.component(RegionMilitary.class);
+        ecsWorld.component(RegionGuerrilla.class);
         ecsWorld.component(WarLedger.class);
         ecsWorld.component(PeaceOffer.class);
         ecsWorld.component(AllyCall.class);
@@ -116,6 +117,7 @@ public final class ComponentRegistry {
         ecsWorld.component(CountryDissolution.class);
         ecsWorld.component(CountryRebellion.class);
         ecsWorld.component(CountryExhaustion.class);
+        ecsWorld.component(CountryWarSupport.class);
         ecsWorld.component(PeaceTreaty.class);
         ecsWorld.component(CountryCasualties.class);
     }

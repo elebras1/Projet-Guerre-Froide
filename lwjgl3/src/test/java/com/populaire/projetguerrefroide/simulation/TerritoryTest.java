@@ -21,6 +21,7 @@ import io.github.elebras1.flecs.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.CAPITULATION_WAR_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.OWNER_COUNT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -371,6 +372,7 @@ public class TerritoryTest {
         }
         assertTrue(taiwan.size() > 0);
         assertTrue(unoccupied.size() > 0);
+        this.ecsWorld.obtainEntityView(chi).<CountryWarSupportMutView>getMutView(CountryWarSupport.class).value(CAPITULATION_WAR_SUPPORT);
         for (int day = 0; day < 8; day++) {
             this.economyPipelines.advanceDay();
         }

@@ -12,6 +12,7 @@ import com.populaire.projetguerrefroide.component.FormationAssignment;
 import com.populaire.projetguerrefroide.component.FormationAssignmentMutView;
 import com.populaire.projetguerrefroide.component.FormationAssignmentView;
 import com.populaire.projetguerrefroide.component.FormationMutView;
+import com.populaire.projetguerrefroide.component.FormationOrder;
 import com.populaire.projetguerrefroide.component.FormationView;
 import com.populaire.projetguerrefroide.component.Front;
 import com.populaire.projetguerrefroide.component.FrontMutView;
@@ -19,8 +20,12 @@ import com.populaire.projetguerrefroide.component.FrontView;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceCapture;
 import com.populaire.projetguerrefroide.component.ProvinceCaptureMutView;
+import com.populaire.projetguerrefroide.component.ProvinceMilitary;
+import com.populaire.projetguerrefroide.component.ProvinceMilitaryView;
 import com.populaire.projetguerrefroide.component.ProvinceMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.RegionGuerrilla;
+import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
 import com.populaire.projetguerrefroide.component.Routes;
 import com.populaire.projetguerrefroide.component.RoutesView;
 import com.populaire.projetguerrefroide.component.Truce;
@@ -366,6 +371,104 @@ public class FrontTest {
             }
         }
         assertTrue(secondRing);
+    }
+
+    @Test
+    public void aGuerrillaRisesWhereItLandsThenTakesTheLeastPopulatedProvincesOfItsRegion() {
+        this.load();
+        long chc = this.ecsWorld.lookup("CHC");
+        long chi = this.ecsWorld.lookup("CHI");
+        long regionId = this.ecsWorld.lookup("China_Inner_Fujian");
+        LongList regionProvinceIds = this.provincesOf(regionId);
+        assertEquals(regionProvinceIds.size(), this.regionProvinces(regionId, chi));
+        WarUtils.declare(this.ecsWorld, this.ecsConstants, chc, chi, WarGoal.CEDE_CORES, 0L, this.today());
+        for (int p = 0; p < regionProvinceIds.size(); p++) {
+            WarUtils.occupy(this.ecsWorld, this.ecsConstants, regionProvinceIds.get(p), chc);
+        }
+        while (Math.floorMod(this.today(), MILITARY_AI_DAYS) != 1) {
+            this.economyPipelines.advanceDay();
+        }
+        long formationId = this.landFormation(chi);
+        long startId = this.neighbourOutside(regionProvinceIds, regionId, chi);
+        this.ecsWorld.obtainEntityView(formationId).<FormationMutView>getMutView(Formation.class).provinceId(startId);
+        this.ecsWorld.obtainEntityView(formationId).set(new FormationOrder(regionId, WarUtils.ORDER_GUERRILLA));
+        this.economyPipelines.advanceDay();
+        FormationAssignmentView assignment = this.ecsWorld.obtainEntityView(formationId).getView(FormationAssignment.class);
+        assertEquals(WarUtils.ORDER_GUERRILLA, assignment.order());
+        int arrivalDay = assignment.arrivalDay();
+        long landingId = assignment.destinationId();
+        assertEquals(chc, this.ecsWorld.obtainEntityView(landingId).<ProvinceView>getView(Province.class).controllerId());
+        while (this.today() <= arrivalDay) {
+            this.economyPipelines.advanceDay();
+        }
+        assertEquals(landingId, this.ecsWorld.obtainEntityView(formationId).<FormationView>getView(Formation.class).provinceId());
+        assertEquals(chi, this.ecsWorld.obtainEntityView(landingId).<ProvinceView>getView(Province.class).controllerId());
+        do {
+            this.economyPipelines.advanceDay();
+        } while (Math.floorMod(this.today(), MILITARY_AI_DAYS) != 1);
+
+        RegionGuerrillaView region = this.ecsWorld.obtainEntityView(regionId).getView(RegionGuerrilla.class);
+        int ideology = this.ecsConstants.ideologyIndex(this.ecsWorld.obtainEntityView(chi).<CountryView>getView(Country.class).ideologyId());
+        float support = region.supporters(ideology) / region.population();
+        float guerrillaStrength = region.guerrillaStrength();
+        float occupierStrength = region.occupierStrength();
+        assertEquals(chi, region.countryId());
+        assertEquals(chc, region.occupierId());
+        assertTrue(guerrillaStrength > 0f);
+        int own = 0;
+        int enemy = 0;
+        long takenMaximum = 0L;
+        long enemyMinimum = Long.MAX_VALUE;
+        for (int p = 0; p < regionProvinceIds.size(); p++) {
+            long provinceId = regionProvinceIds.get(p);
+            ProvinceView province = this.ecsWorld.obtainEntityView(provinceId).getView(Province.class);
+            long controllerId = province.controllerId();
+            long population = (long) province.childrenAmount() + province.adultsAmount() + province.seniorsAmount();
+            long guerrillaId = this.ecsWorld.obtainEntityView(provinceId).<ProvinceMilitaryView>getView(ProvinceMilitary.class).guerrillaId();
+            if (controllerId == chi && guerrillaId == chi) {
+                own++;
+                if (provinceId != landingId) {
+                    takenMaximum = Math.max(takenMaximum, population);
+                }
+            } else if (controllerId == chc) {
+                enemy++;
+                enemyMinimum = Math.min(enemyMinimum, population);
+            }
+        }
+        int target = (int) Math.ceil(support * (own + enemy) * guerrillaStrength / (guerrillaStrength + occupierStrength));
+        assertEquals(regionProvinceIds.size(), own + enemy);
+        assertEquals(Math.max(1, target), own);
+        assertTrue(own > 1);
+        assertTrue(takenMaximum <= enemyMinimum);
+    }
+
+    private LongList provincesOf(long regionId) {
+        LongList provinceIds = new LongList();
+        Query query = this.ecsWorld.query().with(Province.class).with(Routes.class).build();
+        query.iter(iter -> {
+            for (int i = 0; i < iter.count(); i++) {
+                if (iter.field(Province.class, 0).<ProvinceMutView>getMutView(i).regionId() == regionId) {
+                    provinceIds.add(iter.entity(i));
+                }
+            }
+        });
+        query.destruct();
+        return provinceIds;
+    }
+
+    private long neighbourOutside(LongList provinceIds, long regionId, long controllerId) {
+        for (int p = 0; p < provinceIds.size(); p++) {
+            RoutesView routes = this.ecsWorld.obtainEntityView(provinceIds.get(p)).getView(Routes.class);
+            for (int k = 0; k < routes.count(); k++) {
+                long neighbourId = routes.provinceIds(k);
+                ProvinceView neighbour = this.ecsWorld.obtainEntityView(neighbourId).getView(Province.class);
+                if (routes.throughIds(k) == 0 && neighbour.regionId() != regionId && neighbour.controllerId() == controllerId) {
+                    return neighbourId;
+                }
+                routes = this.ecsWorld.obtainEntityView(provinceIds.get(p)).getView(Routes.class);
+            }
+        }
+        return 0L;
     }
 
     private int assignAll(long countryId, long frontId, long provinceId) {

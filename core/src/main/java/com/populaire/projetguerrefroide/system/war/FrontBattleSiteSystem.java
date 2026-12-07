@@ -143,6 +143,7 @@ public class FrontBattleSiteSystem {
         battle.attackerDice(WarUtils.dice(seed, provinceKey, 0, today));
         battle.defenderDice(WarUtils.dice(seed, provinceKey, 1, today));
         battle.nextBattleProvinceId(nextBattleProvinceId);
+        battle.guerrilla(false);
         battle.engagedAttackerUnits(0);
         battle.engagedDefenderUnits(0);
         if (WarUtils.player(world, this.ecsConstants, defenderId)) {

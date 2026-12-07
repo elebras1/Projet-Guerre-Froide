@@ -11,6 +11,8 @@ import com.populaire.projetguerrefroide.component.FormationAssignmentView;
 import com.populaire.projetguerrefroide.component.PeaceTreaty;
 import com.populaire.projetguerrefroide.component.PeaceTreatyMutView;
 import com.populaire.projetguerrefroide.component.Province;
+import com.populaire.projetguerrefroide.component.ProvinceMilitary;
+import com.populaire.projetguerrefroide.component.ProvinceMilitaryMutView;
 import com.populaire.projetguerrefroide.component.ProvinceMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.Terrain;
@@ -49,6 +51,7 @@ public final class WarUtils {
     public static final int CANCELLED = 3;
     public static final int ORDER_HOLD = 0;
     public static final int ORDER_ADVANCE = 1;
+    public static final int ORDER_GUERRILLA = 2;
     public static final int PENDING = -1;
     public static final int FORBIDDEN = 0;
     public static final int ENTER = 1;
@@ -393,6 +396,7 @@ public final class WarUtils {
             return;
         }
         province.controllerId(controllerId);
+        world.obtainEntityView(provinceId).<ProvinceMilitaryMutView>getMutView(ProvinceMilitary.class).guerrillaId(0L);
         long ownerId = province.ownerId();
         if (controllerId == ownerId) {
             world.obtainEntity(provinceId).remove(ecsConstants.occupiedByWar());
@@ -406,6 +410,15 @@ public final class WarUtils {
             ledger.lastOccupiedProvinceId(provinceId);
             ledger.lastOccupierId(controllerId);
         }
+    }
+
+    public static void rise(World world, EcsConstants ecsConstants, long provinceId, long countryId) {
+        occupy(world, ecsConstants, provinceId, countryId);
+        world.obtainEntityView(provinceId).<ProvinceMilitaryMutView>getMutView(ProvinceMilitary.class).guerrillaId(countryId);
+    }
+
+    public static boolean guerrillaHeld(long guerrillaId, long controllerId) {
+        return guerrillaId != 0 && guerrillaId == controllerId;
     }
 
     public static long seed(World world, EcsConstants ecsConstants) {

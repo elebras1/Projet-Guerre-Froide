@@ -3,8 +3,10 @@ package com.populaire.projetguerrefroide.system.war;
 import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.LongList;
+import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryRebellion;
 import com.populaire.projetguerrefroide.component.CountryRebellionView;
+import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationAssignment;
 import com.populaire.projetguerrefroide.component.FormationAssignmentView;
@@ -17,6 +19,8 @@ import com.populaire.projetguerrefroide.component.FormationStrengthView;
 import com.populaire.projetguerrefroide.component.FormationView;
 import com.populaire.projetguerrefroide.component.Front;
 import com.populaire.projetguerrefroide.component.FrontView;
+import com.populaire.projetguerrefroide.component.RegionGuerrilla;
+import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.util.collection.LongObjectSlotMap;
@@ -27,6 +31,7 @@ import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.AI_ADVANCE_RATIO;
+import static com.populaire.projetguerrefroide.simulation.Constants.GUERRILLA_MIN_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.MILITARY_AI_DAYS;
 
 public class FrontAiSystem {
@@ -39,6 +44,12 @@ public class FrontAiSystem {
     private final FloatList allocated = new FloatList();
     private final IntList orders = new IntList();
     private final LongList targets = new LongList();
+    private final IntList kinds = new IntList();
+    private final LongList candidates = new LongList();
+    private final FloatList scores = new FloatList();
+    private final LongList usedRegions = new LongList();
+    private final FloatList countryStrengths = new FloatList();
+    private int wrap;
 
     public FrontAiSystem(World ecsWorld, EcsConstants ecsConstants, long phaseId) {
         this.ecsConstants = ecsConstants;
@@ -80,6 +91,17 @@ public class FrontAiSystem {
         if (!active) {
             return;
         }
+        this.countryStrengths.clear();
+        for (int slot = 0; slot < this.formationsByCountry.slotCount(); slot++) {
+            float total = 0f;
+            if (this.formationsByCountry.slotKey(slot) != 0) {
+                LongList formations = this.formationsByCountry.slotValue(slot);
+                for (int i = 0; i < formations.size(); i++) {
+                    total += this.strength(world, formations.get(i));
+                }
+            }
+            this.countryStrengths.add(total);
+        }
         for (int slot = 0; slot < this.formationsByCountry.slotCount(); slot++) {
             long countryId = this.formationsByCountry.slotKey(slot);
             if (countryId == 0) {
@@ -103,9 +125,18 @@ public class FrontAiSystem {
         long garrisonId = this.garrison(world, countryId, formations);
         long capitalRegionId = garrisonId == 0 ? 0L : WarUtils.capitalRegion(world, countryId);
         this.targets.clear();
+        this.kinds.clear();
+        float own = 0f;
         for (int i = 0; i < formations.size(); i++) {
-            this.targets.add(formations.get(i) == garrisonId ? capitalRegionId : 0L);
+            boolean garrison = formations.get(i) == garrisonId;
+            this.targets.add(garrison ? capitalRegionId : 0L);
+            this.kinds.add(WarUtils.ORDER_HOLD);
+            if (!garrison) {
+                own += this.strength(world, formations.get(i));
+            }
         }
+        this.guerrillas(world, countryId, formations, own);
+        this.garrisons(world, countryId, formations);
         float total = 0f;
         float weightSum = 0f;
         for (int f = 0; f < frontCount; f++) {
@@ -152,8 +183,167 @@ public class FrontAiSystem {
             long formationId = formations.get(i);
             long target = this.targets.get(i);
             int front = this.frontIds.indexOf(target);
-            this.order(world, formationId, target, front >= 0 ? this.orders.get(front) : WarUtils.ORDER_HOLD);
+            this.order(world, formationId, target, front >= 0 ? this.orders.get(front) : this.kinds.get(i));
         }
+    }
+
+    private void guerrillas(World world, long countryId, LongList formations, float own) {
+        float side = 0f;
+        float enemy = 0f;
+        for (int slot = 0; slot < this.formationsByCountry.slotCount(); slot++) {
+            long otherId = this.formationsByCountry.slotKey(slot);
+            if (otherId == countryId || WarUtils.warAllies(world, this.ecsConstants, countryId, otherId)) {
+                side += this.countryStrengths.get(slot);
+            } else if (WarUtils.atWar(world, this.ecsConstants, countryId, otherId)) {
+                enemy += this.countryStrengths.get(slot);
+            }
+        }
+        if (side * AI_ADVANCE_RATIO >= enemy) {
+            return;
+        }
+        float quota = own * (1f - side * AI_ADVANCE_RATIO / enemy);
+        float sum = 0f;
+        this.usedRegions.clear();
+        for (int i = 0; i < formations.size() && sum < quota; i++) {
+            EntityView formation = world.obtainEntityView(formations.get(i));
+            if (this.targets.get(i) != 0 || !formation.has(FormationAssignment.class)) {
+                continue;
+            }
+            FormationAssignmentView assignment = formation.getView(FormationAssignment.class);
+            long regionId = assignment.targetId();
+            if (assignment.order() != WarUtils.ORDER_GUERRILLA || !this.enemyHeld(world, countryId, regionId)) {
+                continue;
+            }
+            this.targets.set(i, regionId);
+            this.kinds.set(i, WarUtils.ORDER_GUERRILLA);
+            this.usedRegions.add(regionId);
+            sum += this.strength(world, formations.get(i));
+        }
+        if (sum >= quota) {
+            return;
+        }
+        this.collectRegions(world, countryId);
+        if (this.candidates.isEmpty()) {
+            return;
+        }
+        this.wrap = 0;
+        for (int i = 0; i < formations.size() && sum < quota; i++) {
+            long formationId = formations.get(i);
+            if (this.targets.get(i) != 0 || world.obtainEntityView(formationId).has(FormationBattle.class)) {
+                continue;
+            }
+            this.targets.set(i, this.nextRegion());
+            this.kinds.set(i, WarUtils.ORDER_GUERRILLA);
+            sum += this.strength(world, formationId);
+        }
+    }
+
+    private boolean enemyHeld(World world, long countryId, long regionId) {
+        RegionGuerrillaView region = world.obtainEntityView(regionId).getView(RegionGuerrilla.class);
+        if (region.countryId() == countryId && region.occupierId() != 0) {
+            return true;
+        }
+        return WarUtils.atWar(world, this.ecsConstants, countryId, region.controllerId());
+    }
+
+    private void collectRegions(World world, long countryId) {
+        this.candidates.clear();
+        this.scores.clear();
+        int ideology = this.ecsConstants.ideologyIndex(world.obtainEntityView(countryId).<CountryView>getView(Country.class).ideologyId());
+        if (ideology < 0) {
+            return;
+        }
+        LongList regionIds = this.ecsConstants.regionIds();
+        for (int r = 0; r < regionIds.size(); r++) {
+            long regionId = regionIds.get(r);
+            RegionGuerrillaView region = world.obtainEntityView(regionId).getView(RegionGuerrilla.class);
+            long population = region.population();
+            if (region.contested() || population == 0) {
+                continue;
+            }
+            float support = region.supporters(ideology) / population;
+            float score = support * population;
+            if (support < GUERRILLA_MIN_SUPPORT || !WarUtils.atWar(world, this.ecsConstants, countryId, region.controllerId())) {
+                continue;
+            }
+            int position = this.candidates.size();
+            while (position > 0 && this.scores.get(position - 1) < score) {
+                position--;
+            }
+            this.candidates.insert(position, regionId);
+            this.scores.insert(position, score);
+        }
+    }
+
+    private long nextRegion() {
+        for (int c = 0; c < this.candidates.size(); c++) {
+            long regionId = this.candidates.get(c);
+            if (!this.usedRegions.contains(regionId)) {
+                this.usedRegions.add(regionId);
+                return regionId;
+            }
+        }
+        return this.candidates.get(this.wrap++ % this.candidates.size());
+    }
+
+    private void garrisons(World world, long countryId, LongList formations) {
+        LongList regionIds = this.ecsConstants.regionIds();
+        for (int r = 0; r < regionIds.size(); r++) {
+            long regionId = regionIds.get(r);
+            RegionGuerrillaView region = world.obtainEntityView(regionId).getView(RegionGuerrilla.class);
+            if (region.occupierId() != countryId || region.countryId() == 0) {
+                continue;
+            }
+            float need = AI_ADVANCE_RATIO * region.guerrillaStrength();
+            float assigned = 0f;
+            boolean any = false;
+            for (int i = 0; i < formations.size(); i++) {
+                EntityView formation = world.obtainEntityView(formations.get(i));
+                if (this.targets.get(i) != 0 || !formation.has(FormationAssignment.class) || (any && assigned >= need)) {
+                    continue;
+                }
+                FormationAssignmentView assignment = formation.getView(FormationAssignment.class);
+                if (assignment.targetId() == regionId && assignment.order() == WarUtils.ORDER_ADVANCE) {
+                    this.targets.set(i, regionId);
+                    this.kinds.set(i, WarUtils.ORDER_ADVANCE);
+                    assigned += this.strength(world, formations.get(i));
+                    any = true;
+                }
+            }
+            while (!any || assigned < need) {
+                int pick = this.fit(world, formations, need - assigned);
+                if (pick < 0) {
+                    break;
+                }
+                this.targets.set(pick, regionId);
+                this.kinds.set(pick, WarUtils.ORDER_ADVANCE);
+                assigned += this.strength(world, formations.get(pick));
+                any = true;
+            }
+        }
+    }
+
+    private int fit(World world, LongList formations, float remaining) {
+        int fit = -1;
+        int largest = -1;
+        float fitStrength = Float.MAX_VALUE;
+        float largestStrength = -1f;
+        for (int i = 0; i < formations.size(); i++) {
+            long formationId = formations.get(i);
+            if (this.targets.get(i) != 0 || world.obtainEntityView(formationId).has(FormationBattle.class)) {
+                continue;
+            }
+            float strength = this.strength(world, formationId);
+            if (strength >= remaining && strength < fitStrength) {
+                fit = i;
+                fitStrength = strength;
+            }
+            if (strength > largestStrength) {
+                largest = i;
+                largestStrength = strength;
+            }
+        }
+        return fit >= 0 ? fit : largest;
     }
 
     private void collectFronts(World world, long countryId) {

@@ -134,7 +134,7 @@ public final class MapLoader {
             }
 
             province.set(new ProvinceInfrastructure(0f));
-            province.set(new ProvinceMilitary(0f, 0, provinceNameId));
+            province.set(new ProvinceMilitary(0f, 0, provinceNameId, 0L));
             province.set(new Routes(this.landProvinceCount++, 0, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES]));
             province.set(new Province(coreIds, countryOwnerId, countryControllerId, terrainId, 0, 0, 0, childrenAmount, popsAmount, seniorsAmount, cultures.first(), cultures.second(), religions.first(), religions.second()));
             province.set(new ProvinceDemography(childrenPerAdult, 0f, 0f, 0f, 0f));
@@ -192,6 +192,7 @@ public final class MapLoader {
                 long regionEntityId = this.ecsWorld.entity(regionId);
                 EntityView region = this.ecsWorld.obtainEntityView(regionEntityId);
                 region.add(this.ecsConstants.regionTag());
+                region.set(new RegionGuerrilla(new float[IDEOLOGY_COUNT], 0L, 0L, false, 0L, 0L, 0L, 0f, 0f));
                 for(int provinceId : regionEntry.getValue()) {
                     long provinceEntityId = this.ecsWorld.lookup(String.valueOf(provinceId));
                     EntityView province = provinceEntityId != 0 ? this.ecsWorld.obtainEntityView(provinceEntityId) : null;

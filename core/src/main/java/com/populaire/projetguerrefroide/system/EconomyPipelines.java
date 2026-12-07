@@ -399,6 +399,10 @@ public class EconomyPipelines {
         new FormationDisbandSystem(ecsWorld, phaseWar);
         new UnitLossSystem(ecsWorld, this.ecsConstants, phaseWar);
         new UnitReinforcementSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new RegionGuerrillaResetSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new PopulationRegionSupportSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new FormationGuerrillaSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new ProvinceGuerrillaSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontBuildSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationAssignmentRepairSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontAiSystem(ecsWorld, this.ecsConstants, phaseWar);
@@ -412,6 +416,7 @@ public class EconomyPipelines {
         new FrontAdvanceSystem(ecsWorld, phaseWar);
         new FrontBattleSiteSystem(ecsWorld, this.ecsConstants, phaseWar);
         new BattleEngageSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new FormationGuerrillaBattleSystem(ecsWorld, this.ecsConstants, phaseWar);
         new BattleResetSystem(ecsWorld, phaseWar);
         new BattleLineSystem(ecsWorld, this.ecsConstants, phaseWar);
         new BattleSystem(ecsWorld, this.ecsConstants, phaseWar);
@@ -421,11 +426,14 @@ public class EconomyPipelines {
         new ProvinceCaptureSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarCasualtySystem(ecsWorld, this.ecsConstants, phaseWar);
         new CountryExhaustionSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new CountryWarSupportPopulationSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new CountryWarSupportSystem(ecsWorld, this.ecsConstants, phaseWar);
         new CountryCasualtyResetSystem(ecsWorld, phaseWar);
         new WarValueSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarScoreSystem(ecsWorld, phaseWar);
         new CountryRebellionResetSystem(ecsWorld, this.ecsConstants, phaseWar);
         new CountryRebellionSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new WarCapitulationSystem(ecsWorld, this.ecsConstants, phaseWar);
         new CivilWarEndSystem(ecsWorld, this.ecsConstants, phaseWar);
         new AiPeaceSystem(ecsWorld, this.ecsConstants, phaseWar);
         new PeaceOfferExpirySystem(ecsWorld, phaseWar);

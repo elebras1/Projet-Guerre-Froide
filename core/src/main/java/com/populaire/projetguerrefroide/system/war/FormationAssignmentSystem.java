@@ -97,6 +97,7 @@ public class FormationAssignmentSystem {
         long previousFromId = 0;
         long previousTargetId = 0;
         long previousSlowest = 0;
+        int previousKind = WarUtils.ORDER_HOLD;
         int previousDays = WarUtils.UNREACHABLE;
         long previousDestinationId = 0;
         for (int r = 0; r < this.requests.size(); r += ENTRY_SIZE) {
@@ -107,13 +108,15 @@ public class FormationAssignmentSystem {
             int kind = (int) this.requests.get(r + 4);
             FormationStrengthView strength = world.obtainEntityView(formationId).getView(FormationStrength.class);
             long slowest = this.slowestKey(strength);
-            if (countryId != previousCountryId || fromId != previousFromId || targetId != previousTargetId || slowest != previousSlowest) {
-                previousDays = this.search(world, countryId, fromId, targetId, formationId);
+            boolean guerrilla = kind == WarUtils.ORDER_GUERRILLA;
+            if (countryId != previousCountryId || fromId != previousFromId || targetId != previousTargetId || slowest != previousSlowest || guerrilla != (previousKind == WarUtils.ORDER_GUERRILLA)) {
+                previousDays = this.search(world, countryId, fromId, targetId, formationId, guerrilla);
                 previousDestinationId = this.reachedId;
                 previousCountryId = countryId;
                 previousFromId = fromId;
                 previousTargetId = targetId;
                 previousSlowest = slowest;
+                previousKind = kind;
             }
             if (previousDays >= WarUtils.UNREACHABLE) {
                 world.obtainEntity(formationId).remove(FormationAssignment.class);
@@ -154,24 +157,24 @@ public class FormationAssignmentSystem {
         this.nodeIds = new long[provinceCount];
     }
 
-    private int search(World world, long countryId, long fromId, long targetId, long formationId) {
+    private int search(World world, long countryId, long fromId, long targetId, long formationId, boolean guerrilla) {
         this.stamp++;
         this.heapSize = 0;
         this.accesses.clear();
         boolean front = world.obtainEntityView(targetId).has(Front.class);
         CountryRebellionView rebellion = world.obtainEntityView(countryId).getView(CountryRebellion.class);
-        boolean rebels = !front && rebellion.provinces() > 0 && rebellion.regionId() == targetId;
+        boolean rebels = !front && !guerrilla && rebellion.provinces() > 0 && rebellion.regionId() == targetId;
         int from = world.obtainEntityView(fromId).<RoutesView>getView(Routes.class).index();
         this.visit(from, fromId, 0);
         this.push(from);
         while (this.heapSize > 0) {
             int current = this.pop();
             long currentId = this.nodeIds[current];
-            if (this.reached(world, countryId, currentId, targetId, front, rebels)) {
+            if (this.reached(world, countryId, currentId, targetId, front, rebels, guerrilla)) {
                 this.reachedId = currentId;
                 return this.days[current];
             }
-            if (current != from && !this.passable(world, countryId, currentId)) {
+            if (current != from && !this.passable(world, countryId, currentId, guerrilla)) {
                 continue;
             }
             EntityView province = world.obtainEntityView(currentId);
@@ -206,12 +209,15 @@ public class FormationAssignmentSystem {
         return WarUtils.UNREACHABLE;
     }
 
-    private boolean reached(World world, long countryId, long provinceId, long targetId, boolean front, boolean rebels) {
+    private boolean reached(World world, long countryId, long provinceId, long targetId, boolean front, boolean rebels, boolean guerrilla) {
         EntityView entity = world.obtainEntityView(provinceId);
         ProvinceView province = entity.getView(Province.class);
         long controllerId = province.controllerId();
         if (rebels) {
             return province.regionId() == targetId && controllerId == this.ecsConstants.rebels();
+        }
+        if (guerrilla) {
+            return province.regionId() == targetId && (this.access(world, countryId, controllerId, province.ownerId()) & WarUtils.ENTER) != 0;
         }
         if ((this.access(world, countryId, controllerId, province.ownerId()) & WarUtils.SAFE) == 0) {
             return false;
@@ -219,11 +225,11 @@ public class FormationAssignmentSystem {
         return front ? world.obtainEntityView(provinceId).has(this.ecsConstants.onFront(), targetId) : province.regionId() == targetId;
     }
 
-    private boolean passable(World world, long countryId, long provinceId) {
+    private boolean passable(World world, long countryId, long provinceId, boolean guerrilla) {
         ProvinceView province = world.obtainEntityView(provinceId).getView(Province.class);
         long controllerId = province.controllerId();
         int access = this.access(world, countryId, controllerId, province.ownerId());
-        return (access & WarUtils.SAFE) != 0 || (controllerId == this.ecsConstants.rebels() && access == WarUtils.ENTER);
+        return (access & WarUtils.SAFE) != 0 || (access == WarUtils.ENTER && (guerrilla || controllerId == this.ecsConstants.rebels()));
     }
 
     private int access(World world, long countryId, long controllerId, long ownerId) {

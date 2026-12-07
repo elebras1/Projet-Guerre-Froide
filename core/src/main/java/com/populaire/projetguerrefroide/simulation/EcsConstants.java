@@ -26,6 +26,7 @@ import com.populaire.projetguerrefroide.component.TechnologyProductionView;
 import com.populaire.projetguerrefroide.component.TechnologyView;
 import com.populaire.projetguerrefroide.system.state.StateBudgetUtils;
 import com.populaire.projetguerrefroide.system.technology.PolicyModifier;
+import com.github.tommyettinger.ds.LongList;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.Query;
@@ -182,6 +183,7 @@ public class EcsConstants {
     private final boolean[] wageEarnerPopTypes;
     private final boolean[] incomeTaxExemptPopTypes;
     private final boolean[] conscriptPopTypes;
+    private final LongList regionIds = new LongList();
     private final float[] goodCosts;
     private final float[] civilianGoodCosts;
     private final long[] technologyIds;
@@ -376,6 +378,7 @@ public class EcsConstants {
         this.resolveTechnologies(ecsWorld);
         this.resolveRgoModes(ecsWorld);
         this.resolvePolitics(ecsWorld);
+        this.resolveRegions(ecsWorld);
         for (int k = 0; k < RGO_MECHANIZATION_COST_GOODS.length; k++) {
             this.mechanizationCostGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_COST_GOODS[k]);
         }
@@ -383,6 +386,15 @@ public class EcsConstants {
             this.mechanizationUpkeepGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_UPKEEP_GOODS[k]);
         }
         this.globalsResolved = true;
+    }
+
+    private void resolveRegions(World ecsWorld) {
+        this.regionIds.clear();
+        Query regionQuery = ecsWorld.query().with(this.regionTag).build();
+        regionQuery.each(regionId -> {
+            this.regionIds.add(regionId);
+        });
+        regionQuery.destruct();
     }
 
     private void resolvePolitics(World ecsWorld) {
@@ -686,6 +698,11 @@ public class EcsConstants {
     public boolean[] conscriptPopTypes() {
         this.requireGlobals();
         return this.conscriptPopTypes;
+    }
+
+    public LongList regionIds() {
+        this.requireGlobals();
+        return this.regionIds;
     }
 
     public float[] civilianGoodCosts() {
