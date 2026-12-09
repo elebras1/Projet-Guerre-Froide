@@ -54,15 +54,15 @@ public class Alignment extends UiWindow {
         this.bigUnButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_TV_UN_TGL, 462f, 17f, UiAnchor.UPPER_LEFT);
         this.bigUnButtonText = ui.label(this, "DIP_UN_SHORT", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 490f, 79f, 140f, 32f, Align.topRight, UiAnchor.UPPER_LEFT);
         this.neighboursButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_BTN_2_BTN, 450f, 135f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.neighboursButton, "DIP_NEIGHBOURS", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        ui.buttonLabel(this.neighboursButton, "DIP_NEIGHBOURS", FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
         this.neutralButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_BTN, 556f, 135f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.neutralButton, "DIP_NEUTRALS", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        ui.buttonLabel(this.neutralButton, "DIP_NEUTRALS", FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
         this.unrecognisedButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_BTN_2_BTN, 450f, 155f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.unrecognisedButton, "DIP_UNRECOGNISED", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        ui.buttonLabel(this.unrecognisedButton, "DIP_UNRECOGNISED", FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
         this.sovereignButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_BTN, 556f, 155f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.sovereignButton, "DIP_SOVEREIGN", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        ui.buttonLabel(this.sovereignButton, "DIP_SOVEREIGN", FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
         this.allButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_ALL_BTN, 79f, 135f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.allButton, "DIP_ALL", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        ui.buttonLabel(this.allButton, "DIP_ALL", FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
 
         this.bigUnButton.setDisabled(true);
         this.bigUnButton.setTouchable(Touchable.disabled);
@@ -87,7 +87,7 @@ public class Alignment extends UiWindow {
             float x = CONTINENT_START_X + (c % CONTINENTS_PER_ROW) * CONTINENT_STEP_X;
             float y = CONTINENT_START_Y + (c / CONTINENTS_PER_ROW) * CONTINENT_STEP_Y;
             Button continentButton = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_CONTINENT_BTN, x, y, UiAnchor.UPPER_LEFT);
-            ui.buttonLabel(continentButton, continentNames[c], FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+            ui.buttonLabel(continentButton, continentNames[c], FontsSkin.Styles.Label.ARIAL_11_BOLD_GLOW);
             this.filterButtons[5 + c] = continentButton;
             this.filterValues[5 + c] = FILTER_CONTINENT + c;
         }

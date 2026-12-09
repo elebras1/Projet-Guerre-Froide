@@ -144,12 +144,8 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
             this.response.set(provinceColor, ColorUtils.getGreyRGBA());
             return;
         }
-        DiplomaticRelationView relation = this.ecsWorld.obtainEntityView(playerCountryId).getMutView(DiplomaticRelation.class, ownerId);
-        if (relation != null) {
-            this.response.set(provinceColor, ColorUtils.getRedToGreenGradientRGBA(relation.value(), 200));
-        } else {
-            this.response.set(provinceColor, ColorUtils.getGreyRGBA());
-        }
+        int relation = DiplomacyUtils.relation(this.ecsWorld, playerCountryId, ownerId);
+        this.response.set(provinceColor, ColorUtils.getRedToGreenGradientRGBA(relation, 200));
     }
 
     private void colorPopulation(int provinceColor, ProvinceView province) {

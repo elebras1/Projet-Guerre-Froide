@@ -76,7 +76,7 @@ public class CountryInfo extends UiWindow {
         this.relationBar = ui.image(this, diplomacySkin, UiDiplomacySkin.Drawables.SURRENDER_PROGRESS, 105f, 37f, UiAnchor.UPPER_LEFT);
         this.relationBarOverlay = ui.image(this, diplomacySkin, UiDiplomacySkin.Drawables.DIPLOMACY_BAR_OVERLAY, 105f, 37f, UiAnchor.UPPER_LEFT);
         this.relationBarValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_DARK, 185f, 35f, 100f, 32f, Align.top, UiAnchor.UPPER_LEFT, 4f, 4f);
-        this.countryFlag = ui.flag(this, uiSkin, UiSkin.Drawables.FLAG_ALPHA2, UiSkin.Drawables.FLAG_OVERLAY, 27f, 5f, UiAnchor.UPPER_LEFT);
+        this.countryFlag = ui.flag(this, uiSkin, UiSkin.Drawables.FLAG_ALPHA, UiSkin.Drawables.FLAG_OVERLAY, 27f, 5f, UiAnchor.UPPER_LEFT);
         this.factionSymbolIcon = ui.image(this, newGameSkin, UiNewgameSkin.Drawables.ICON_FACTION_NONALIGNED, 333f, -1f, UiAnchor.UPPER_LEFT);
         this.diplostatusList = ui.list(this, UiScrollbarsSkin.Styles.Scrollpane.SHORT, 44f, 224f, 140f, 140f, UiAnchor.UPPER_LEFT, 2f, 4f, 4f, DiploStatusEntry::new);
         this.relationListWindow = ui.add(this, new RelationListWindow(ui), 42f, 186f, UiAnchor.UPPER_LEFT);
