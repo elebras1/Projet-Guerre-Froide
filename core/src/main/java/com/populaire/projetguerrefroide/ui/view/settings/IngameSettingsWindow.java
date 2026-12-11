@@ -51,9 +51,9 @@ public class IngameSettingsWindow extends UiWindow {
         this.settingsTab4 = ui.button(this, uiSkin, UiSkin.Styles.Button.SETTINGS_TAB_1_BTN, 262f, 65f, UiAnchor.UPPER_LEFT);
         ui.buttonLabel(this.settingsTab4, "CONTROLS", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.applyButton = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_OK_BTN, 188f, 530f, UiAnchor.UPPER_LEFT);
-        this.applyLabel = ui.label(this, "APPLY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 105f, 540f, 310f, 18f, Align.top, UiAnchor.UPPER_LEFT);
+        this.applyLabel = ui.buttonLabel(this.applyButton, "APPLY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE);
         this.backButton = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_CANCEL_BTN, 35f, 530f, UiAnchor.UPPER_LEFT);
-        this.backLabel = ui.label(this, "BACK", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED, -50f, 540f, 310f, 18f, Align.top, UiAnchor.UPPER_LEFT);
+        this.backLabel = ui.buttonLabel(this.backButton, "BACK", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED);
         ui.onClick(this.settingsTab1, () -> this.showTab(this.menuSettingsGAME));
         ui.onClick(this.settingsTab2, () -> this.showTab(this.menuSettingsVIDEO));
         ui.onClick(this.settingsTab3, () -> this.showTab(this.menuSettingsAUDIO));

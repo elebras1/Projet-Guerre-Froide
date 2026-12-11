@@ -63,7 +63,7 @@ public class FactoryBuild extends UiWindow {
         ui.buttonLabel(this.timeButton, "CONSTRUCTION_TIME", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.newFactoryListbox = ui.list(this, 28f, 148f, 749f, 372f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, rowUi -> new NewFactoryEntry(rowUi, uiCatalog, textFormat, drawables, listener));
         this.cancel = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_BACK_BTN, 113f, 523f, UiAnchor.UPPER_LEFT);
-        this.cancelLabel = ui.label(this, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK, 140f, 531f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.cancelLabel = ui.buttonLabel(this.cancel, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         ui.onClick(this.cancel, listener::onCloseBuildClicked);
         ui.onClick(this.nameButton, () -> this.sortBy(SORT_NAME));
         ui.onClick(this.inputButton, () -> this.sortBy(SORT_INPUT));

@@ -183,3 +183,5 @@ char id=251    x=30    y=82    width=15    height=23    xoffset=1     yoffset=3 
 char id=252    x=15    y=149   width=15    height=22    xoffset=1     yoffset=4     xadvance=11    page=0 #ü#
 char id=253    x=31    y=29    width=15    height=27    xoffset=1     yoffset=3     xadvance=11    page=0 #ý#
 char id=254    x=221   y=29    width=15    height=26    xoffset=1     yoffset=4     xadvance=11    page=0 #þ#
+kernings count=0
+metrics ascent=6 descent=-8 down=-34 capHeight=18 lineHeight=34 spaceXAdvance=4 xHeight=18

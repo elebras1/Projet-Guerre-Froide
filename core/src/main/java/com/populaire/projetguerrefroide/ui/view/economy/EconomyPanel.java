@@ -77,14 +77,11 @@ public class EconomyPanel extends UiWindow {
         ui.shortcut(this, this.closeButton, Input.Keys.ESCAPE);
         this.headline = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_30_GLOW_GREEN, 45f, 30f, -1f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.sliderCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 809f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.sliderCheckbox, "ECONOMY", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.sliderCheckboxLabel = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 809f, 73f, 91f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.sliderCheckboxLabel = ui.buttonLabel(this.sliderCheckbox, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.aiCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 900f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.aiCheckbox, "FINANCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.aiCheckboxLabel = ui.label(this, "FINANCES", FontsSkin.Styles.Label.JOCKEY_16_DARK, 900f, 73f, 78f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.aiCheckboxLabel = ui.buttonLabel(this.aiCheckbox, "FINANCES", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.resourceCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 978f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.resourceCheckbox, "RESOURCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.resourceCheckboxLabel = ui.label(this, "TRADE", FontsSkin.Styles.Label.JOCKEY_16_DARK, 978f, 73f, 78f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.resourceCheckboxLabel = ui.buttonLabel(this.resourceCheckbox, "TRADE", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         // name_button : GFX_filter_all (sans asset PGF)
         this.dIButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_DI_BTN, 505f, 78f, UiAnchor.UPPER_LEFT);
         this.populationButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_POP_BTN, 575f, 78f, UiAnchor.UPPER_LEFT);

@@ -60,8 +60,6 @@ public class Lobby extends UiWindow {
         this.bookmarksLabel = ui.buttonLabel(this.newgameTab, "HISTORICAL_START", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.savedgameTab = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.TAB_BTN, 136f, 10f, UiAnchor.UPPER_LEFT);
         this.savedgamesLabel = ui.buttonLabel(this.savedgameTab, "SAVED_GAMES", FontsSkin.Styles.Label.JOCKEY_16_DARK);
-        this.newgameTab.getCell(this.bookmarksLabel).padBottom(9f);
-        this.savedgameTab.getCell(this.savedgamesLabel).padBottom(9f);
         // front_doomsday_clock : GFX_frontend_doomsday_clock (Doomsday Clock écartée du projet)
         this.frontendSelectedScenarioBg = ui.image(this, newGameSkin, UiNewgameSkin.Drawables.SELECTED_SCENARIO_BG, -220f, -2f, UiAnchor.CENTER_UP);
         this.yearLabel = ui.label(this, "TITLE_SELECT_NATION", FontsSkin.Styles.Label.JOCKEY_18_BLACK, -288f, 19f, 600f, 30f, Align.top, UiAnchor.CENTER_UP, 4f, 4f);
@@ -77,10 +75,8 @@ public class Lobby extends UiWindow {
         this.options = ui.add(this, new LobbyOptions(ui), -290f, 200f, UiAnchor.UPPER_RIGHT);
         this.backButton = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.GEN_BTN, 304f, -53f, UiAnchor.CENTER_DOWN);
         this.backLabel = ui.buttonLabel(this.backButton, "BACK", FontsSkin.Styles.Label.JOCKEY_16_DARK);
-        this.backButton.getCell(this.backLabel).padBottom(8f);
         this.playButton = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.PLAY_BTN, 281f, -177f, UiAnchor.CENTER_DOWN);
         this.playLabel = ui.buttonLabel(this.playButton, "PLAY", FontsSkin.Styles.Label.JOCKEY_24_GLOW_BLUE);
-        this.playButton.getCell(this.playLabel).padBottom(7f);
         this.chatlog = ui.list(this, -506f, -163f, 722f, 120f, UiAnchor.CENTER_DOWN, 0f, 0f, 0f, LobbyChatText::new);
         this.multiplayer.setVisible(multiplayerMode);
         this.bookmarks.setVisible(true);

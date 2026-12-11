@@ -29,6 +29,6 @@ public class MinisterSelectWin extends UiWindow {
         this.ministerListSelectNew = ui.list(this, 73f, 152f, 568f, 360f, UiAnchor.UPPER_LEFT, -2f, 0f, 0f, UiWindow::new);
         this.backButton = ui.image(this, politicsSkin, UiPoliticsSkin.Drawables.POLITICS_BACKBTN, 54f, 515f, UiAnchor.UPPER_LEFT);
         this.cancel = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POL_BIG_BTN, 122f, 521f, UiAnchor.UPPER_LEFT);
-        this.cancelLabel = ui.label(this, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK, 91f, 530f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.cancelLabel = ui.buttonLabel(this.cancel, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK);
     }
 }

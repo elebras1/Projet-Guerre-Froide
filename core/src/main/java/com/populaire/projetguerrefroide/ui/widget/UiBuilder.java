@@ -103,6 +103,13 @@ public class UiBuilder {
         return label;
     }
 
+    public Label ellipsisButtonLabel(Button button, String key, String font) {
+        Label label = this.buttonLabel(button, key, font);
+        label.setEllipsis(true);
+        button.getCell(label).minWidth(0f);
+        return label;
+    }
+
     public Label label(Group parent, String key, String font, float x, float y, float width, float height, int align, UiAnchor anchor) {
         return this.label(parent, key, font, x, y, width, height, align, anchor, 0f, 0f);
     }

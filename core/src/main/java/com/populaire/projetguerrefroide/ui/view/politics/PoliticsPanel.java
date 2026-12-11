@@ -184,9 +184,9 @@ public class PoliticsPanel extends UiWindow {
         this.militancyLabel = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 406f, 674f, 143f, 28f, Align.center, UiAnchor.UPPER_LEFT);
         this.consciousnessLabel = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 570f, 674f, 143f, 28f, Align.center, UiAnchor.UPPER_LEFT);
         this.liberateCountry = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POL_BIG_BTN, 404f, 672f, UiAnchor.UPPER_LEFT);
-        this.liberateLabel = ui.label(this, "LIBERATE_COUNTRY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 372f, 680f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.liberateLabel = ui.buttonLabel(this.liberateCountry, "LIBERATE_COUNTRY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.createPuppet = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POL_BIG_BTN, 568f, 672f, UiAnchor.UPPER_LEFT);
-        this.puppetLabel = ui.label(this, "CREATE_PUPPET", FontsSkin.Styles.Label.JOCKEY_16_DARK, 536f, 680f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.puppetLabel = ui.buttonLabel(this.createPuppet, "CREATE_PUPPET", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.ministerSelectWin = ui.add(this, new MinisterSelectWin(ui), -21f, -8f, UiAnchor.UPPER_LEFT);
         this.ministerSelectWin.setVisible(false);
         this.puppetSelect = ui.add(this, new PuppetSelect(ui), -15f, -8f, UiAnchor.UPPER_LEFT);
@@ -210,9 +210,7 @@ public class PoliticsPanel extends UiWindow {
         this.ideasLabel.setVisible(false);
         this.ideasListbox.setVisible(false);
         this.liberateCountry.setVisible(false);
-        this.liberateLabel.setVisible(false);
         this.createPuppet.setVisible(false);
-        this.puppetLabel.setVisible(false);
         ui.onClick(this.closeButton, listener::onClosePoliticsPanelClicked);
 
         Catalog catalog = uiCatalog.catalog();

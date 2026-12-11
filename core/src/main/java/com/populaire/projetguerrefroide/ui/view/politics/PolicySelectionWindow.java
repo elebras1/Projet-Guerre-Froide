@@ -27,6 +27,6 @@ public class PolicySelectionWindow extends UiWindow {
         this.category = ui.label(this, "country name!", FontsSkin.Styles.Label.ARIAL12_BOLD, 296f, 88f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
         this.policyList = ui.list(this, 167f, 120f, 430f, 390f, UiAnchor.UPPER_LEFT, 2f, 0f, 0f, UiWindow::new);
         this.cancel = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.BUTTON_212WIDE_BTN, 294f, 508f, UiAnchor.UPPER_LEFT);
-        this.cancel5Label = ui.label(this, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK, 91f, 530f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.cancel5Label = ui.buttonLabel(this.cancel, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK);
     }
 }

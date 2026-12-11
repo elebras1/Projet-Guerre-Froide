@@ -43,9 +43,9 @@ public class GotoWindow extends UiWindow {
         this.gotoBox = ui.image(this, gotoSkin, UiGotoSkin.Drawables.BG_FIND_PROVINCE, 0f, 0f, UiAnchor.UPPER_LEFT);
         this.provinces = ui.list(this, 17f, 109f, 287f, 259f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, ProvinceGotoEntry::new);
         this.gotoActor = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_OK_BTN, 174f, 389f, UiAnchor.UPPER_LEFT);
-        this.gotoBtnLabel = ui.label(this, "GOTO_GOTO", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 164f, 398f, 161f, 24f, Align.top, UiAnchor.UPPER_LEFT);
+        this.gotoBtnLabel = ui.buttonLabel(this.gotoActor, "GOTO_GOTO", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE);
         this.cancel = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_CANCEL_BTN, 21f, 389f, UiAnchor.UPPER_LEFT);
-        this.cancelBtnLabel = ui.label(this, "GOTO_CANCEL", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED, 11f, 398f, 161f, 24f, Align.top, UiAnchor.UPPER_LEFT);
+        this.cancelBtnLabel = ui.buttonLabel(this.cancel, "GOTO_CANCEL", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED);
         this.gotoText = ui.label(this, "GOTO_LIST_BOX", FontsSkin.Styles.Label.JOCKEY_24, 73f, 20f, 190f, 18f, Align.top, UiAnchor.UPPER_LEFT);
         this.gotoEdit = ui.textField(this, null, null, "", FontsSkin.Styles.Label.JOCKEY_14, 25f, 69f, 280f, 20f, UiAnchor.UPPER_LEFT, 0f, 0f);
         ui.onChange(this.gotoEdit, () -> this.onSearch.run());
