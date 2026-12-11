@@ -76,6 +76,7 @@ public class UiResources {
         assetManager.load(Skins.FONTS, Skin.class);
         assetManager.load(Skins.UI_SCROLLBARS, Skin.class);
         assetManager.load(Skins.UI_MAINMENU, Skin.class);
+        assetManager.load(Skins.UI_MAINMENU_IG, Skin.class);
         assetManager.load(Skins.UI_NEWGAME, Skin.class);
         assetManager.finishLoading();
     }
@@ -83,7 +84,6 @@ public class UiResources {
     public void loadGameAssets(AssetManager assetManager) {
         assetManager.load(Skins.FLAGS, Skin.class);
         assetManager.load(Skins.PORTRAITS, Skin.class);
-        assetManager.load(Skins.UI_MAINMENU_IG, Skin.class);
         assetManager.load(Skins.UI_POPUP, Skin.class);
         assetManager.load(Skins.UI_TOPBAR, Skin.class);
         assetManager.load(Skins.UI_MINIMAP, Skin.class);
