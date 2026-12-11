@@ -28,11 +28,11 @@ public class SettingsAudioTab extends UiWindow {
         Skin mainMenuSkin = ui.skin(Skins.UI_MAINMENU);
         this.audioBackground = ui.image(this, mainMenuSkin, UiMainmenuSkin.Drawables.FRONTEND_SETTINGS_AUDIO_BG, 0f, 0f, UiAnchor.UPPER_LEFT);
         this.mastervolumeLabel = ui.label(this, "MASTER_VOLUME", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 31f, 103f, 306f, 18f, Align.top, UiAnchor.UPPER_LEFT);
-        this.mastervolumeSlider = ui.slider(this, 33f, 131f, 305f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
+        this.mastervolumeSlider = ui.slider(this, 39f, 139f, 292f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
         this.effectvolumeLabel = ui.label(this, "EFFECT_VOLUME", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 31f, 164f, 306f, 18f, Align.top, UiAnchor.UPPER_LEFT);
-        this.effectvolumeSlider = ui.slider(this, 33f, 192f, 305f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
+        this.effectvolumeSlider = ui.slider(this, 39f, 200f, 292f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
         this.musicvolumeLabel = ui.label(this, "MUSIC_VOLUME", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 31f, 225f, 306f, 18f, Align.top, UiAnchor.UPPER_LEFT);
-        this.musicvolumeSlider = ui.slider(this, 33f, 253f, 305f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
+        this.musicvolumeSlider = ui.slider(this, 39f, 261f, 292f, 12f, UiAnchor.UPPER_LEFT, 0f, 100f, 1f, 20f);
         ui.onChange(this.mastervolumeSlider, () -> {
             this.settings.setMasterVolume((short) this.mastervolumeSlider.getValue());
             this.applyVolumes();

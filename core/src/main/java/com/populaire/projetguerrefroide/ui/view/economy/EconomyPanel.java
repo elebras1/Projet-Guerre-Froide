@@ -93,8 +93,8 @@ public class EconomyPanel extends UiWindow {
         this.regionsListbox = ui.list(this, -210f, 108f, 980f, 450f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, rowUi -> new RegionBlock(rowUi, uiCatalog, textFormat, this.drawables, listener, this.collapsedRegions));
         this.resourceView = ui.add(this, new EconomyResourceView(ui, textFormat, this.drawables, this::showSelectedGood), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.resourceView.setVisible(false);
-        this.resourceName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 811f, 105f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 830f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.resourceName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 813f, 105f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 835f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.sliderView = ui.add(this, new EconomySliderView(ui, textFormat), 786f, 64f, UiAnchor.UPPER_LEFT);
         this.sliderView.setVisible(false);
         this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat), 784f, 64f, UiAnchor.UPPER_LEFT);

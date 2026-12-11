@@ -172,7 +172,7 @@ public class TopBar extends UiWindow {
         // doomsday_clock_overlay : GFX_doomsday_clock_overlay (Doomsday Clock écartée du projet)
         this.playerFlag = ui.flag(this, uiSkin, UiSkin.Drawables.FLAG_ALPHA, UiSkin.Drawables.FLAG_OVERLAY, 37f, 49f, UiAnchor.UPPER_LEFT);
         this.prestigeBg = ui.image(this, topbarSkin, UiTopbarSkin.Drawables.PRESTIGE, 5f, 60f, UiAnchor.UPPER_LEFT);
-        this.ranking = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_18_YELLOW, 10f, 85f, 40f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.ranking = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_18_YELLOW, 10f, 84f, 51f, 20f, Align.top, UiAnchor.UPPER_LEFT);
         this.speedStates = new Drawable[SPEED_STATES];
         for (int state = 0; state < SPEED_STATES; state++) {
             this.speedStates[state] = topbarSkin.getDrawable("speed_indicator_slice_" + state);

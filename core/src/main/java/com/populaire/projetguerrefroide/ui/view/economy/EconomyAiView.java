@@ -51,8 +51,8 @@ public class EconomyAiView extends UiWindow {
         this.text = new CharArray(32);
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
         this.bgAi = ui.image(this, economySkin, UiEconomySkin.Drawables.BG_ECO_AI, 15f, 43f, UiAnchor.UPPER_LEFT);
-        this.infraOptions = ui.label(this, "INVESTMENTS_LABEL", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 32f, 45f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT);
-        this.publicFinances = ui.label(this, "PUBLIC_FINANCES", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 32f, 195f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.infraOptions = ui.label(this, "INVESTMENTS_LABEL", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 29f, 45f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.publicFinances = ui.label(this, "PUBLIC_FINANCES", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 29f, 195f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.stateFund = ui.label(this, "INVESTMENT_STATE_FUND", FontsSkin.Styles.Label.JOCKEY_14_DARK, 38f, 75f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.privateFund = ui.label(this, "INVESTMENT_PRIVATE_FUND", FontsSkin.Styles.Label.JOCKEY_14_DARK, 38f, 104f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.workersFund = ui.label(this, "INVESTMENT_WORKERS_FUND", FontsSkin.Styles.Label.JOCKEY_14_DARK, 38f, 133f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
@@ -65,8 +65,8 @@ public class EconomyAiView extends UiWindow {
         this.upgradeOptionCheck = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_AIKNOB_TGL, 209f, 153f, UiAnchor.UPPER_LEFT);
         this.unitOptionCheck = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_AIKNOB_TGL, 209f, 216f, UiAnchor.UPPER_LEFT);
         this.installationOptionCheck = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_AIKNOB_TGL, 209f, 245f, UiAnchor.UPPER_LEFT);
-        this.treasury = ui.label(this, "TREASURY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 32f, 287f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
-        this.treasuryValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16, -40f, 287f, 300f, 64f, Align.topRight, UiAnchor.UPPER_LEFT);
+        this.treasury = ui.label(this, "TREASURY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 29f, 287f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.treasuryValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16, -49f, 287f, 300f, 64f, Align.topRight, UiAnchor.UPPER_LEFT);
         this.sitesListbox = ui.list(this, 32f, 330f, 225f, 300f, UiAnchor.UPPER_LEFT, 15f, 0f, 0f, rowUi -> new AiBuildingEntry(rowUi, uiCatalog));
         this.factoriesOptionCheck.setVisible(false);
         this.specialOptionCheck.setVisible(false);

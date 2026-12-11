@@ -38,7 +38,7 @@ public class LawSelectionWindow extends UiWindow {
         this.trackCover.setSize(15f, HEIGHT - 72f - 72f + 4f);
         this.category = ui.label(this, "LAW_CATEGORY", FontsSkin.Styles.Label.JOCKEY_18_BLUE, 92f, 21f, 500f, 20f, Align.top, UiAnchor.UPPER_LEFT);
         this.enactmentTime = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 92f, 58f, 500f, 14f, Align.top, UiAnchor.UPPER_LEFT);
-        this.lawList = ui.list(this, 20f, 76f, 551f, 272f, UiAnchor.UPPER_LEFT, 6f, 0f, 0f, PossibleLawEntry::new);
+        this.lawList = ui.list(this, 20f, 76f, 616f, 272f, UiAnchor.UPPER_LEFT, 6f, 0f, 0f, PossibleLawEntry::new);
         this.status = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 26f, 356f, 632f, 52f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.status.setWrap(true);
         this.statusStyle = ui.font(FontsSkin.Styles.Label.JOCKEY_14);
