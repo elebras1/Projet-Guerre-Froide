@@ -20,12 +20,10 @@ import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.widget.CursorManager;
 
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class UiResources {
     private static final List<String> LANGUAGES_WITH_OWN_FONTS = List.of("RUSSIAN", "CHINESE", "ARABIC");
-    private static final Pattern FONT_SIZE = Pattern.compile("(_[0-9]{2})");
+    private static final String LANGUAGE_FONTS_SKIN = "generated-skins/fonts/%1$s/%1$s.json";
     private final ConfigurationDao configurationDao;
     private final LocalisationDao localisationDao;
     private final AudioDao audioDao;
@@ -44,31 +42,31 @@ public class UiResources {
         Settings settings = this.configurationDao.loadSettings();
         AudioContext audioContext = new AudioContext(settings, this.audioDao.readSongs());
         Skin skinFonts = assetManager.get(Skins.FONTS);
-        this.applyLanguageFonts(skinFonts, settings.getLanguage());
+        this.applyLanguageFonts(assetManager, skinFonts, settings.getLanguage());
         return new UiContext(bookmark, assetManager, cursorManager, audioContext, settings, skinFonts);
     }
 
-    private void applyLanguageFonts(Skin skinFonts, String language) {
+    private void applyLanguageFonts(AssetManager assetManager, Skin skinFonts, String language) {
         if (!LANGUAGES_WITH_OWN_FONTS.contains(language)) {
             return;
         }
 
-        for (ObjectMap.Entry<String, LabelStyle> style : skinFonts.getAll(LabelStyle.class)) {
-            String languageFont = this.languageFont(style.key, language);
-            if (skinFonts.has(languageFont, BitmapFont.class)) {
-                style.value.font = skinFonts.getFont(languageFont);
+        String languageSkinName = LANGUAGE_FONTS_SKIN.formatted(language.toLowerCase());
+        assetManager.load(languageSkinName, Skin.class);
+        assetManager.finishLoading();
+        Skin languageFonts = assetManager.get(languageSkinName);
+        for (ObjectMap.Entry<String, BitmapFont> font : skinFonts.getAll(BitmapFont.class)) {
+            if (!languageFonts.has(font.key, BitmapFont.class)) {
+                continue;
+            }
+
+            BitmapFont languageFont = languageFonts.getFont(font.key);
+            for (ObjectMap.Entry<String, LabelStyle> style : skinFonts.getAll(LabelStyle.class)) {
+                if (style.value.font == font.value) {
+                    style.value.font = languageFont;
+                }
             }
         }
-    }
-
-    private String languageFont(String styleName, String language) {
-        String fontSize = "_16";
-        Matcher matcher = FONT_SIZE.matcher(styleName);
-        if (matcher.find()) {
-            fontSize = matcher.group(1);
-        }
-
-        return language.toLowerCase() + fontSize;
     }
 
     public void loadInitialAssets(AssetManager assetManager) {
