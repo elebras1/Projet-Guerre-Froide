@@ -7,10 +7,8 @@ import com.badlogic.gdx.utils.GdxNativesLoader;
 
 import java.io.File;
 
-import static org.junit.jupiter.api.Assertions.fail;
-
-public final class TestGdxFiles {
-    private TestGdxFiles() {
+public final class HeadlessGdxFiles {
+    private HeadlessGdxFiles() {
     }
 
     public static void install() {
@@ -69,7 +67,7 @@ public final class TestGdxFiles {
         };
 
         if (!Gdx.files.internal("common/bookmark.json").exists()) {
-            fail("Assets not found. Run the test through Gradle (`./gradlew :lwjgl3:test`) "
+            throw new IllegalStateException("Assets not found. Run through Gradle (`./gradlew :lwjgl3:test`, `./gradlew :lwjgl3:bench`) "
                 + "so the working directory points to the 'assets' folder.");
         }
     }

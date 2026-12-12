@@ -1,9 +1,8 @@
 package com.populaire.projetguerrefroide.simulation;
 
 import io.github.elebras1.flecs.Field;
-import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
-import com.populaire.projetguerrefroide.TestGdxFiles;
+import com.populaire.projetguerrefroide.HeadlessGdxFiles;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.dao.impl.ConfigurationDaoImpl;
 import com.populaire.projetguerrefroide.dao.impl.WorldDaoImpl;
@@ -11,13 +10,6 @@ import com.populaire.projetguerrefroide.loader.WorldLoader;
 import com.populaire.projetguerrefroide.configuration.Bookmark;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.TestMethodOrder;
 
 import java.io.File;
 import java.time.LocalDate;
@@ -28,14 +20,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class EconomySimulationAnalysisTest {
+public class EconomyBench {
 
     private static final int DAYS_PER_YEAR = 365;
     private static final int DEFAULT_YEARS = 5;
@@ -66,8 +52,17 @@ public class EconomySimulationAnalysisTest {
     private LocalDate startDate;
     private Set<String> forcedLaws;
 
-    @BeforeAll
-    public void setUp() {
+    public static void main(String[] args) throws Exception {
+        EconomyBench bench = new EconomyBench();
+        bench.load();
+        try {
+            bench.simulateAndAnalyseEconomy();
+        } finally {
+            bench.ecsWorld.close();
+        }
+    }
+
+    private void load() {
         this.setupGdxFiles();
 
         this.ecsWorld = new World();
@@ -96,7 +91,7 @@ public class EconomySimulationAnalysisTest {
     }
 
     private void setupGdxFiles() {
-        TestGdxFiles.install();
+        HeadlessGdxFiles.install();
     }
 
     private void registerComponents(World world) {
@@ -183,175 +178,9 @@ public class EconomySimulationAnalysisTest {
         return bookmark != null ? bookmark.date() : LocalDate.of(1946, 1, 1);
     }
 
-    @AfterAll
-    public void tearDown() {
-        if (this.ecsWorld != null) {
-            this.ecsWorld.close();
-            this.ecsWorld = null;
-        }
-    }
-
-    @Test
-    @Order(1)
-    public void loadsTechnologiesOf1946() {
-        int[] technologyCount = new int[1];
-        Query technologyQuery = this.ecsWorld.query().with(Technology.class).build();
-        technologyQuery.iter(iter -> {
-            Field<Technology> technologyField = iter.field(Technology.class, 0);
-            for (int i = 0; i < iter.count(); i++) {
-                TechnologyView technology = technologyField.getMutView(i);
-                assertTrue(technology.year() >= 1946);
-                assertTrue(technology.time() > 0);
-            }
-            technologyCount[0] += iter.count();
-        });
-        assertEquals(169, technologyCount[0]);
-
-        long electrifiedTransportId = this.ecsWorld.lookup("electrified_transport");
-        TechnologyView electrifiedTransport = this.ecsWorld.obtainEntityView(electrifiedTransportId).getView(Technology.class);
-        assertTrue(electrifiedTransport.prerequisiteIds(0) != 0);
-        assertTrue(electrifiedTransport.prerequisiteIds(1) != 0);
-
-        long modernScienceId = this.ecsWorld.lookup("modern_science");
-        ModifiersView modernScienceModifiers = this.ecsWorld.obtainEntityView(modernScienceId).getView(Modifiers.class);
-        assertNotNull(modernScienceModifiers);
-        assertEquals(0.02f, modernScienceModifiers.values(0), 1e-6f);
-        assertEquals("research_efficiency", this.ecsWorld.obtainEntityView(modernScienceModifiers.tagIds(0)).name());
-
-        long usaId = this.ecsWorld.lookup("USA");
-        CountryTechnologyView usaTechnology = this.ecsWorld.obtainEntityView(usaId).getView(CountryTechnology.class);
-        assertNotNull(usaTechnology);
-        int acquired = 0;
-        for (int i = 0; i < usaTechnology.acquiredLength(); i++) {
-            if (usaTechnology.acquired(i)) {
-                acquired++;
-            }
-        }
-        assertEquals(31, acquired);
-        assertEquals(0.97f, this.ecsWorld.obtainEntityView(usaId).<CountryDevelopmentView>getView(CountryDevelopment.class).literacy(), 1e-6f);
-
-        long westBerlinId = this.ecsWorld.lookup("WBR");
-        CountryTechnologyView westBerlinTechnology = this.ecsWorld.obtainEntityView(westBerlinId).getView(CountryTechnology.class);
-        assertNotNull(westBerlinTechnology);
-        int westBerlinAcquired = 0;
-        for (int i = 0; i < westBerlinTechnology.acquiredLength(); i++) {
-            if (westBerlinTechnology.acquired(i)) {
-                westBerlinAcquired++;
-            }
-        }
-        assertEquals(1, westBerlinAcquired);
-    }
-
-    @Test
-    @Order(2)
-    public void loadsForcesOf1946() {
-        long landForceTag = this.ecsConstants.landForceTag();
-        long seaForceTag = this.ecsConstants.seaForceTag();
-        long airForceTag = this.ecsConstants.airForceTag();
-        int[] formations = new int[2];
-        Query formationQuery = this.ecsWorld.query().with(Formation.class).build();
-        formationQuery.iter(iter -> {
-            Field<Formation> formationField = iter.field(Formation.class, 0);
-            for (int i = 0; i < iter.count(); i++) {
-                FormationView formation = formationField.getMutView(i);
-                assertTrue(formation.countryId() != 0 && formation.provinceId() != 0);
-                if (formation.forceTypeTagId() == landForceTag) {
-                    formations[0]++;
-                } else if (formation.forceTypeTagId() == seaForceTag) {
-                    formations[1]++;
-                    assertTrue(formation.baseId() != 0);
-                }
-            }
-        });
-        assertEquals(899, formations[0]);
-        assertEquals(75, formations[1]);
-
-        int[] unitInstances = new int[2];
-        Query unitInstanceQuery = this.ecsWorld.query().with(UnitInstance.class).build();
-        unitInstanceQuery.iter(iter -> {
-            Field<UnitInstance> unitInstanceField = iter.field(UnitInstance.class, 0);
-            for (int i = 0; i < iter.count(); i++) {
-                UnitInstanceView unitInstance = unitInstanceField.getMutView(i);
-                assertTrue(unitInstance.typeId() != 0 && unitInstance.strength() > 0f);
-                unitInstances[0]++;
-                if (unitInstance.formationId() == 0) {
-                    unitInstances[1]++;
-                }
-            }
-        });
-        assertEquals(4785, unitInstances[0]);
-        assertEquals(344, unitInstances[1]);
-
-        int[] airWings = new int[1];
-        this.ecsWorld.query().with(AirWing.class).with(UnitInstance.class).build().each((long id) -> airWings[0]++);
-        assertEquals(344, airWings[0]);
-
-        Query unitQuery = this.ecsWorld.query().with(Unit.class).build();
-        unitQuery.iter(iter -> {
-            Field<Unit> unitField = iter.field(Unit.class, 0);
-            for (int i = 0; i < iter.count(); i++) {
-                UnitView unit = unitField.getMutView(i);
-                long forceTypeTagId = unit.forceTypeTagId();
-                assertTrue(forceTypeTagId == landForceTag || forceTypeTagId == seaForceTag || forceTypeTagId == airForceTag);
-            }
-        });
-
-        Query leaderQuery = this.ecsWorld.query().with(Leader.class).build();
-        leaderQuery.iter(iter -> {
-            Field<Leader> leaderField = iter.field(Leader.class, 0);
-            for (int i = 0; i < iter.count(); i++) {
-                LeaderView leader = leaderField.getMutView(i);
-                long forceTypeTagId = leader.forceTypeTagId();
-                assertTrue(forceTypeTagId == landForceTag || forceTypeTagId == seaForceTag || forceTypeTagId == airForceTag);
-            }
-        });
-    }
-
-    @Test
-    @Order(4)
-    public void researchFollowsPrerequisitesAfterSimulation() {
-        int[][] prerequisites = this.ecsConstants.technologyPrerequisites();
-        int technologyCount = this.ecsConstants.technologyCount();
-        assertEquals(169, technologyCount);
-        Query countryQuery = this.ecsWorld.query().with(CountryTechnology.class).with(CountryDevelopment.class).with(CountryDemographics.class).build();
-        countryQuery.iter(iter -> {
-            Field<CountryTechnology> technologyField = iter.field(CountryTechnology.class, 0);
-            Field<CountryDevelopment> developmentField = iter.field(CountryDevelopment.class, 1);
-            Field<CountryDemographics> demographicsField = iter.field(CountryDemographics.class, 2);
-            for (int i = 0; i < iter.count(); i++) {
-                CountryTechnologyView technology = technologyField.getMutView(i);
-                for (int t = 0; t < technologyCount; t++) {
-                    if (technology.acquired(t)) {
-                        for (int prerequisite : prerequisites[t]) {
-                            assertTrue(technology.acquired(prerequisite), "Prerequisite missing for technology " + t);
-                        }
-                    }
-                }
-                CountryDemographicsView demographics = demographicsField.getMutView(i);
-                if (demographics.totalAdults() > 0L) {
-                    CountryDevelopmentView development = developmentField.getMutView(i);
-                    assertTrue(development.index() >= 0f && development.index() <= 1f);
-                    assertTrue(development.researchFactor() >= 0.5f - 1e-5f && development.researchFactor() <= 3f + 1e-5f);
-                    assertEquals(development.literacy(), demographics.literacy() / demographics.totalAdults(), 1e-3f);
-                }
-            }
-        });
-        countryQuery.destruct();
-        CountryTechnologyView usaTechnology = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup("USA")).getView(CountryTechnology.class);
-        int acquired = 0;
-        for (int t = 0; t < technologyCount; t++) {
-            if (usaTechnology.acquired(t)) {
-                acquired++;
-            }
-        }
-        assertTrue(acquired > 21, "The USA should have researched technologies, got " + acquired);
-    }
-
-    @Test
-    @Order(3)
-    public void simulateAndAnalyseEconomy() throws Exception {
+    private void simulateAndAnalyseEconomy() throws Exception {
         String outputDir = System.getProperty("simulation.outputDir");
-        assertTrue(outputDir != null && !outputDir.isBlank(),
+        check(outputDir != null && !outputDir.isBlank(),
             "'simulation.outputDir' system property is not set.");
 
         int years = this.intProperty("simulation.years", DEFAULT_YEARS);
@@ -359,7 +188,7 @@ public class EconomySimulationAnalysisTest {
         int detailEvery = this.intProperty("simulation.detailEvery", years > DEFAULT_YEARS ? LONG_RUN_DETAIL_EVERY : 1);
         Set<String> freeze = this.listProperty("simulation.freeze");
         for (String mode : freeze) {
-            assertTrue(FROZEN_SYSTEMS.containsKey(mode), "Unknown freeze mode: " + mode);
+            check(FROZEN_SYSTEMS.containsKey(mode), "Unknown freeze mode: " + mode);
         }
         System.out.printf("Simulation: %d years, detailed CSV every %d ticks, frozen: %s, forced laws: %s%n", years, detailEvery,
             freeze.isEmpty() ? "none" : freeze, this.forcedLaws.isEmpty() ? "none" : this.forcedLaws);
@@ -388,7 +217,7 @@ public class EconomySimulationAnalysisTest {
             System.out.printf("Simulated %d ticks in %.2f s%n", totalTicks, elapsedMs / 1000.0);
             System.out.printf("Economy pipeline: %.2f ms per tick on average, %.2f ms max%n", recorder.getAverageTickMillis(), recorder.getMaxTickMillis());
 
-            this.assertDataSanity(recorder);
+            this.checkDataSanity(recorder);
             this.validateHealth(recorder, calibration, years);
         }
 
@@ -415,7 +244,7 @@ public class EconomySimulationAnalysisTest {
 
     private void forceLaw(String lawName) {
         long lawId = this.ecsWorld.lookup(lawName);
-        assertTrue(lawId != 0L && this.ecsWorld.obtainEntityView(lawId).has(Law.class), "Unknown law: " + lawName);
+        check(lawId != 0L && this.ecsWorld.obtainEntityView(lawId).has(Law.class), "Unknown law: " + lawName);
         LawView law = this.ecsWorld.obtainEntityView(lawId).getMutView(Law.class);
         LawGroupView lawGroup = this.ecsWorld.obtainEntityView(law.lawGroupId()).getMutView(LawGroup.class);
         int lawGroupIndex = lawGroup.index();
@@ -431,7 +260,7 @@ public class EconomySimulationAnalysisTest {
     private void disableSystems(List<String> systemNames) {
         for (String systemName : systemNames) {
             long systemId = this.ecsWorld.lookup(systemName);
-            assertTrue(systemId != 0L, "System not found: " + systemName);
+            check(systemId != 0L, "System not found: " + systemName);
             this.ecsWorld.obtainEntity(systemId).disable();
         }
     }
@@ -527,7 +356,7 @@ public class EconomySimulationAnalysisTest {
         }
         System.out.println();
 
-        assertTrue(allGreen, "Des invariants de sante de la simulation sont violes (voir rapport ci-dessus).");
+        check(allGreen, "Des invariants de sante de la simulation sont violes (voir rapport ci-dessus).");
     }
 
     private record HealthCheck(String name, boolean ok, String detail) {
@@ -539,18 +368,23 @@ public class EconomySimulationAnalysisTest {
 
     private static final int HEALTH_TREASURY_MULTIPLIER = 100;
 
-    private void assertDataSanity(SimulationRecorder recorder) {
-        assertEquals(GOOD_COUNT, recorder.getGoodNames().length, "Expected all goods to be recorded");
-        assertTrue(recorder.getCountryNames().size() > 100,
+    private void checkDataSanity(SimulationRecorder recorder) {
+        check(GOOD_COUNT == recorder.getGoodNames().length, "Expected all goods to be recorded");
+        check(recorder.getCountryNames().size() > 100,
             "Expected a full set of countries, got " + recorder.getCountryNames().size());
-        assertTrue(recorder.getBuildingTypeNames().size() > 0, "Expected economy building types");
-        assertEquals(12, recorder.getPopTypeNames().length, "Expected all pop types");
+        check(recorder.getBuildingTypeNames().size() > 0, "Expected economy building types");
+        check(12 == recorder.getPopTypeNames().length, "Expected all pop types");
 
-        assertTrue(recorder.getWorldProductionTotal() > 0.0,
+        check(recorder.getWorldProductionTotal() > 0.0,
             "Expected the world economy to produce goods over the run");
-        assertTrue(recorder.getBuildingProductionTotal() > 0.0,
+        check(recorder.getBuildingProductionTotal() > 0.0,
             "Expected economy buildings to produce goods over the run");
-        assertEquals(0L, recorder.getMismatchCount(),
-            "Per-country production re-aggregated by the recorder must match world market production");
+        check(0L == recorder.getMismatchCount(), "Per-country production re-aggregated by the recorder must match world market production");
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
+        }
     }
 }

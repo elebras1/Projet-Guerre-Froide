@@ -1,6 +1,6 @@
 package com.populaire.projetguerrefroide.simulation;
 
-import com.populaire.projetguerrefroide.TestGdxFiles;
+import com.populaire.projetguerrefroide.HeadlessGdxFiles;
 import com.populaire.projetguerrefroide.component.Battle;
 import com.populaire.projetguerrefroide.component.CountryBudget;
 import com.populaire.projetguerrefroide.component.CountryBudgetView;
@@ -35,8 +35,6 @@ import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -46,18 +44,21 @@ import java.time.LocalDate;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class CivilWarProbeTest {
+public class CivilWarProbe {
     private World ecsWorld;
     private EcsConstants ecsConstants;
 
-    @AfterEach
-    public void closeWorld() {
-        this.ecsWorld.close();
+    public static void main(String[] args) throws IOException {
+        CivilWarProbe probe = new CivilWarProbe();
+        try {
+            probe.run();
+        } finally {
+            probe.ecsWorld.close();
+        }
     }
 
-    @Test
-    public void probeCivilWar() throws IOException {
-        TestGdxFiles.install();
+    private void run() throws IOException {
+        HeadlessGdxFiles.install();
         this.ecsWorld = new World();
         ComponentRegistry.register(this.ecsWorld);
         SimulationContext simulationContext = new SimulationContext(this.ecsWorld);
@@ -66,7 +67,7 @@ public class CivilWarProbeTest {
         new CommandService(simulationContext, economyPipelines, new SimulationState(), new EventRing(16));
         new WorldLoader(new WorldDaoImpl()).createWorld(simulationContext);
         economyPipelines.initialize();
-        int days = Integer.parseInt(System.getenv().getOrDefault("PROBE_DAYS", "600"));
+        int days = Integer.getInteger("probe.days", 600);
         long chi = this.ecsWorld.lookup("CHI");
         long chc = this.ecsWorld.lookup("CHC");
         Path out = Path.of(System.getProperty("simulation.outputDir"), "civil_war_probe.txt");

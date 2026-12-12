@@ -34,30 +34,56 @@ if (JavaVersion.current().isJava9Compatible()) {
   compileJava.options.release.set(25)
 }
 
+sourceSets {
+  analysis {
+    compileClasspath += sourceSets.main.output
+    runtimeClasspath += sourceSets.main.output
+  }
+  test {
+    compileClasspath += sourceSets.analysis.output
+    runtimeClasspath += sourceSets.analysis.output
+  }
+}
+
+configurations {
+  analysisImplementation.extendsFrom implementation
+  analysisRuntimeOnly.extendsFrom runtimeOnly
+  testImplementation.extendsFrom analysisImplementation
+}
+
 dependencies {
   implementation project(':core')
   testImplementation "org.junit.jupiter:junit-jupiter-api:6.1.3"
   testImplementation "org.junit.jupiter:junit-jupiter-engine:6.1.3"
   testImplementation "org.junit.platform:junit-platform-launcher:6.1.3"
-  testImplementation "org.mockito:mockito-core:5.24.0"
 }
 
 test {
   useJUnitPlatform()
   workingDir = rootProject.file('assets').path
   jvmArgs += "--enable-native-access=ALL-UNNAMED"
-  systemProperty "simulation.outputDir", project.findProperty("simulation.outputDir") ?: file("build/simulation-analysis").absolutePath
-  if (project.hasProperty("simulation.outputDir")) {
-    def resultsDir = "${project.property('simulation.outputDir')}-test-results"
-    reports.junitXml.outputLocation = file(resultsDir)
-    reports.html.outputLocation = file("${resultsDir}/html")
-    binaryResultsDirectory = file("${resultsDir}/binary")
+}
+
+def simulationOutputDir = project.findProperty("simulation.outputDir") ?: file("build/simulation-analysis").absolutePath
+def forwardedProperties = ["simulation.years", "simulation.detailEvery", "simulation.freeze", "simulation.laws", "simulation.threads", "probe.seed", "probe.days"]
+
+[bench: 'EconomyBench', gameProbe: 'GameProbe', civilWarProbe: 'CivilWarProbe'].each { taskName, className ->
+  tasks.register(taskName, JavaExec) {
+    group = 'analysis'
+    mainClass = "com.populaire.projetguerrefroide.simulation.${className}"
+    classpath = sourceSets.analysis.runtimeClasspath
+    workingDir = rootProject.file('assets').path
+    jvmArgs += "--enable-native-access=ALL-UNNAMED"
+    systemProperty "simulation.outputDir", simulationOutputDir
+    forwardedProperties.each { name ->
+      if (project.hasProperty(name)) {
+        systemProperty name, project.property(name)
+      }
+    }
+    doFirst {
+      file(simulationOutputDir).mkdirs()
+    }
   }
-  systemProperty "simulation.years", project.findProperty("simulation.years") ?: "5"
-  systemProperty "simulation.detailEvery", project.findProperty("simulation.detailEvery") ?: ""
-  systemProperty "simulation.freeze", project.findProperty("simulation.freeze") ?: ""
-  systemProperty "simulation.laws", project.findProperty("simulation.laws") ?: ""
-  systemProperty "simulation.threads", project.findProperty("simulation.threads") ?: "1"
 }
 
 def os = System.properties['os.name'].toLowerCase()

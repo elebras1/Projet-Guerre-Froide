@@ -1,6 +1,6 @@
 package com.populaire.projetguerrefroide.simulation;
 
-import com.populaire.projetguerrefroide.TestGdxFiles;
+import com.populaire.projetguerrefroide.HeadlessGdxFiles;
 import com.populaire.projetguerrefroide.component.Battle;
 import com.populaire.projetguerrefroide.component.EventSettings;
 import com.populaire.projetguerrefroide.component.EventSettingsMutView;
@@ -21,8 +21,6 @@ import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -34,18 +32,21 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class GameProbeTest {
+public class GameProbe {
     private World ecsWorld;
     private EcsConstants ecsConstants;
 
-    @AfterEach
-    public void closeWorld() {
-        this.ecsWorld.close();
+    public static void main(String[] args) throws IOException {
+        GameProbe probe = new GameProbe();
+        try {
+            probe.run();
+        } finally {
+            probe.ecsWorld.close();
+        }
     }
 
-    @Test
-    public void probeGame() throws IOException {
-        TestGdxFiles.install();
+    private void run() throws IOException {
+        HeadlessGdxFiles.install();
         this.ecsWorld = new World();
         ComponentRegistry.register(this.ecsWorld);
         SimulationContext simulationContext = new SimulationContext(this.ecsWorld);
@@ -54,11 +55,11 @@ public class GameProbeTest {
         new CommandService(simulationContext, economyPipelines, new SimulationState(), new EventRing(16));
         new WorldLoader(new WorldDaoImpl()).createWorld(simulationContext);
         economyPipelines.initialize();
-        long seed = Long.parseLong(System.getenv().getOrDefault("PROBE_SEED", "0"));
+        long seed = Long.getLong("probe.seed", 0L);
         if (seed != 0) {
             this.ecsWorld.obtainEntityView(this.ecsConstants.eventSettings()).<EventSettingsMutView>getMutView(EventSettings.class).seed(seed);
         }
-        int days = Integer.parseInt(System.getenv().getOrDefault("PROBE_DAYS", "1461"));
+        int days = Integer.getInteger("probe.days", 1461);
         Path out = Path.of(System.getProperty("simulation.outputDir"), "game_probe_" + seed + ".txt");
         Map<Long, String> alive = new HashMap<>();
         Map<Long, int[]> battles = new HashMap<>();
