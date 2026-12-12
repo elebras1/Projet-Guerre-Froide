@@ -205,22 +205,19 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.session.beginFrame();
         this.time += delta;
 
-        this.cam.update();
-        float camX = this.cam.position.x;
-        camX = (camX + WORLD_WIDTH) % WORLD_WIDTH;
-        this.cam.position.x = camX;
-        this.projection.setProjectionMatrix(this.cam.combined);
-
-        WgScreenUtils.clear(1, 1, 1, 1);
-
-        this.session.mapView().update();
-        this.session.mapView().render(this.projection, this.cam, this.time);
-
         if(!this.paused) {
             this.inputHandler.setDelta(delta);
             this.inputHandler.handleInput();
             this.inputHandler.updateCamera();
         }
+
+        this.cam.position.x = (this.cam.position.x + WORLD_WIDTH) % WORLD_WIDTH;
+        this.cam.update();
+        this.projection.setProjectionMatrix(this.cam.combined);
+
+        WgScreenUtils.clear(1, 1, 1, 1);
+        this.session.mapView().update();
+        this.session.mapView().render(this.projection, this.cam, this.time);
 
         for (int i = 0; i < this.presenters.size(); i++) {
             this.presenters.get(i).update(delta);

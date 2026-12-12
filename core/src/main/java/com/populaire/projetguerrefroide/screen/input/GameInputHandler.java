@@ -141,7 +141,11 @@ public class GameInputHandler implements InputProcessor {
         this.cam.position.x += this.cameraVelocity.x;
         this.cam.position.y += this.cameraVelocity.y;
 
-        this.cam.position.y = MathUtils.clamp(this.cam.position.y, -50, WORLD_HEIGHT + 50);
+        float clampedY = MathUtils.clamp(this.cam.position.y, -50, WORLD_HEIGHT + 50);
+        if (clampedY != this.cam.position.y) {
+            this.posVelocity.y = 0f;
+        }
+        this.cam.position.y = clampedY;
         this.cam.update();
     }
 
