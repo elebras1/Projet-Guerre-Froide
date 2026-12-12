@@ -17,11 +17,15 @@ struct VertexInput {
 struct VertexOutput {
     @builtin(position) position: vec4<f32>,
     @location(0) texCoord: vec2<f32>,
+    @location(1) opacity: f32,
 }
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var texture: texture_2d<f32>;
 @group(0) @binding(2) var textureSampler: sampler;
+
+const ZOOM_FULL: f32 = 0.7;
+const ZOOM_NONE: f32 = 0.9;
 
 @vertex
 fn vs_main(input: VertexInput) -> VertexOutput {
@@ -40,6 +44,7 @@ fn vs_main(input: VertexInput) -> VertexOutput {
     let finalPosition: vec4<f32> = vec4(scaledPosition.x + instanceOffset, scaledPosition.y, 0.0, 1.0);
     output.position = uniforms.projTrans * finalPosition;
     output.texCoord = input.texCoord;
+    output.opacity = 1.0 - smoothstep(ZOOM_FULL, ZOOM_NONE, uniforms.zoom);
 
     return output;
 }
@@ -47,5 +52,6 @@ fn vs_main(input: VertexInput) -> VertexOutput {
 
 @fragment
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
-    return textureSample(texture, textureSampler, input.texCoord);
+    let color: vec4<f32> = textureSample(texture, textureSampler, input.texCoord);
+    return vec4<f32>(color.rgb, color.a * input.opacity);
 }

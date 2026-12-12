@@ -43,6 +43,11 @@ struct Borders {
     provinceDistance: f32,
 }
 
+struct Terrain {
+    colour: vec4<f32>,
+    meanGrey: f32,
+}
+
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var textureProvinces: texture_2d<f32>;
 @group(0) @binding(2) var textureProvincesSampler: sampler;
@@ -75,8 +80,21 @@ const PIX: vec2<f32> = vec2<f32>(XX, YY);
 
 const KNIGHT_SHIFT: f32 = 0.25;
 const NO_BORDER: f32 = 1.0e4;
-const CLOSE_ZOOM: f32 = 0.8;
-const PROVINCE_BORDER_ZOOM: f32 = 0.55;
+const CLOSE_ZOOM_FULL: f32 = 0.7;
+const CLOSE_ZOOM_NONE: f32 = 0.9;
+const PROVINCE_BORDER_ZOOM_FULL: f32 = 0.5;
+const PROVINCE_BORDER_ZOOM_NONE: f32 = 0.6;
+const PROVINCE_BORDER_OPACITY: f32 = 0.6;
+const TERRAIN_TILE_SIZE: f32 = 16.0;
+const TERRAIN_RELIEF: f32 = 1.5;
+const COLORMAP_LAND_MEAN_GREY: f32 = 0.49;
+const POLITICAL_DESATURATION: f32 = 0.3;
+const POLITICAL_GAMMA: f32 = 1.3;
+const WATER_MEAN_LIGHT: f32 = 0.67;
+const OVERLAY_MEAN: f32 = 0.58;
+const OVERLAY_REPEAT: f32 = 11.0;
+const DISPLAY_GAMMA: f32 = 2.2;
+const STRIPES_SCALE: vec2<f32> = vec2<f32>(512.0, 512.0 * 2160.0 / 5616.0);
 const COUNTRY_HALF_WIDTH: f32 = 0.35;
 const REGION_HALF_WIDTH: f32 = 0.23;
 const PROVINCE_HALF_WIDTH: f32 = 0.1;
@@ -343,17 +361,14 @@ fn lineCoverage(distance: f32, halfWidth: f32, pixel: f32) -> f32 {
     return clamp((min(distance + visibleHalfWidth, halfPixel) - max(distance - visibleHalfWidth, -halfPixel)) / pixel, 0.0, 1.0);
 }
 
-fn getWaterClose(texCoord: vec2<f32>) -> vec4<f32> {
+fn getWaterClose(texCoord: vec2<f32>) -> vec3<f32> {
     let wrap: f32 = 0.8;
     let waveModOne: f32 = 3.0;
     let waveModTwo: f32 = 4.0;
     let specValueOne: f32 = 20.0;
     let specValueTwo: f32 = 5.0;
-    let vWaterTransparens: f32 = 0.6;
-    let vColorMapFactor: f32 = 0.5;
 
-    var waterColor: vec4<f32> = vec4<f32>(0.22, 0.3, 0.45, 1.0);
-    let worldColorColor: vec3<f32> = textureSample(textureColorMapWater, textureColorMapWaterSampler, texCoord).rgb;
+    let depthColor: vec3<f32> = textureSample(textureColorMapWater, textureColorMapWaterSampler, texCoord).rgb;
 
     var modifiedTexCoord: vec2<f32> = texCoord * 25.0;
     modifiedTexCoord = modifiedTexCoord + uniforms.time * 0.002;
@@ -378,27 +393,24 @@ fn getWaterClose(texCoord: vec2<f32>) -> vec4<f32> {
 
     let eyeDir: vec3<f32> = normalize(eyeDirection);
     var ndotL: f32 = max(dot(eyeDir, (vBumpTex / 2.0)), 0.0);
-
     ndotL = clamp((ndotL + wrap) / (1.0 + wrap), 0.0, 1.0);
-    ndotL = mix(ndotL, 1.0, 0.0);
-
-    var color: vec3<f32> = ndotL * (worldColorColor * vColorMapFactor);
 
     let reflVector: vec3<f32> = -reflect(lightDirection, vBumpTex);
     var specular: f32 = dot(normalize(reflVector), eyeDir);
     specular = clamp(specular, 0.0, 1.0);
-
     specular = pow(specular, specValueOne);
-    color += (specular / specValueTwo);
 
-    waterColor = mix(waterColor, vec4<f32>(color, 1.0), vWaterTransparens);
+    return depthColor * ndotL / WATER_MEAN_LIGHT + specular / specValueTwo;
+}
 
-    return waterColor;
+fn getOverlay(texCoord: vec2<f32>) -> vec4<f32> {
+    let overlay: vec4<f32> = textureSample(textureOverlayTile, textureOverlayTileSampler, texCoord * vec2<f32>(OVERLAY_REPEAT, OVERLAY_REPEAT * MAP_SIZE.y / MAP_SIZE.x));
+    return vec4<f32>(overlay.rgb - vec3<f32>(OVERLAY_MEAN - 0.5), overlay.a);
 }
 
 fn getWaterFar(texCoord: vec2<f32>) -> vec4<f32> {
     let waterColor: vec3<f32> = textureSample(textureColorMapWater, textureColorMapWaterSampler, texCoord).rgb;
-    var overlayColor: vec4<f32> = textureSample(textureOverlayTile, textureOverlayTileSampler, texCoord * vec2(11.0, 11.0 * MAP_SIZE.y / MAP_SIZE.x));
+    var overlayColor: vec4<f32> = getOverlay(texCoord);
     if (overlayColor.r < 0.5) {
         overlayColor = vec4(2.0 * overlayColor.r * waterColor.r,2.0 * overlayColor.g * waterColor.g,2.0 * overlayColor.b * waterColor.b,overlayColor.a);
     } else {
@@ -408,46 +420,58 @@ fn getWaterFar(texCoord: vec2<f32>) -> vec4<f32> {
     return overlayColor;
 }
 
-fn getTerrain(corner: vec2<f32>, texCoord: vec2<f32>, localTexCoord: vec2<f32>) -> vec4<f32> {
+fn getTerrainLayer(corner: vec2<f32>, texCoord: vec2<f32>) -> i32 {
     let index: f32 = textureSample(textureTerrain, textureTerrainSampler, floor(texCoord * MAP_SIZE + vec2<f32>(0.5, 0.5)) / MAP_SIZE + 0.5 * PIX * corner).r;
-    let flooredIndex: f32 = floor(index * 256.0);
-    let colour: vec4<f32> = textureSampleLevel(textureTerrainsheet, textureTerrainsheetSampler, localTexCoord, i32(flooredIndex), 0.0);
-    return colour;
+    return i32(floor(index * 256.0));
 }
 
-fn getTerrainMix(texCoord: vec2<f32>) -> vec4<f32> {
+fn getTerrainMean(layer: i32) -> vec3<f32> {
+    return textureSampleLevel(textureTerrainsheet, textureTerrainsheetSampler, vec2<f32>(0.5, 0.5), layer, f32(textureNumLevels(textureTerrainsheet) - 1u)).rgb;
+}
+
+fn getTerrainMix(texCoord: vec2<f32>, uvDx: vec2<f32>, uvDy: vec2<f32>) -> Terrain {
     let scaling: vec2<f32> = fract(texCoord * MAP_SIZE + vec2<f32>(0.5, 0.5));
-    let localTexCoord: vec2<f32> = fract(texCoord * MAP_SIZE / 16.0);
+    let localTexCoord: vec2<f32> = fract(texCoord * MAP_SIZE / TERRAIN_TILE_SIZE);
+    let localDx: vec2<f32> = uvDx / TERRAIN_TILE_SIZE;
+    let localDy: vec2<f32> = uvDy / TERRAIN_TILE_SIZE;
 
-    let colourlu: vec4<f32> = getTerrain(vec2<f32>(-1.0, -1.0), texCoord, localTexCoord);
-    let colourld: vec4<f32> = getTerrain(vec2<f32>(-1.0, 1.0), texCoord, localTexCoord);
-    let colourru: vec4<f32> = getTerrain(vec2<f32>(1.0, -1.0), texCoord, localTexCoord);
-    let colourrd: vec4<f32> = getTerrain(vec2<f32>(1.0, 1.0), texCoord, localTexCoord);
+    let layerlu: i32 = getTerrainLayer(vec2<f32>(-1.0, -1.0), texCoord);
+    let layerld: i32 = getTerrainLayer(vec2<f32>(-1.0, 1.0), texCoord);
+    let layerru: i32 = getTerrainLayer(vec2<f32>(1.0, -1.0), texCoord);
+    let layerrd: i32 = getTerrainLayer(vec2<f32>(1.0, 1.0), texCoord);
 
-    let colour_u: vec4<f32> = mix(colourlu, colourru, scaling.x);
-    let colour_d: vec4<f32> = mix(colourld, colourrd, scaling.x);
-    var terrain: vec4<f32> = mix(colour_u, colour_d, scaling.y);
+    let colourlu: vec4<f32> = textureSampleGrad(textureTerrainsheet, textureTerrainsheetSampler, localTexCoord, layerlu, localDx, localDy);
+    let colourld: vec4<f32> = textureSampleGrad(textureTerrainsheet, textureTerrainsheetSampler, localTexCoord, layerld, localDx, localDy);
+    let colourru: vec4<f32> = textureSampleGrad(textureTerrainsheet, textureTerrainsheetSampler, localTexCoord, layerru, localDx, localDy);
+    let colourrd: vec4<f32> = textureSampleGrad(textureTerrainsheet, textureTerrainsheetSampler, localTexCoord, layerrd, localDx, localDy);
 
-    let terrainBackground: vec4<f32> = textureSample(textureColormap, textureColormapSampler, texCoord);
-    terrain = vec4<f32>((terrain.rgb * 2.0 + terrainBackground.rgb) / 3.0, terrain.a);
-    return terrain;
+    let colour: vec4<f32> = mix(mix(colourlu, colourru, scaling.x), mix(colourld, colourrd, scaling.x), scaling.y);
+    let mean: vec3<f32> = mix(mix(getTerrainMean(layerlu), getTerrainMean(layerru), scaling.x), mix(getTerrainMean(layerld), getTerrainMean(layerrd), scaling.x), scaling.y);
+
+    let terrainBackground: vec3<f32> = textureSample(textureColormap, textureColormapSampler, texCoord).rgb;
+    let terrainColour: vec3<f32> = (colour.rgb * 2.0 + terrainBackground) / 3.0;
+    return Terrain(vec4<f32>(terrainColour, colour.a), (dot(mean, GREYIFY) * 2.0 + COLORMAP_LAND_MEAN_GREY) / 3.0);
 }
 
 fn isSelected(province: u32) -> bool {
     return province == provinceId(pack4x8unorm(uniforms.colorProvinceSelected));
 }
 
-fn applyStripes(political: vec3<f32>, province: u32, texCoord: vec2<f32>) -> vec3<f32> {
-    let stripeColor: vec4<f32> = textureLoad(textureProvincesStripes, provinceKey(province), 0);
+fn getPoliticalColour(colour: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(pow(colour.rgb, vec3<f32>(POLITICAL_GAMMA)), colour.a);
+}
+
+fn applyStripes(political: vec3<f32>, province: u32, texCoord: vec2<f32>, uvDx: vec2<f32>, uvDy: vec2<f32>) -> vec3<f32> {
+    let stripeColor: vec4<f32> = getPoliticalColour(textureLoad(textureProvincesStripes, provinceKey(province), 0));
     if (stripeColor.a == 0.0) {
         return political;
     }
-    let stripeCoord: vec2<f32> = fract(texCoord * vec2<f32>(512.0, 512.0 * MAP_SIZE.y / MAP_SIZE.x));
-    let stripeFactor: f32 = textureSampleLevel(textureStripes, textureStripesSampler, stripeCoord, 0.0).a;
+    let stripeCoord: vec2<f32> = fract(texCoord * STRIPES_SCALE);
+    let stripeFactor: f32 = textureSampleGrad(textureStripes, textureStripesSampler, stripeCoord, uvDx / MAP_SIZE * STRIPES_SCALE, uvDy / MAP_SIZE * STRIPES_SCALE).a;
     return clamp(mix(political, stripeColor.rgb, stripeFactor), vec3<f32>(0.0), vec3<f32>(1.0));
 }
 
-fn getPoliticalClose(province: u32, colorMapMode: vec4<f32>, terrain: vec3<f32>, grey: f32, texCoord: vec2<f32>) -> vec3<f32> {
+fn getPoliticalClose(province: u32, colorMapMode: vec4<f32>, terrain: vec3<f32>, grey: f32, texCoord: vec2<f32>, uvDx: vec2<f32>, uvDy: vec2<f32>) -> vec3<f32> {
     var political: vec3<f32> = colorMapMode.rgb;
 
     if (uniforms.showTerrain == 1.0) {
@@ -461,30 +485,32 @@ fn getPoliticalClose(province: u32, colorMapMode: vec4<f32>, terrain: vec3<f32>,
         political = mix(political, vec3<f32>(grey), 0.5);
     }
 
-    return applyStripes(political, province, texCoord);
+    return applyStripes(political, province, texCoord, uvDx, uvDy);
 }
 
-fn getLandClose(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>, pixel: f32) -> vec3<f32> {
-    let terrain: vec4<f32> = getTerrainMix(texCoord);
-    let grey: f32 = dot(terrain.rgb, GREYIFY);
+fn getLandClose(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>, pixel: f32, uvDx: vec2<f32>, uvDy: vec2<f32>) -> vec3<f32> {
+    let terrain: Terrain = getTerrainMix(texCoord, uvDx, uvDy);
+    let grey: f32 = dot(terrain.colour.rgb, GREYIFY);
 
-    var political: vec3<f32> = getPoliticalClose(borders.own, ownMapMode, terrain.rgb, grey, texCoord) * ownWeight;
+    var political: vec3<f32> = getPoliticalClose(borders.own, ownMapMode, terrain.colour.rgb, grey, texCoord, uvDx, uvDy) * ownWeight;
     if (otherWeight > 0.0) {
-        political += getPoliticalClose(borders.other, otherMapMode, terrain.rgb, grey, texCoord) * otherWeight;
+        political += getPoliticalClose(borders.other, otherMapMode, terrain.colour.rgb, grey, texCoord, uvDx, uvDy) * otherWeight;
     }
     political /= ownWeight + otherWeight;
 
-    if (uniforms.zoom < PROVINCE_BORDER_ZOOM) {
-        political = mix(political, PROVINCE_BORDER_COLOR, lineCoverage(borders.provinceDistance, PROVINCE_HALF_WIDTH, pixel));
-    }
+    let provinceBorderWeight: f32 = PROVINCE_BORDER_OPACITY * (1.0 - smoothstep(PROVINCE_BORDER_ZOOM_FULL, PROVINCE_BORDER_ZOOM_NONE, uniforms.zoom));
+    political = mix(political, PROVINCE_BORDER_COLOR, lineCoverage(borders.provinceDistance, PROVINCE_HALF_WIDTH, pixel) * provinceBorderWeight);
     political = mix(political, REGION_BORDER_COLOR, lineCoverage(borders.regionDistance, REGION_HALF_WIDTH, pixel));
     political = mix(political, COUNTRY_BORDER_COLOR, lineCoverage(borders.countryDistance, countryHalfWidth(pixel), pixel));
 
-    political = political - vec3<f32>(0.7);
-    return mix(vec3<f32>(grey), political, 0.3) * 1.5;
+    if (uniforms.showTerrain == 1.0) {
+        return political;
+    }
+    let relief: f32 = pow(grey / terrain.meanGrey, TERRAIN_RELIEF);
+    return mix(political, vec3<f32>(dot(political, GREYIFY)), POLITICAL_DESATURATION) * relief;
 }
 
-fn getPoliticalFar(province: u32, colorMapMode: vec4<f32>, terrain: vec4<f32>, overlayColor: vec4<f32>, texCoord: vec2<f32>) -> vec3<f32> {
+fn getPoliticalFar(province: u32, colorMapMode: vec4<f32>, terrain: vec4<f32>, overlayColor: vec4<f32>, texCoord: vec2<f32>, uvDx: vec2<f32>, uvDy: vec2<f32>) -> vec3<f32> {
     var political: vec4<f32> = colorMapMode;
 
     if (uniforms.showTerrain == 1.0) {
@@ -499,7 +525,7 @@ fn getPoliticalFar(province: u32, colorMapMode: vec4<f32>, terrain: vec4<f32>, o
         political = vec4<f32>(mix(political.rgb, vec3<f32>(grey), 0.5), political.a);
     }
 
-    political = vec4<f32>(applyStripes(political.rgb, province, texCoord), political.a);
+    political = vec4<f32>(applyStripes(political.rgb, province, texCoord, uvDx, uvDy), political.a);
 
     var finalPolitical: vec3<f32>;
     if (overlayColor.r < 0.5) {
@@ -509,59 +535,65 @@ fn getPoliticalFar(province: u32, colorMapMode: vec4<f32>, terrain: vec4<f32>, o
     }
 
     let grey: f32 = dot(colorMapMode.rgb, GREYIFY);
-    return mix(finalPolitical, vec3<f32>(grey), 0.3);
+    return mix(finalPolitical, vec3<f32>(grey), POLITICAL_DESATURATION);
 }
 
-fn getLandFar(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>) -> vec3<f32> {
+fn getLandFar(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, ownWeight: f32, otherWeight: f32, texCoord: vec2<f32>, uvDx: vec2<f32>, uvDy: vec2<f32>) -> vec3<f32> {
     var terrain: vec4<f32> = vec4<f32>(0.0);
     if (uniforms.showTerrain == 1.0) {
-        terrain = getTerrainMix(texCoord);
+        terrain = getTerrainMix(texCoord, uvDx, uvDy).colour;
     }
-    let overlayColor: vec4<f32> = textureSample(textureOverlayTile, textureOverlayTileSampler, texCoord * vec2<f32>(11.0, 11.0 * MAP_SIZE.y / MAP_SIZE.x));
+    let overlayColor: vec4<f32> = getOverlay(texCoord);
 
-    var color: vec3<f32> = getPoliticalFar(borders.own, ownMapMode, terrain, overlayColor, texCoord) * ownWeight;
+    var color: vec3<f32> = getPoliticalFar(borders.own, ownMapMode, terrain, overlayColor, texCoord, uvDx, uvDy) * ownWeight;
     if (otherWeight > 0.0) {
-        color += getPoliticalFar(borders.other, otherMapMode, terrain, overlayColor, texCoord) * otherWeight;
+        color += getPoliticalFar(borders.other, otherMapMode, terrain, overlayColor, texCoord, uvDx, uvDy) * otherWeight;
     }
     return color / (ownWeight + otherWeight);
 }
 
 fn applyGamma(color: vec3<f32>) -> vec3<f32> {
-    return pow(color, vec3<f32>(1.8));
+    return pow(max(color, vec3<f32>(0.0)), vec3<f32>(DISPLAY_GAMMA));
 }
 
 @fragment
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let uv: vec2<f32> = input.texCoord * MAP_SIZE;
-    let pixel: f32 = length(dpdx(uv));
-    let close: bool = uniforms.zoom <= CLOSE_ZOOM;
+    let uvDx: vec2<f32> = dpdx(uv);
+    let uvDy: vec2<f32> = dpdy(uv);
+    let pixel: f32 = length(uvDx);
+    let closeWeight: f32 = 1.0 - smoothstep(CLOSE_ZOOM_FULL, CLOSE_ZOOM_NONE, uniforms.zoom);
 
-    let borders: Borders = findBorders(uv, select(0.0, countryHalfWidth(pixel) + 0.5 * pixel, close), pixel);
+    let borders: Borders = findBorders(uv, select(0.0, countryHalfWidth(pixel) + 0.5 * pixel, closeWeight > 0.0), pixel);
     let coverage: f32 = clamp(0.5 + borders.ownDistance / pixel, 0.0, 1.0);
-    let ownMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.own), 0);
-    let otherMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.other), 0);
+    let ownMapMode: vec4<f32> = getPoliticalColour(textureLoad(textureMapMode, provinceKey(borders.own), 0));
+    let otherMapMode: vec4<f32> = getPoliticalColour(textureLoad(textureMapMode, provinceKey(borders.other), 0));
     let ownWeight: f32 = coverage * ownMapMode.a;
     let otherWeight: f32 = (1.0 - coverage) * otherMapMode.a;
     let landWeight: f32 = ownWeight + otherWeight;
 
-    var land: vec3<f32> = vec3<f32>(0.0);
-    var water: vec3<f32> = vec3<f32>(0.0);
+    var landClose: vec3<f32> = vec3<f32>(0.0);
+    var landFar: vec3<f32> = vec3<f32>(0.0);
     if (landWeight > 0.0) {
-        if (close) {
-            land = getLandClose(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord, pixel);
-        } else {
-            land = getLandFar(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord);
+        if (closeWeight > 0.0) {
+            landClose = getLandClose(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord, pixel, uvDx, uvDy);
+        }
+        if (closeWeight < 1.0) {
+            landFar = getLandFar(borders, ownMapMode, otherMapMode, ownWeight, otherWeight, input.texCoord, uvDx, uvDy);
         }
     }
+    var waterClose: vec3<f32> = vec3<f32>(0.0);
+    var waterFar: vec3<f32> = vec3<f32>(0.0);
     if (landWeight < 1.0) {
-        if (close) {
-            water = getWaterClose(input.texCoord).rgb;
-        } else {
-            water = getWaterFar(input.texCoord).rgb;
+        if (closeWeight > 0.0) {
+            waterClose = getWaterClose(input.texCoord);
+        }
+        if (closeWeight < 1.0) {
+            waterFar = getWaterFar(input.texCoord).rgb;
         }
     }
 
-    var fragColor: vec3<f32> = mix(water, land, landWeight);
-    fragColor = applyGamma(fragColor);
-    return vec4<f32>(fragColor, 1.0);
+    let land: vec3<f32> = mix(landFar, landClose, closeWeight);
+    let water: vec3<f32> = mix(waterFar, waterClose, closeWeight);
+    return vec4<f32>(applyGamma(mix(water, land, landWeight)), 1.0);
 }

@@ -35,6 +35,8 @@ import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_HEIGHT;
 import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_WIDTH;
 
 public class MapRenderer implements Disposable {
+    private static final float BUILDINGS_VISIBLE_ZOOM = 0.8f;
+    private static final float RESOURCES_VISIBLE_ZOOM = 0.9f;
     private final Catalog catalog;
     private final MapDao mapDao;
     private final MapLabelMeshBuilder mapLabelMeshBuilder;
@@ -93,6 +95,8 @@ public class MapRenderer implements Disposable {
         this.overlayTileTexture = mapTextures.overlayTileTexture();
         this.riverBodyTexture = mapTextures.riverBodyTexture();
         this.terrainSheetArray = new WgTextureArray(true, false, mapTextures.terrainSheetFiles());
+        this.terrainSheetArray.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.Linear);
+        this.terrainSheetArray.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
         this.mapElementsTextureAtlas = new WgTextureAtlas(Gdx.files.internal("map/elements/map_elements.atlas"));
         this.mapElementsTextureAtlas.getTextures().first().setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.MipMapLinearLinear);
@@ -840,10 +844,10 @@ public class MapRenderer implements Disposable {
         this.renderMeshesMap();
         this.renderMeshRivers();
         this.renderMeshMapLabels();
-        if(cam.zoom <= 0.8f) {
+        if(cam.zoom < BUILDINGS_VISIBLE_ZOOM) {
             this.renderMeshBuildings();
         }
-        if(mapMode == MapMode.RESOURCES && cam.zoom <= 0.8f) {
+        if(mapMode == MapMode.RESOURCES && cam.zoom < RESOURCES_VISIBLE_ZOOM) {
             this.renderMeshResources();
         }
     }
