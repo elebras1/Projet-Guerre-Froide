@@ -129,7 +129,13 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.uiContext.getAudioContext().playClick();
         this.session.uiState().selectProvince(provinceIndex);
         this.session.mapView().highlightProvince(provinceIndex);
-        this.provincePanelPresenter.open(provinceIndex);
+        int ownerIndex = this.session.mapView().ownerOf(provinceIndex);
+        if (ownerIndex >= 0 && ownerIndex != this.session.uiState().playerCountry()) {
+            this.provincePanelPresenter.close();
+            this.openDiplomacyPanel(ownerIndex);
+        } else {
+            this.provincePanelPresenter.open(provinceIndex);
+        }
     }
 
     @Override
@@ -290,10 +296,14 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void toggleDiplomacyPanel() {
+        this.openDiplomacyPanel(-1);
+    }
+
+    private void openDiplomacyPanel(int countryIndex) {
         this.economyPanelPresenter.close();
         this.countryRankingPresenter.close();
         this.politicsPanelPresenter.close();
-        this.diplomacyPanelPresenter.open();
+        this.diplomacyPanelPresenter.open(countryIndex);
     }
 
     private void setAllStageTouchable(boolean touchable) {
