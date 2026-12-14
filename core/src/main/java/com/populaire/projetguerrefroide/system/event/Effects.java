@@ -212,7 +212,8 @@ public final class Effects {
             int matches = 0;
             int count = adjacencyCount(context, origin);
             for (int a = 0; a < count; a++) {
-                if (provinceLimit(context, adjacency(context, origin, a), this.limit)) {
+                long provinceId = landAdjacency(context, origin, a);
+                if (provinceId != 0 && provinceLimit(context, provinceId, this.limit)) {
                     matches++;
                 }
             }
@@ -221,8 +222,8 @@ public final class Effects {
             }
             int chosen = (int) (context.draw() * matches);
             for (int a = 0; a < count; a++) {
-                long provinceId = adjacency(context, origin, a);
-                if (provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
+                long provinceId = landAdjacency(context, origin, a);
+                if (provinceId != 0 && provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
                     return provinceId;
                 }
             }
@@ -601,7 +602,8 @@ public final class Effects {
         return count;
     }
 
-    static long adjacency(EventContext context, long provinceId, int index) {
-        return context.world.obtainEntityView(provinceId).<AdjacenciesView>getView(Adjacencies.class).provinceIds(index);
+    static long landAdjacency(EventContext context, long provinceId, int index) {
+        long adjacentId = context.world.obtainEntityView(provinceId).<AdjacenciesView>getView(Adjacencies.class).provinceIds(index);
+        return context.world.obtainEntityView(adjacentId).has(Province.class) ? adjacentId : 0;
     }
 }

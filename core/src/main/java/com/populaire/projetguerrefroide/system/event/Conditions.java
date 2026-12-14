@@ -457,7 +457,11 @@ public final class Conditions {
             int count = Effects.adjacencyCount(context, province);
             int result = FALSE;
             for (int a = 0; a < count && result != TRUE; a++) {
-                context.province = Effects.adjacency(context, province, a);
+                long neighbourId = Effects.landAdjacency(context, province, a);
+                if (neighbourId == 0) {
+                    continue;
+                }
+                context.province = neighbourId;
                 int value = this.condition.test(context);
                 context.province = province;
                 if (value != FALSE) {
