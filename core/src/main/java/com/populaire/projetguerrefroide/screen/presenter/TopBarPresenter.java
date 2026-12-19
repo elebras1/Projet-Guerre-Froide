@@ -115,6 +115,11 @@ public class TopBarPresenter extends RequestingPresenter implements TopBarListen
     }
 
     @Override
+    public void onOutlinerClicked() {
+        this.gameFlowHandler.toggleOutliner();
+    }
+
+    @Override
     public void dispose() {
     }
 }

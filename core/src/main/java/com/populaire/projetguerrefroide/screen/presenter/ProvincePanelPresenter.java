@@ -50,6 +50,11 @@ public class ProvincePanelPresenter extends RequestingPresenter implements Provi
         this.provinceWatch.invalidate();
     }
 
+    public void close() {
+        this.provincePanel.setVisible(false);
+        this.opening = false;
+    }
+
     private void applyProvince(ProvinceDetails province) {
         if (!province.found()) {
             this.opening = false;

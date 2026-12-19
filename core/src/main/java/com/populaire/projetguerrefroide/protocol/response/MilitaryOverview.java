@@ -1,0 +1,429 @@
+package com.populaire.projetguerrefroide.protocol.response;
+
+import com.populaire.projetguerrefroide.protocol.request.Response;
+
+import java.util.Arrays;
+
+public final class MilitaryOverview extends Response {
+    public static final int GARRISON = 0;
+    public static final int EN_ROUTE = 1;
+    public static final int ON_FRONT = 2;
+    public static final int IN_REGION = 3;
+    public static final int IN_BATTLE = 4;
+    public static final int ROUTED = 5;
+    public static final int GUERRILLA = 6;
+    private long[] frontIds = new long[4];
+    private int[] frontEnemies = new int[4];
+    private int[] frontProvinces = new int[4];
+    private float[] frontOwnStrengths = new float[4];
+    private float[] frontEnemyStrengths = new float[4];
+    private float[] frontOwnProgresses = new float[4];
+    private float[] frontEnemyProgresses = new float[4];
+    private int[] frontOwnProvinceCounts = new int[4];
+    private int[] frontEnemyProvinceCounts = new int[4];
+    private int[] frontBattles = new int[4];
+    private int frontCount;
+    private int[] battleProvinces = new int[4];
+    private int[] battleAttackers = new int[4];
+    private int[] battleDefenders = new int[4];
+    private float[] battleAttackerStrengths = new float[4];
+    private float[] battleDefenderStrengths = new float[4];
+    private int[] battleStartDays = new int[4];
+    private boolean[] battlePlayerAttacks = new boolean[4];
+    private int battleCount;
+    private long[] formationIds = new long[16];
+    private String[] formationNames = new String[16];
+    private int[] formationProvinces = new int[16];
+    private int[] formationStates = new int[16];
+    private boolean[] formationAdvancing = new boolean[16];
+    private int[] formationFronts = new int[16];
+    private int[] formationRegions = new int[16];
+    private int[] formationArrivalDays = new int[16];
+    private int[] formationUnits = new int[16];
+    private float[] formationStrengths = new float[16];
+    private float[] formationOrganisations = new float[16];
+    private float[] formationAttacks = new float[16];
+    private float[] formationDefences = new float[16];
+    private float[] formationSpeeds = new float[16];
+    private boolean[] formationOrdered = new boolean[16];
+    private float[] formationMen = new float[16];
+    private float[] formationFullMen = new float[16];
+    private float[] formationExperiences = new float[16];
+    private int formationCount;
+    private int[] unitFormations = new int[32];
+    private String[] unitTypes = new String[32];
+    private String[] unitNames = new String[32];
+    private float[] unitStrengths = new float[32];
+    private float[] unitOrganisations = new float[32];
+    private float[] unitExperiences = new float[32];
+    private float[] unitMen = new float[32];
+    private int unitCount;
+    private float supply;
+    private float recruits;
+    private int[] provinceFronts = new int[0];
+
+    public void clear() {
+        this.frontCount = 0;
+        this.battleCount = 0;
+        this.formationCount = 0;
+        this.unitCount = 0;
+        Arrays.fill(this.provinceFronts, -1);
+    }
+
+    public void fitProvinces(int provinceCount) {
+        if (this.provinceFronts.length != provinceCount) {
+            this.provinceFronts = new int[provinceCount];
+            Arrays.fill(this.provinceFronts, -1);
+        }
+    }
+
+    public void setProvinceFront(int provinceIndex, int front) {
+        this.provinceFronts[provinceIndex] = front;
+    }
+
+    public int provinceFront(int provinceIndex) {
+        return provinceIndex < 0 ? -1 : this.provinceFronts[provinceIndex];
+    }
+
+    public int addFront(long frontId, int enemyIndex, float ownStrength, float enemyStrength, float ownProgress, float enemyProgress, int ownProvinces, int enemyProvinces, int battles) {
+        int size = this.frontCount + 1;
+        this.frontIds = Columns.fit(this.frontIds, size);
+        this.frontEnemies = Columns.fit(this.frontEnemies, size);
+        this.frontProvinces = Columns.fit(this.frontProvinces, size);
+        this.frontOwnStrengths = Columns.fit(this.frontOwnStrengths, size);
+        this.frontEnemyStrengths = Columns.fit(this.frontEnemyStrengths, size);
+        this.frontOwnProgresses = Columns.fit(this.frontOwnProgresses, size);
+        this.frontEnemyProgresses = Columns.fit(this.frontEnemyProgresses, size);
+        this.frontOwnProvinceCounts = Columns.fit(this.frontOwnProvinceCounts, size);
+        this.frontEnemyProvinceCounts = Columns.fit(this.frontEnemyProvinceCounts, size);
+        this.frontBattles = Columns.fit(this.frontBattles, size);
+        int position = this.frontCount;
+        this.frontIds[position] = frontId;
+        this.frontEnemies[position] = enemyIndex;
+        this.frontProvinces[position] = -1;
+        this.frontOwnStrengths[position] = ownStrength;
+        this.frontEnemyStrengths[position] = enemyStrength;
+        this.frontOwnProgresses[position] = ownProgress;
+        this.frontEnemyProgresses[position] = enemyProgress;
+        this.frontOwnProvinceCounts[position] = ownProvinces;
+        this.frontEnemyProvinceCounts[position] = enemyProvinces;
+        this.frontBattles[position] = battles;
+        this.frontCount++;
+        return position;
+    }
+
+    public void setFrontProvince(int front, int provinceIndex) {
+        this.frontProvinces[front] = provinceIndex;
+    }
+
+    public void addBattle(int provinceIndex, int attackerIndex, int defenderIndex, float attackerStrength, float defenderStrength, int startDay, boolean playerAttacks) {
+        int size = this.battleCount + 1;
+        this.battleProvinces = Columns.fit(this.battleProvinces, size);
+        this.battleAttackers = Columns.fit(this.battleAttackers, size);
+        this.battleDefenders = Columns.fit(this.battleDefenders, size);
+        this.battleAttackerStrengths = Columns.fit(this.battleAttackerStrengths, size);
+        this.battleDefenderStrengths = Columns.fit(this.battleDefenderStrengths, size);
+        this.battleStartDays = Columns.fit(this.battleStartDays, size);
+        this.battlePlayerAttacks = Columns.fit(this.battlePlayerAttacks, size);
+        int position = this.battleCount;
+        this.battleProvinces[position] = provinceIndex;
+        this.battleAttackers[position] = attackerIndex;
+        this.battleDefenders[position] = defenderIndex;
+        this.battleAttackerStrengths[position] = attackerStrength;
+        this.battleDefenderStrengths[position] = defenderStrength;
+        this.battleStartDays[position] = startDay;
+        this.battlePlayerAttacks[position] = playerAttacks;
+        this.battleCount++;
+    }
+
+    public void addFormation(long formationId, String nameId, int provinceIndex, int state, boolean advancing, int front, int regionIndex, int arrivalDay, boolean ordered) {
+        int size = this.formationCount + 1;
+        this.formationIds = Columns.fit(this.formationIds, size);
+        this.formationNames = Columns.fit(this.formationNames, size);
+        this.formationProvinces = Columns.fit(this.formationProvinces, size);
+        this.formationStates = Columns.fit(this.formationStates, size);
+        this.formationAdvancing = Columns.fit(this.formationAdvancing, size);
+        this.formationFronts = Columns.fit(this.formationFronts, size);
+        this.formationRegions = Columns.fit(this.formationRegions, size);
+        this.formationArrivalDays = Columns.fit(this.formationArrivalDays, size);
+        this.formationUnits = Columns.fit(this.formationUnits, size);
+        this.formationStrengths = Columns.fit(this.formationStrengths, size);
+        this.formationOrganisations = Columns.fit(this.formationOrganisations, size);
+        this.formationAttacks = Columns.fit(this.formationAttacks, size);
+        this.formationDefences = Columns.fit(this.formationDefences, size);
+        this.formationSpeeds = Columns.fit(this.formationSpeeds, size);
+        this.formationOrdered = Columns.fit(this.formationOrdered, size);
+        this.formationMen = Columns.fit(this.formationMen, size);
+        this.formationFullMen = Columns.fit(this.formationFullMen, size);
+        this.formationExperiences = Columns.fit(this.formationExperiences, size);
+        int position = this.formationCount;
+        this.formationIds[position] = formationId;
+        this.formationNames[position] = nameId;
+        this.formationProvinces[position] = provinceIndex;
+        this.formationStates[position] = state;
+        this.formationAdvancing[position] = advancing;
+        this.formationFronts[position] = front;
+        this.formationRegions[position] = regionIndex;
+        this.formationArrivalDays[position] = arrivalDay;
+        this.formationOrdered[position] = ordered;
+        this.formationUnits[position] = 0;
+        this.formationStrengths[position] = 0f;
+        this.formationOrganisations[position] = 0f;
+        this.formationMen[position] = 0f;
+        this.formationFullMen[position] = 0f;
+        this.formationExperiences[position] = 0f;
+        this.formationAttacks[position] = 0f;
+        this.formationDefences[position] = 0f;
+        this.formationSpeeds[position] = Float.MAX_VALUE;
+        this.formationCount++;
+    }
+
+    public void addFormationUnit(int formation, String type, String name, float strength, float organisationShare, float experience, float fullMen, float attack, float defence, float speed) {
+        int size = this.unitCount + 1;
+        this.unitFormations = Columns.fit(this.unitFormations, size);
+        this.unitTypes = Columns.fit(this.unitTypes, size);
+        this.unitNames = Columns.fit(this.unitNames, size);
+        this.unitStrengths = Columns.fit(this.unitStrengths, size);
+        this.unitOrganisations = Columns.fit(this.unitOrganisations, size);
+        this.unitExperiences = Columns.fit(this.unitExperiences, size);
+        this.unitMen = Columns.fit(this.unitMen, size);
+        int position = this.unitCount;
+        this.unitFormations[position] = formation;
+        this.unitTypes[position] = type;
+        this.unitNames[position] = name;
+        this.unitStrengths[position] = strength;
+        this.unitOrganisations[position] = organisationShare;
+        this.unitExperiences[position] = experience;
+        this.unitMen[position] = fullMen * strength;
+        this.unitCount++;
+        this.formationUnits[formation]++;
+        this.formationStrengths[formation] += strength;
+        this.formationOrganisations[formation] += organisationShare;
+        this.formationMen[formation] += fullMen * strength;
+        this.formationFullMen[formation] += fullMen;
+        this.formationExperiences[formation] += experience;
+        this.formationAttacks[formation] += attack;
+        this.formationDefences[formation] += defence;
+        this.formationSpeeds[formation] = Math.min(this.formationSpeeds[formation], speed);
+    }
+
+    public int unitCount() {
+        return this.unitCount;
+    }
+
+    public int unitFormation(int unit) {
+        return this.unitFormations[unit];
+    }
+
+    public String unitType(int unit) {
+        return this.unitTypes[unit];
+    }
+
+    public String unitName(int unit) {
+        return this.unitNames[unit];
+    }
+
+    public float unitStrength(int unit) {
+        return this.unitStrengths[unit];
+    }
+
+    public float unitOrganisation(int unit) {
+        return this.unitOrganisations[unit];
+    }
+
+    public float unitExperience(int unit) {
+        return this.unitExperiences[unit];
+    }
+
+    public float formationAttack(int formation) {
+        return this.formationAttacks[formation];
+    }
+
+    public float formationDefence(int formation) {
+        return this.formationDefences[formation];
+    }
+
+    public float formationSpeed(int formation) {
+        return this.formationSpeeds[formation];
+    }
+
+    public int frontCount() {
+        return this.frontCount;
+    }
+
+    public int indexOfFront(long frontId) {
+        for (int i = 0; i < this.frontCount; i++) {
+            if (this.frontIds[i] == frontId) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public long frontId(int front) {
+        return this.frontIds[front];
+    }
+
+    public int frontEnemy(int front) {
+        return this.frontEnemies[front];
+    }
+
+    public int frontProvince(int front) {
+        return this.frontProvinces[front];
+    }
+
+    public float frontOwnStrength(int front) {
+        return this.frontOwnStrengths[front];
+    }
+
+    public float frontEnemyStrength(int front) {
+        return this.frontEnemyStrengths[front];
+    }
+
+    public float frontOwnProgress(int front) {
+        return this.frontOwnProgresses[front];
+    }
+
+    public float frontEnemyProgress(int front) {
+        return this.frontEnemyProgresses[front];
+    }
+
+    public int frontOwnProvinceCount(int front) {
+        return this.frontOwnProvinceCounts[front];
+    }
+
+    public int frontEnemyProvinceCount(int front) {
+        return this.frontEnemyProvinceCounts[front];
+    }
+
+    public int frontBattles(int front) {
+        return this.frontBattles[front];
+    }
+
+    public int battleCount() {
+        return this.battleCount;
+    }
+
+    public int battleProvince(int battle) {
+        return this.battleProvinces[battle];
+    }
+
+    public int battleAttacker(int battle) {
+        return this.battleAttackers[battle];
+    }
+
+    public int battleDefender(int battle) {
+        return this.battleDefenders[battle];
+    }
+
+    public float battleAttackerStrength(int battle) {
+        return this.battleAttackerStrengths[battle];
+    }
+
+    public float battleDefenderStrength(int battle) {
+        return this.battleDefenderStrengths[battle];
+    }
+
+    public int battleStartDay(int battle) {
+        return this.battleStartDays[battle];
+    }
+
+    public boolean battlePlayerAttacks(int battle) {
+        return this.battlePlayerAttacks[battle];
+    }
+
+    public int formationCount() {
+        return this.formationCount;
+    }
+
+    public int indexOfFormation(long formationId) {
+        for (int i = 0; i < this.formationCount; i++) {
+            if (this.formationIds[i] == formationId) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public long formationId(int formation) {
+        return this.formationIds[formation];
+    }
+
+    public String formationName(int formation) {
+        return this.formationNames[formation];
+    }
+
+    public int formationProvince(int formation) {
+        return this.formationProvinces[formation];
+    }
+
+    public int formationState(int formation) {
+        return this.formationStates[formation];
+    }
+
+    public boolean formationAdvancing(int formation) {
+        return this.formationAdvancing[formation];
+    }
+
+    public int formationFront(int formation) {
+        return this.formationFronts[formation];
+    }
+
+    public int formationRegion(int formation) {
+        return this.formationRegions[formation];
+    }
+
+    public int formationArrivalDay(int formation) {
+        return this.formationArrivalDays[formation];
+    }
+
+    public int formationUnits(int formation) {
+        return this.formationUnits[formation];
+    }
+
+    public float formationStrength(int formation) {
+        return this.formationStrengths[formation];
+    }
+
+    public float formationOrganisation(int formation) {
+        return this.unitAverage(formation, this.formationOrganisations[formation]);
+    }
+
+    public float formationExperience(int formation) {
+        return this.unitAverage(formation, this.formationExperiences[formation]);
+    }
+
+    public float formationMen(int formation) {
+        return this.formationMen[formation];
+    }
+
+    public float formationFullMen(int formation) {
+        return this.formationFullMen[formation];
+    }
+
+    public boolean formationOrdered(int formation) {
+        return this.formationOrdered[formation];
+    }
+
+    public float unitMen(int unit) {
+        return this.unitMen[unit];
+    }
+
+    public void setReinforcement(float supply, float recruits) {
+        this.supply = supply;
+        this.recruits = recruits;
+    }
+
+    public float supply() {
+        return this.supply;
+    }
+
+    public float recruits() {
+        return this.recruits;
+    }
+
+    private float unitAverage(int formation, float sum) {
+        int units = this.formationUnits[formation];
+        return units == 0 ? 0f : sum / units;
+    }
+}

@@ -394,8 +394,10 @@ public class EconomyPipelines {
         this.stateDepositSystem = new StateDepositSystem(ecsWorld, phaseState);
         new ProvinceMilitaryInitializationSystem(ecsWorld, phaseInit);
         new RegionMilitaryInitializationSystem(ecsWorld, phaseInit);
-        new FormationStrengthResetSystem(ecsWorld, phaseWar);
-        new FormationStrengthSystem(ecsWorld, phaseWar);
+        new FormationStrengthResetSystem(ecsWorld, phaseInit, true);
+        new FormationStrengthSystem(ecsWorld, phaseInit, true);
+        new FormationStrengthResetSystem(ecsWorld, phaseWar, false);
+        new FormationStrengthSystem(ecsWorld, phaseWar, false);
         new FormationDisbandSystem(ecsWorld, phaseWar);
         new UnitLossSystem(ecsWorld, this.ecsConstants, phaseWar);
         new UnitReinforcementSystem(ecsWorld, this.ecsConstants, phaseWar);

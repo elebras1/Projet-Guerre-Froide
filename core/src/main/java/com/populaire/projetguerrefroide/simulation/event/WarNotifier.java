@@ -24,6 +24,7 @@ public final class WarNotifier {
     private long countryId;
     private int controlChanges;
     private int ownershipChanges;
+    private int frontParticipations;
     private int battles;
     private int battleResults;
     private int occupations;
@@ -39,6 +40,10 @@ public final class WarNotifier {
         WarLedgerView ledger = world.obtainEntityView(ecsConstants.warLedger()).getView(WarLedger.class);
         if (ledger.controlChanges() != this.controlChanges) {
             this.controlChanges = ledger.controlChanges();
+            this.header.publishControlChange();
+        }
+        if (ledger.frontParticipations() != this.frontParticipations) {
+            this.frontParticipations = ledger.frontParticipations();
             this.header.publishControlChange();
         }
         if (ledger.ownershipChanges() != this.ownershipChanges) {

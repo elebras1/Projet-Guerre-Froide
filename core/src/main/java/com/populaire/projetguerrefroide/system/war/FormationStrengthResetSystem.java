@@ -6,8 +6,8 @@ import io.github.elebras1.flecs.World;
 
 public class FormationStrengthResetSystem {
 
-    public FormationStrengthResetSystem(World ecsWorld, long phaseId) {
-        ecsWorld.system("FormationStrengthResetSystem")
+    public FormationStrengthResetSystem(World ecsWorld, long phaseId, boolean initial) {
+        ecsWorld.system(initial ? "FormationStrengthResetInitializationSystem" : "FormationStrengthResetSystem")
             .kind(phaseId)
             .with(FormationStrength.class)
             .iter(this::reset);

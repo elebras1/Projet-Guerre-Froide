@@ -189,6 +189,7 @@ public class TopBar extends UiWindow {
         ui.onClick(this.topbarbuttonDiplo, listener::onDiplomacyClicked);
         ui.onClick(this.topbarbuttonStatistics, listener::onStatisticsClicked);
         ui.onClick(this.topbarMenubutton, listener::onMenuClicked);
+        ui.onClick(this.topbarOutlinerbutton, listener::onOutlinerClicked);
         ui.onClick(this.pauseBg, () -> this.setSpeedState(listener.onTogglePause()));
         ui.onClick(this.buttonSpeedup, () -> this.setSpeedState(listener.onSpeedUp()));
         ui.onClick(this.buttonSpeeddown, () -> this.setSpeedState(listener.onSpeedDown()));

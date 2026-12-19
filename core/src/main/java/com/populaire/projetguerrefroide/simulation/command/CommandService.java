@@ -70,7 +70,7 @@ public final class CommandService {
             case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
             case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
             case DeclareWarCommand declare -> this.declareWar(declare.targetId(), declare.goal(), declare.subjectId());
-            case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.provinceId(), assign.advance());
+            case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.targetId(), assign.advance());
             case OfferPeaceCommand offer -> this.offerPeace(offer.warId(), offer.goal(), offer.subjectId());
             case AnswerPeaceCommand answer -> this.answerPeace(answer.offerId(), answer.accept());
             case AnswerAllyCallCommand answer -> this.answerAllyCall(answer.callId(), answer.accept());
@@ -110,23 +110,15 @@ public final class CommandService {
         return this.claimFound;
     }
 
-    private boolean assignFormations(long[] formationIds, long provinceId, boolean advance) {
+    private boolean assignFormations(long[] formationIds, long targetId, boolean advance) {
         long countryId = this.state.playerCountryId();
-        if (countryId == 0 || formationIds == null || formationIds.length == 0 || provinceId == 0
-            || !this.ecsWorld.isAlive(provinceId) || !this.ecsWorld.obtainEntityView(provinceId).has(Routes.class)) {
+        if (countryId == 0 || formationIds == null || formationIds.length == 0 || targetId == 0 || !this.ecsWorld.isAlive(targetId)) {
             return false;
         }
-        long targetId = this.ecsWorld.obtainEntityView(provinceId).<ProvinceView>getView(Province.class).regionId();
-        for (int k = 0; ; k++) {
-            long frontId = this.ecsWorld.obtainEntityView(provinceId).target(this.ecsConstants.onFront(), k);
-            if (frontId == 0) {
-                break;
-            }
-            long warId = this.ecsWorld.obtainEntityView(frontId).<FrontView>getView(Front.class).warId();
-            if (WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, warId) != WarUtils.NO_SIDE) {
-                targetId = frontId;
-                break;
-            }
+        EntityView target = this.ecsWorld.obtainEntityView(targetId);
+        boolean front = target.has(Front.class) && WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, target.<FrontView>getView(Front.class).warId()) != WarUtils.NO_SIDE;
+        if (!front && !target.has(this.ecsConstants.regionTag())) {
+            return false;
         }
         boolean ordered = false;
         for (long formationId : formationIds) {
@@ -135,7 +127,10 @@ public final class CommandService {
             }
             EntityView formation = this.ecsWorld.obtainEntityView(formationId);
             FormationView data = formation.getView(Formation.class);
-            if (data.countryId() != countryId || data.forceTypeTagId() != this.ecsConstants.landForceTag() || formation.has(FormationBattle.class)) {
+            if (data.countryId() != countryId || data.forceTypeTagId() != this.ecsConstants.landForceTag()) {
+                continue;
+            }
+            if (formation.has(FormationBattle.class) && (!formation.has(FormationAssignment.class) || formation.<FormationAssignmentView>getView(FormationAssignment.class).targetId() != targetId)) {
                 continue;
             }
             FormationOrderMutView order = formation.ensure(FormationOrder.class);

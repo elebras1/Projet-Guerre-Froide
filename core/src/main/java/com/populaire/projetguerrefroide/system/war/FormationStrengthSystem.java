@@ -15,8 +15,8 @@ import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TERRAINS
 
 public class FormationStrengthSystem {
 
-    public FormationStrengthSystem(World ecsWorld, long phaseId) {
-        ecsWorld.system("FormationStrengthSystem")
+    public FormationStrengthSystem(World ecsWorld, long phaseId, boolean initial) {
+        ecsWorld.system(initial ? "FormationStrengthInitializationSystem" : "FormationStrengthSystem")
             .kind(phaseId)
             .with(UnitInstance.class)
             .without(AirWing.class)

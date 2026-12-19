@@ -27,6 +27,10 @@ public final class RequestService {
     private final DiplomacyDetailsHandler diplomacyDetails;
     private final CountryEventsHandler countryEvents;
     private final CountryModifiersHandler countryModifiers;
+    private final MilitaryOverviewHandler militaryOverview;
+    private final FormationRoutesHandler formationRoutes;
+    private final BattleDetailsHandler battleDetails;
+    private final MapForcesHandler mapForces;
 
     public RequestService(SimulationContext simulationContext, SimulationState state, SimulationHeader header, EventEngine eventEngine) {
         this.countryOverview = new CountryOverviewHandler(simulationContext, state, header);
@@ -46,6 +50,10 @@ public final class RequestService {
         this.diplomacyDetails = new DiplomacyDetailsHandler(simulationContext, state, header, eventEngine);
         this.countryEvents = new CountryEventsHandler(simulationContext, state, header, eventEngine);
         this.countryModifiers = new CountryModifiersHandler(simulationContext, state, header);
+        this.militaryOverview = new MilitaryOverviewHandler(simulationContext, state, header);
+        this.formationRoutes = new FormationRoutesHandler(simulationContext, state, header);
+        this.battleDetails = new BattleDetailsHandler(simulationContext, state, header);
+        this.mapForces = new MapForcesHandler(simulationContext, state, header);
     }
 
     public void setCatalog(Catalog catalog) {
@@ -66,6 +74,10 @@ public final class RequestService {
         this.diplomacyDetails.setCatalog(catalog);
         this.countryEvents.setCatalog(catalog);
         this.countryModifiers.setCatalog(catalog);
+        this.militaryOverview.setCatalog(catalog);
+        this.formationRoutes.setCatalog(catalog);
+        this.battleDetails.setCatalog(catalog);
+        this.mapForces.setCatalog(catalog);
     }
 
     public int serve(RequestBoard board, long publishedBatch) {
@@ -101,6 +113,10 @@ public final class RequestService {
             case DIPLOMACY_DETAILS -> this.diplomacyDetails.serve((Request<DiplomacyDetails>) request);
             case COUNTRY_EVENTS -> this.countryEvents.serve((Request<CountryEvents>) request);
             case COUNTRY_MODIFIERS -> this.countryModifiers.serve((Request<CountryModifiers>) request);
+            case MILITARY_OVERVIEW -> this.militaryOverview.serve((Request<MilitaryOverview>) request);
+            case FORMATION_ROUTES -> this.formationRoutes.serve((Request<FormationRoutes>) request);
+            case BATTLE_DETAILS -> this.battleDetails.serve((Request<BattleDetails>) request);
+            case MAP_FORCES -> this.mapForces.serve((Request<MapForces>) request);
         };
     }
 }

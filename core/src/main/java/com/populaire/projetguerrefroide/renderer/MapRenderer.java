@@ -35,12 +35,14 @@ import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_HEIGHT;
 import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_WIDTH;
 
 public class MapRenderer implements Disposable {
+    private static final int INITIAL_ARROW_VERTICES = 4096;
     private final Catalog catalog;
     private final MapDao mapDao;
     private final MapLabelMeshBuilder mapLabelMeshBuilder;
     private WgTexture mapModeTexture;
     private WgTexture provincesTexture;
     private final WgTexture provincesDataTexture;
+    private final WgTexture provincesFrontsTexture;
     private final WgTexture waterTexture;
     private final WgTexture colorMapWaterTexture;
     private final WgTexture provincesStripesTexture;
@@ -49,6 +51,7 @@ public class MapRenderer implements Disposable {
     private final WgTexture colorMapTexture;
     private final WgTexture overlayTileTexture;
     private final WgTexture riverBodyTexture;
+    private final WgTexture arrowTexture;
     private final WgTextureArray terrainSheetArray;
     private final WgTextureAtlas mapElementsTextureAtlas;
     private final TextureRegion fontMapLabelRegion;
@@ -57,21 +60,26 @@ public class MapRenderer implements Disposable {
     private WgMesh meshBuildings;
     private final WgMesh meshResources;
     private final WgMeshMulti meshRivers;
+    private WgMesh meshArrows;
+    private int arrowVertices;
     private final WebGPUUniformBuffer uniformBufferWorld;
     private final Binder binderProvinces;
     private final Binder binderMapLabels;
     private final Binder binderBuildings;
     private final Binder binderResources;
     private final Binder binderRivers;
+    private final Binder binderArrows;
     private final WebGPUPipeline pipelineProvinces;
     private final WebGPUPipeline pipelineMapLabels;
     private final WebGPUPipeline pipelineBuildings;
     private final WebGPUPipeline pipelineResources;
     private final WebGPUPipeline pipelineRivers;
+    private final WebGPUPipeline pipelineArrows;
     private final int uniformBufferSizeWorld;
     private final Vector4 selectedProvinceColor;
     private final VertexAttributes vertexAttributesMapLabels;
     private final VertexAttributes vertexAttributesBuildings;
+    private final VertexAttributes vertexAttributesArrows;
 
     public MapRenderer(Catalog catalog, UiContext uiContext, MapDao mapDao, MapTextures mapTextures, PoliticalMap politicalMap, MapBuildings mapBuildings, IntFunction<String> countryNames) {
         this.catalog = catalog;
@@ -82,6 +90,7 @@ public class MapRenderer implements Disposable {
         this.provincesStripesTexture = mapTextures.provincesStripesTexture();
         this.provincesTexture = mapTextures.provincesTexture();
         this.provincesDataTexture = mapTextures.provincesDataTexture();
+        this.provincesFrontsTexture = mapTextures.provincesFrontsTexture();
         this.waterTexture = mapTextures.waterTexture();
         this.colorMapWaterTexture = mapTextures.colorMapWaterTexture();
         this.colorMapTexture = mapTextures.colorMapTexture();
@@ -89,6 +98,7 @@ public class MapRenderer implements Disposable {
         this.stripesTexture = mapTextures.stripesTexture();
         this.overlayTileTexture = mapTextures.overlayTileTexture();
         this.riverBodyTexture = mapTextures.riverBodyTexture();
+        this.arrowTexture = mapTextures.arrowTexture();
         this.terrainSheetArray = new WgTextureArray(true, false, mapTextures.terrainSheetFiles());
 
         this.mapElementsTextureAtlas = new WgTextureAtlas(Gdx.files.internal("map/elements/map_elements.atlas"));
@@ -118,6 +128,10 @@ public class MapRenderer implements Disposable {
         this.meshRivers = this.generateMeshRivers(vertexAttributesRivers);
         this.binderRivers = this.createBinderRivers();
         this.pipelineRivers = this.createPipelineRivers(vertexAttributesRivers, WgslUtils.getShaderSource("river.wgsl"));
+        this.vertexAttributesArrows = new VertexAttributes(new VertexAttribute(VertexAttributes.Usage.Position, 2, "position"), new VertexAttribute(VertexAttributes.Usage.TextureCoordinates, 2, "texCoord"), new VertexAttribute(VertexAttributes.Usage.Generic, 3, "state"));
+        this.meshArrows = new WgMesh(false, INITIAL_ARROW_VERTICES, 0, this.vertexAttributesArrows);
+        this.binderArrows = this.createBinderArrows();
+        this.pipelineArrows = this.createPipelineArrows(this.vertexAttributesArrows, WgslUtils.getShaderSource("arrow.wgsl"));
         this.bindStaticTextures();
     }
 
@@ -434,6 +448,7 @@ public class MapRenderer implements Disposable {
         binder.defineBinding("textureOverlayTile", 0, 19);
         binder.defineBinding("textureOverlayTileSampler", 0, 20);
         binder.defineBinding("textureProvincesData", 0, 21);
+        binder.defineBinding("textureProvincesFronts", 0, 22);
 
         int offset = 0;
         binder.defineUniform("projTrans", 0, 0, offset);
@@ -559,6 +574,32 @@ public class MapRenderer implements Disposable {
         return binder;
     }
 
+    private Binder createBinderArrows() {
+        Binder binder = new Binder();
+        binder.defineGroup(0, this.createBindGroupLayoutArrows());
+
+        binder.defineBinding("uniforms", 0, 0);
+        binder.defineBinding("texture", 0, 1);
+        binder.defineBinding("textureSampler", 0, 2);
+
+        int offset = 0;
+        binder.defineUniform("projTrans", 0, 0, offset);
+        offset += 16 * Float.BYTES;
+        binder.defineUniform("worldWidth", 0, 0, offset);
+        offset += Float.BYTES;
+        binder.defineUniform("zoom", 0, 0, offset);
+        offset += Float.BYTES;
+        binder.defineUniform("time", 0, 0, offset);
+        offset += Float.BYTES;
+        binder.defineUniform("showTerrain", 0, 0, offset);
+        offset += Float.BYTES;
+        binder.defineUniform("colorProvinceSelected", 0, 0, offset);
+
+        binder.setBuffer("uniforms", this.uniformBufferWorld, 0, this.uniformBufferSizeWorld);
+
+        return binder;
+    }
+
     private WebGPUBindGroupLayout createBindGroupLayoutProvinces() {
         WebGPUBindGroupLayout layout = new WebGPUBindGroupLayout("bind group layout provinces");
         layout.begin();
@@ -584,6 +625,7 @@ public class MapRenderer implements Disposable {
         layout.addTexture(19, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
         layout.addSampler(20, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
         layout.addTexture(21, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
+        layout.addTexture(22, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
         layout.end();
         return layout;
     }
@@ -626,6 +668,16 @@ public class MapRenderer implements Disposable {
         layout.addSampler(2, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
         layout.addTexture(3, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
         layout.addSampler(4, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
+        layout.end();
+        return layout;
+    }
+
+    private WebGPUBindGroupLayout createBindGroupLayoutArrows() {
+        WebGPUBindGroupLayout layout = new WebGPUBindGroupLayout("bind group layout arrows");
+        layout.begin();
+        layout.addBuffer(0, WGPUShaderStage.Vertex.or(WGPUShaderStage.Fragment), WGPUBufferBindingType.Uniform, this.uniformBufferSizeWorld, false);
+        layout.addTexture(1, WGPUShaderStage.Fragment, WGPUTextureSampleType.Float, WGPUTextureViewDimension._2D, false);
+        layout.addSampler(2, WGPUShaderStage.Fragment, WGPUSamplerBindingType.Filtering);
         layout.end();
         return layout;
     }
@@ -678,6 +730,17 @@ public class MapRenderer implements Disposable {
         return new WebGPUPipeline(this.binderRivers.getPipelineLayout("pipeline layout rivers"), pipelineSpec);
     }
 
+    private WebGPUPipeline createPipelineArrows(VertexAttributes vertexAttributes, String shaderSource) {
+        PipelineSpecification pipelineSpec = new PipelineSpecification("pipeline specification arrows", vertexAttributes, shaderSource);
+        pipelineSpec.name = "pipeline arrows";
+        pipelineSpec.vertexLayout.setVertexAttributeLocation("position", 0);
+        pipelineSpec.vertexLayout.setVertexAttributeLocation("texCoord", 1);
+        pipelineSpec.vertexLayout.setVertexAttributeLocation("state", 2);
+        pipelineSpec.topology = WGPUPrimitiveTopology.TriangleStrip;
+        pipelineSpec.enableBlending();
+        return new WebGPUPipeline(this.binderArrows.getPipelineLayout("pipeline layout arrows"), pipelineSpec);
+    }
+
     private void bindStaticTextures() {
         this.binderProvinces.setTexture("textureProvinces", this.provincesTexture.getTextureView());
         this.binderProvinces.setSampler("textureProvincesSampler", this.provincesTexture.getSampler());
@@ -700,6 +763,7 @@ public class MapRenderer implements Disposable {
         this.binderProvinces.setTexture("textureOverlayTile", this.overlayTileTexture.getTextureView());
         this.binderProvinces.setSampler("textureOverlayTileSampler", this.overlayTileTexture.getSampler());
         this.binderProvinces.setTexture("textureProvincesData", this.provincesDataTexture.getTextureView());
+        this.binderProvinces.setTexture("textureProvincesFronts", this.provincesFrontsTexture.getTextureView());
         this.binderProvinces.setUniform("worldWidth", (float) WORLD_WIDTH);
         this.binderProvinces.setUniform("colorProvinceSelected", this.selectedProvinceColor.set(0f, 0f, 0f, 0f));
 
@@ -720,6 +784,10 @@ public class MapRenderer implements Disposable {
         this.binderRivers.setTexture("textureColorMapWater", this.colorMapWaterTexture.getTextureView());
         this.binderRivers.setSampler("textureColorMapWaterSampler", this.colorMapWaterTexture.getSampler());
         this.binderRivers.setUniform("worldWidth", (float) WORLD_WIDTH);
+
+        this.binderArrows.setTexture("texture", this.arrowTexture.getTextureView());
+        this.binderArrows.setSampler("textureSampler", this.arrowTexture.getSampler());
+        this.binderArrows.setUniform("worldWidth", (float) WORLD_WIDTH);
         this.uniformBufferWorld.flush();
     }
 
@@ -738,8 +806,25 @@ public class MapRenderer implements Disposable {
         this.uploadPixmap(this.provincesDataTexture, provincesDataPixmap);
     }
 
+    public void updateProvincesFrontsTexture(Pixmap provincesFrontsPixmap) {
+        this.uploadPixmap(this.provincesFrontsTexture, provincesFrontsPixmap);
+    }
+
     public void updateProvincesStripesTexture(Pixmap provincesStripesPixmap) {
         this.uploadPixmap(this.provincesStripesTexture, provincesStripesPixmap);
+    }
+
+    public void updateArrows(FloatList vertices) {
+        this.arrowVertices = vertices.size() / MapArrowMeshBuilder.VERTEX_SIZE;
+        if (this.arrowVertices == 0) {
+            return;
+        }
+        if (this.arrowVertices > this.meshArrows.getMaxVertices()) {
+            WgMesh previous = this.meshArrows;
+            this.meshArrows = new WgMesh(false, this.arrowVertices * 2, 0, this.vertexAttributesArrows);
+            previous.dispose();
+        }
+        this.meshArrows.setVertices(vertices.items, 0, vertices.size());
     }
 
     private void uploadPixmap(WgTexture texture, Pixmap pixmap) {
@@ -761,6 +846,7 @@ public class MapRenderer implements Disposable {
         this.binderRivers.setUniform("projTrans", projection.getCombinedMatrix());
         this.binderRivers.setUniform("zoom", cam.zoom);
         this.binderRivers.setUniform("time", time);
+        this.binderArrows.setUniform("projTrans", projection.getCombinedMatrix());
         this.uniformBufferWorld.flush();
 
         this.renderMeshProvinces();
@@ -771,6 +857,9 @@ public class MapRenderer implements Disposable {
         }
         if(mapMode == MapMode.RESOURCES && cam.zoom <= 0.8f) {
             this.renderMeshResources();
+        }
+        if (this.arrowVertices > 0) {
+            this.renderMeshArrows();
         }
     }
 
@@ -814,6 +903,16 @@ public class MapRenderer implements Disposable {
         pass.end();
     }
 
+    private void renderMeshArrows() {
+        WebGPURenderPass pass = RenderPassBuilder.create("Arrows pass");
+        pass.setPipeline(this.pipelineArrows);
+        this.binderArrows.bindGroup(pass, 0);
+
+        this.meshArrows.render(pass, 0, this.arrowVertices, 3, 0);
+
+        pass.end();
+    }
+
     private void renderMeshRivers() {
         WebGPURenderPass pass = RenderPassBuilder.create("Rivers pass");
         pass.setPipeline(this.pipelineRivers);
@@ -830,12 +929,14 @@ public class MapRenderer implements Disposable {
         this.colorMapWaterTexture.dispose();
         this.provincesTexture.dispose();
         this.provincesDataTexture.dispose();
+        this.provincesFrontsTexture.dispose();
         this.mapModeTexture.dispose();
         this.provincesStripesTexture.dispose();
         this.terrainTexture.dispose();
         this.stripesTexture.dispose();
         this.overlayTileTexture.dispose();
         this.colorMapTexture.dispose();
+        this.arrowTexture.dispose();
         this.terrainSheetArray.dispose();
         this.mapElementsTextureAtlas.dispose();
         this.meshProvinces.dispose();
@@ -843,14 +944,17 @@ public class MapRenderer implements Disposable {
         this.meshBuildings.dispose();
         this.meshResources.dispose();
         this.meshRivers.dispose();
+        this.meshArrows.dispose();
         this.binderProvinces.dispose();
         this.binderMapLabels.dispose();
         this.binderBuildings.dispose();
         this.binderResources.dispose();
+        this.binderArrows.dispose();
         this.uniformBufferWorld.dispose();
         this.pipelineProvinces.dispose();
         this.pipelineMapLabels.dispose();
         this.pipelineBuildings.dispose();
         this.pipelineResources.dispose();
+        this.pipelineArrows.dispose();
     }
 }

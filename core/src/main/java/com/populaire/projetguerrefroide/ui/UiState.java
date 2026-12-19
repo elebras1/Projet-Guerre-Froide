@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.ui;
 
+import com.github.tommyettinger.ds.LongList;
 import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
 
@@ -22,6 +23,8 @@ public final class UiState {
     private int requestedSpeed = 1;
     private boolean requestedPaused = true;
     private int playerCountry = -1;
+    private final LongList selectedFormations = new LongList();
+    private long formationSelectionVersion;
 
     public long version() {
         return this.version;
@@ -219,6 +222,48 @@ public final class UiState {
         if (this.playerCountry != countryIndex) {
             this.playerCountry = countryIndex;
             this.changed();
+        }
+    }
+
+    public long formationSelectionVersion() {
+        return this.formationSelectionVersion;
+    }
+
+    private void formationsChanged() {
+        this.formationSelectionVersion++;
+        this.changed();
+    }
+
+    public LongList selectedFormations() {
+        return this.selectedFormations;
+    }
+
+    public boolean formationSelected(long formationId) {
+        return this.selectedFormations.contains(formationId);
+    }
+
+    public void selectFormation(long formationId, boolean add) {
+        if (!add) {
+            this.selectedFormations.clear();
+        }
+        if (!this.selectedFormations.contains(formationId)) {
+            this.selectedFormations.add(formationId);
+        } else if (add) {
+            this.selectedFormations.remove(formationId);
+        }
+        this.formationsChanged();
+    }
+
+    public void deselectFormation(long formationId) {
+        if (this.selectedFormations.remove(formationId)) {
+            this.formationsChanged();
+        }
+    }
+
+    public void clearFormations() {
+        if (!this.selectedFormations.isEmpty()) {
+            this.selectedFormations.clear();
+            this.formationsChanged();
         }
     }
 }

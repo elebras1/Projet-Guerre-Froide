@@ -104,7 +104,7 @@ public class FrontAiSystem {
         }
         for (int slot = 0; slot < this.formationsByCountry.slotCount(); slot++) {
             long countryId = this.formationsByCountry.slotKey(slot);
-            if (countryId == 0) {
+            if (countryId == 0 || WarUtils.player(world, this.ecsConstants, countryId)) {
                 continue;
             }
             LongList formations = this.formationsByCountry.slotValue(slot);

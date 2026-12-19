@@ -33,4 +33,11 @@ public final class Columns {
         }
         return Arrays.copyOf(column, Math.max(size, column.length * 2));
     }
+
+    public static String[] fit(String[] column, int size) {
+        if (column.length >= size) {
+            return column;
+        }
+        return Arrays.copyOf(column, Math.max(size, column.length * 2));
+    }
 }

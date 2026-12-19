@@ -88,7 +88,7 @@ public class UiResources {
         assetManager.load(Skins.UI_TOPBAR, Skin.class);
         assetManager.load(Skins.UI_MINIMAP, Skin.class);
         assetManager.load(Skins.UI_PROVINCE, Skin.class);
-        assetManager.load(Skins.UI_ECONOMY, Skin.class);
+        assetManager.load(Skins.UI_ECONOMY, Skin.class);//
         assetManager.load(Skins.UI_POLITICS, Skin.class);
         assetManager.load(Skins.UI_EVENT, Skin.class);
         assetManager.load(Skins.UI_DIPLOMACY, Skin.class);
@@ -99,6 +99,7 @@ public class UiResources {
         assetManager.load(Skins.UI_NUCLEAR, Skin.class);
         assetManager.load(Skins.UI_SPYCARD, Skin.class);
         assetManager.load(Skins.UI_MODIFIER, Skin.class);
+        assetManager.load(Skins.UI_WAR, Skin.class);
     }
 
     public void loadMainMenuLocalisation(UiContext uiContext) {

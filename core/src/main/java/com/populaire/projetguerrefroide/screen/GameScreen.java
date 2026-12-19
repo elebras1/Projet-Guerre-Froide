@@ -51,6 +51,9 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final MenuMapPresenter menuMapPresenter;
     private final PeaceOfferPresenter peaceOfferPresenter;
     private final AllyCallPresenter allyCallPresenter;
+    private final CombatPresenter combatPresenter;
+    private final MilitaryPresenter militaryPresenter;
+    private final MapForcesPresenter mapForcesPresenter;
     private final List<Presenter> presenters;
     private final Stage stage;
     private float time;
@@ -92,6 +95,9 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.peaceOfferPresenter = new PeaceOfferPresenter(session, this.uiContext);
         this.allyCallPresenter = new AllyCallPresenter(session, this.uiContext);
+        this.combatPresenter = new CombatPresenter(session, this.uiContext);
+        this.militaryPresenter = new MilitaryPresenter(session, this.uiContext, this, this.combatPresenter, this.provincePanelPresenter, textFormat);
+        this.mapForcesPresenter = new MapForcesPresenter(session, this.uiContext, this);
         this.initializeDebug();
 
         this.mainMenuInGamePresenter.initialize(this.stage);
@@ -106,6 +112,9 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.eventWindowPresenter.initialize(this.stage);
         this.peaceOfferPresenter.initialize(this.stage);
         this.allyCallPresenter.initialize(this.stage);
+        this.militaryPresenter.initialize(this.stage);
+        this.combatPresenter.initialize(this.stage);
+        this.mapForcesPresenter.initialize(this.stage);
         this.presenters.add(this.topBarPresenter);
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
@@ -117,6 +126,9 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.eventWindowPresenter);
         this.presenters.add(this.peaceOfferPresenter);
         this.presenters.add(this.allyCallPresenter);
+        this.presenters.add(this.militaryPresenter);
+        this.presenters.add(this.combatPresenter);
+        this.presenters.add(this.mapForcesPresenter);
         this.multiplexer.addProcessor(this.stage);
         this.multiplexer.addProcessor(this.inputHandler);
         Gdx.input.setInputProcessor(this.multiplexer);
@@ -133,17 +145,39 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void onClick(int x, int y) {
+        if (this.isMouseOverWindow()) {
+            return;
+        }
         int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
         this.uiContext.getAudioContext().playClick();
         this.session.uiState().selectProvince(provinceIndex);
+        this.session.uiState().clearFormations();
         this.session.mapView().highlightProvince(provinceIndex);
         this.provincePanelPresenter.open(provinceIndex);
+        this.militaryPresenter.openBattleAt(provinceIndex);
+    }
+
+    @Override
+    public void onRightClick(int x, int y) {
+        if (this.isMouseOverWindow() || !this.militaryPresenter.hasSelection()) {
+            return;
+        }
+        int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
+        this.uiContext.getAudioContext().playClick();
+        this.militaryPresenter.moveSelection(provinceIndex);
     }
 
     @Override
     public void onHover(int x, int y) {
         int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
-        if (provinceIndex >= 0 && !this.isMouseOverUI()) {
+        Actor actor = this.mouseActor();
+        boolean overCounter = actor != null && this.mapForcesPresenter.contains(actor);
+        if (provinceIndex >= 0 && (actor == null || overCounter)) {
+            this.militaryPresenter.hoverTarget(provinceIndex);
+        } else {
+            this.militaryPresenter.hoverTarget(-1);
+        }
+        if (provinceIndex >= 0 && actor == null) {
             this.tooltipPresenter.updateMapTooltip(provinceIndex);
         } else {
             this.tooltipPresenter.hideMapTooltip();
@@ -171,10 +205,15 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         return this.paused;
     }
 
-    private boolean isMouseOverUI() {
+    private boolean isMouseOverWindow() {
+        Actor actor = this.mouseActor();
+        return actor != null && !this.mapForcesPresenter.contains(actor);
+    }
+
+    private Actor mouseActor() {
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-        return this.stage.hit(mouseX, mouseY, true) != null;
+        return this.stage.hit(mouseX, mouseY, true);
     }
 
     @Override
@@ -223,6 +262,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
         this.session.mapView().update();
         this.session.mapView().render(this.projection, this.cam, this.time);
+        this.mapForcesPresenter.follow(this.cam);
 
         if(!this.paused) {
             this.inputHandler.setDelta(delta);
@@ -297,6 +337,11 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.countryRankingPresenter.close();
         this.diplomacyPanelPresenter.close();
         this.politicsPanelPresenter.open();
+    }
+
+    @Override
+    public void toggleOutliner() {
+        this.militaryPresenter.toggleOutliner();
     }
 
     @Override

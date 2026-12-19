@@ -176,6 +176,11 @@ public class GameInputHandler implements InputProcessor {
             this.gameInputListener.onClick(position >> 16, position & 0xFFFF);
             return true;
         }
+        if (button == Input.Buttons.RIGHT) {
+            int position = this.getWorldPositions(screenX, screenY);
+            this.gameInputListener.onRightClick(position >> 16, position & 0xFFFF);
+            return true;
+        }
 
         return false;
     }

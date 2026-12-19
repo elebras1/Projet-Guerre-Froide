@@ -165,6 +165,11 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     }
 
     @Override
+    public void onRightClick(int x, int y) {
+
+    }
+
+    @Override
     public void onHover(int x, int y) {
         int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
         if (provinceIndex >= 0 && !this.isMouseOverUI()) {
@@ -188,6 +193,11 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     public void openInGameMenu() {
         this.pause();
         this.mainMenuInGamePresenter.show();
+    }
+
+    @Override
+    public void toggleOutliner() {
+
     }
 
     @Override

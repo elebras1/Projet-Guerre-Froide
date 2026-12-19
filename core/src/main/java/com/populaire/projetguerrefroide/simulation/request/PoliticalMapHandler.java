@@ -9,13 +9,20 @@ import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.PoliticalMap;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.github.tommyettinger.ds.LongIntMap;
+import com.populaire.projetguerrefroide.component.Front;
+import com.populaire.projetguerrefroide.component.FrontView;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Field;
+import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
 
 public final class PoliticalMapHandler extends RequestHandler<PoliticalMap> {
     private final FlecsSystem provincesSystem;
     private final FlecsSystem countriesSystem;
+    private final FlecsSystem frontsSystem;
+    private final LongIntMap frontNumbers = new LongIntMap();
     private PoliticalMap response;
 
     public PoliticalMapHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
@@ -28,6 +35,11 @@ public final class PoliticalMapHandler extends RequestHandler<PoliticalMap> {
             .kind(0)
             .with(Country.class)
             .iter(this::collectCountries);
+        this.frontsSystem = this.ecsWorld.system("PoliticalMapFrontsRequest")
+            .kind(0)
+            .with(Province.class)
+            .with(this.ecsConstants.onFront(), Flecs.Wildcard)
+            .iter(this::collectFronts);
     }
 
     @Override
@@ -36,6 +48,8 @@ public final class PoliticalMapHandler extends RequestHandler<PoliticalMap> {
         this.response = response;
         this.provincesSystem.run();
         this.countriesSystem.run();
+        this.frontNumbers.clear();
+        this.frontsSystem.run();
         this.response = null;
         return true;
     }
@@ -49,6 +63,37 @@ public final class PoliticalMapHandler extends RequestHandler<PoliticalMap> {
             }
             ProvinceView province = provinceField.getMutView(i);
             this.response.setProvince(provinceIndex, this.countryIndex(province.ownerId()), this.controllerIndex(province.controllerId()));
+        }
+    }
+
+    private void collectFronts(Iter iter) {
+        Field<Province> provinceField = iter.field(Province.class, 0);
+        long onFront = this.ecsConstants.onFront();
+        long playerId = this.state.playerCountryId();
+        for (int i = 0; i < iter.count(); i++) {
+            long provinceId = iter.entity(i);
+            int provinceIndex = this.catalog.provinces().indexOf(provinceId);
+            if (provinceIndex < 0) {
+                continue;
+            }
+            ProvinceView province = provinceField.getMutView(i);
+            long controllerId = province.controllerId();
+            for (int k = 0; ; k++) {
+                long frontId = this.ecsWorld.obtainEntityView(provinceId).target(onFront, k);
+                if (frontId == 0) {
+                    break;
+                }
+                long warId = this.ecsWorld.obtainEntityView(frontId).<FrontView>getView(Front.class).warId();
+                int side = WarUtils.side(this.ecsWorld, this.ecsConstants, controllerId, warId);
+                int playerSide = playerId == 0 ? WarUtils.NO_SIDE : WarUtils.side(this.ecsWorld, this.ecsConstants, playerId, warId);
+                int tone = playerSide == WarUtils.NO_SIDE ? PoliticalMap.FRONT_NEUTRAL : playerSide == side ? PoliticalMap.FRONT_PLAYER : PoliticalMap.FRONT_ENEMY;
+                int number = this.frontNumbers.getOrDefault(frontId, -1);
+                if (number < 0) {
+                    number = this.frontNumbers.size();
+                    this.frontNumbers.put(frontId, number);
+                }
+                this.response.addFront(provinceIndex, PoliticalMap.frontSlot(number, tone, side == WarUtils.DEFENDER ? 1 : 0));
+            }
         }
     }
 

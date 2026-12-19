@@ -41,6 +41,8 @@ struct Borders {
     countryDistance: f32,
     regionDistance: f32,
     provinceDistance: f32,
+    frontDistance: f32,
+    frontTone: u32,
 }
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
@@ -65,6 +67,7 @@ struct Borders {
 @group(0) @binding(19) var textureOverlayTile: texture_2d<f32>;
 @group(0) @binding(20) var textureOverlayTileSampler: sampler;
 @group(0) @binding(21) var textureProvincesData: texture_2d<f32>;
+@group(0) @binding(22) var textureProvincesFronts: texture_2d<f32>;
 
 const MAP_SIZE: vec2<f32> = vec2<f32>(5616.0, 2160.0);
 const MAP_WIDTH: i32 = 5616;
@@ -78,11 +81,23 @@ const NO_BORDER: f32 = 1.0e4;
 const CLOSE_ZOOM: f32 = 0.8;
 const PROVINCE_BORDER_ZOOM: f32 = 0.55;
 const COUNTRY_HALF_WIDTH: f32 = 0.35;
+const HIGHLIGHT_BIT: u32 = 0x80000000u;
+const HIGHLIGHT_COLOR: vec3<f32> = vec3<f32>(0.35, 0.95, 0.95);
+const HIGHLIGHT_STRENGTH: f32 = 0.45;
 const REGION_HALF_WIDTH: f32 = 0.23;
 const PROVINCE_HALF_WIDTH: f32 = 0.1;
 const COUNTRY_BORDER_COLOR: vec3<f32> = vec3<f32>(0.74, 0.26, 0.22);
 const REGION_BORDER_COLOR: vec3<f32> = vec3<f32>(0.13, 0.16, 0.20);
 const PROVINCE_BORDER_COLOR: vec3<f32> = vec3<f32>(0.13, 0.16, 0.20);
+const FRONT_MIN_HALF_WIDTH: f32 = 0.3;
+const FRONT_MAX_HALF_WIDTH: f32 = 1.2;
+const FRONT_PIXEL_HALF_WIDTH: f32 = 2.5;
+const FRONT_OUTLINE_PIXELS: f32 = 0.75;
+const FRONT_MAX_REACH: f32 = 1.5;
+const FRONT_OUTLINE_COLOR: vec3<f32> = vec3<f32>(0.04, 0.04, 0.04);
+const FRONT_NEUTRAL_COLOR: vec3<f32> = vec3<f32>(0.55, 0.45, 0.35);
+const FRONT_PLAYER_COLOR: vec3<f32> = vec3<f32>(0.30, 0.55, 1.0);
+const FRONT_ENEMY_COLOR: vec3<f32> = vec3<f32>(1.0, 0.25, 0.20);
 
 const GREYIFY: vec3<f32> = vec3<f32>(0.212671, 0.715160, 0.072169);
 
@@ -231,18 +246,50 @@ fn cellProvince(cell: Cell, position: vec2<f32>) -> u32 {
     return cell.topRight;
 }
 
-fn addSegment(borders: ptr<function, Borders>, position: vec2<f32>, start: vec2<f32>, end: vec2<f32>, first: u32, second: u32, reach: f32) {
+fn loadData(province: u32) -> u32 {
+    return pack4x8unorm(textureLoad(textureProvincesData, provinceKey(province), 0));
+}
+
+fn loadFronts(province: u32) -> u32 {
+    return pack4x8unorm(textureLoad(textureProvincesFronts, provinceKey(province), 0));
+}
+
+fn frontSlotTone(slot: u32, other: u32) -> u32 {
+    if (slot == 0u) {
+        return 0u;
+    }
+    let low = other & 0xFFFFu;
+    let high = other >> 16u;
+    let lowMatch = low != 0u && (low >> 3u) == (slot >> 3u) && (low & 1u) != (slot & 1u);
+    let highMatch = high != 0u && (high >> 3u) == (slot >> 3u) && (high & 1u) != (slot & 1u);
+    return select(0u, ((slot >> 1u) & 3u) + 1u, lowMatch || highMatch);
+}
+
+fn frontLink(own: u32, other: u32) -> u32 {
+    let low = frontSlotTone(own & 0xFFFFu, other);
+    return select(frontSlotTone(own >> 16u, other), low, low != 0u);
+}
+
+fn addSegment(borders: ptr<function, Borders>, position: vec2<f32>, start: vec2<f32>, end: vec2<f32>, first: u32, second: u32, reach: f32, frontReach: f32) {
     let distance = segmentDistance(position, start, end);
     let firstIsOwn = first == (*borders).own;
     if ((firstIsOwn || second == (*borders).own) && distance < (*borders).ownDistance) {
         (*borders).ownDistance = distance;
         (*borders).other = select(first, second, firstIsOwn);
     }
+    if (distance < frontReach && distance < (*borders).frontDistance) {
+        let secondIsOwn = second == (*borders).own;
+        let link = frontLink(loadFronts(select(first, second, secondIsOwn)), loadFronts(select(second, first, secondIsOwn)));
+        if (link != 0u) {
+            (*borders).frontDistance = distance;
+            (*borders).frontTone = link - 1u;
+        }
+    }
     if (distance >= reach) {
         return;
     }
-    let firstData = pack4x8unorm(textureLoad(textureProvincesData, provinceKey(first), 0));
-    let secondData = pack4x8unorm(textureLoad(textureProvincesData, provinceKey(second), 0));
+    let firstData = loadData(first) & ~HIGHLIGHT_BIT;
+    let secondData = loadData(second) & ~HIGHLIGHT_BIT;
     let firstOwner = firstData & 0xFFFFu;
     let secondOwner = secondData & 0xFFFFu;
     if (firstOwner == 0u && secondOwner == 0u) {
@@ -259,52 +306,52 @@ fn addSegment(borders: ptr<function, Borders>, position: vec2<f32>, start: vec2<
     }
 }
 
-fn addCellSegments(borders: ptr<function, Borders>, cell: Cell, position: vec2<f32>, reach: f32) {
+fn addCellSegments(borders: ptr<function, Borders>, cell: Cell, position: vec2<f32>, reach: f32, frontReach: f32) {
     let edges = activeEdges(cell);
     if (edges == 0) {
         return;
     }
     if (edges == 2) {
         if (cell.northActive && cell.eastActive) {
-            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach);
+            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach, frontReach);
         } else if (cell.northActive && cell.westActive) {
-            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach);
+            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach, frontReach);
         } else if (cell.southActive && cell.westActive) {
-            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach);
+            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach, frontReach);
         } else if (cell.southActive && cell.eastActive) {
-            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topLeft, reach);
+            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topLeft, reach, frontReach);
         } else if (cell.northActive && cell.southActive) {
-            addSegment(borders, position, cell.north, cell.south, cell.topLeft, cell.topRight, reach);
+            addSegment(borders, position, cell.north, cell.south, cell.topLeft, cell.topRight, reach, frontReach);
         } else {
-            addSegment(borders, position, cell.west, cell.east, cell.topLeft, cell.bottomLeft, reach);
+            addSegment(borders, position, cell.west, cell.east, cell.topLeft, cell.bottomLeft, reach, frontReach);
         }
         return;
     }
     if (diagonalCell(cell)) {
         if (mainDiagonalConnected(cell)) {
-            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach);
-            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach);
+            addSegment(borders, position, cell.north, cell.east, cell.topRight, cell.topLeft, reach, frontReach);
+            addSegment(borders, position, cell.west, cell.south, cell.bottomLeft, cell.topLeft, reach, frontReach);
         } else {
-            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach);
-            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topRight, reach);
+            addSegment(borders, position, cell.north, cell.west, cell.topLeft, cell.topRight, reach, frontReach);
+            addSegment(borders, position, cell.east, cell.south, cell.bottomRight, cell.topRight, reach, frontReach);
         }
         return;
     }
     if (cell.northActive) {
-        addSegment(borders, position, cell.north, cell.centre, cell.topLeft, cell.topRight, reach);
+        addSegment(borders, position, cell.north, cell.centre, cell.topLeft, cell.topRight, reach, frontReach);
     }
     if (cell.southActive) {
-        addSegment(borders, position, cell.south, cell.centre, cell.bottomLeft, cell.bottomRight, reach);
+        addSegment(borders, position, cell.south, cell.centre, cell.bottomLeft, cell.bottomRight, reach, frontReach);
     }
     if (cell.westActive) {
-        addSegment(borders, position, cell.west, cell.centre, cell.topLeft, cell.bottomLeft, reach);
+        addSegment(borders, position, cell.west, cell.centre, cell.topLeft, cell.bottomLeft, reach, frontReach);
     }
     if (cell.eastActive) {
-        addSegment(borders, position, cell.east, cell.centre, cell.topRight, cell.bottomRight, reach);
+        addSegment(borders, position, cell.east, cell.centre, cell.topRight, cell.bottomRight, reach, frontReach);
     }
 }
 
-fn findBorders(uv: vec2<f32>, reach: f32, pixel: f32) -> Borders {
+fn findBorders(uv: vec2<f32>, reach: f32, frontHalfWidth: f32, pixel: f32) -> Borders {
     let corner = vec2<i32>(floor(uv + vec2<f32>(0.5)));
     let position = uv - vec2<f32>(corner);
     let ownCell = loadCell(corner, vec2<f32>(0.0));
@@ -316,8 +363,11 @@ fn findBorders(uv: vec2<f32>, reach: f32, pixel: f32) -> Borders {
     borders.countryDistance = NO_BORDER;
     borders.regionDistance = NO_BORDER;
     borders.provinceDistance = NO_BORDER;
+    borders.frontDistance = NO_BORDER;
+    borders.frontTone = 0u;
 
-    let radius = max(reach, 0.5 * pixel);
+    let frontReach = select(0.0, min(frontHalfWidth + (0.5 + FRONT_OUTLINE_PIXELS) * pixel, FRONT_MAX_REACH), loadFronts(borders.own) != 0u);
+    let radius = max(max(reach, frontReach), 0.5 * pixel);
     var low = vec2<i32>(-1);
     var high = vec2<i32>(1);
     if (radius <= 0.5) {
@@ -327,7 +377,7 @@ fn findBorders(uv: vec2<f32>, reach: f32, pixel: f32) -> Borders {
     for (var j: i32 = low.y; j <= high.y; j++) {
         for (var i: i32 = low.x; i <= high.x; i++) {
             let offset = vec2<i32>(i, j);
-            addCellSegments(&borders, loadCell(corner + offset, vec2<f32>(offset)), position, reach);
+            addCellSegments(&borders, loadCell(corner + offset, vec2<f32>(offset)), position, reach, frontReach);
         }
     }
     return borders;
@@ -437,6 +487,12 @@ fn isSelected(province: u32) -> bool {
     return province == provinceId(pack4x8unorm(uniforms.colorProvinceSelected));
 }
 
+fn applyHighlight(color: vec3<f32>, borders: Borders, ownWeight: f32, otherWeight: f32) -> vec3<f32> {
+    let own = f32(loadData(borders.own) >> 31u) * ownWeight;
+    let other = f32(loadData(borders.other) >> 31u) * otherWeight;
+    return mix(color, HIGHLIGHT_COLOR, HIGHLIGHT_STRENGTH * (own + other));
+}
+
 fn applyStripes(political: vec3<f32>, province: u32, texCoord: vec2<f32>) -> vec3<f32> {
     let stripeColor: vec4<f32> = textureLoad(textureProvincesStripes, provinceKey(province), 0);
     if (stripeColor.a == 0.0) {
@@ -526,6 +582,24 @@ fn getLandFar(borders: Borders, ownMapMode: vec4<f32>, otherMapMode: vec4<f32>, 
     return color / (ownWeight + otherWeight);
 }
 
+fn frontColor(tone: u32) -> vec3<f32> {
+    if (tone == 1u) {
+        return FRONT_PLAYER_COLOR;
+    }
+    if (tone == 2u) {
+        return FRONT_ENEMY_COLOR;
+    }
+    return FRONT_NEUTRAL_COLOR;
+}
+
+fn applyFront(color: vec3<f32>, borders: Borders, halfWidth: f32, pixel: f32) -> vec3<f32> {
+    if (borders.frontDistance >= NO_BORDER) {
+        return color;
+    }
+    let outlined = mix(color, FRONT_OUTLINE_COLOR, lineCoverage(borders.frontDistance, halfWidth + FRONT_OUTLINE_PIXELS * pixel, pixel));
+    return mix(outlined, frontColor(borders.frontTone), lineCoverage(borders.frontDistance, halfWidth, pixel));
+}
+
 fn applyGamma(color: vec3<f32>) -> vec3<f32> {
     return pow(color, vec3<f32>(1.8));
 }
@@ -536,7 +610,8 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let pixel: f32 = length(dpdx(uv));
     let close: bool = uniforms.zoom <= CLOSE_ZOOM;
 
-    let borders: Borders = findBorders(uv, select(0.0, countryHalfWidth(pixel) + 0.5 * pixel, close), pixel);
+    let frontHalfWidth: f32 = clamp(FRONT_PIXEL_HALF_WIDTH * pixel, FRONT_MIN_HALF_WIDTH, FRONT_MAX_HALF_WIDTH);
+    let borders: Borders = findBorders(uv, select(0.0, countryHalfWidth(pixel) + 0.5 * pixel, close), frontHalfWidth, pixel);
     let coverage: f32 = clamp(0.5 + borders.ownDistance / pixel, 0.0, 1.0);
     let ownMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.own), 0);
     let otherMapMode: vec4<f32> = textureLoad(textureMapMode, provinceKey(borders.other), 0);
@@ -562,6 +637,8 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     }
 
     var fragColor: vec3<f32> = mix(water, land, landWeight);
+    fragColor = applyHighlight(fragColor, borders, ownWeight, otherWeight);
+    fragColor = applyFront(fragColor, borders, frontHalfWidth, pixel);
     fragColor = applyGamma(fragColor);
     return vec4<f32>(fragColor, 1.0);
 }

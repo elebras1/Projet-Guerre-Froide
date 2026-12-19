@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -62,6 +63,14 @@ public class UiBuilder {
         return localisation.getOrDefault(key, key).replace("\\n", "\n");
     }
 
+    public void barFill(Image bar, Skin skin, String region, int margin) {
+        TextureRegion texture = skin.getRegion(region);
+        int width = texture.getRegionWidth() - 2 * margin;
+        int height = texture.getRegionHeight() - 2 * margin;
+        bar.setDrawable(new TextureRegionDrawable(new TextureRegion(texture, margin, margin, width, height)));
+        bar.setSize(width, height);
+    }
+
     public Image image(Group parent, Skin skin, String drawable, float x, float y, UiAnchor anchor) {
         return this.add(parent, new Image(skin.getDrawable(drawable)), x, y, anchor);
     }
@@ -75,6 +84,12 @@ public class UiBuilder {
     public Image ninePatch(Group parent, Skin skin, String region, int left, int right, int top, int bottom, float x, float y, float width, float height, UiAnchor anchor) {
         Image image = new Image(new NinePatchDrawable(new NinePatch(skin.getRegion(region), left, right, top, bottom)));
         image.setSize(width, height);
+        return this.add(parent, image, x, y, anchor);
+    }
+
+    public Image regionNinePatch(Group parent, Skin skin, String region, int regionX, int regionY, int regionWidth, int regionHeight, int top, int bottom, float x, float y, UiAnchor anchor) {
+        Image image = new Image(new NinePatchDrawable(new NinePatch(new TextureRegion(skin.getRegion(region), regionX, regionY, regionWidth, regionHeight), 0, 0, top, bottom)));
+        image.setSize(regionWidth, regionHeight);
         return this.add(parent, image, x, y, anchor);
     }
 
@@ -164,6 +179,31 @@ public class UiBuilder {
 
     public void onClick(Actor actor, Runnable action) {
         actor.addListener(new UiClick(this.context.getAudioContext(), action));
+    }
+
+    public void onHover(Actor actor, Runnable enter, Runnable exit) {
+        actor.addListener(new InputListener() {
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                if (pointer == -1) {
+                    enter.run();
+                }
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                if (pointer == -1) {
+                    exit.run();
+                }
+            }
+        });
+    }
+
+    public Actor hoverArea(Group parent, float x, float y, float width, float height, UiAnchor anchor, Runnable enter, Runnable exit) {
+        Actor area = new Actor();
+        area.setSize(width, height);
+        this.onHover(area, enter, exit);
+        return this.add(parent, area, x, y, anchor);
     }
 
     public void draggable(UiWindow window) {

@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
 import com.badlogic.gdx.utils.Disposable;
+import com.github.tommyettinger.ds.IntList;
 import com.monstrous.gdx.webgpu.graphics.WgTexture;
 import com.populaire.projetguerrefroide.adapter.graphics.WgProjection;
 import com.populaire.projetguerrefroide.dao.impl.MapDaoImpl;
@@ -17,6 +18,7 @@ import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.protocol.request.Request;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.request.Response;
+import com.populaire.projetguerrefroide.protocol.response.FormationRoutes;
 import com.populaire.projetguerrefroide.protocol.response.MapBuildings;
 import com.populaire.projetguerrefroide.protocol.response.MapModeColors;
 import com.populaire.projetguerrefroide.protocol.response.PoliticalMap;
@@ -33,6 +35,7 @@ import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_WIDTH;
 
 public final class MapView implements Disposable {
     private static final MapMode[] MAP_MODES = MapMode.values();
+    private static final int HIGHLIGHT_BIT = 0x80;
     private final Catalog catalog;
     private final UiCatalog uiCatalog;
     private final UiContext uiContext;
@@ -41,12 +44,16 @@ public final class MapView implements Disposable {
     private final Pixmap mapModePixmap;
     private final Pixmap provincesColorStripesPixmap;
     private final Pixmap provincesDataPixmap;
+    private final Pixmap provincesFrontsPixmap;
     private final IntBuffer mapModeColors;
     private final IntBuffer stripesColors;
     private final RequestWatch<PoliticalMap> politicalMapWatch;
     private final RequestWatch<MapModeColors> mapModeWatch;
     private final RequestWatch<MapBuildings> mapBuildingsWatch;
+    private final RequestWatch<FormationRoutes> routesWatch;
+    private final MapArrowMeshBuilder arrowMeshBuilder;
     private final MapBuildings appliedBuildings;
+    private final IntList highlightedProvinces = new IntList();
     private MapTextures mapTextures;
     private MapRenderer mapRenderer;
     private MapMode appliedMapMode;
@@ -54,6 +61,9 @@ public final class MapView implements Disposable {
     private long appliedOwnershipVersion;
     private boolean buildingsApplied;
     private boolean mapModeApplied;
+    private boolean routesChanged;
+    private long appliedSelection;
+    private float appliedArrowWidth;
 
     public MapView(SimulationChannel channel, UiCatalog uiCatalog, UiContext uiContext, UiState uiState) {
         this.catalog = uiCatalog.catalog();
@@ -63,6 +73,7 @@ public final class MapView implements Disposable {
         this.mapModePixmap = this.createEmptyPixmap();
         this.provincesColorStripesPixmap = this.createEmptyPixmap();
         this.provincesDataPixmap = this.createEmptyPixmap();
+        this.provincesFrontsPixmap = this.createEmptyPixmap();
         this.mapModeColors = this.mapModePixmap.getPixels().duplicate().order(ByteOrder.BIG_ENDIAN).asIntBuffer();
         this.stripesColors = this.provincesColorStripesPixmap.getPixels().duplicate().order(ByteOrder.BIG_ENDIAN).asIntBuffer();
         this.provincesPixmap = this.createProvincesPixmap();
@@ -75,6 +86,10 @@ public final class MapView implements Disposable {
             }, RequestWatch.Staleness.OWNERSHIP_OR_MONTHLY, this::applyMapBuildings);
         this.mapModeWatch = new RequestWatch<>(new Request<>(RequestKind.MAP_MODE_COLORS, new MapModeColors(), new MapModeColors()), channel.requests(), channel.header(),
             () -> true, params -> params.option(this.uiState.mapMode().ordinal()), MapView::mapModeStale, this::applyMapModeColors);
+        this.routesWatch = new RequestWatch<>(new Request<>(RequestKind.FORMATION_ROUTES, new FormationRoutes(), new FormationRoutes()), channel.requests(), channel.header(),
+            () -> this.uiState.playerCountry() >= 0, params -> {
+            }, RequestWatch.Staleness.EVERY_REVISION, this::applyRoutes);
+        this.arrowMeshBuilder = new MapArrowMeshBuilder(this.catalog.provinces());
     }
 
     private static boolean mapModeStale(Response response, SimulationHeader header) {
@@ -107,6 +122,7 @@ public final class MapView implements Disposable {
         this.politicalMapWatch.update();
         this.mapBuildingsWatch.update();
         this.mapModeWatch.update();
+        this.routesWatch.update();
         if (this.mapRenderer == null && this.politicalMapApplied && this.buildingsApplied) {
             this.createRenderer();
         }
@@ -120,11 +136,16 @@ public final class MapView implements Disposable {
         return this.politicalMapWatch.response();
     }
 
+    public FormationRoutes routes() {
+        return this.routesWatch.response();
+    }
+
     private void createRenderer() {
         PoliticalMap politicalMap = this.politicalMapWatch.response();
         this.mapTextures = this.createMapTextures();
         this.mapRenderer = new MapRenderer(this.catalog, this.uiContext, new MapDaoImpl(), this.mapTextures, politicalMap, this.appliedBuildings, this.uiCatalog::countryName);
         this.updateProvincesData(politicalMap);
+        this.updateProvincesFronts(politicalMap);
         if (this.mapModeApplied) {
             this.mapRenderer.updateMapMode(this.appliedMapMode, this.mapModePixmap);
         }
@@ -150,6 +171,7 @@ public final class MapView implements Disposable {
         }
         if (this.mapRenderer != null) {
             this.mapRenderer.updateProvincesStripesTexture(this.provincesColorStripesPixmap);
+            this.updateProvincesFronts(politicalMap);
             if (politicalMap.ownershipVersion() != this.appliedOwnershipVersion) {
                 this.mapRenderer.rebuildLabels(politicalMap, this.uiCatalog::countryName);
                 this.mapRenderer.rebuildBuildings(politicalMap, this.appliedBuildings);
@@ -181,6 +203,23 @@ public final class MapView implements Disposable {
         }
     }
 
+    private void applyRoutes(FormationRoutes routes) {
+        this.routesChanged = true;
+    }
+
+    private void updateArrows(float worldPerPixel) {
+        FormationRoutes routes = this.routesWatch.response();
+        long selection = this.uiState.formationSelectionVersion();
+        float width = MapArrowMeshBuilder.width(worldPerPixel);
+        if (routes == null || (!this.routesChanged && selection == this.appliedSelection && width == this.appliedArrowWidth)) {
+            return;
+        }
+        this.routesChanged = false;
+        this.appliedSelection = selection;
+        this.appliedArrowWidth = width;
+        this.mapRenderer.updateArrows(this.arrowMeshBuilder.build(routes, this.uiState.selectedFormations(), width));
+    }
+
     private void updateProvincesData(PoliticalMap politicalMap) {
         ProvinceTable provinces = this.catalog.provinces();
         ByteBuffer provincesData = this.provincesDataPixmap.getPixels();
@@ -196,7 +235,36 @@ public final class MapView implements Disposable {
             provincesData.put(offset + 2, (byte) region);
             provincesData.put(offset + 3, (byte) (region >> 8));
         }
+        this.markHighlighted(true);
         this.mapRenderer.updateProvincesDataTexture(this.provincesDataPixmap);
+    }
+
+    private void markHighlighted(boolean highlighted) {
+        ProvinceTable provinces = this.catalog.provinces();
+        ByteBuffer provincesData = this.provincesDataPixmap.getPixels();
+        for (int i = 0; i < this.highlightedProvinces.size(); i++) {
+            int color = provinces.color(this.highlightedProvinces.get(i));
+            int offset = (((color >> 24) & 0xFF) + ((color >> 16) & 0xFF) * 256) * 4 + 3;
+            int region = provincesData.get(offset) & ~HIGHLIGHT_BIT;
+            provincesData.put(offset, (byte) (highlighted ? region | HIGHLIGHT_BIT : region));
+        }
+    }
+
+    private void updateProvincesFronts(PoliticalMap politicalMap) {
+        ProvinceTable provinces = this.catalog.provinces();
+        ByteBuffer provincesFronts = this.provincesFrontsPixmap.getPixels();
+        for (int provinceIndex = 0; provinceIndex < provinces.size(); provinceIndex++) {
+            int color = provinces.color(provinceIndex);
+            int red = (color >> 24) & 0xFF;
+            int green = (color >> 16) & 0xFF;
+            int offset = (red + green * 256) * 4;
+            int fronts = politicalMap.fronts(provinceIndex);
+            provincesFronts.put(offset, (byte) fronts);
+            provincesFronts.put(offset + 1, (byte) (fronts >> 8));
+            provincesFronts.put(offset + 2, (byte) (fronts >> 16));
+            provincesFronts.put(offset + 3, (byte) (fronts >> 24));
+        }
+        this.mapRenderer.updateProvincesFrontsTexture(this.provincesFrontsPixmap);
     }
 
     private MapTextures createMapTextures() {
@@ -215,6 +283,10 @@ public final class MapView implements Disposable {
         PixmapTextureData provincesDataTextureData = new PixmapTextureData(this.provincesDataPixmap, Pixmap.Format.RGBA8888, false, false);
         WgTexture provincesDataTexture = new WgTexture(provincesDataTextureData, "provincesDataTexture", false);
         provincesDataTexture.setFilter(WgTexture.TextureFilter.Nearest, WgTexture.TextureFilter.Nearest);
+
+        PixmapTextureData provincesFrontsTextureData = new PixmapTextureData(this.provincesFrontsPixmap, Pixmap.Format.RGBA8888, false, false);
+        WgTexture provincesFrontsTexture = new WgTexture(provincesFrontsTextureData, "provincesFrontsTexture", false);
+        provincesFrontsTexture.setFilter(WgTexture.TextureFilter.Nearest, WgTexture.TextureFilter.Nearest);
 
         WgTexture waterTexture = new WgTexture("map/terrain/sea_normal.png");
         waterTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.MipMapLinearLinear);
@@ -241,9 +313,12 @@ public final class MapView implements Disposable {
         WgTexture riverBodyTexture = new WgTexture("map/terrain/river.png");
         riverBodyTexture.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
+        WgTexture arrowTexture = new WgTexture("map/elements/arrows.png");
+        arrowTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.MipMapLinearLinear);
+
         FileHandle[] terrainSheetFiles = this.createTerrainTextureFiles();
 
-        return new MapTextures(mapModeTexture, provincesTexture, provincesDataTexture, waterTexture, colorMapWaterTexture, provincesStripesTexture, terrainTexture, stripesTexture, colorMapTexture, overlayTileTexture, riverBodyTexture, terrainSheetFiles);
+        return new MapTextures(mapModeTexture, provincesTexture, provincesDataTexture, provincesFrontsTexture, waterTexture, colorMapWaterTexture, provincesStripesTexture, terrainTexture, stripesTexture, colorMapTexture, overlayTileTexture, riverBodyTexture, arrowTexture, terrainSheetFiles);
     }
 
     private FileHandle[] createTerrainTextureFiles() {
@@ -263,6 +338,17 @@ public final class MapView implements Disposable {
         int provinceColor = this.provincesPixmap.getPixel(x, y);
         int provinceColorRGB = (provinceColor & 0xFFFFFF00) | 255;
         return this.catalog.provinces().indexOfColor(provinceColorRGB);
+    }
+
+    public void highlightProvinces(IntList provinceIndexes) {
+        if (this.mapRenderer == null || this.highlightedProvinces.equals(provinceIndexes)) {
+            return;
+        }
+        this.markHighlighted(false);
+        this.highlightedProvinces.clear();
+        this.highlightedProvinces.addAll(provinceIndexes);
+        this.markHighlighted(true);
+        this.mapRenderer.updateProvincesDataTexture(this.provincesDataPixmap);
     }
 
     public void highlightProvince(int provinceIndex) {
@@ -299,6 +385,7 @@ public final class MapView implements Disposable {
         if (this.mapRenderer == null) {
             return;
         }
+        this.updateArrows(cam.zoom * cam.viewportWidth / Gdx.graphics.getWidth());
         this.mapRenderer.render(projection, cam, time, this.appliedMapMode == null ? MapMode.POLITICAL : this.appliedMapMode);
     }
 
@@ -311,5 +398,6 @@ public final class MapView implements Disposable {
         this.provincesPixmap.dispose();
         this.provincesColorStripesPixmap.dispose();
         this.provincesDataPixmap.dispose();
+        this.provincesFrontsPixmap.dispose();
     }
 }

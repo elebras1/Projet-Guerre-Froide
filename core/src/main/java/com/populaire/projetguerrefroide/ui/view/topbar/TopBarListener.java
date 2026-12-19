@@ -14,4 +14,6 @@ public interface TopBarListener {
     void onStatisticsClicked();
 
     void onMenuClicked();
+
+    void onOutlinerClicked();
 }
