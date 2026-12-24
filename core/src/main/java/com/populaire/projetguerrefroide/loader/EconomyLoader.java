@@ -337,7 +337,7 @@ public final class EconomyLoader {
                 building.add(Flecs.Prefab);
                 BuildingJson buildingJson = economyBuildingEntry.getValue();
                 int time = (int) buildingJson.time();
-                byte maxLevel = buildingJson.maxLevel().byteValue();
+                int maxLevel = buildingJson.maxLevel().intValue();
                 int[] goodCostIndexes = new int[MAX_GOODS];
                 Arrays.fill(goodCostIndexes, -1);
                 long[] goodCostIds = new long[MAX_GOODS];
