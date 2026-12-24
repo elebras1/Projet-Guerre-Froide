@@ -92,7 +92,7 @@ public class DiplomacyPanel extends UiWindow {
     private final String[] actionLabels = new String[ACTIONS.length];
     private final String[] actionDescriptions = new String[ACTIONS.length];
     private final String[] refusalTexts;
-    private static final String[] WAR_ACTION_NAMES = {"declare_cede_cores", "declare_protectorate", "declare_liberate", "white_peace", "demand_goal"};
+    private static final String[] WAR_ACTION_NAMES = {"declare_cede_cores", "declare_protectorate", "declare_liberate", "white_peace", "demand_goal", "armistice"};
     private final String[] warActionLabels = new String[DiplomacyDetails.WAR_ACTION_COUNT];
     private final String[] warActionDescriptions = new String[DiplomacyDetails.WAR_ACTION_COUNT];
     private final String[] warRefusalTexts;

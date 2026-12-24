@@ -137,6 +137,7 @@ public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetai
             response.setWar(0L, 0f, 0f, WarGoal.STATUS_QUO.ordinal(), 0L, 0);
             response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, WarRefusal.NOT_AT_WAR.ordinal());
             response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, WarRefusal.NOT_AT_WAR.ordinal());
+            response.setWarAction(DiplomacyDetails.WAR_ARMISTICE, WarRefusal.NOT_AT_WAR.ordinal());
             return;
         }
         WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
@@ -151,6 +152,9 @@ public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetai
             : !WarUtils.goalCovered(war, today) ? WarRefusal.INSUFFICIENT_SCORE : WarRefusal.NONE;
         response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, white.ordinal());
         response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, demand.ordinal());
+        WarRefusal armistice = pending ? WarRefusal.PEACE_PENDING : !leader ? WarRefusal.NOT_LEADER
+            : !WarUtils.armisticeAccepted(this.ecsWorld, WarUtils.enemyLeader(this.ecsWorld, this.ecsConstants, warId, playerId)) ? WarRefusal.ENEMY_DETERMINED : WarRefusal.NONE;
+        response.setWarAction(DiplomacyDetails.WAR_ARMISTICE, armistice.ordinal());
     }
 
     private boolean claims(long claimantId, long ownerId) {

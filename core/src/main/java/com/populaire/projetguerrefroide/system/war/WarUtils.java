@@ -1,5 +1,7 @@
 package com.populaire.projetguerrefroide.system.war;
 
+import com.populaire.projetguerrefroide.component.CountryWarSupport;
+import com.populaire.projetguerrefroide.component.CountryWarSupportView;
 import com.populaire.projetguerrefroide.component.AllyCall;
 import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
@@ -33,6 +35,7 @@ import com.populaire.projetguerrefroide.system.event.EventRandom;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.ARMISTICE_WAR_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.ALLY_CALL_REFUSED_RELATION;
 import static com.populaire.projetguerrefroide.simulation.Constants.DECISIVE_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_DAYS;
@@ -183,7 +186,7 @@ public final class WarUtils {
             return false;
         }
         return switch (goal) {
-            case STATUS_QUO, CIVIL_WAR -> false;
+            case STATUS_QUO, CIVIL_WAR, ARMISTICE -> false;
             case LIBERATE -> subjectId != 0 && subjectId != declarerId && DiplomacyUtils.overlord(world, ecsConstants, subjectId) == targetId;
             case PROTECTORATE -> subjectId == 0 && DiplomacyUtils.overlord(world, ecsConstants, targetId) == 0;
             case CEDE_CORES -> subjectId == 0 && claims;
@@ -214,11 +217,11 @@ public final class WarUtils {
     public static long create(World world, long attackerId, long defenderId, int startDay, WarGoal goal, long subjectId, String nameId) {
         long warId = world.entity();
         float cost = switch (goal) {
-            case STATUS_QUO -> 0f;
+            case STATUS_QUO, ARMISTICE -> 0f;
             case PROTECTORATE -> PROTECTORATE_PEACE_COST;
             case LIBERATE, CEDE_CORES, CIVIL_WAR -> MAX_WAR_SCORE;
         };
-        world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, 0f, 0f, 0, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
+        world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, startDay, 0f, 0f, 0, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
         return warId;
     }
 
@@ -317,6 +320,10 @@ public final class WarUtils {
             return;
         }
         world.obtainEntity(countryId).add(ecsConstants.warWithdrawal(), warId);
+    }
+
+    public static boolean armisticeAccepted(World world, long countryId) {
+        return world.obtainEntityView(countryId).<CountryWarSupportView>getView(CountryWarSupport.class).value() < ARMISTICE_WAR_SUPPORT;
     }
 
     public static boolean civilWar(WarView war) {
@@ -453,7 +460,7 @@ public final class WarUtils {
             case CEDE_CORES -> province.ownerId() == war.goalTargetId() && hasCore(province, war.attackerId());
             case LIBERATE -> hasCore(province, war.goalSubjectId());
             case CIVIL_WAR -> province.ownerId() == war.goalTargetId();
-            case PROTECTORATE, STATUS_QUO -> false;
+            case PROTECTORATE, STATUS_QUO, ARMISTICE -> false;
         };
     }
 

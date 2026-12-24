@@ -7,6 +7,7 @@ public record War(
     long attackerId,
     long defenderId,
     int startDay,
+    int frontDay,
     float attackerBattleScore,
     float defenderBattleScore,
     int battles,

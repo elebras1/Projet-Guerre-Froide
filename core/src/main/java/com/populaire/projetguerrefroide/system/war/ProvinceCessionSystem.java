@@ -70,6 +70,14 @@ public class ProvinceCessionSystem {
                         this.collect(world, warId, treaty.subjectId(), provinceId, routesField.<RoutesMutView>getMutView(i).index(), province, ownerId, controllerId);
                         break;
                     }
+                    if (goal == WarGoal.ARMISTICE) {
+                        int ownerSide = WarUtils.side(world, this.ecsConstants, ownerId, warId);
+                        if (controllerId != 0 && WarUtils.side(world, this.ecsConstants, controllerId, warId) == WarUtils.opposite(ownerSide)) {
+                            TerritoryUtils.transfer(world, provinceId, controllerId);
+                            break;
+                        }
+                        continue;
+                    }
                     WarView data = war.getView(War.class);
                     if (goal == WarGoal.CEDE_CORES && ownerId == data.defenderId() && WarUtils.hasCore(province, data.attackerId()) && controllerId != 0
                         && WarUtils.side(world, this.ecsConstants, controllerId, warId) == WarUtils.ATTACKER) {

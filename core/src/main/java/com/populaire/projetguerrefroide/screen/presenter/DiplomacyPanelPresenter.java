@@ -156,6 +156,7 @@ public class DiplomacyPanelPresenter extends RequestingPresenter implements Dipl
             case DiplomacyDetails.WAR_DECLARE_PROTECTORATE -> new DeclareWarCommand(countryId, WarGoal.PROTECTORATE, 0L);
             case DiplomacyDetails.WAR_DECLARE_LIBERATE -> new DeclareWarCommand(countryId, WarGoal.LIBERATE, countryId);
             case DiplomacyDetails.WAR_WHITE_PEACE -> new OfferPeaceCommand(details.warId(), null, 0L);
+            case DiplomacyDetails.WAR_ARMISTICE -> new OfferPeaceCommand(details.warId(), WarGoal.ARMISTICE, 0L);
             default -> new OfferPeaceCommand(details.warId(), WarGoal.values()[details.warGoal()], details.warSubjectId());
         };
         this.requestedAction = null;

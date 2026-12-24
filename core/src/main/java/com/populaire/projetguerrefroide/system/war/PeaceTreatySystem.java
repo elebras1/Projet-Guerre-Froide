@@ -32,7 +32,7 @@ public class PeaceTreatySystem {
             switch (WarUtils.goal(treaty.goalType())) {
                 case LIBERATE -> DiplomacyUtils.free(world, this.ecsConstants, treaty.subjectId());
                 case PROTECTORATE -> DiplomacyUtils.makeProtectorate(world, this.ecsConstants, war.attackerId(), war.defenderId());
-                case CEDE_CORES, STATUS_QUO, CIVIL_WAR -> { }
+                case CEDE_CORES, STATUS_QUO, CIVIL_WAR, ARMISTICE -> { }
             }
         }
     }

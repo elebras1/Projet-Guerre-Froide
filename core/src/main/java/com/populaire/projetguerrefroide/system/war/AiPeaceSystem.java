@@ -15,6 +15,7 @@ import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.AI_PEACE_OFFER_DAYS;
+import static com.populaire.projetguerrefroide.simulation.Constants.ARMISTICE_STALL_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MILITARY_AI_DAYS;
 
 public class AiPeaceSystem {
@@ -50,6 +51,9 @@ public class AiPeaceSystem {
             boolean defenderPlayer = WarUtils.player(world, this.ecsConstants, defenderId);
             if (!attackerPlayer && WarUtils.goal(war.goalType()) != WarGoal.STATUS_QUO && WarUtils.goalCovered(war, today)) {
                 this.conclude(world, warId, war, attackerId, war.goalType(), war.goalSubjectId(), defenderPlayer, today);
+            } else if (today - war.frontDay() >= ARMISTICE_STALL_DAYS && !(attackerPlayer && defenderPlayer)
+                && (attackerPlayer || WarUtils.armisticeAccepted(world, attackerId)) && (defenderPlayer || WarUtils.armisticeAccepted(world, defenderId))) {
+                this.conclude(world, warId, war, attackerPlayer ? defenderId : attackerId, WarGoal.ARMISTICE.ordinal(), 0L, attackerPlayer || defenderPlayer, today);
             } else if (!attackerPlayer && WarUtils.whitePeaceWanted(war, WarUtils.ATTACKER, today)
                 && (defenderPlayer || WarUtils.whitePeaceAccepted(war, WarUtils.DEFENDER, today))) {
                 this.conclude(world, warId, war, attackerId, WarGoal.STATUS_QUO.ordinal(), 0L, defenderPlayer, today);

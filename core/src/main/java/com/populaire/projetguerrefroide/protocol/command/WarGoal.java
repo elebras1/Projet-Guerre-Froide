@@ -5,5 +5,6 @@ public enum WarGoal {
     LIBERATE,
     PROTECTORATE,
     CEDE_CORES,
-    CIVIL_WAR
+    CIVIL_WAR,
+    ARMISTICE
 }

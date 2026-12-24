@@ -163,6 +163,13 @@ public final class CommandService {
             return true;
         }
         WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
+        if (goal == WarGoal.ARMISTICE) {
+            if (!WarUtils.armisticeAccepted(this.ecsWorld, WarUtils.enemyLeader(this.ecsWorld, this.ecsConstants, warId, countryId))) {
+                return false;
+            }
+            WarUtils.sign(this.ecsWorld, warId, goal.ordinal(), 0L);
+            return true;
+        }
         if (goal != null && (side != WarUtils.ATTACKER || goal.ordinal() != war.goalType() || subjectId != war.goalSubjectId())) {
             return false;
         }

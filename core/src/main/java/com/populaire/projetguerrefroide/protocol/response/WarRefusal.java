@@ -13,5 +13,6 @@ public enum WarRefusal {
     NOT_AT_WAR,
     NOT_LEADER,
     INSUFFICIENT_SCORE,
-    PEACE_PENDING
+    PEACE_PENDING,
+    ENEMY_DETERMINED
 }

@@ -22,7 +22,8 @@ public final class DiplomacyDetails extends Response {
     public static final int WAR_DECLARE_LIBERATE = 2;
     public static final int WAR_WHITE_PEACE = 3;
     public static final int WAR_DEMAND_GOAL = 4;
-    public static final int WAR_ACTION_COUNT = 5;
+    public static final int WAR_ARMISTICE = 5;
+    public static final int WAR_ACTION_COUNT = 6;
     private static final int ACTION_COUNT = DiplomaticAction.values().length;
     private final int[] warRefusals = new int[WAR_ACTION_COUNT];
     private long warId;

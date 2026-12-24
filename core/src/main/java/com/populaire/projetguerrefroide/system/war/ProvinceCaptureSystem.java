@@ -8,7 +8,10 @@ import com.populaire.projetguerrefroide.component.ProvinceCaptureView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.Routes;
 import com.populaire.projetguerrefroide.component.RoutesView;
+import com.populaire.projetguerrefroide.component.War;
+import com.populaire.projetguerrefroide.component.WarMutView;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
@@ -175,6 +178,7 @@ public class ProvinceCaptureSystem {
         long controllerId = liberation ? ownerId : countryId;
         WarUtils.occupy(world, this.ecsConstants, this.provinceIds[province], controllerId);
         this.controllerIds[province] = controllerId;
+        world.obtainEntityView(warId).<WarMutView>getMutView(War.class).frontDay(PoliticsUtils.today(world, this.ecsConstants));
     }
 
     private void sortByPopulation(int size) {
