@@ -1,19 +1,11 @@
 package com.populaire.projetguerrefroide.system.market;
 
+import com.populaire.projetguerrefroide.component.CountryCentralBankView;
 import com.populaire.projetguerrefroide.component.CountryMarketView;
 import com.populaire.projetguerrefroide.component.GlobalMarketMutView;
 import com.populaire.projetguerrefroide.component.GlobalMarketView;
 
-import static com.populaire.projetguerrefroide.simulation.Constants.EXCHANGE_ADJUSTMENT_RATE;
-import static com.populaire.projetguerrefroide.simulation.Constants.MAXIMUM_EXCHANGE_FACTOR;
-import static com.populaire.projetguerrefroide.simulation.Constants.MINIMUM_EXCHANGE_FACTOR;
-import static com.populaire.projetguerrefroide.simulation.Constants.MINIMUM_EXPORTABLE_SHARE;
-import static com.populaire.projetguerrefroide.simulation.Constants.ORDER_SCALE_STEPS;
-import static com.populaire.projetguerrefroide.simulation.Constants.RGO_STOCK_ADJUSTMENT_DAYS;
-import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
-import static com.populaire.projetguerrefroide.simulation.Constants.TRADE_COST;
-import static com.populaire.projetguerrefroide.simulation.Constants.TRADE_ELASTICITY;
-
+import static com.populaire.projetguerrefroide.simulation.Constants.*;
 public class MarketUtils {
 
     public static float tariffRate(float floor, float legalRate, int category, float importShare) {
@@ -113,6 +105,28 @@ public class MarketUtils {
         float production = countryMarket.goodProducedAmounts(goodIndex);
         float demand = countryMarket.goodSalesAmounts(goodIndex);
         return production > 0f ? demand / production - 1f : (demand > 0f ? 1f : 0f);
+    }
+
+    public static float priceLevel(CountryCentralBankView countryCentralBank) {
+        return countryCentralBank.priceIndex() > 0f ? countryCentralBank.priceIndex() : 1f;
+    }
+
+    public static float resourcePrice(float price, float baseCost, float excessDemand, float rate) {
+        double scarcity = Math.log(Math.max(1e-6, price) / baseCost);
+        return (float) (price * Math.exp(rate * (excessDemand - RESOURCE_PRICE_REVERSION / PRICE_ADJUSTMENT_RATE * scarcity)));
+    }
+
+    public static float stockedClearingGap(CountryMarketView countryMarket, int goodIndex, float stockDays) {
+        float production = countryMarket.goodProducedAmounts(goodIndex);
+        float demand = countryMarket.goodSalesAmounts(goodIndex);
+        float inventory = countryMarket.goodStocks(goodIndex) - production;
+        float wanted = Math.max(0f, demand + (stockDays * demand - inventory) / RESOURCE_STOCK_CORRECTION_DAYS);
+        float scale = Math.max(wanted, production);
+        return scale > 0f ? (wanted - production) / scale : 0f;
+    }
+
+    public static float preference(double relativePrice) {
+        return (float) Math.clamp(Math.pow(relativePrice, -HOUSEHOLD_SUBSTITUTION_ELASTICITY), MINIMUM_PREFERENCE, MAXIMUM_PREFERENCE);
     }
 
     public static float clearingGap(GlobalMarketView globalMarket, int goodIndex, float stockDecay, float stockDays) {

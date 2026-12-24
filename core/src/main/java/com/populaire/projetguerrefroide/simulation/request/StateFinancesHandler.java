@@ -7,6 +7,8 @@ import com.populaire.projetguerrefroide.protocol.response.Columns;
 import com.populaire.projetguerrefroide.protocol.response.StateFinances;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.modernization.ModernizationUtils;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import com.populaire.projetguerrefroide.system.state.StateBudgetUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
@@ -14,6 +16,8 @@ import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.CAPITALIST_OWNER;
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEAR;
+import static com.populaire.projetguerrefroide.simulation.Constants.PLAN_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.STATE_OWNER;
 import static com.populaire.projetguerrefroide.simulation.Constants.WORKERS_OWNER;
@@ -21,6 +25,11 @@ import static com.populaire.projetguerrefroide.system.state.IncomeTypeUtils.MILI
 
 public final class StateFinancesHandler extends RequestHandler<StateFinances> {
     private final FlecsSystem sitesSystem;
+    private final FlecsSystem industrySystem;
+    private final IndustryGauge gauge = new IndustryGauge();
+    private float technicalLevel;
+    private float planModernization;
+    private double retoolingCost;
     private long countryId;
     private int siteCount;
     private int[] siteTypes = new int[64];
@@ -34,6 +43,13 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
             .kind(0)
             .with(ConstructionSite.class)
             .iter(this::collectSites);
+        this.industrySystem = this.ecsWorld.system("StateFinancesIndustryRequest")
+            .kind(0)
+            .with(Building.class)
+            .with(EconomyBuilding.class)
+            .with(EconomyBuildingType.class)
+            .with(this.ecsConstants.suspended()).optional()
+            .iter(this::gaugeIndustry);
     }
 
     @Override
@@ -76,6 +92,19 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
         response.setFinances(market.treasury(), bank.loans(STATE_OWNER), centralBank.inflation(), budget.investableSurplus(),
             investment.funds(CAPITALIST_OWNER) - investment.committed(CAPITALIST_OWNER), investment.funds(WORKERS_OWNER) - investment.committed(WORKERS_OWNER));
 
+        CountryPlanView plan = country.getView(CountryPlan.class);
+        this.technicalLevel = country.<CountryModernizationView>getView(CountryModernization.class).technicalLevel();
+        this.planModernization = plan.modernization();
+        this.retoolingCost = 0.0;
+        this.gauge.clear();
+        this.industrySystem.run();
+        float equipmentShare = this.gauge.equipmentShare(this.technicalLevel);
+        response.setIndustry(this.gauge.machineYear(), equipmentShare, this.gauge.share(), this.gauge.limit());
+        int day = this.ecsWorld.obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
+        float yearsLeft = Math.max(0, PLAN_DAYS - (day - plan.startDay())) / DAYS_PER_YEAR;
+        response.setPlan(PlanUtils.planned(country.getView(CountryProductionPolicy.class)), plan.modernization(), this.gauge.retoolingRate(),
+            ModernizationUtils.stoppedShare(plan.modernization(), this.gauge.constructionDays()), ModernizationUtils.expectedGain(equipmentShare, plan.modernization(), yearsLeft), this.retoolingCost);
+
         this.siteCount = 0;
         this.sitesSystem.run();
         this.sortSites();
@@ -84,6 +113,27 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
             response.addSite(this.siteTypes[site], this.siteRegions[site]);
         }
         return true;
+    }
+
+    private void gaugeIndustry(Iter iter) {
+        Field<Building> buildingField = iter.field(Building.class, 0);
+        Field<EconomyBuilding> economyBuildingField = iter.field(EconomyBuilding.class, 1);
+        EconomyBuildingTypeView type = iter.field(EconomyBuildingType.class, 2).getView(0);
+        boolean suspended = iter.isSet(3);
+        double machineValue = 0.0;
+        float[] costs = this.ecsConstants.goodCosts();
+        for (int k = 0; k < type.goodCostIndexesLength() && type.goodCostIndexes(k) >= 0; k++) {
+            machineValue += (double) type.goodCostAmounts(k) * costs[type.goodCostIndexes(k)];
+        }
+        for (int i = 0; i < iter.count(); i++) {
+            BuildingView building = buildingField.getMutView(i);
+            if (building.countryId() == this.countryId) {
+                EconomyBuildingView economyBuilding = economyBuildingField.getMutView(i);
+                this.retoolingCost += ModernizationUtils.retoolingScale(building.size(), economyBuilding.equipment(), Math.max(this.technicalLevel, economyBuilding.equipment()), this.planModernization)
+                    * ModernizationUtils.machinePrice(type, this.ecsWorld.obtainEntityView(this.countryId).getView(CountryMarket.class));
+                this.gauge.add(economyBuilding, type, building.size(), this.technicalLevel, suspended || economyBuilding.suspended(), building.size() * machineValue);
+            }
+        }
     }
 
     private void collectSites(Iter iter) {

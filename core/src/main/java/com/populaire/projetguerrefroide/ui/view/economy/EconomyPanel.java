@@ -94,7 +94,7 @@ public class EconomyPanel extends UiWindow {
         this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 835f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.sliderView = ui.add(this, new EconomySliderView(ui, textFormat), 786f, 64f, UiAnchor.UPPER_LEFT);
         this.sliderView.setVisible(false);
-        this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat), 784f, 64f, UiAnchor.UPPER_LEFT);
+        this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat, listener), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.aiView.setVisible(false);
         this.factoryInfo = ui.add(this, new FactoryInfo(ui, uiCatalog, this.drawables, listener), 177f, 370f, UiAnchor.UPPER_LEFT);
         this.factoryInfo.setVisible(false);

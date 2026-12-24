@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.CharArray;
 import com.populaire.projetguerrefroide.protocol.response.BuildingDetails;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
@@ -30,6 +31,8 @@ public class FactoryInfo extends UiWindow {
     private final Label efficiencyNumber;
     private final Image productivityIcon;
     private final Label productivityNumber;
+    private final Label machines;
+    private final Label limit;
     private final Image workforceIcon;
     private final UiList<FactoryWorkforceMember> factoryWrkfrcLvlListbox;
     private final Button expandButton;
@@ -38,6 +41,9 @@ public class FactoryInfo extends UiWindow {
     private final Label suspendLabel;
     private final UiCatalog uiCatalog;
     private final EconomyDrawables drawables;
+    private final CharArray text;
+    private final String machinesPrefix;
+    private final String limitPrefix;
     private long buildingId;
     private boolean suspended;
 
@@ -45,6 +51,9 @@ public class FactoryInfo extends UiWindow {
         super(ui, 500f, 130f);
         this.uiCatalog = uiCatalog;
         this.drawables = drawables;
+        this.text = new CharArray(48);
+        this.machinesPrefix = ui.localise("INDUSTRY_MACHINES");
+        this.limitPrefix = ui.localise("INDUSTRY_LIMIT");
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
         this.factoryImage = ui.image(this, economySkin, UiEconomySkin.Drawables.PINNED_STEEL_FACTORY, -111f, 208f, UiAnchor.UPPER_LEFT);
         this.factoryName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_PAPER, 380f, 198f, 210f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
@@ -58,6 +67,8 @@ public class FactoryInfo extends UiWindow {
         this.efficiencyNumber = ui.label(this, "", FontsSkin.Styles.Label.DANGER_14, 360f, 252f, 120f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.productivityIcon = ui.image(this, economySkin, UiEconomySkin.Drawables.PROD_ICON, 380f, 279f, UiAnchor.UPPER_LEFT);
         this.productivityNumber = ui.label(this, "", FontsSkin.Styles.Label.DANGER_14, 360f, 283f, 120f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.machines = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_DARK, 194f, 300f, 170f, 18f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.limit = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_DARK, 194f, 318f, 170f, 18f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.workforceIcon = ui.image(this, economySkin, UiEconomySkin.Drawables.ECO_ICON_WORKERS_2, 375f, 313f, UiAnchor.UPPER_LEFT);
         this.factoryWrkfrcLvlListbox = ui.list(this, 360f, 320f, 118f, 18f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, FactoryWorkforceMember::new);
         this.expandButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_FOLDER_YELLOW_BTN, 497f, 247f, UiAnchor.UPPER_LEFT);
@@ -68,8 +79,6 @@ public class FactoryInfo extends UiWindow {
         ui.buttonLabel(this.demolishButton, "DEMOLISH", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         // paper_clip_icon : GFX_tech_folder_paper_clip (sans asset PGF)
         this.workforce.setVisible(false);
-        this.efficiencyNumber.setVisible(false);
-        this.productivityNumber.setVisible(false);
         this.factoryResInputListbox.setRowCount(1);
         this.factoryResOutputListbox.setRowCount(1);
         this.factoryWrkfrcLvlListbox.setRowCount(1);
@@ -120,6 +129,17 @@ public class FactoryInfo extends UiWindow {
             output.hideSlot(slot);
         }
         this.factoryWrkfrcLvlListbox.row(0).setLevel(building.workers(), building.maxWorkers());
+        this.setPercent(this.efficiencyNumber, building.potentialShare());
+        this.setPercent(this.productivityNumber, building.equipmentShare());
+        this.text.clear();
+        this.machines.setText(this.text.append(this.machinesPrefix).append(' ').append(building.machineYear()));
+        this.text.clear();
+        this.limit.setText(this.text.append(this.limitPrefix).append(' ').append(this.ui.localise(building.limit().key())));
+    }
+
+    private void setPercent(Label label, float share) {
+        this.text.clear();
+        label.setText(this.text.append(Math.round(share * 100f)).append('%'));
     }
 
     private void setActionEnabled(Button button, boolean enabled) {

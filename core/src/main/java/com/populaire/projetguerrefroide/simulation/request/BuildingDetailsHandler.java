@@ -10,6 +10,7 @@ import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Flecs;
 
 public final class BuildingDetailsHandler extends RequestHandler<BuildingDetails> {
+    private final IndustryGauge gauge = new IndustryGauge();
 
     public BuildingDetailsHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
@@ -54,6 +55,10 @@ public final class BuildingDetailsHandler extends RequestHandler<BuildingDetails
         long outputGoodId = buildingType.goodOutputId();
         int outputGoodIndex = outputGoodId == 0 ? -1 : this.catalog.goods().indexOf(outputGoodId);
         response.set(typeIndex, regionIndex, buildingType.maxLevel(), outputGoodIndex, buildingType.goodOutputAmount(), workers, size * buildingType.workforce(), suspended, stateControlled);
+        float technicalLevel = this.ecsWorld.obtainEntityView(buildingData.countryId()).<CountryModernizationView>getView(CountryModernization.class).technicalLevel();
+        this.gauge.clear();
+        this.gauge.add(economyBuilding, buildingType, size, technicalLevel, suspended, 1.0);
+        response.setEquipment(this.gauge.machineYear(), this.gauge.equipmentShare(technicalLevel), this.gauge.share(), this.gauge.limit());
         return true;
     }
 }

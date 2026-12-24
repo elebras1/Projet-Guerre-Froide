@@ -19,21 +19,20 @@ import com.populaire.projetguerrefroide.component.EconomyBuildingView;
 import com.populaire.projetguerrefroide.component.RegionInstanceView;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
-import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEAR;
-import static com.populaire.projetguerrefroide.simulation.Constants.FACTORY_MAINTENANCE_RATE;
+import static com.populaire.projetguerrefroide.simulation.Constants.INDUSTRIAL_INPUT_ELASTICITY;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_GOODS;
 import static com.populaire.projetguerrefroide.simulation.Constants.NEEDS_SCALING_FACTOR;
 
 public class EconomyBuildingUtils {
 
-    public static EconomyBuilding newEconomyBuilding(EconomyBuildingTypeView buildingType, boolean advancedRecipe, long ownerTagId) {
+    public static EconomyBuilding newEconomyBuilding(EconomyBuildingTypeView buildingType, boolean advancedRecipe, long ownerTagId, float equipment, float machineYear) {
         int[] activeInputGoodIndexes = new int[MAX_GOODS];
         float[] activeInputAmounts = new float[MAX_GOODS];
         for (int g = 0; g < MAX_GOODS; g++) {
             activeInputGoodIndexes[g] = advancedRecipe ? buildingType.advancedGoodInputIndexes(g) : buildingType.goodInputIndexes(g);
             activeInputAmounts[g] = advancedRecipe ? buildingType.advancedGoodInputAmounts(g) : buildingType.goodInputAmounts(g);
         }
-        return new EconomyBuilding(ownerTagId, 0f, 1f, 0f, 0f, 0f, 0f, 0f, 0d, 0, 0, 0f, 0f, new float[MAX_GOODS], new float[MAX_GOODS], activeInputGoodIndexes, activeInputAmounts, new float[MAX_GOODS], 0f, 1f, 0f, 0f, 0f, advancedRecipe, 0, 0, false);
+        return new EconomyBuilding(ownerTagId, 0f, 1f, 0f, 0f, 0f, 0f, 0f, 0d, 0, 0, 0f, 0f, new float[MAX_GOODS], new float[MAX_GOODS], activeInputGoodIndexes, activeInputAmounts, new float[MAX_GOODS], 0f, 1f, equipment, machineYear, 0f, 0f, 0f, 0f, advancedRecipe, 0, 0, false);
     }
 
     public static void releaseAssets(World world, EcsConstants ecsConstants, long buildingId) {
@@ -75,8 +74,9 @@ public class EconomyBuildingUtils {
         return Math.min(economyBuilding.utilization() * level, primaryRatio * level);
     }
 
-    public static float inputScale(CountryProductionPolicyView productionPolicy, int level, float effectiveScale) {
-        return (1f + productionPolicy.factoryInputModifier()) * throughput(productionPolicy, level) * effectiveScale;
+    public static float inputScale(CountryProductionPolicyView productionPolicy, float equipment, int level, float effectiveScale) {
+        return (1f + productionPolicy.factoryInputModifier()) * (float) Math.pow(equipment, INDUSTRIAL_INPUT_ELASTICITY)
+            * throughput(productionPolicy, level) * effectiveScale;
     }
 
     public static float secondaryFill(EconomyBuildingView economyBuilding, EconomyBuildingTypeView buildingType, int level, float effectiveScale) {
@@ -91,8 +91,9 @@ public class EconomyBuildingUtils {
         return 1f + (buildingType.secondaryWorkerEffectMultiplier() - 1f) * (2f * secondaryFill - 1f);
     }
 
-    public static float outputScale(CountryProductionPolicyView productionPolicy, float productivity, EconomyBuildingTypeView buildingType, int level, float secondaryFill, float effectiveScale) {
-        return throughput(productionPolicy, level) * (1f + productionPolicy.factoryOutputModifier() + productivity) * staffingFactor(buildingType, secondaryFill) * effectiveScale;
+    public static float outputScale(CountryProductionPolicyView productionPolicy, float equipment, float productivity, EconomyBuildingTypeView buildingType, int level, float secondaryFill, float effectiveScale) {
+        return throughput(productionPolicy, level) * equipment * (1f + productionPolicy.factoryOutputModifier() + productivity)
+            * staffingFactor(buildingType, secondaryFill) * effectiveScale;
     }
 
     public static float infrastructureBonus(RegionInstanceView regionInstance) {
@@ -101,23 +102,6 @@ public class EconomyBuildingUtils {
 
     public static float managementBonus(EconomyBuildingView economyBuilding, RegionInstanceView regionInstance, long stateOwnerTag) {
         return economyBuilding.ownerTagId() == stateOwnerTag ? regionInstance.managementOutputBonus() : 0f;
-    }
-
-    public static float maintenanceScale(int level) {
-        return level * FACTORY_MAINTENANCE_RATE / DAYS_PER_YEAR;
-    }
-
-    public static double maintenanceCost(EconomyBuildingTypeView buildingType, CountryMarketView countryMarket, int level) {
-        float maintenanceScale = maintenanceScale(level);
-        double cost = 0.0;
-        for (int k = 0; k < buildingType.goodCostIndexesLength(); k++) {
-            int goodIndex = buildingType.goodCostIndexes(k);
-            if (goodIndex < 0) {
-                break;
-            }
-            cost += (double) maintenanceScale * buildingType.goodCostAmounts(k) * countryMarket.goodBudgetPrices(goodIndex);
-        }
-        return cost;
     }
 
     public static double inputCost(EconomyBuildingView economyBuilding, CountryMarketView countryMarket, float inputScale) {
@@ -161,7 +145,7 @@ public class EconomyBuildingUtils {
     }
 
     public static float administeredWage(EconomyBuildingView economyBuilding, CountryLaborPolicyView laborPolicy, long stateOwnerTag) {
-        return economyBuilding.ownerTagId() == stateOwnerTag ? laborPolicy.administeredWages() : 0f;
+        return economyBuilding.ownerTagId() == stateOwnerTag ? laborPolicy.administeredWages() * laborPolicy.planWageFactor() : 0f;
     }
 
     public static float wageBill(CountryMarketView countryMarket, RegionInstanceView regionInstance, EconomyBuildingTypeView buildingType, float minWageFactor, float administered, float primaryWorkers, float secondaryWorkers) {

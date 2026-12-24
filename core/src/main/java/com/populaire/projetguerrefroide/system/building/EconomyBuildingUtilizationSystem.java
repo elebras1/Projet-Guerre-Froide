@@ -7,6 +7,8 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.market.MarketUtils;
+import com.populaire.projetguerrefroide.system.modernization.ModernizationUtils;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.*;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.*;
@@ -37,6 +39,10 @@ public class EconomyBuildingUtilizationSystem {
         CountryProductionPolicyView countryProductionPolicy = null;
         float factoryProductivity = 0f;
         CountryBudgetView countryBudget = null;
+        float technicalLevel = 0f;
+        float lendingRate = 0f;
+        float plannedRetooling = 0f;
+        double machinePrice = 0.0;
 
         long regionId = 0;
         RegionInstanceView regionInstance = null;
@@ -45,7 +51,8 @@ public class EconomyBuildingUtilizationSystem {
         Field<EconomyBuilding> economyBuildingField = iter.field(EconomyBuilding.class, 1);
         EconomyBuildingTypeView buildingTypeData = iter.field(EconomyBuildingType.class, 2).getView(0);
         boolean ordered = iter.isSet(3);
-
+        int goodIndex = buildingTypeData.goodOutputIndex();
+        float stockDays = this.ecsConstants.localGoods()[goodIndex] ? 0f : this.ecsConstants.goodStockDays()[goodIndex];
         for (int i = 0; i < iter.count(); i++) {
             BuildingView building = buildingField.getMutView(i);
             if (building.parentId() != regionId) {
@@ -62,18 +69,23 @@ public class EconomyBuildingUtilizationSystem {
                 countryProductionPolicy = country.getMutView(CountryProductionPolicy.class);
                 factoryProductivity = country.<CountryProductionTechnologyView>getView(CountryProductionTechnology.class).factoryProductivities(buildingTypeData.typeIndex());
                 countryBudget = country.getView(CountryBudget.class);
+                technicalLevel = country.<CountryModernizationView>getView(CountryModernization.class).technicalLevel();
+                lendingRate = country.<CountryBankView>getView(CountryBank.class).lendingRate();
+                plannedRetooling = country.<CountryPlanView>getView(CountryPlan.class).modernization();
+                machinePrice = ModernizationUtils.machinePrice(buildingTypeData, countryMarket);
             }
 
             int level = building.size();
-            double value = (double) economyBuilding.unitRevenue() * buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, factoryProductivity, buildingTypeData, level, 1f, level)
+            double value = (double) economyBuilding.unitRevenue() * buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, economyBuilding.equipment(), factoryProductivity, buildingTypeData, level, 1f, level)
                 * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState();
-            double costs = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, level, level)) + maintenanceCost(buildingTypeData, countryMarket, level)
-                + wageBill(countryMarket, regionInstance, buildingTypeData, countryLaborPolicy.minWageFactor(),
+            float wageBill = wageBill(countryMarket, regionInstance, buildingTypeData, countryLaborPolicy.minWageFactor(),
                     administeredWage(economyBuilding, countryLaborPolicy, this.stateOwnerTag),
                     maxWorkers(buildingTypeData, level, buildingTypeData.primaryWorkerPopTypeRatio()),
                     maxWorkers(buildingTypeData, level, buildingTypeData.secondaryWorkerPopTypeRatio()));
+            double costs = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, economyBuilding.equipment(), level, level)) + wageBill
+                + machinePrice * ModernizationUtils.wearScale(level, economyBuilding.equipment());
             economyBuilding.normalCost((float) costs);
-            economyBuilding.fullOutput(buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, factoryProductivity, buildingTypeData, level, 1f, level)
+            economyBuilding.fullOutput(buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, economyBuilding.equipment(), factoryProductivity, buildingTypeData, level, 1f, level)
                 * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState());
             float unitMargin = costs > 0.0 ? (float) ((value - costs) / costs) : (value > 0.0 ? 1f : 0f);
             if (economyBuilding.markup() <= 0f) {
@@ -98,18 +110,23 @@ public class EconomyBuildingUtilizationSystem {
             }
             if (ordered || economyBuilding.suspended()) {
                 economyBuilding.utilization(0f);
+                economyBuilding.retoolingRate(0f);
                 continue;
             }
             float signal;
-            if (economyBuilding.ownerTagId() == this.stateOwnerTag && countryMarket.treasury() > countryBudget.targetTreasury()) {
-                signal = Math.clamp(MarketUtils.countryClearingGap(countryMarket, buildingTypeData.goodOutputIndex()), -1f, 1f);
-            } else if (coveredMargin < 0f) {
+            if (coveredMargin < 0f && !(economyBuilding.ownerTagId() == this.stateOwnerTag && countryMarket.treasury() > countryBudget.targetTreasury())) {
                 signal = Math.clamp(coveredMargin, -1f, 1f);
             } else {
-                signal = Math.clamp(MarketUtils.countryClearingGap(countryMarket, buildingTypeData.goodOutputIndex()), -1f, 1f);
+                signal = Math.clamp(FACTORY_CLEARING_GAIN * MarketUtils.stockedClearingGap(countryMarket, goodIndex, stockDays), -1f, 1f);
             }
             float utilization = economyBuilding.utilization() + FACTORY_UTILIZATION_RATE * signal;
-            economyBuilding.utilization(Math.clamp(utilization, 0f, 1f));
+            boolean planned = economyBuilding.ownerTagId() == this.stateOwnerTag && PlanUtils.planned(countryProductionPolicy);
+            float retoolingRate = economyBuilding.retoolingRate();
+            float maximum = 1f - ModernizationUtils.stoppedShare(planned ? retoolingRate : ModernizationUtils.wearRetooling(retoolingRate), buildingTypeData.time());
+            float minimum = planned ? Math.min(maximum, PLANNED_MINIMUM_UTILIZATION * countryProductionPolicy.centralPlanning()) : 0f;
+            economyBuilding.utilization(Math.clamp(utilization, minimum, maximum));
+            economyBuilding.retoolingRate(planned ? plannedRetooling : ModernizationUtils.profitableRetooling(economyBuilding.equipment(), technicalLevel,
+                wageBill / level * DAYS_PER_YEAR, machinePrice, lendingRate, economyBuilding.utilization(), buildingTypeData.time()));
         }
     }
 }

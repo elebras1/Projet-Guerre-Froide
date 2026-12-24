@@ -50,7 +50,7 @@ public class EconomyBuildingProductionSystem {
 
             int level = building.size();
             float effectiveScale = effectiveScale(economyBuilding, economyBuildingTypeData, level);
-            float inputScale = inputScale(countryProductionPolicy, level, effectiveScale);
+            float inputScale = inputScale(countryProductionPolicy, economyBuilding.equipment(), level, effectiveScale);
 
             float stockRatio = 1f;
             for (int g = 0; g < economyBuilding.activeInputGoodIndexesLength(); g++) {
@@ -72,7 +72,7 @@ public class EconomyBuildingProductionSystem {
             }
 
             float secondaryFill = secondaryFill(economyBuilding, economyBuildingTypeData, level, effectiveScale);
-            float outputScale = outputScale(countryProductionPolicy, factoryProductivity, economyBuildingTypeData, level, secondaryFill, effectiveScale) * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance));
+            float outputScale = outputScale(countryProductionPolicy, economyBuilding.equipment(), factoryProductivity, economyBuildingTypeData, level, secondaryFill, effectiveScale) * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance));
             economyBuilding.production(economyBuildingTypeData.goodOutputAmount() * outputScale * stockRatio * economyBuilding.maintenanceState());
         }
     }

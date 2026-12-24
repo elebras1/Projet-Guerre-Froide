@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.loader;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.dao.json.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.plan.PlanPriority;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 import java.time.LocalDate;
@@ -179,12 +180,16 @@ public final class CountryLoader {
                 }
             }
             country.set(new CountryProductionTechnology(new float[GOOD_COUNT], new float[MAX_ECONOMY_BUILDING_TYPES], new boolean[MAX_ECONOMY_BUILDING_TYPES], new boolean[MAX_ECONOMY_BUILDING_TYPES], new int[GOOD_COUNT], rgoModes));
+            float industrialProductivity = countryHistory.industrialProductivity() != null ? countryHistory.industrialProductivity().floatValue() : 1f;
+            country.set(new CountryPlan(PlanPriority.BALANCED.ordinal(), 0, 0, 0d, 0d, 1f, 1f, 0f));
+            country.set(new CountryOwnership(0L));
+            country.set(new CountryModernization(industrialProductivity, 0f, 0f, 1f, 0d, 0d, 0d, 0d));
             country.set(new CountryMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new double[POP_TYPE_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new double[GOOD_COUNT], 0f, 0f, 0d, 0d, 0d, new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT],
-                new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT]));
+                new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new float[GOOD_COUNT], 0f, industrialProductivity, industrialProductivity, industrialProductivity, industrialProductivity));
             country.set(new CountryDemographics(0, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f, new long[POP_TYPE_COUNT], new long[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0, 0, new float[POP_TYPE_COUNT]));
             country.set(new CountryTaxPolicy(0f, 0f, 0f, 0f, 0f));
             country.set(new CountryBudgetPolicy(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
-            country.set(new CountryInvestment(new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], 0, 0, 0));
+            country.set(new CountryInvestment(new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], 0, 0, 0, 0f));
             country.set(new CountryBank(0d, 0d, new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT], 0d, 0d, 0d, 0f, 0f, 0f, 0, 0d, 0d,
                 new double[OWNER_COUNT], new double[OWNER_COUNT], new double[OWNER_COUNT]));
             country.set(new CountryBudget(new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0d, 0d, 0d, 0d, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, -1f, 0f));
@@ -198,8 +203,8 @@ public final class CountryLoader {
             country.set(new CountryMilitary(new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
             country.set(new CountryTradePolicy(0f, 0f, new float[TARIFF_CATEGORY_COUNT], new float[TARIFF_CATEGORY_COUNT], 1f, 0d));
             country.set(new CountryProfitDistributionPolicy(BASE_CAPITALIST_PROFIT_SHARE, BASE_WORKER_PROFIT_SHARE, BASE_ARISTOCRAT_PROFIT_SHARE, BASE_STATE_PROFIT_SHARE));
-            country.set(new CountryLaborPolicy(0f, false, 0f));
-            country.set(new CountryProductionPolicy(0f, 0f, 0f, 0f, 0.2f, 0f, 0f, 0f));
+            country.set(new CountryLaborPolicy(0f, false, 0f, 1f));
+            country.set(new CountryProductionPolicy(0f, 0f, 0f, 0f, 0.2f, 0f, 0f, 0f, 1f, 0f));
             float workforceShare = countryHistory.workforceShare() != null ? countryHistory.workforceShare().floatValue() : 0f;
             country.set(new CountryPopulationPolicy(0f, 0f, 0f, workforceShare, workforceShare));
             country.set(new CountryPoliticalPolicy(0f, 0f, 0f, 0f, 0f, 0f));

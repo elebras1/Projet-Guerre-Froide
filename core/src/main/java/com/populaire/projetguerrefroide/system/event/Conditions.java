@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.system.event;
 
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import io.github.elebras1.flecs.EntityView;
 
 public final class Conditions {
@@ -152,6 +153,22 @@ public final class Conditions {
         @Override
         public int test(EventContext context) {
             return Condition.of(politics(context, context.country).militancy() >= this.value);
+        }
+    }
+
+    public record PlanStarted(int outcome) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            CountryPlanView countryPlan = context.world.obtainEntityView(context.country).getView(CountryPlan.class);
+            int day = context.world.obtainEntityView(context.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
+            return Condition.of(countryPlan.number() > 0 && countryPlan.startDay() == day && PlanUtils.outcome(countryPlan) == this.outcome);
+        }
+    }
+
+    public record PlanPriorityIs(int priority) implements Condition {
+        @Override
+        public int test(EventContext context) {
+            return Condition.of(context.world.obtainEntityView(context.country).<CountryPlanView>getView(CountryPlan.class).priority() == this.priority);
         }
     }
 

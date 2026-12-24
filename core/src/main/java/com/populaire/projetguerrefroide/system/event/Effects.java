@@ -464,6 +464,14 @@ public final class Effects {
         }
     }
 
+    public record SetPlanPriority(int priority) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            CountryPlanMutView countryPlan = context.world.obtainEntityView(context.country).getMutView(CountryPlan.class);
+            countryPlan.priority(this.priority);
+        }
+    }
+
     public record Popularity(float points, float[] shares) implements Effect {
         public Popularity(float points) {
             this(points, new float[IDEOLOGY_COUNT]);

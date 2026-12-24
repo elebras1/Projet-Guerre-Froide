@@ -24,6 +24,7 @@ import com.populaire.projetguerrefroide.component.Technology;
 import com.populaire.projetguerrefroide.component.TechnologyProduction;
 import com.populaire.projetguerrefroide.component.TechnologyProductionView;
 import com.populaire.projetguerrefroide.component.TechnologyView;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import com.populaire.projetguerrefroide.system.state.StateBudgetUtils;
 import com.populaire.projetguerrefroide.system.technology.PolicyModifier;
 import io.github.elebras1.flecs.EntityView;
@@ -40,12 +41,15 @@ import static com.populaire.projetguerrefroide.simulation.Constants.MAX_MODIFIER
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODE_INPUTS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_ECONOMY_BUILDING_TYPES;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_EVERYDAY_NEEDS_GOODS;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_LUXURY_DEMAND_GOODS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TECHNOLOGIES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TECHNOLOGY_EFFECTS;
 import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_COST_GOODS;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_UPKEEP_GOODS;
-
+import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_FOOD;
+import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
 public class EcsConstants {
     private static final String SEA_PROVINCE_TAG = "SeaProvinceTag";
     private static final String REGION_TAG = "RegionTag";
@@ -197,6 +201,9 @@ public class EcsConstants {
     private final float[] goodStockDays;
     private final boolean[] localGoods;
     private final boolean[] networkGoods;
+    private final float[] householdBasketShares;
+    private final boolean[] householdFoods;
+    private final int[] planSectors;
     private final int[] goodTariffCategories;
     private long globalMarket;
     private long globalPopulationType;
@@ -290,6 +297,9 @@ public class EcsConstants {
         this.goodStockDays = new float[GOOD_COUNT];
         this.localGoods = new boolean[GOOD_COUNT];
         this.networkGoods = new boolean[GOOD_COUNT];
+        this.householdBasketShares = new float[GOOD_COUNT];
+        this.householdFoods = new boolean[GOOD_COUNT];
+        this.planSectors = new int[GOOD_COUNT];
         this.goodTariffCategories = new int[GOOD_COUNT];
         this.declareTypeInheritance(ecsWorld);
     }
@@ -339,6 +349,8 @@ public class EcsConstants {
             this.goodTariffCategories[g] = good.tariffCategory();
             this.civilianGoodCosts[g] = goodEntity.has(this.militaryGoodTag) ? 0f : good.cost();
         }
+        this.resolveHouseholdBasket(ecsWorld, globalPopulationTypeData);
+        this.resolvePlanSectors(ecsWorld, globalGoodData, globalPopulationTypeData);
         this.resolveTechnologies(ecsWorld);
         this.resolveRgoModes(ecsWorld);
         this.resolvePolitics(ecsWorld);
@@ -349,6 +361,46 @@ public class EcsConstants {
             this.mechanizationUpkeepGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_UPKEEP_GOODS[k]);
         }
         this.globalsResolved = true;
+    }
+
+    private void resolveHouseholdBasket(World ecsWorld, GlobalPopulationTypeView globalPopulationType) {
+        Arrays.fill(this.householdBasketShares, 0f);
+        Arrays.fill(this.householdFoods, false);
+        for (int p = 0; p < POP_TYPE_COUNT; p++) {
+            PopulationTypeView populationType = ecsWorld.obtainEntityView(globalPopulationType.popTypeIds(p)).getView(PopulationType.class);
+            float basketValue = 0f;
+            for (int k = 0; k < MAX_EVERYDAY_NEEDS_GOODS && populationType.everydayNeedsGoodIndexes(k) >= 0; k++) {
+                basketValue += populationType.everydayNeedsGoodAmounts(k) * this.goodCosts[populationType.everydayNeedsGoodIndexes(k)];
+            }
+            for (int k = 0; k < MAX_EVERYDAY_NEEDS_GOODS && populationType.everydayNeedsGoodIndexes(k) >= 0; k++) {
+                int good = populationType.everydayNeedsGoodIndexes(k);
+                this.householdBasketShares[good] += populationType.everydayNeedsGoodAmounts(k) * this.goodCosts[good] / basketValue / POP_TYPE_COUNT;
+                this.householdFoods[good] = this.goodTariffCategories[good] == TARIFF_FOOD;
+            }
+        }
+    }
+
+    private void resolvePlanSectors(World ecsWorld, GlobalGoodView globalGood, GlobalPopulationTypeView globalPopulationType) {
+        Arrays.fill(this.planSectors, PlanUtils.HEAVY_SECTOR);
+        for (int p = 0; p < POP_TYPE_COUNT; p++) {
+            PopulationTypeView populationType = ecsWorld.obtainEntityView(globalPopulationType.popTypeIds(p)).getView(PopulationType.class);
+            for (int k = 0; k < MAX_EVERYDAY_NEEDS_GOODS && populationType.everydayNeedsGoodIndexes(k) >= 0; k++) {
+                this.planSectors[populationType.everydayNeedsGoodIndexes(k)] = PlanUtils.CONSUMER_SECTOR;
+            }
+            for (int k = 0; k < MAX_LUXURY_DEMAND_GOODS && populationType.luxuryNeedsGoodIndexes(k) >= 0; k++) {
+                this.planSectors[populationType.luxuryNeedsGoodIndexes(k)] = PlanUtils.CONSUMER_SECTOR;
+            }
+        }
+        for (int g = 0; g < GOOD_COUNT; g++) {
+            EntityView good = ecsWorld.obtainEntityView(globalGood.goodIds(g));
+            if (good.has(this.militaryGoodTag)) {
+                this.planSectors[g] = PlanUtils.DEFENCE_SECTOR;
+            } else if (good.has(this.ressourceGoodTag)) {
+                this.planSectors[g] = this.goodTariffCategories[g] == TARIFF_FOOD ? PlanUtils.AGRICULTURE_SECTOR : PlanUtils.HEAVY_SECTOR;
+            } else if (this.networkGoods[g] || this.goodTariffCategories[g] == TARIFF_RAW && !this.localGoods[g]) {
+                this.planSectors[g] = PlanUtils.HEAVY_SECTOR;
+            }
+        }
     }
 
     private void resolvePolitics(World ecsWorld) {
@@ -799,6 +851,21 @@ public class EcsConstants {
     public boolean[] networkGoods() {
         this.requireGlobals();
         return this.networkGoods;
+    }
+
+    public float[] householdBasketShares() {
+        this.requireGlobals();
+        return this.householdBasketShares;
+    }
+
+    public int[] planSectors() {
+        this.requireGlobals();
+        return this.planSectors;
+    }
+
+    public boolean[] householdFoods() {
+        this.requireGlobals();
+        return this.householdFoods;
     }
 
     public int[] goodTariffCategories() {

@@ -24,6 +24,16 @@ public final class StateFinances extends Response {
     private double stateFund;
     private double privateFund;
     private double workersFund;
+    private int machineYear;
+    private float equipmentShare;
+    private float potentialShare;
+    private IndustryLimit industryLimit = IndustryLimit.MACHINES;
+    private boolean planned;
+    private float planModernization;
+    private float planModernizationPace;
+    private float planOutputLoss;
+    private float planOutputGain;
+    private double planModernizationCost;
     private int[] siteTypes = new int[32];
     private int[] siteRegions = new int[32];
     private int siteCount;
@@ -63,6 +73,22 @@ public final class StateFinances extends Response {
         this.stateFund = stateFund;
         this.privateFund = privateFund;
         this.workersFund = workersFund;
+    }
+
+    public void setIndustry(int machineYear, float equipmentShare, float potentialShare, IndustryLimit industryLimit) {
+        this.machineYear = machineYear;
+        this.equipmentShare = equipmentShare;
+        this.potentialShare = potentialShare;
+        this.industryLimit = industryLimit;
+    }
+
+    public void setPlan(boolean planned, float modernization, float pace, float outputLoss, float outputGain, double cost) {
+        this.planned = planned;
+        this.planModernization = modernization;
+        this.planModernizationPace = pace;
+        this.planOutputLoss = outputLoss;
+        this.planOutputGain = outputGain;
+        this.planModernizationCost = cost;
     }
 
     public void addSite(int buildingTypeIndex, int regionIndex) {
@@ -172,6 +198,46 @@ public final class StateFinances extends Response {
 
     public double workersFund() {
         return this.workersFund;
+    }
+
+    public int machineYear() {
+        return this.machineYear;
+    }
+
+    public float equipmentShare() {
+        return this.equipmentShare;
+    }
+
+    public float potentialShare() {
+        return this.potentialShare;
+    }
+
+    public IndustryLimit industryLimit() {
+        return this.industryLimit;
+    }
+
+    public boolean planned() {
+        return this.planned;
+    }
+
+    public float planModernization() {
+        return this.planModernization;
+    }
+
+    public float planOutputLoss() {
+        return this.planOutputLoss;
+    }
+
+    public float planOutputGain() {
+        return this.planOutputGain;
+    }
+
+    public float planModernizationPace() {
+        return this.planModernizationPace;
+    }
+
+    public double planModernizationCost() {
+        return this.planModernizationCost;
     }
 
     public int siteCount() {

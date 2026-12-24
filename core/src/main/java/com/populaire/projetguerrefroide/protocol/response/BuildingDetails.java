@@ -15,6 +15,10 @@ public final class BuildingDetails extends Response {
     private int maxWorkers;
     private boolean suspended;
     private boolean stateControlled;
+    private int machineYear;
+    private float equipmentShare;
+    private float potentialShare;
+    private IndustryLimit limit = IndustryLimit.MACHINES;
 
     public void clear(long buildingId) {
         this.buildingId = buildingId;
@@ -31,6 +35,13 @@ public final class BuildingDetails extends Response {
         this.maxWorkers = maxWorkers;
         this.suspended = suspended;
         this.stateControlled = stateControlled;
+    }
+
+    public void setEquipment(int machineYear, float equipmentShare, float potentialShare, IndustryLimit limit) {
+        this.machineYear = machineYear;
+        this.equipmentShare = equipmentShare;
+        this.potentialShare = potentialShare;
+        this.limit = limit;
     }
 
     public void addInputGood(int goodIndex) {
@@ -84,5 +95,21 @@ public final class BuildingDetails extends Response {
 
     public boolean stateControlled() {
         return this.stateControlled;
+    }
+
+    public int machineYear() {
+        return this.machineYear;
+    }
+
+    public float equipmentShare() {
+        return this.equipmentShare;
+    }
+
+    public float potentialShare() {
+        return this.potentialShare;
+    }
+
+    public IndustryLimit limit() {
+        return this.limit;
     }
 }

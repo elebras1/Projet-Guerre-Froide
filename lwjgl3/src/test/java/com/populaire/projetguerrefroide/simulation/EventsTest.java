@@ -44,9 +44,9 @@ public class EventsTest {
         EcsConstants ecsConstants = simulationContext.getEcsConstants();
         EventRegistry registry = simulationContext.getEventRegistry();
 
-        assertEquals(466, registry.events().size());
-        assertEquals(86, registry.decisions().size());
-        assertEquals(241, registry.rootEvents().size());
+        assertEquals(469, registry.events().size());
+        assertEquals(91, registry.decisions().size());
+        assertEquals(244, registry.rootEvents().size());
         long england = ecsWorld.lookup("ENG");
         assertTrue(ecsWorld.obtainEntityView(england).has(ecsConstants.countryFlag(), ecsWorld.lookup("country_flag_suez_canal_company")));
 

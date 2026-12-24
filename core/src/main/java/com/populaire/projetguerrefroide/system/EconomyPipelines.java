@@ -13,7 +13,9 @@ import com.populaire.projetguerrefroide.system.event.EventRegistry;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyMonthlySystem;
 import com.populaire.projetguerrefroide.system.event.EventSystem;
 import com.populaire.projetguerrefroide.system.market.*;
+import com.populaire.projetguerrefroide.system.modernization.ModernizationSystem;
 import com.populaire.projetguerrefroide.system.military.*;
+import com.populaire.projetguerrefroide.system.plan.PlanSystem;
 import com.populaire.projetguerrefroide.system.politics.*;
 import com.populaire.projetguerrefroide.system.population.*;
 import com.populaire.projetguerrefroide.system.region.*;
@@ -276,6 +278,8 @@ public class EconomyPipelines {
         this.rgoMechanizationInitializationSystem = new RGOMechanizationInitializationSystem(ecsWorld, phaseInit);
         this.rgoModeInitializationSystem = new RGOModeSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit, true);
         this.economyBuildingOwnerInitializationSystem = new EconomyBuildingOwnerInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
+        new ModernizationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit, true);
+        new EconomyBuildingEquipmentInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
         this.infrastructureInitializationSystem = new InfrastructureInitializationSystem(ecsWorld, phaseInit);
         this.rgoEndowmentInitializationSystem = new RGOEndowmentInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInit);
         this.regionProvinceCountSystem = new RegionProvinceCountSystem(ecsWorld, phaseInit);
@@ -300,6 +304,7 @@ public class EconomyPipelines {
         this.regionIncomeResetSystem = new RegionIncomeResetSystem(ecsWorld, phaseReset);
         new TradeWeightSystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
         this.countryBudgetPriceSystem = new CountryBudgetPriceSystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
+        new HouseholdPreferenceSystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
         this.needsCostsCalculationSystem = new NeedsCostsCalculationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
         this.militaryBaseCapacitySystem = new MilitaryBaseCapacitySystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
         this.militarySupplyNeedSystem = new MilitarySupplyNeedSystem(ecsWorld, simulationContext.getEcsConstants(), phaseNeedsCosts);
@@ -311,6 +316,7 @@ public class EconomyPipelines {
         new PrivateDebtInitializationSystem(ecsWorld, phaseInitTreasury);
         this.countryTreasuryInitializationSystem = new CountryTreasuryInitializationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseInitBudget);
         this.populationConsumptionSystem = new PopulationConsumptionSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
+        new LivingStandardSystem(ecsWorld, phaseConsumption);
         this.countryPopulationDemandSystem = new CountryPopulationDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
         this.economyBuildingConsumptionSystem = new EconomyBuildingConsumptionSystem(ecsWorld, phaseConsumption);
         this.artisanDemandSystem = new ArtisanDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
@@ -326,7 +332,7 @@ public class EconomyPipelines {
         new TradeSettlementSystem(ecsWorld, simulationContext.getEcsConstants(), phaseMarket);
         this.countryMarketSpreadSystem = new CountryMarketSpreadSystem(ecsWorld, simulationContext.getEcsConstants(), phaseMarket);
         this.countryPurchaseSystem = new CountryPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
-        this.economyBuildingPurchaseSystem = new EconomyBuildingPurchaseSystem(ecsWorld, phaseSettlement);
+        this.economyBuildingPurchaseSystem = new EconomyBuildingPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
         this.artisanPurchaseSystem = new ArtisanPurchaseSystem(ecsWorld, phaseSettlement);
         this.constructionPurchaseSystem = new ConstructionPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
         this.rgoMechanizationPurchaseSystem = new RGOMechanizationPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
@@ -369,6 +375,8 @@ public class EconomyPipelines {
         this.populationApplicationSystem = new PopulationApplicationSystem(ecsWorld, simulationContext.getEcsConstants(), phasePromotion);
         this.populationPromotionSystem = new PopulationPromotionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePromotion);
         this.populationArrivalSystem = new PopulationArrivalSystem(ecsWorld, simulationContext.getEcsConstants(), phasePromotion);
+        new PlanSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
+        new ModernizationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState, false);
         this.countryCentralBankSystem = new CountryCentralBankSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.countryBudgetSystem = new CountryBudgetSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.armyDisbandSystem = new ArmyDisbandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
@@ -394,6 +402,7 @@ public class EconomyPipelines {
         new LawEnactmentSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new ElectionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new LeaderSuccessionSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
+        new OwnershipReformSystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         new DiplomacyMonthlySystem(ecsWorld, simulationContext.getEcsConstants(), phasePolitics);
         this.eventEngine = new EventEngine(ecsWorld, simulationContext.getEcsConstants(), this.eventRegistry);
         new EventSystem(ecsWorld, this.eventEngine, phaseEvents);

@@ -7,6 +7,7 @@ import com.populaire.projetguerrefroide.protocol.command.BuildBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.DemolishBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.ExpandBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.command.ResumeBuildingCommand;
+import com.populaire.projetguerrefroide.protocol.command.SetPlanModernizationCommand;
 import com.populaire.projetguerrefroide.protocol.command.SuspendBuildingCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.request.SortType;
@@ -152,6 +153,11 @@ public class EconomyPanelPresenter extends RequestingPresenter implements Econom
     @Override
     public void onCloseBuildClicked() {
         this.closeBuild();
+    }
+
+    @Override
+    public void onPlanModernizationChanged(float share) {
+        this.session.channel().send(new SetPlanModernizationCommand(share));
     }
 
     @Override

@@ -7,7 +7,7 @@ import io.github.elebras1.flecs.callback.IterCallback;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
-
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import static com.populaire.projetguerrefroide.simulation.Constants.*;
 
 public class CountryLocalPriceSystem {
@@ -24,6 +24,9 @@ public class CountryLocalPriceSystem {
         ecsWorld.system("CountryLocalPriceSystem")
             .kind(phaseId)
             .with(CountryMarket.class)
+            .with(CountryProductionPolicy.class)
+            .with(CountryCentralBank.class)
+            .with(CountryDemographics.class)
             .run(this::price);
     }
 
@@ -54,14 +57,26 @@ public class CountryLocalPriceSystem {
         GlobalGoodView globalGood = world.obtainEntityView(this.ecsConstants.globalGood()).getView(GlobalGood.class);
         int serviceStart = globalGood.serviceGoodStartIndex();
         int serviceEnd = globalGood.serviceGoodEndIndex();
+        GlobalMarketMutView globalMarket = world.obtainEntityView(this.ecsConstants.globalMarket()).getMutView(GlobalMarket.class);
+        float priceLevel = globalMarket.priceLevel();
+        double worldAdults = 0.0;
+        double worldLevels = 0.0;
         double[] weightedPrices = this.weightedPrices;
         double[] sales = this.sales;
         java.util.Arrays.fill(weightedPrices, 0.0);
         java.util.Arrays.fill(sales, 0.0);
         while (iter.next()) {
             Field<CountryMarket> countryMarketField = iter.field(CountryMarket.class, 0);
+            Field<CountryProductionPolicy> productionPolicyField = iter.field(CountryProductionPolicy.class, 1);
+            Field<CountryCentralBank> countryCentralBankField = iter.field(CountryCentralBank.class, 2);
+            Field<CountryDemographics> countryDemographicsField = iter.field(CountryDemographics.class, 3);
             for (int i = 0; i < iter.count(); i++) {
                 CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
+                float rate = PlanUtils.priceRate(productionPolicyField.getMutView(i));
+                CountryDemographicsView countryDemographics = countryDemographicsField.getMutView(i);
+                double adults = countryDemographics.totalAdults();
+                worldAdults += adults;
+                worldLevels += adults * Math.log(MarketUtils.priceLevel(countryCentralBankField.getMutView(i)));
                 for (int g = 0; g < GOOD_COUNT; g++) {
                     float demand = countryMarket.goodSalesAmounts(g);
                     float production = countryMarket.goodProducedAmounts(g);
@@ -73,18 +88,23 @@ public class CountryLocalPriceSystem {
                     float scale = Math.max(demand, offer);
                     float excessDemand = scale > 0f ? Math.clamp((demand - offer) / scale, -1f, 1f) : 0f;
                     float producerPrice = countryMarket.goodProducerPrices(g);
-                    float floor = MINIMUM_PRICE_RATIO * costs[g];
+                    float baseCost = costs[g] * priceLevel;
+                    float floor = MINIMUM_PRICE_RATIO * baseCost;
+                    float ceiling = MAXIMUM_PRICE_RATIO * baseCost;
                     float price;
                     if (countryMarket.goodFullOutputs(g) > 0.0) {
                         float target = (float) (countryMarket.goodNormalCosts(g) / countryMarket.goodFullOutputs(g)) * (1f + MARKUP_BAND * excessDemand);
-                        price = producerPrice + (target - producerPrice) * PRICE_ADJUSTMENT_RATE;
+                        price = producerPrice + (target - producerPrice) * rate;
                     } else {
-                        price = producerPrice * (1f + PRICE_ADJUSTMENT_RATE * excessDemand);
+                        price = production <= 0f && globalMarket.goodPrices(g) > 0f ? producerPrice + (globalMarket.goodPrices(g) - producerPrice) * rate
+                            : MarketUtils.resourcePrice(producerPrice, baseCost, excessDemand, rate);
+                        floor = RESOURCE_MINIMUM_PRICE_RATIO * baseCost;
+                        ceiling = RESOURCE_MAXIMUM_PRICE_RATIO * baseCost;
                         if (countryMarket.goodRgoOutputs(g) > 0.0) {
                             floor = Math.max(floor, (float) (countryMarket.goodRgoCosts(g) / countryMarket.goodRgoOutputs(g)));
                         }
                     }
-                    price = Math.clamp(price, floor, Math.max(floor, MAXIMUM_PRICE_RATIO * costs[g]));
+                    price = Math.clamp(price, floor, Math.max(floor, ceiling));
                     countryMarket.goodNormalCosts(g, 0.0);
                     countryMarket.goodFullOutputs(g, 0.0);
                     countryMarket.goodRgoCosts(g, 0.0);
@@ -95,7 +115,9 @@ public class CountryLocalPriceSystem {
                 }
             }
         }
-        GlobalMarketMutView globalMarket = world.obtainEntityView(this.ecsConstants.globalMarket()).getMutView(GlobalMarket.class);
+        if (worldAdults > 0.0) {
+            globalMarket.priceLevel((float) Math.exp(worldLevels / worldAdults));
+        }
         for (int g = 0; g < GOOD_COUNT; g++) {
             if (sales[g] > 0.0) {
                 globalMarket.goodPrices(g, (float) (weightedPrices[g] / sales[g]));

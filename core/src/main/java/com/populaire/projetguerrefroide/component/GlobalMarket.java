@@ -18,5 +18,6 @@ public record GlobalMarket(
     @FixedArray(length = GOOD_COUNT) double[] goodDeliveredValues,
     @FixedArray(length = GOOD_COUNT) boolean[] goodAvailabilities,
     @FixedArray(length = GOOD_COUNT) float[] goodPendingRgoOutputs,
-    @FixedArray(length = GOOD_COUNT) float[] goodTrendDemands){
+    @FixedArray(length = GOOD_COUNT) float[] goodTrendDemands,
+    float priceLevel){
 }

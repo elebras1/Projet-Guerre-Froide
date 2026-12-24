@@ -66,7 +66,7 @@ public class EconomyBuildingWorkingCapitalSystem {
 
             int level = building.size();
             float utilization = economyBuilding.utilization();
-            double dailyCost = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, level, utilization * level))
+            double dailyCost = inputCost(economyBuilding, countryMarket, inputScale(countryProductionPolicy, economyBuilding.equipment(), level, utilization * level))
                 + wageBill(countryMarket, regionInstance, buildingTypeData, countryLaborPolicy.minWageFactor(),
                     administeredWage(economyBuilding, countryLaborPolicy, this.ecsConstants.countryTag()),
                     utilization * maxWorkers(buildingTypeData, level, buildingTypeData.primaryWorkerPopTypeRatio()),

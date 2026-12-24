@@ -8,6 +8,8 @@ import com.populaire.projetguerrefroide.dao.json.EventFactorJson;
 import com.populaire.projetguerrefroide.dao.json.EventWeightJson;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.event.*;
+import com.populaire.projetguerrefroide.system.plan.PlanPriority;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
@@ -206,6 +208,13 @@ final class EventCompiler {
             case "national_attitude" -> new Conditions.AttitudeIs(this.idea(value));
             case "national_unity" -> new Conditions.NationalUnityAtLeast((float) this.atLeast(value));
             case "militancy" -> new Conditions.MilitancyAtLeast((float) this.atLeast(value));
+            case "plan_started" -> switch ((String) value) {
+                case "first" -> new Conditions.PlanStarted(PlanUtils.PLAN_FIRST);
+                case "fulfilled" -> new Conditions.PlanStarted(PlanUtils.PLAN_FULFILLED);
+                case "missed" -> new Conditions.PlanStarted(PlanUtils.PLAN_MISSED);
+                default -> throw new IllegalArgumentException("Unknown plan outcome: " + value);
+            };
+            case "plan_priority" -> new Conditions.PlanPriorityIs(PlanPriority.forKey((String) value).ordinal());
             case "popularity" -> new Conditions.PopularityAtLeast((float) this.atLeast(value));
             case "neutrality" -> new Conditions.NeutralityAtLeast((float) this.atLeast(value));
             case "relation_with" -> {
@@ -402,6 +411,7 @@ final class EventCompiler {
             }
             case "militancy" -> new Effects.Militancy((float) this.number(value));
             case "national_unity" -> new Effects.NationalUnity((float) this.number(value));
+            case "plan_priority" -> new Effects.SetPlanPriority(PlanPriority.forKey((String) value).ordinal());
             case "popularity" -> new Effects.Popularity((float) this.number(value));
             case "neutrality" -> new Effects.Neutrality((float) this.number(value));
             case "set_law" -> {

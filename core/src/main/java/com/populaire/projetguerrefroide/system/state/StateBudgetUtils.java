@@ -38,8 +38,8 @@ public class StateBudgetUtils {
 
     public static float wageRate(CountryMarketView countryMarket, int popTypeIndex, float wageSlider, float subsistenceShare) {
         float lifeCosts = countryMarket.lifeCostsByPopType(popTypeIndex);
-        return subsistenceShare * lifeCosts + (1f - subsistenceShare) * wageSlider * (lifeCosts + countryMarket.everydayCostsByPopType(popTypeIndex)
-            + STATE_LUXURY_WAGE_SHARE * countryMarket.luxuryCostsByPopType(popTypeIndex));
+        return subsistenceShare * lifeCosts + (1f - subsistenceShare) * wageSlider * (lifeCosts + countryMarket.wageIndex() * (countryMarket.everydayCostsByPopType(popTypeIndex)
+            + STATE_LUXURY_WAGE_SHARE * countryMarket.luxuryCostsByPopType(popTypeIndex)));
     }
 
     public static float subsistenceShare(boolean conscript, CountryBudgetPolicyView budgetPolicy) {
@@ -51,7 +51,7 @@ public class StateBudgetUtils {
     }
 
     public static float pensionRate(CountryMarketView countryMarket, int popTypeIndex, float pension) {
-        return pension * (countryMarket.lifeCostsByPopType(popTypeIndex) + countryMarket.everydayCostsByPopType(popTypeIndex));
+        return pension * (countryMarket.lifeCostsByPopType(popTypeIndex) + countryMarket.wageIndex() * countryMarket.everydayCostsByPopType(popTypeIndex));
     }
 
     public static float pensionShare(CountryBudgetPolicyView budgetPolicy, boolean wageEarner) {

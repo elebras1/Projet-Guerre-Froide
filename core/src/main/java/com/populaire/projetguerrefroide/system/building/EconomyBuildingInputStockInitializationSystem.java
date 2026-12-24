@@ -37,7 +37,7 @@ public class EconomyBuildingInputStockInitializationSystem {
             }
 
             int level = building.size();
-            float inputScale = inputScale(countryProductionPolicy, level, effectiveScale(economyBuilding, buildingTypeData, level));
+            float inputScale = inputScale(countryProductionPolicy, economyBuilding.equipment(), level, effectiveScale(economyBuilding, buildingTypeData, level));
             for (int g = 0; g < economyBuilding.activeInputGoodIndexesLength(); g++) {
                 if (economyBuilding.activeInputGoodIndexes(g) < 0) {
                     break;

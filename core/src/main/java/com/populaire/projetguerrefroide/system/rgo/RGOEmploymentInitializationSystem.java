@@ -6,6 +6,7 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.EXTRACTION_START_EMPLOYMENT;
 import static com.populaire.projetguerrefroide.system.population.EmploymentUtils.activeWorkers;
 import static com.populaire.projetguerrefroide.system.population.EmploymentUtils.activeShare;
 
@@ -50,8 +51,8 @@ public class RGOEmploymentInitializationSystem {
             int targetWorkers = (int) (capacity * workerPopTypeRatio);
             int targetSlaves = (int) (capacity * slavePopTypeRatio);
             int active = activeWorkers(demographics.totalByPopType(workerIndex), workforceShare);
-            resourceGathering.workerAmount(resourceGathering.endowmentShare() > 0f
-                ? RgoUtils.neededWorkers(active, RgoUtils.addedLevel(resourceGathering)) : Math.min(targetWorkers, active));
+            int workers = resourceGathering.endowmentShare() > 0f ? RgoUtils.neededWorkers(active, RgoUtils.addedLevel(resourceGathering)) : Math.min(targetWorkers, active);
+            resourceGathering.workerAmount(rgoTypeData.familyFarm() ? workers : (int) (EXTRACTION_START_EMPLOYMENT * workers));
             resourceGathering.slaveAmount(Math.min(targetSlaves, demographics.totalByPopType(slaveIndex)));
         }
     }

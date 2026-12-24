@@ -113,6 +113,7 @@ public final class LawEffectUtils {
                     case ARISTOCRAT_PROFIT_SHARE -> profitDistributionPolicy.aristocratProfitShareRate(overrideValue);
                     case STATE_PROFIT_SHARE -> profitDistributionPolicy.stateProfitShareRate(overrideValue);
                     case MIN_WAGE_FACTOR -> laborPolicy.minWageFactor(overrideValue);
+                    case CENTRAL_PLANNING -> productionPolicy.centralPlanning(Math.clamp(overrideValue, 0f, 1f));
                     case FACTORY_INPUT_MODIFIER -> productionPolicy.factoryInputModifier(overrideValue);
                     case FACTORY_OUTPUT_MODIFIER -> productionPolicy.factoryOutputModifier(overrideValue);
                     case RGO_OUTPUT_MODIFIER -> productionPolicy.rgoOutputModifier(overrideValue);
@@ -211,6 +212,7 @@ public final class LawEffectUtils {
         productionPolicy.factoryInputModifier(0f);
         productionPolicy.rgoOutputModifier(0f);
         productionPolicy.constructionSpeed(0f);
+        productionPolicy.centralPlanning(0f);
         productionPolicy.stateConstruction(0f);
         productionPolicy.industrySubsidyRate(0f);
         productionPolicy.publicWorksModifier(0f);

@@ -9,6 +9,7 @@ import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventPreference;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
@@ -24,6 +25,7 @@ import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.LAW_GROUP_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.PLAN_MAXIMUM_MODERNIZATION;
 
 public final class CommandService {
     private final World ecsWorld;
@@ -62,6 +64,7 @@ public final class CommandService {
             case ChooseEventOptionCommand choose -> this.economyPipelines.getEventEngine().choose(this.state.playerCountryId(), choose.pendingEventId(), choose.option());
             case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
             case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
+            case SetPlanModernizationCommand set -> this.setPlanModernization(set.share());
             case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
         };
     }
@@ -76,6 +79,19 @@ public final class CommandService {
         }
         boolean accepted = DiplomacyUtils.perform(this.ecsWorld, this.ecsConstants, countryId, targetId, action);
         this.events.publish(EventKind.DIPLOMACY_RESULT, targetId, action.ordinal(), accepted ? 1d : 0d);
+        return true;
+    }
+
+    private boolean setPlanModernization(float share) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || share < 0f || share > PLAN_MAXIMUM_MODERNIZATION) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(countryId);
+        if (!PlanUtils.planned(country.getView(CountryProductionPolicy.class))) {
+            return false;
+        }
+        country.<CountryPlanMutView>getMutView(CountryPlan.class).modernization(share);
         return true;
     }
 

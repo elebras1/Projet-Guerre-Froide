@@ -33,6 +33,7 @@ public class NeedsCostsCalculationSystem {
         boolean[] networkGoods = this.ecsConstants.networkGoods();
         for (int i = 0; i < iter.count(); i++) {
             CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
+            float wageGrowth = Math.max(1f, countryMarket.wageIndex() / countryMarket.revisedWageIndex());
             float householdAccess = iter.stage().obtainEntityView(iter.entity(i)).<CountryDevelopmentView>getView(CountryDevelopment.class).householdAccess();
 
             for (int ptIndex = 0; ptIndex < globalPopTypeData.popTypeIdsLength(); ptIndex++) {
@@ -62,7 +63,7 @@ public class NeedsCostsCalculationSystem {
                     if(!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    float amount = popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f);
+                    float amount = popTypeData.everydayNeedsGoodAmounts(j) * countryMarket.goodPreferences(goodIndex);
                     countryMarket.everydayCostsByPopType(ptIndex, countryMarket.everydayCostsByPopType(ptIndex) + amount * countryMarket.goodPrices(goodIndex));
                     countryMarket.everydayBudgetCostsByPopType(ptIndex, countryMarket.everydayBudgetCostsByPopType(ptIndex) + amount * countryMarket.goodBudgetPrices(goodIndex));
                 }
@@ -75,14 +76,17 @@ public class NeedsCostsCalculationSystem {
                     if(!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    float amount = popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f);
+                    float amount = popTypeData.luxuryNeedsGoodAmounts(j) * countryMarket.goodPreferences(goodIndex);
                     countryMarket.luxuryCostsByPopType(ptIndex, countryMarket.luxuryCostsByPopType(ptIndex) + amount * countryMarket.goodPrices(goodIndex));
                     countryMarket.luxuryBudgetCostsByPopType(ptIndex, countryMarket.luxuryBudgetCostsByPopType(ptIndex) + amount * countryMarket.goodBudgetPrices(goodIndex));
                 }
-                float livingCost = countryMarket.lifeCostsByPopType(ptIndex) + WAGE_EVERYDAY_SHARE * countryMarket.everydayCostsByPopType(ptIndex);
-                if (revision && livingCost > countryMarket.wageCostsByPopType(ptIndex)) {
-                    countryMarket.wageCostsByPopType(ptIndex, livingCost);
+                float livingCost = countryMarket.wageIndex() * (countryMarket.lifeCostsByPopType(ptIndex) + WAGE_EVERYDAY_SHARE * countryMarket.everydayCostsByPopType(ptIndex));
+                if (revision) {
+                    countryMarket.wageCostsByPopType(ptIndex, Math.max(livingCost, countryMarket.wageCostsByPopType(ptIndex) * wageGrowth));
                 }
+            }
+            if (revision) {
+                countryMarket.revisedWageIndex(countryMarket.wageIndex());
             }
         }
     }

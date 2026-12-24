@@ -14,6 +14,7 @@ import io.github.elebras1.flecs.callback.EntityCallback;
 import io.github.elebras1.flecs.callback.IterCallback;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 import com.populaire.projetguerrefroide.system.building.InfrastructureUtils;
 import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import com.populaire.projetguerrefroide.system.population.PopulationMobilityUtils;
@@ -672,6 +673,7 @@ public class PublicWorksSystem {
         SpecialBuildingTypeView storageType = world.obtainEntityView(storageTypeId).getView(SpecialBuildingType.class);
         EntityView country = world.obtainEntityView(countryId);
         CountryStrategicStockView stock = country.getView(CountryStrategicStock.class);
+        float priceLevel = MarketUtils.priceLevel(country.getView(CountryCentralBank.class));
         GlobalGoodView globalGood = world.obtainEntityView(this.ecsConstants.globalGood()).getView(GlobalGood.class);
         double consumptionValue = 0.0;
         double stockValue = 0.0;
@@ -686,7 +688,7 @@ public class PublicWorksSystem {
             }
             consumptionValue += (double) Math.max(0f, countryMarket.goodConsumedAmounts(g) - stock.purchasedAmounts(g)) * cost;
             stockValue += (double) stock.stocks(g) * cost;
-            if (countryMarket.goodPrices(g) / cost < STORAGE_BUY_PRICE_RATIO) {
+            if (countryMarket.goodPrices(g) / (cost * priceLevel) < STORAGE_BUY_PRICE_RATIO) {
                 cheapGood = true;
             }
         }

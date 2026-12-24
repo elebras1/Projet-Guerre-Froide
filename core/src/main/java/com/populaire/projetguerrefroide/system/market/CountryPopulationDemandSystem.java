@@ -56,7 +56,7 @@ public class CountryPopulationDemandSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    this.addDemand(countryMarket, goodIndex, everydayUnits * popTypeData.everydayNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f));
+                    this.addDemand(countryMarket, goodIndex, everydayUnits * popTypeData.everydayNeedsGoodAmounts(j) * countryMarket.goodPreferences(goodIndex));
                 }
 
                 double luxuryUnits = countryMarket.luxuryDemandUnitsByPopType(ptIndex);
@@ -68,7 +68,7 @@ public class CountryPopulationDemandSystem {
                     if (!globalMarketData.goodAvailabilities(goodIndex)) {
                         continue;
                     }
-                    this.addDemand(countryMarket, goodIndex, luxuryUnits * popTypeData.luxuryNeedsGoodAmounts(j) * (networkGoods[goodIndex] ? householdAccess : 1f));
+                    this.addDemand(countryMarket, goodIndex, luxuryUnits * popTypeData.luxuryNeedsGoodAmounts(j) * countryMarket.goodPreferences(goodIndex));
                 }
             }
         }
