@@ -378,6 +378,7 @@ public class EconomyPipelines {
         new PlanSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         new ModernizationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState, false);
         this.countryCentralBankSystem = new CountryCentralBankSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
+        new DemandSupportSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.countryBudgetSystem = new CountryBudgetSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.armyDisbandSystem = new ArmyDisbandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.artisanAllocationSystem = new ArtisanAllocationSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
