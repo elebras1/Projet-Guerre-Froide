@@ -98,6 +98,7 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
         this.retoolingCost = 0.0;
         this.gauge.clear();
         this.industrySystem.run();
+        country = this.ecsWorld.obtainEntityView(this.countryId);
         float equipmentShare = this.gauge.equipmentShare(this.technicalLevel);
         response.setIndustry(this.gauge.machineYear(), equipmentShare, this.gauge.share(), this.gauge.limit());
         int day = this.ecsWorld.obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day();
