@@ -10,6 +10,8 @@ skinWeaver {
   outputDir.set(skinResources.map { it.dir('generated-skins') })
   excludedDirs.set(['', 'common', 'history', 'localisation', 'map', 'settings', 'shaders'])
   copyPackedFontPages.set(false)
+  packer.maxWidth.set(4096)
+  packer.maxHeight.set(4096)
   names.packageName.set('com.populaire.projetguerrefroide.ui.skin')
   names.skinCatalog.set(true)
   names.skinCatalogPrefix.set('generated-skins')
