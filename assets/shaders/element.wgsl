@@ -1,7 +1,7 @@
 struct Uniforms {
     projTrans: mat4x4<f32>,
     worldWidth: f32,
-    zoom: f32, // unused
+    zoom: f32,
     time: f32, // unused
     showTerrain: f32, // unused
     colorProvinceSelected: vec4<f32>, // unused
@@ -16,11 +16,15 @@ struct VertexInput {
 struct VertexOutput {
     @builtin(position) position: vec4<f32>,
     @location(0) texCoord: vec2<f32>,
+    @location(1) opacity: f32,
 }
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var texture: texture_2d<f32>;
 @group(0) @binding(2) var textureSampler: sampler;
+
+const ZOOM_FULL: f32 = 0.5;
+const ZOOM_NONE: f32 = 0.8;
 
 @vertex
 fn vs_main(input: VertexInput) -> VertexOutput {
@@ -35,11 +39,13 @@ fn vs_main(input: VertexInput) -> VertexOutput {
 
     output.position = uniforms.projTrans * vec4<f32>(input.position + vec2<f32>(instanceOffset, 0.0), 0.0, 1.0);
     output.texCoord = input.texCoord;
+    output.opacity = 1.0 - smoothstep(ZOOM_FULL, ZOOM_NONE, uniforms.zoom);
 
     return output;
 }
 
 @fragment
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
-    return textureSample(texture, textureSampler, input.texCoord);
+    let color: vec4<f32> = textureSample(texture, textureSampler, input.texCoord);
+    return vec4<f32>(color.rgb, color.a * input.opacity);
 }

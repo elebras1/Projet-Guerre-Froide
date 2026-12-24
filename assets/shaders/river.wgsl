@@ -18,7 +18,7 @@ struct VertexOutput {
     @builtin(position) position: vec4<f32>,
     @location(0) texCoord: vec2<f32>,
     @location(1) width: f32,
-    @location(2) worldCoord: vec2<f32>,
+    @location(2) mapCoord: vec2<f32>,
 }
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
@@ -26,6 +26,13 @@ struct VertexOutput {
 @group(0) @binding(2) var textureSampler: sampler;
 @group(0) @binding(3) var textureColorMapWater: texture_2d<f32>;
 @group(0) @binding(4) var textureColorMapWaterSampler: sampler;
+
+const MAP_SIZE: vec2<f32> = vec2<f32>(5616.0, 2160.0);
+const RIVER_ZOOM_ALL: f32 = 0.6;
+const RIVER_ZOOM_WIDEST: f32 = 3.5;
+const RIVER_WIDEST: f32 = 0.9;
+const RIVER_FADE_WIDTH: f32 = 0.1;
+const DISPLAY_GAMMA: f32 = 2.2;
 
 @vertex
 fn vs_main(input: VertexInput) -> VertexOutput {
@@ -41,7 +48,7 @@ fn vs_main(input: VertexInput) -> VertexOutput {
     output.position = uniforms.projTrans * vec4<f32>(input.position + vec2<f32>(instanceOffset, 0.0), 0.0, 1.0);
     output.texCoord = input.texCoord;
     output.width = input.width;
-    output.worldCoord = vec2<f32>(input.position.x + instanceOffset, input.position.y);
+    output.mapCoord = input.position / MAP_SIZE;
 
     return output;
 }
@@ -49,16 +56,12 @@ fn vs_main(input: VertexInput) -> VertexOutput {
 @fragment
 fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let scrolledCoords: vec2<f32> = vec2<f32>(input.texCoord.x, input.texCoord.y - uniforms.time);
-    var fragColor = textureSample(texture, textureSampler, scrolledCoords);
-    fragColor *= textureSample(textureColorMapWater, textureColorMapWaterSampler, input.worldCoord);
-    fragColor = vec4<f32>(vec3<f32>(1.0) - vec3<f32>(0.8) * (vec3<f32>(1.0) - fragColor.rgb), fragColor.a);
+    let body: vec4<f32> = textureSample(texture, textureSampler, scrolledCoords);
+    let water: vec3<f32> = textureSample(textureColorMapWater, textureColorMapWaterSampler, input.mapCoord).rgb;
+    let color: vec3<f32> = vec3<f32>(1.0) - vec3<f32>(0.8) * (vec3<f32>(1.0) - body.rgb * water);
 
-    let zoomBlend = clamp((uniforms.zoom - 0.8) * 0.37037, 0.0, 1.0);
+    let widthThreshold: f32 = RIVER_WIDEST * clamp((uniforms.zoom - RIVER_ZOOM_ALL) / (RIVER_ZOOM_WIDEST - RIVER_ZOOM_ALL), 0.0, 1.0);
+    let visibility: f32 = smoothstep(widthThreshold - RIVER_FADE_WIDTH, widthThreshold, input.width);
 
-    let widthThreshold = mix(0.25, 0.9, zoomBlend);
-    let visibilityMask = select(1.0, step(widthThreshold, input.width), uniforms.zoom > 0.8);
-
-    fragColor = vec4<f32>(fragColor.rgb, fragColor.a * visibilityMask);
-
-    return fragColor;
+    return vec4<f32>(pow(color, vec3<f32>(DISPLAY_GAMMA)), body.a * visibility);
 }

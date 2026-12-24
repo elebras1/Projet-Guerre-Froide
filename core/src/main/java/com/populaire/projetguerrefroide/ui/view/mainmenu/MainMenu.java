@@ -67,6 +67,10 @@ public class MainMenu extends UiWindow {
         this.listener.onExitClicked();
     }
 
+    void onProjectPageClicked() {
+        this.listener.onProjectPageClicked();
+    }
+
     void showPanel() {
         this.show(this.mainmenuPanel);
     }

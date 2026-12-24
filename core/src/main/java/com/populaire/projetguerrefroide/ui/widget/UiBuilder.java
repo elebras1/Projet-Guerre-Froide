@@ -1,5 +1,7 @@
 package com.populaire.projetguerrefroide.ui.widget;
 
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import java.util.function.Supplier;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
@@ -118,6 +120,13 @@ public class UiBuilder {
         return label;
     }
 
+    public Label ellipsisButtonLabel(Button button, String key, String font) {
+        Label label = this.buttonLabel(button, key, font);
+        label.setEllipsis(true);
+        button.getCell(label).minWidth(0f);
+        return label;
+    }
+
     public Label label(Group parent, String key, String font, float x, float y, float width, float height, int align, UiAnchor anchor) {
         return this.label(parent, key, font, x, y, width, height, align, anchor, 0f, 0f);
     }
@@ -175,6 +184,25 @@ public class UiBuilder {
 
     public <T extends UiWindow> UiList<T> list(Group parent, String scrollbarStyle, float x, float y, float width, float height, UiAnchor anchor, float spacing, float borderWidth, float borderHeight, UiList.RowFactory<T> rows) {
         return this.add(parent, new UiList<>(this, this.scrollbarSkin, scrollbarStyle, width, height, spacing, borderWidth, borderHeight, rows), x, y, anchor);
+    }
+
+    public void tooltip(Actor actor, TooltipListener listener, Supplier<String> content) {
+        actor.setTouchable(Touchable.enabled);
+        actor.addListener(new InputListener() {
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                if (pointer == -1 && (fromActor == null || !fromActor.isDescendantOf(actor))) {
+                    listener.showTooltip(content.get());
+                }
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                if (pointer == -1 && (toActor == null || !toActor.isDescendantOf(actor))) {
+                    listener.hideTooltip();
+                }
+            }
+        });
     }
 
     public void onClick(Actor actor, Runnable action) {

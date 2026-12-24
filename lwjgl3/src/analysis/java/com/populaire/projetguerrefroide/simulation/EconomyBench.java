@@ -120,6 +120,9 @@ public class EconomyBench {
         world.component(GlobalStateConsumption.class);
         world.component(CountryStateConsumption.class);
         world.component(CountryPublicWorks.class);
+        world.component(CountryModernization.class);
+        world.component(CountryPlan.class);
+        world.component(CountryOwnership.class);
         world.component(ArtisanCraft.class);
         world.component(GlobalArtisanCrafts.class);
         world.component(RegionArtisans.class);

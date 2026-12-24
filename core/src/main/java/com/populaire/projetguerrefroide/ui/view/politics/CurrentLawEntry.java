@@ -30,8 +30,7 @@ public class CurrentLawEntry extends UiWindow {
         this.category = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK, 5f, 1f, 117f, 16f, Align.left, UiAnchor.UPPER_LEFT);
         this.category.setEllipsis(true);
         this.selectButton = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.LAW_BUTTON_BTN, 122f, 0f, UiAnchor.UPPER_LEFT);
-        this.which = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK, 126f, 1f, 163f, 16f, Align.center, UiAnchor.UPPER_LEFT);
-        this.which.setEllipsis(true);
+        this.which = ui.ellipsisButtonLabel(this.selectButton, "", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.normalStyle = this.selectButton.getStyle();
         this.selectedStyle = new Button.ButtonStyle(this.normalStyle);
         this.selectedStyle.up = this.normalStyle.down;

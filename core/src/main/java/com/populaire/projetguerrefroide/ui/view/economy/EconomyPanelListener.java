@@ -1,8 +1,9 @@
 package com.populaire.projetguerrefroide.ui.view.economy;
 
 import com.populaire.projetguerrefroide.protocol.request.SortType;
+import com.populaire.projetguerrefroide.ui.widget.TooltipListener;
 
-public interface EconomyPanelListener {
+public interface EconomyPanelListener extends TooltipListener {
     void onCloseEconomyPanelClicked();
     void onSortRegions(SortType sortType);
     void onEconomyTabSelected(int tab);
@@ -14,4 +15,5 @@ public interface EconomyPanelListener {
     void onEmptySlotClicked(int regionIndex);
     void onBuildBuildingClicked(int regionIndex, int buildingTypeIndex);
     void onCloseBuildClicked();
+    void onPlanModernizationChanged(float share);
 }

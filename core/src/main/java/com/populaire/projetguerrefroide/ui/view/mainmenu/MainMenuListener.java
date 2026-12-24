@@ -7,6 +7,8 @@ public interface MainMenuListener {
 
     void onExitClicked();
 
+    void onProjectPageClicked();
+
     Settings onShowSettingsClicked();
 
     void onApplySettingsClicked(Settings settings);

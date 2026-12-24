@@ -77,9 +77,9 @@ public class EconomyBuildingRevenueSystem {
 
             int level = building.size();
             float effectiveScale = effectiveScale(economyBuilding, buildingTypeData, level);
-            float inputScale = inputScale(countryProductionPolicy, level, effectiveScale);
+            float inputScale = inputScale(countryProductionPolicy, economyBuilding.equipment(), level, effectiveScale);
             double dailyInputCost = inputCost(economyBuilding, countryMarket, inputScale);
-            float fullOutput = buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, factoryProductivity, buildingTypeData, level, secondaryFill(economyBuilding, buildingTypeData, level, effectiveScale), effectiveScale)
+            float fullOutput = buildingTypeData.goodOutputAmount() * outputScale(countryProductionPolicy, economyBuilding.equipment(), factoryProductivity, buildingTypeData, level, secondaryFill(economyBuilding, buildingTypeData, level, effectiveScale), effectiveScale)
                 * (1f + managementBonus(economyBuilding, regionInstance, this.stateOwnerTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState();
             float stockRatio = fullOutput > 0f ? economyBuilding.production() / fullOutput : 0f;
             float profit = (float) (revenue - wages - dailyInputCost * stockRatio - economyBuilding.maintenancePaid());

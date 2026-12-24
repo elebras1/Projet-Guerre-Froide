@@ -95,22 +95,19 @@ public class CountryRankingPanel extends UiWindow {
         this.closeButton = ui.button(this, uiSkin, UiSkin.Styles.Button.CLOSE_BTN, 1035f, 29f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.closeButton, Input.Keys.ESCAPE);
         this.ledgerOverview = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 307f, 70f, UiAnchor.UPPER_LEFT);
-        this.ledgerOverviewLabel = ui.label(this, "OVERVIEW", FontsSkin.Styles.Label.JOCKEY_16_DARK, 300f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.ledgerOverviewLabel = ui.buttonLabel(this.ledgerOverview, "OVERVIEW", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.ledgerEconomy = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 398f, 70f, UiAnchor.UPPER_LEFT);
-        this.ledgerEconomyLabel = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 392f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.ledgerEconomyLabel = ui.buttonLabel(this.ledgerEconomy, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.ledgerMisc = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 489f, 70f, UiAnchor.UPPER_LEFT);
-        this.ledgerMiscLabel = ui.label(this, "MISC", FontsSkin.Styles.Label.JOCKEY_16_DARK, 482f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.ledgerMiscLabel = ui.buttonLabel(this.ledgerMisc, "MISC", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.ledgerMilitary = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 580f, 70f, UiAnchor.UPPER_LEFT);
-        this.ledgerMilitaryLabel = ui.label(this, "MILITARY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 574f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.ledgerMilitaryLabel = ui.buttonLabel(this.ledgerMilitary, "MILITARY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.ledgerHistory = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 671f, 70f, UiAnchor.UPPER_LEFT);
-        this.ledgerHistoryLabel = ui.label(this, "HISTORY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 665f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.ledgerHistoryLabel = ui.buttonLabel(this.ledgerHistory, "HISTORY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
 
         this.tabButtons = new Button[]{this.ledgerOverview, this.ledgerEconomy, this.ledgerMisc, this.ledgerMilitary, this.ledgerHistory};
-        Label[] tabLabels = {this.ledgerOverviewLabel, this.ledgerEconomyLabel, this.ledgerMiscLabel, this.ledgerMilitaryLabel, this.ledgerHistoryLabel};
         for (int tab = 0; tab < this.tabButtons.length; tab++) {
-            boolean hasPages = LedgerPages.firstPage(tab) >= 0;
-            this.tabButtons[tab].setVisible(hasPages);
-            tabLabels[tab].setVisible(hasPages);
+            this.tabButtons[tab].setVisible(LedgerPages.firstPage(tab) >= 0);
         }
         this.tabNormalStyle = economySkin.get(UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, Button.ButtonStyle.class);
         this.tabActiveStyle = new Button.ButtonStyle(this.tabNormalStyle);

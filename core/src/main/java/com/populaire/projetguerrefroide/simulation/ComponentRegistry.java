@@ -35,6 +35,9 @@ public final class ComponentRegistry {
         ecsWorld.component(GlobalStateConsumption.class);
         ecsWorld.component(CountryStateConsumption.class);
         ecsWorld.component(CountryPublicWorks.class);
+        ecsWorld.component(CountryModernization.class);
+        ecsWorld.component(CountryPlan.class);
+        ecsWorld.component(CountryOwnership.class);
         ecsWorld.component(ArtisanCraft.class);
         ecsWorld.component(GlobalArtisanCrafts.class);
         ecsWorld.component(RegionArtisans.class);

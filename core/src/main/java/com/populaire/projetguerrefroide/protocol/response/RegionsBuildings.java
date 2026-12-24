@@ -18,6 +18,8 @@ public final class RegionsBuildings extends Response {
     private int[] buildingSizes = new int[256];
     private int[] buildingMaxLevels = new int[256];
     private int[] buildingWorkers = new int[256];
+    private int[] buildingMaxWorkers = new int[256];
+    private int[] buildingOutputGoods = new int[256];
     private float[] buildingProductions = new float[256];
     private int[] buildingLevelsQueued = new int[256];
     private boolean[] buildingSuspended = new boolean[256];
@@ -65,13 +67,15 @@ public final class RegionsBuildings extends Response {
         this.regionSiteCounts[this.regionCount - 1]++;
     }
 
-    public void addBuilding(long buildingId, int buildingTypeIndex, int size, int maxLevel, int workers, float production, int levelsQueued, boolean suspended) {
+    public void addBuilding(long buildingId, int buildingTypeIndex, int size, int maxLevel, int workers, float production, int levelsQueued, boolean suspended, int maxWorkers, int outputGood) {
         int capacity = this.buildingCount + 1;
         this.buildingIds = Columns.fit(this.buildingIds, capacity);
         this.buildingTypes = Columns.fit(this.buildingTypes, capacity);
         this.buildingSizes = Columns.fit(this.buildingSizes, capacity);
         this.buildingMaxLevels = Columns.fit(this.buildingMaxLevels, capacity);
         this.buildingWorkers = Columns.fit(this.buildingWorkers, capacity);
+        this.buildingMaxWorkers = Columns.fit(this.buildingMaxWorkers, capacity);
+        this.buildingOutputGoods = Columns.fit(this.buildingOutputGoods, capacity);
         this.buildingProductions = Columns.fit(this.buildingProductions, capacity);
         this.buildingLevelsQueued = Columns.fit(this.buildingLevelsQueued, capacity);
         this.buildingSuspended = Columns.fit(this.buildingSuspended, capacity);
@@ -80,6 +84,8 @@ public final class RegionsBuildings extends Response {
         this.buildingSizes[this.buildingCount] = size;
         this.buildingMaxLevels[this.buildingCount] = maxLevel;
         this.buildingWorkers[this.buildingCount] = workers;
+        this.buildingMaxWorkers[this.buildingCount] = maxWorkers;
+        this.buildingOutputGoods[this.buildingCount] = outputGood;
         this.buildingProductions[this.buildingCount] = production;
         this.buildingLevelsQueued[this.buildingCount] = levelsQueued;
         this.buildingSuspended[this.buildingCount] = suspended;
@@ -133,6 +139,14 @@ public final class RegionsBuildings extends Response {
 
     public float siteProgress(int site) {
         return this.siteProgresses[site];
+    }
+
+    public int buildingMaxWorkers(int building) {
+        return this.buildingMaxWorkers[building];
+    }
+
+    public int buildingOutputGood(int building) {
+        return this.buildingOutputGoods[building];
     }
 
     public int buildingCount() {

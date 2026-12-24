@@ -31,6 +31,7 @@ public class PopulationIncomeDistributionSystem {
         PopulationTypeView populationTypeData = populationTypeField.getView(0);
         int typeIdx = populationTypeData.index();
         int strata = populationTypeData.strata();
+        boolean settled = iter.stage().obtainEntityView(this.ecsConstants.economyCalendar()).<EconomyCalendarView>getView(EconomyCalendar.class).day() > INCOME_TREND_DAYS;
         boolean capitalist = iter.isSet(2);
         boolean aristocrat = iter.isSet(3);
         boolean rural = iter.isSet(4);
@@ -53,7 +54,7 @@ public class PopulationIncomeDistributionSystem {
 
         long countryId = 0;
         CountryMarketMutView countryMarket = null;
-        CountryTaxPolicyView countryTaxPolicy = null;
+        CountryTaxPolicyMutView countryTaxPolicy = null;
         CountryCulturePolicyView countryCulturePolicy = null;
         CountryEducationPolicyView countryEducationPolicy = null;
         CountryPopulationPolicyView countryPopulationPolicy = null;
@@ -144,7 +145,9 @@ public class PopulationIncomeDistributionSystem {
                     case RICH_STRATA -> taxRate = countryTaxPolicy.richTaxRate();
                 }
             }
-            float tax = grossIncome * taxRate * regionInstance.taxCollectionShare();
+            float fullTax = grossIncome * taxRate * regionInstance.taxCollectionShare();
+            float tax = fullTax * (1f - countryTaxPolicy.relief());
+            countryTaxPolicy.forgoneRevenue(countryTaxPolicy.forgoneRevenue() + fullTax - tax);
             float netIncome = grossIncome - tax;
             float donation = 0f;
             int clergy = donor ? regionDemographics.totalByPopType(religiousIndex) : 0;
@@ -168,7 +171,8 @@ public class PopulationIncomeDistributionSystem {
             float scaledWageBase = paidOnPosts ? population.employment() / NEEDS_SCALING_FACTOR : scaledAmount;
             float scaledSeniors = province.adultsAmount() > 0 ? (float) ((double) province.seniorsAmount() * popAmount / province.adultsAmount() / NEEDS_SCALING_FACTOR) : 0f;
             float stateIncome = scaledWageBase * countryBudget.wageRatesByPopType(typeIdx) + scaledUnemployed * countryBudget.socialRatesByPopType(typeIdx)
-                + scaledSeniors * countryBudget.pensionRatesByPopType(typeIdx);
+                + scaledSeniors * countryBudget.pensionRatesByPopType(typeIdx)
+                + scaledAmount * countryBudget.spendingRatio() * countryTaxPolicy.transferRate() * countryMarket.lifeCostsByPopType(typeIdx);
             stateIncome = (float) Math.min(stateIncome, Math.max(0.0, countryMarket.treasury()));
             countryMarket.treasury(countryMarket.treasury() - stateIncome);
 
@@ -184,7 +188,8 @@ public class PopulationIncomeDistributionSystem {
             }
             population.savings(population.savings() + income - purchase);
 
-            float deposit = Math.min(population.unspentBudget(), Math.max(0f, population.savings()));
+            float idleCash = settled ? population.savings() - MAXIMUM_CASH_TURNS / SPENDING_RATES_BY_STRATA[strata] * population.incomeTrend() * scaledAmount : 0f;
+            float deposit = Math.min(Math.max(population.unspentBudget(), idleCash), Math.max(0f, population.savings()));
             if (deposit > 0f) {
                 population.savings(population.savings() - deposit);
                 if (capitalist) {

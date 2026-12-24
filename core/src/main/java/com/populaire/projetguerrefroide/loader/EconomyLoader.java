@@ -32,7 +32,7 @@ public final class EconomyLoader {
         float startYear = startDate.getYear() + (startDate.getDayOfYear() - 1) / DAYS_PER_YEAR;
         this.ecsWorld.obtainEntity(calendarId).set(new EconomyCalendar(0, startYear, (int) startDate.toEpochDay()));
         long globalMarketId = this.ecsWorld.entity("global_market");
-        this.ecsWorld.obtainEntity(globalMarketId).set(new GlobalMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new boolean[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT]));
+        this.ecsWorld.obtainEntity(globalMarketId).set(new GlobalMarket(new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new double[GOOD_COUNT], new boolean[GOOD_COUNT], new float[GOOD_COUNT], new float[GOOD_COUNT], 1f));
     }
 
     public void loadGoods(GoodsJson goods) {
@@ -337,7 +337,7 @@ public final class EconomyLoader {
                 building.add(Flecs.Prefab);
                 BuildingJson buildingJson = economyBuildingEntry.getValue();
                 int time = (int) buildingJson.time();
-                byte maxLevel = buildingJson.maxLevel().byteValue();
+                int maxLevel = buildingJson.maxLevel().intValue();
                 int[] goodCostIndexes = new int[MAX_GOODS];
                 Arrays.fill(goodCostIndexes, -1);
                 long[] goodCostIds = new long[MAX_GOODS];
@@ -580,6 +580,7 @@ public final class EconomyLoader {
             for(var resourceProductionEntry : resourceProductions.entrySet()) {
                 String goodNameId = resourceProductionEntry.getKey();
                 ProductionType productionType = productionTypes.get(resourceProductionEntry.getValue().baseType());
+                boolean familyFarm = "type_rgo_farmers".equals(resourceProductionEntry.getValue().baseType());
                 long rgoTypeId = this.ecsWorld.entity("rgo_" + goodNameId);
                 EntityView rgoType = this.ecsWorld.obtainEntityView(rgoTypeId);
                 rgoType.set(new ResourceGatheringType(
@@ -592,7 +593,8 @@ public final class EconomyLoader {
                     productionType.workerPopTypeIds()[1],
                     productionType.workerPopTypeRatios()[1],
                     productionType.workerPopTypeEffectMultipliers()[1],
-                    "type_rgo_farmers".equals(resourceProductionEntry.getValue().baseType()) ? RGO_ENDOWMENT_SHARE_FARMERS : RGO_ENDOWMENT_SHARE_LABOURERS
+                    familyFarm ? RGO_ENDOWMENT_SHARE_FARMERS : RGO_ENDOWMENT_SHARE_LABOURERS,
+                    familyFarm
                 ));
             }
         } catch (Exception exception) {

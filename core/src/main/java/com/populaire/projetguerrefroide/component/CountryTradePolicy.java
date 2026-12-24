@@ -10,5 +10,7 @@ public record CountryTradePolicy(
     float tariffRate,
     float tariffFloor,
     @FixedArray(length = TARIFF_CATEGORY_COUNT) float[] categoryTariffRates,
-    @FixedArray(length = TARIFF_CATEGORY_COUNT) float[] importShareTrends) {
+    @FixedArray(length = TARIFF_CATEGORY_COUNT) float[] importShareTrends,
+    float exchangeFactor,
+    double balance) {
 }

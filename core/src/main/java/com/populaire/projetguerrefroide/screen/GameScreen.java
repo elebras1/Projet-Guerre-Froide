@@ -87,7 +87,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.topBarPresenter = new TopBarPresenter(session, this.uiContext, this, textFormat);
         this.provincePanelPresenter = new ProvincePanelPresenter(session, this.uiContext, this, textFormat);
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
-        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
+        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, this, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
         this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);
@@ -153,8 +153,14 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.session.uiState().selectProvince(provinceIndex);
         this.session.uiState().clearFormations();
         this.session.mapView().highlightProvince(provinceIndex);
-        this.provincePanelPresenter.open(provinceIndex);
-        this.militaryPresenter.openBattleAt(provinceIndex);
+        boolean battleOpened = this.militaryPresenter.openBattleAt(provinceIndex);
+        int ownerIndex = this.session.mapView().ownerOf(provinceIndex);
+        if (!battleOpened && ownerIndex >= 0 && ownerIndex != this.session.uiState().playerCountry()) {
+            this.provincePanelPresenter.close();
+            this.openDiplomacyPanel(ownerIndex);
+        } else {
+            this.provincePanelPresenter.open(provinceIndex);
+        }
     }
 
     @Override
@@ -252,23 +258,20 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.session.beginFrame();
         this.time += delta;
 
-        this.cam.update();
-        float camX = this.cam.position.x;
-        camX = (camX + WORLD_WIDTH) % WORLD_WIDTH;
-        this.cam.position.x = camX;
-        this.projection.setProjectionMatrix(this.cam.combined);
-
-        WgScreenUtils.clear(1, 1, 1, 1);
-
-        this.session.mapView().update();
-        this.session.mapView().render(this.projection, this.cam, this.time);
-        this.mapForcesPresenter.follow(this.cam);
-
         if(!this.paused) {
             this.inputHandler.setDelta(delta);
             this.inputHandler.handleInput();
             this.inputHandler.updateCamera();
         }
+
+        this.cam.position.x = (this.cam.position.x + WORLD_WIDTH) % WORLD_WIDTH;
+        this.cam.update();
+        this.projection.setProjectionMatrix(this.cam.combined);
+
+        WgScreenUtils.clear(1, 1, 1, 1);
+        this.session.mapView().update();
+        this.session.mapView().render(this.projection, this.cam, this.time);
+        this.mapForcesPresenter.follow(this.cam);
 
         for (int i = 0; i < this.presenters.size(); i++) {
             this.presenters.get(i).update(delta);
@@ -346,10 +349,14 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void toggleDiplomacyPanel() {
+        this.openDiplomacyPanel(-1);
+    }
+
+    private void openDiplomacyPanel(int countryIndex) {
         this.economyPanelPresenter.close();
         this.countryRankingPresenter.close();
         this.politicsPanelPresenter.close();
-        this.diplomacyPanelPresenter.open();
+        this.diplomacyPanelPresenter.open(countryIndex);
     }
 
     private void setAllStageTouchable(boolean touchable) {

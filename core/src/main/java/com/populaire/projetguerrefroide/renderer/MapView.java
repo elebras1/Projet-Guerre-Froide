@@ -288,7 +288,7 @@ public final class MapView implements Disposable {
         WgTexture provincesFrontsTexture = new WgTexture(provincesFrontsTextureData, "provincesFrontsTexture", false);
         provincesFrontsTexture.setFilter(WgTexture.TextureFilter.Nearest, WgTexture.TextureFilter.Nearest);
 
-        WgTexture waterTexture = new WgTexture("map/terrain/sea_normal.png");
+        WgTexture waterTexture = new WgTexture("map/terrain/sea_normal.png", true, false);
         waterTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.MipMapLinearLinear);
         waterTexture.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
@@ -297,7 +297,7 @@ public final class MapView implements Disposable {
         colorMapWaterPixmap.dispose();
         colorMapWaterTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.MipMapLinearLinear);
 
-        WgTexture colorMapTexture = new WgTexture("map/terrain/colormap.png");
+        WgTexture colorMapTexture = new WgTexture("map/terrain/colormap.png", true, false);
         colorMapTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.MipMapLinearLinear);
 
         Pixmap terrainPixmap = new Pixmap(Gdx.files.internal("map/terrain.bmp"));
@@ -306,11 +306,13 @@ public final class MapView implements Disposable {
         terrainPixmap.dispose();
 
         WgTexture stripesTexture = new WgTexture("map/terrain/stripes.png");
+        stripesTexture.setFilter(WgTexture.TextureFilter.MipMapLinearLinear, WgTexture.TextureFilter.Linear);
+        stripesTexture.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
-        WgTexture overlayTileTexture = new WgTexture("map/terrain/map_overlay_tile.png");
+        WgTexture overlayTileTexture = new WgTexture("map/terrain/map_overlay_tile.png", true, false);
         overlayTileTexture.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
-        WgTexture riverBodyTexture = new WgTexture("map/terrain/river.png");
+        WgTexture riverBodyTexture = new WgTexture("map/terrain/river.png", true, false);
         riverBodyTexture.setWrap(WgTexture.TextureWrap.Repeat, WgTexture.TextureWrap.Repeat);
 
         WgTexture arrowTexture = new WgTexture("map/elements/arrows.png");

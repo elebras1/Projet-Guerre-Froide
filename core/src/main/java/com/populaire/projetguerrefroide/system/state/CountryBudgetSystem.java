@@ -27,6 +27,7 @@ public class CountryBudgetSystem {
             .with(CountryPopulationPolicy.class)
             .with(CountryMilitary.class)
             .with(CountryMaintenance.class)
+            .with(CountryTaxPolicy.class)
             .multiThreaded()
             .iter(this::budget);
     }
@@ -51,6 +52,7 @@ public class CountryBudgetSystem {
         Field<CountryPopulationPolicy> countryPopulationPolicyField = iter.field(CountryPopulationPolicy.class, 7);
         Field<CountryMilitary> countryMilitaryField = iter.field(CountryMilitary.class, 8);
         Field<CountryMaintenance> countryMaintenanceField = iter.field(CountryMaintenance.class, 9);
+        Field<CountryTaxPolicy> countryTaxPolicyField = iter.field(CountryTaxPolicy.class, 10);
         GlobalStateConsumptionView stateConsumption = StateConsumptionUtils.globalStateConsumption(iter.stage(), this.ecsConstants);
         for (int i = 0; i < iter.count(); i++) {
             CountryMarketMutView countryMarket = countryMarketField.getMutView(i);
@@ -64,7 +66,7 @@ public class CountryBudgetSystem {
             float workforceShareModifier = countryPopulationPolicy.workforceShareModifier();
             CountryMilitaryView countryMilitary = countryMilitaryField.getMutView(i);
             CountryMaintenanceView countryMaintenance = countryMaintenanceField.getMutView(i);
-
+            CountryTaxPolicyMutView countryTaxPolicy = countryTaxPolicyField.getMutView(i);
             double administrationConsumptionCost = StateConsumptionUtils.dailyCost(stateConsumption, countryMarket,
                 StateConsumptionUtils.administrationUnits(countryDemographics, statePostIndex, countryBudgetPolicy), 0f);
             double healthConsumptionCost = StateConsumptionUtils.dailyCost(stateConsumption, countryMarket, 0f,
@@ -73,8 +75,9 @@ public class CountryBudgetSystem {
             double militarySupplyCost = militarySupplyCost(countryMilitary, countryMarket);
             double maintenanceCost = maintenanceCost(countryMaintenance, countryMarket);
             double needs = dailyNeeds(incomeTypes, assistedTypes, wageEarnerTypes, conscriptTypes, countryMarket, countryDemographics, countryBudgetPolicy, countryEducationPolicy, statePostIndex, baseWorkforceShares, workforceShareModifier)
-                + stateConsumptionCost + militarySupplyCost + maintenanceCost;
-            double revenue = countryMarket.taxRevenue() + countryMarket.tariffRevenue() + countryMarket.profitRevenue();
+                + stateConsumptionCost + militarySupplyCost + maintenanceCost + countryTaxPolicy.transferRate() * householdLifeCost(countryMarket, countryDemographics);
+            double revenue = countryMarket.taxRevenue() + countryMarket.tariffRevenue() + countryMarket.profitRevenue() + countryTaxPolicy.forgoneRevenue();
+            countryTaxPolicy.forgoneRevenue(0f);
             double revenueTrend = countryBudget.revenueTrend() > 0.0 ? countryBudget.revenueTrend() + (revenue - countryBudget.revenueTrend()) / trendWeight : revenue;
             double creditLimit = STATE_CREDIT_LIMIT_YEARS * DAYS_PER_YEAR * revenueTrend;
             double postWage = statePostIndex >= 0 ? wageRate(countryMarket, statePostIndex, wageSlider(incomeTypes[statePostIndex], countryBudgetPolicy, countryEducationPolicy), 0f) : 0.0;

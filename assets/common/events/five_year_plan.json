@@ -1,0 +1,355 @@
+{
+  "events": {
+    "9101": {
+      "trigger": {
+        "all": [
+          {
+            "ai": false
+          },
+          {
+            "plan_started": "first"
+          }
+        ]
+      },
+      "title": "EVTNAME9101",
+      "desc": "EVTDESC9101",
+      "picture": "propaganda_poster_industry",
+      "options": [
+        {
+          "name": "EVTOPTA9101",
+          "effects": [],
+          "ai_chance": {
+            "factor": 100
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB9101",
+          "effects": [
+            {
+              "plan_priority": "heavy_industry"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTC9101",
+          "effects": [
+            {
+              "plan_priority": "consumer_goods"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTD9101",
+          "effects": [
+            {
+              "plan_priority": "agriculture"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "9102": {
+      "trigger": {
+        "all": [
+          {
+            "ai": false
+          },
+          {
+            "plan_started": "fulfilled"
+          }
+        ]
+      },
+      "title": "EVTNAME9102",
+      "desc": "EVTDESC9102",
+      "picture": "propaganda_poster_factory_worker",
+      "options": [
+        {
+          "name": "EVTOPTA9102",
+          "effects": [],
+          "ai_chance": {
+            "factor": 100
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB9102",
+          "effects": [
+            {
+              "plan_priority": "heavy_industry"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTC9102",
+          "effects": [
+            {
+              "plan_priority": "consumer_goods"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTD9102",
+          "effects": [
+            {
+              "plan_priority": "agriculture"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    },
+    "9103": {
+      "trigger": {
+        "all": [
+          {
+            "ai": false
+          },
+          {
+            "plan_started": "missed"
+          }
+        ]
+      },
+      "title": "EVTNAME9103",
+      "desc": "EVTDESC9103",
+      "picture": "1976_street_Moscow",
+      "options": [
+        {
+          "name": "EVTOPTA9103",
+          "effects": [],
+          "ai_chance": {
+            "factor": 100
+          },
+          "historical": true
+        },
+        {
+          "name": "EVTOPTB9103",
+          "effects": [
+            {
+              "plan_priority": "heavy_industry"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTC9103",
+          "effects": [
+            {
+              "plan_priority": "consumer_goods"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        },
+        {
+          "name": "EVTOPTD9103",
+          "effects": [
+            {
+              "plan_priority": "agriculture"
+            }
+          ],
+          "ai_chance": {
+            "factor": 0
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "five_year_plan_balanced": {
+      "category": "national",
+      "picture": "propaganda_poster",
+      "potential": {
+        "all": [
+          {
+            "law": {
+              "group": "economic_system",
+              "is": "planned_economy"
+            }
+          },
+          {
+            "not": {
+              "plan_priority": "balanced"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "national_unity": {
+          "at_least": 10
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "plan_priority": "balanced"
+        },
+        {
+          "national_unity": -3
+        }
+      ]
+    },
+    "five_year_plan_heavy_industry": {
+      "category": "national",
+      "picture": "propaganda_poster_industry",
+      "potential": {
+        "all": [
+          {
+            "law": {
+              "group": "economic_system",
+              "is": "planned_economy"
+            }
+          },
+          {
+            "not": {
+              "plan_priority": "heavy_industry"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "national_unity": {
+          "at_least": 10
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "plan_priority": "heavy_industry"
+        },
+        {
+          "national_unity": -3
+        }
+      ]
+    },
+    "five_year_plan_consumer_goods": {
+      "category": "national",
+      "picture": "propaganda_poster_factory_worker",
+      "potential": {
+        "all": [
+          {
+            "law": {
+              "group": "economic_system",
+              "is": "planned_economy"
+            }
+          },
+          {
+            "not": {
+              "plan_priority": "consumer_goods"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "national_unity": {
+          "at_least": 10
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "plan_priority": "consumer_goods"
+        },
+        {
+          "national_unity": -3
+        }
+      ]
+    },
+    "five_year_plan_agriculture": {
+      "category": "national",
+      "picture": "propaganda_poster_agriculture",
+      "potential": {
+        "all": [
+          {
+            "law": {
+              "group": "economic_system",
+              "is": "planned_economy"
+            }
+          },
+          {
+            "not": {
+              "plan_priority": "agriculture"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "national_unity": {
+          "at_least": 10
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "plan_priority": "agriculture"
+        },
+        {
+          "national_unity": -3
+        }
+      ]
+    },
+    "five_year_plan_defence": {
+      "category": "national",
+      "picture": "propaganda_poster",
+      "potential": {
+        "all": [
+          {
+            "law": {
+              "group": "economic_system",
+              "is": "planned_economy"
+            }
+          },
+          {
+            "not": {
+              "plan_priority": "defence"
+            }
+          }
+        ]
+      },
+      "allow": {
+        "national_unity": {
+          "at_least": 10
+        }
+      },
+      "ai_will_do": {
+        "factor": 0
+      },
+      "effect": [
+        {
+          "plan_priority": "defence"
+        },
+        {
+          "national_unity": -3
+        }
+      ]
+    }
+  }
+}

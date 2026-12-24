@@ -1,6 +1,5 @@
 package com.populaire.projetguerrefroide.ui.view.politics;
 
-import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -38,7 +37,7 @@ public class LawSelectionWindow extends UiWindow {
         this.trackCover.setSize(15f, HEIGHT - 72f - 72f + 4f);
         this.category = ui.label(this, "LAW_CATEGORY", FontsSkin.Styles.Label.JOCKEY_18_BLUE, 92f, 21f, 500f, 20f, Align.top, UiAnchor.UPPER_LEFT);
         this.enactmentTime = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 92f, 58f, 500f, 14f, Align.top, UiAnchor.UPPER_LEFT);
-        this.lawList = ui.list(this, 20f, 76f, 551f, 272f, UiAnchor.UPPER_LEFT, 6f, 0f, 0f, PossibleLawEntry::new);
+        this.lawList = ui.list(this, 20f, 76f, 616f, 272f, UiAnchor.UPPER_LEFT, 6f, 0f, 0f, PossibleLawEntry::new);
         this.status = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 26f, 356f, 632f, 52f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.status.setWrap(true);
         this.statusStyle = ui.font(FontsSkin.Styles.Label.JOCKEY_14);
@@ -46,11 +45,9 @@ public class LawSelectionWindow extends UiWindow {
         this.failedStyle = ui.font(FontsSkin.Styles.Label.JOCKEY_14_RED);
         this.backButton = ui.image(this, politicsSkin, UiPoliticsSkin.Drawables.POLITICS_BACKBTN, 54f, 515f, UiAnchor.UPPER_LEFT);
         this.cancel = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POL_BIG_BTN, 122f, 521f, UiAnchor.UPPER_LEFT);
-        this.cancel2Label = ui.label(this, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK, 91f, 530f, 200f, 20f, Align.top, UiAnchor.UPPER_LEFT);
-        this.cancel2Label.setTouchable(Touchable.disabled);
+        this.cancel2Label = ui.buttonLabel(this.cancel, "CANCEL", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.backButton.setVisible(false);
         this.cancel.setVisible(false);
-        this.cancel2Label.setVisible(false);
     }
 
     public void setCategory(CharSequence category, CharSequence enactmentTime) {

@@ -13,6 +13,7 @@ public record ResourceGatheringType(
     long slavePopTypeId,
     float slavePopTypeRatio,
     float slaveEffectMultiplier,
-    float endowmentShare) {
+    float endowmentShare,
+    boolean familyFarm) {
 
 }

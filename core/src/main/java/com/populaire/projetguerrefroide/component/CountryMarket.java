@@ -54,5 +54,11 @@ public record CountryMarket(
     @FixedArray(length = GOOD_COUNT) double[] goodNormalCosts,
     @FixedArray(length = GOOD_COUNT) double[] goodFullOutputs,
     @FixedArray(length = GOOD_COUNT) double[] goodRgoCosts,
-    @FixedArray(length = GOOD_COUNT) double[] goodRgoOutputs) {
+    @FixedArray(length = GOOD_COUNT) double[] goodRgoOutputs,
+    @FixedArray(length = GOOD_COUNT) float[] goodPreferences,
+    float livingStandard,
+    float productivityIndex,
+    float equipmentIndex,
+    float wageIndex,
+    float revisedWageIndex) {
 }

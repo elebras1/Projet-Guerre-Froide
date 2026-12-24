@@ -54,9 +54,9 @@ public class TutorialPanel extends UiWindow {
         this.tutorialPartDesc = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 490f, 250f, 250f, 140f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.tutorialList = ui.list(this, 315f, 250f, 137f, 150f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, TutorialChapterEntry::new);
         this.backButton = ui.button(this, newGameSkin, UiNewgameSkin.Styles.Button.GEN_BTN, 92f, 436f, UiAnchor.UPPER_LEFT);
-        this.backLabel = ui.label(this, "BACK", FontsSkin.Styles.Label.JOCKEY_16_DARK, 40f, 445f, 250f, 140f, Align.top, UiAnchor.UPPER_LEFT);
+        this.backLabel = ui.buttonLabel(this.backButton, "BACK", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.playButton = ui.button(this, mainMenuSkin, UiMainmenuSkin.Styles.Button.BUTTON_BUILD_DIVISION_BTN, 599f, 420f, UiAnchor.UPPER_LEFT);
-        this.playLabel = ui.label(this, "PLAY", FontsSkin.Styles.Label.JOCKEY_24_GLOW_BLUE, 535f, 441f, 250f, 140f, Align.top, UiAnchor.UPPER_LEFT);
+        this.playLabel = ui.buttonLabel(this.playButton, "PLAY", FontsSkin.Styles.Label.JOCKEY_24_GLOW_BLUE);
         this.tutorialDesc.setWrap(true);
         this.tutorialPartDesc.setWrap(true);
         ui.onClick(this.backButton, onBack);

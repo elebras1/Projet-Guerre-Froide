@@ -9,6 +9,7 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
 import java.util.Arrays;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.EXCHANGE_TREND_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_CATEGORY_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_TREND_DAYS;
 
@@ -45,6 +46,8 @@ public class TradeSettlementSystem {
             Arrays.fill(importedValues, 0.0);
             Arrays.fill(consumedValues, 0.0);
             double tariffRevenue = 0.0;
+            double balance = 0.0;
+            double income = 0.0;
             for (int g = 0; g < countryMarket.goodPricesLength(); g++) {
                 float demand = countryMarket.goodDemandAmounts(g);
                 float stock = countryMarket.goodStocks(g);
@@ -58,6 +61,7 @@ public class TradeSettlementSystem {
                     countryMarket.goodExportedAmounts(g, 0f);
                     countryMarket.goodDemandSatisfactionRatios(g, demand > 0f ? (float) (home / demand) : 1f);
                     countryMarket.goodPrices(g, price);
+                    income += home * price;
                     continue;
                 }
                 double ownWeight = countryMarket.goodTradeWeights(g);
@@ -85,13 +89,16 @@ public class TradeSettlementSystem {
                 countryMarket.goodRevenues(g, countryMarket.goodRevenues(g) + exportValue - foreignValue - duty);
 
                 tariffRevenue += duty;
+                balance += exportValue - foreignValue;
+                income += home * price + exportValue;
                 int category = tariffCategories[g];
                 importedValues[category] += foreignValue;
                 consumedValues[category] += home * price + foreignValue;
             }
             countryMarket.treasury(countryMarket.treasury() + tariffRevenue);
             countryMarket.tariffRevenue((float) tariffRevenue);
-
+            countryTradePolicy.balance(countryTradePolicy.balance() + (balance - countryTradePolicy.balance()) / EXCHANGE_TREND_DAYS);
+            countryTradePolicy.exchangeFactor(MarketUtils.exchangeFactor(countryTradePolicy.exchangeFactor(), countryTradePolicy.balance(), income));
             for (int c = 0; c < TARIFF_CATEGORY_COUNT; c++) {
                 float share = consumedValues[c] > 0.0 ? (float) (importedValues[c] / consumedValues[c]) : 0f;
                 float previous = countryTradePolicy.importShareTrends(c);

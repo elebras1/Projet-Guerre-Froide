@@ -217,7 +217,8 @@ public final class Effects {
             int matches = 0;
             int count = adjacencyCount(context, origin);
             for (int a = 0; a < count; a++) {
-                if (provinceLimit(context, adjacency(context, origin, a), this.limit)) {
+                long provinceId = landAdjacency(context, origin, a);
+                if (provinceId != 0 && provinceLimit(context, provinceId, this.limit)) {
                     matches++;
                 }
             }
@@ -226,8 +227,8 @@ public final class Effects {
             }
             int chosen = (int) (context.draw() * matches);
             for (int a = 0; a < count; a++) {
-                long provinceId = adjacency(context, origin, a);
-                if (provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
+                long provinceId = landAdjacency(context, origin, a);
+                if (provinceId != 0 && provinceLimit(context, provinceId, this.limit) && chosen-- == 0) {
                     return provinceId;
                 }
             }
@@ -632,6 +633,14 @@ public final class Effects {
         }
     }
 
+    public record SetPlanPriority(int priority) implements Effect {
+        @Override
+        public void apply(EventContext context) {
+            CountryPlanMutView countryPlan = context.world.obtainEntityView(context.country).getMutView(CountryPlan.class);
+            countryPlan.priority(this.priority);
+        }
+    }
+
     public record Popularity(float points, float[] shares) implements Effect {
         public Popularity(float points) {
             this(points, new float[IDEOLOGY_COUNT]);
@@ -762,37 +771,16 @@ public final class Effects {
         if (!province.has(Adjacencies.class)) {
             return 0;
         }
+        AdjacenciesView adjacencies = province.getView(Adjacencies.class);
         int count = 0;
-        for (int a = 0; ; a++) {
-            long neighborId = adjacentProvince(context, provinceId, a);
-            if (neighborId < 0) {
-                return count;
-            }
-            if (neighborId != 0) {
-                count++;
-            }
+        while (count < adjacencies.provinceIdsLength() && adjacencies.provinceIds(count) != 0) {
+            count++;
         }
+        return count;
     }
 
-    static long adjacency(EventContext context, long provinceId, int index) {
-        int seen = 0;
-        for (int a = 0; ; a++) {
-            long neighborId = adjacentProvince(context, provinceId, a);
-            if (neighborId < 0) {
-                return 0;
-            }
-            if (neighborId != 0 && seen++ == index) {
-                return neighborId;
-            }
-        }
-    }
-
-    private static long adjacentProvince(EventContext context, long provinceId, int slot) {
-        AdjacenciesView adjacencies = context.world.obtainEntityView(provinceId).getView(Adjacencies.class);
-        if (slot >= adjacencies.provinceIdsLength() || adjacencies.provinceIds(slot) == 0) {
-            return -1;
-        }
-        long neighborId = adjacencies.provinceIds(slot);
-        return context.world.obtainEntityView(neighborId).has(Province.class) ? neighborId : 0;
+    static long landAdjacency(EventContext context, long provinceId, int index) {
+        long adjacentId = context.world.obtainEntityView(provinceId).<AdjacenciesView>getView(Adjacencies.class).provinceIds(index);
+        return context.world.obtainEntityView(adjacentId).has(Province.class) ? adjacentId : 0;
     }
 }

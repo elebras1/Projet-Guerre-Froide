@@ -6,11 +6,11 @@ import com.github.tommyettinger.ds.LongList;
 import com.github.tommyettinger.ds.LongObjectMap;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.util.collection.LongFloatSlotMap;
-import com.populaire.projetguerrefroide.util.collection.LongIntSlotMap;
 import com.populaire.projetguerrefroide.util.collection.LongObjectSlotMap;
 import com.populaire.projetguerrefroide.util.collection.ObjectPool;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
+import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
@@ -21,22 +21,26 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.population.EmploymentUtils;
 import com.populaire.projetguerrefroide.system.population.PopulationMobilityUtils;
 import com.populaire.projetguerrefroide.system.market.MarketUtils;
-
+import com.populaire.projetguerrefroide.system.modernization.ModernizationUtils;
+import com.populaire.projetguerrefroide.system.plan.PlanPriority;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import java.util.Arrays;
 import java.util.Comparator;
 
 import com.populaire.projetguerrefroide.system.rgo.RgoUtils;
 
 import com.populaire.projetguerrefroide.system.state.BankUtils;
-
-import static com.populaire.projetguerrefroide.util.ArrayUtils.zeroed;
+import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
 import static com.populaire.projetguerrefroide.simulation.Constants.*;
 import static com.populaire.projetguerrefroide.system.construction.ConstructionUtils.levelCost;
 import static com.populaire.projetguerrefroide.system.construction.ConstructionUtils.startMechanizationSite;
 import static com.populaire.projetguerrefroide.system.construction.ConstructionUtils.startSite;
+import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.effectiveScale;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.infrastructureBonus;
+import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.inputScale;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.managementBonus;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.maxWorkers;
+import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.recipeCost;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.secondaryFill;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.outputScale;
 import static com.populaire.projetguerrefroide.system.building.OwnerUtils.ownerIndex;
@@ -199,17 +203,21 @@ public class InvestmentDecisionSystem {
     private final Query siteQuery;
     private final Query regionQuery;
     private final Query rgoQuery;
+    private final Query planQuery;
+    private final Query typeQuery;
     private final LongIntMap queuedLevels = new LongIntMap();
     private final LongFloatMap reservedWorkers = new LongFloatMap();
     private float[] ruralPull;
     private final LongObjectMap<LongIntMap> typesByRegion = new LongObjectMap<>();
     private final LongObjectMap<LongFloatMap> parkLevels = new LongObjectMap<>();
-    private final LongIntSlotMap sitesByType = new LongIntSlotMap();
+    private final LongObjectMap<LongFloatMap> parkEquipment = new LongObjectMap<>();
     private final LongObjectMap<ObjectList<Candidate>> candidatesByCountry = new LongObjectMap<>();
     private final LongObjectMap<LongObjectSlotMap<TypeReturn>> typeReturnsByCountry = new LongObjectMap<>();
     private final LongFloatMap outputsByType = new LongFloatMap();
     private final LongFloatMap capacitiesByType = new LongFloatMap();
-    private final LongFloatMap levelCapacities = new LongFloatMap();
+    private final LongIntMap planPriorities = new LongIntMap();
+    private final LongFloatMap expansionCredits = new LongFloatMap();
+    private final LongList buildingTypes = new LongList();
     private final double[] buildingOutputs = new double[GOOD_COUNT];
     private final double[] buildingCapacities = new double[GOOD_COUNT];
     private final LongFloatSlotMap levelsByType = new LongFloatSlotMap();
@@ -226,6 +234,7 @@ public class InvestmentDecisionSystem {
     private final ObjectList<Candidate> noCandidates = new ObjectList<>();
     private final ObjectList<Candidate> marketCandidates = new ObjectList<>();
     private final ObjectList<Candidate> stateCandidates = new ObjectList<>();
+    private final ObjectList<Candidate> planCandidates = new ObjectList<>();
     private final ObjectPool<LongIntMap> regionTypesPool = new ObjectPool<>(LongIntMap::new, LongIntMap::clear);
     private final ObjectPool<LongFloatMap> parkPool = new ObjectPool<>(LongFloatMap::new, LongFloatMap::clear);
     private final ObjectPool<ObjectList<Candidate>> candidateListPool = new ObjectPool<>(ObjectList::new, ObjectList::clear);
@@ -243,6 +252,8 @@ public class InvestmentDecisionSystem {
     private final EntityCallback regionReader = this::readRegion;
     private final IterCallback buildingReader = this::readBuildings;
     private final IterCallback rgoReader = this::readRgos;
+    private final IterCallback planReader = this::readPlans;
+    private final EntityCallback typeReader = this.buildingTypes::add;
     private World world;
 
     public InvestmentDecisionSystem(World ecsWorld, EcsConstants ecsConstants, long phaseId) {
@@ -252,6 +263,8 @@ public class InvestmentDecisionSystem {
         this.regionQuery = ecsWorld.query().with(RegionInstance.class).build();
         this.rgoQuery = ecsWorld.query().with(Province.class).with(ResourceGathering.class).with(Demographics.class)
             .with(ResourceGatheringType.class).up(ecsConstants.rgoType()).build();
+        this.planQuery = ecsWorld.query().with(CountryPlan.class).with(CountryProductionPolicy.class).build();
+        this.typeQuery = ecsWorld.query().with(EconomyBuildingType.class).self().with(Flecs.Prefab).build();
         ecsWorld.system("InvestmentDecisionSystem")
             .kind(phaseId)
             .with(CountryInvestment.class)
@@ -266,9 +279,14 @@ public class InvestmentDecisionSystem {
         this.world = world;
         this.reset();
         boolean[] ruralTypes = this.ecsConstants.ruralPopTypes();
+        this.planQuery.iter(this.planReader);
+        if (this.buildingTypes.isEmpty()) {
+            this.typeQuery.each(this.typeReader);
+            this.buildingTypes.sort();
+        }
         this.siteQuery.each(this.siteReader);
         this.collectCandidates();
-        float[] pendingOutputs = this.pendingOutputs(world);
+        boolean pioneering = PopulationMobilityUtils.isMobilityDay(world, this.ecsConstants);
         this.regionQuery.each(this.regionReader);
 
         GlobalMarketView globalMarket = world.obtainEntityView(this.ecsConstants.globalMarket()).getMutView(GlobalMarket.class);
@@ -278,7 +296,7 @@ public class InvestmentDecisionSystem {
         this.buildingCapacities(world);
         for (int g = 0; g < GOOD_COUNT; g++) {
             this.worldNeeds[g] = MarketUtils.trendClearingProduction(globalMarket, g, decays[g], this.ecsConstants.goodStockDays()[g]) - globalMarket.goodProductionAmounts(g) + this.buildingOutputs[g] - this.buildingCapacities[g]
-                - pendingOutputs[g];
+                - this.pendingOutputs[g];
         }
         LongObjectMap<ObjectList<Candidate>> candidatesByCountry = this.candidatesByCountry;
         LongObjectMap<LongObjectSlotMap<TypeReturn>> typeReturnsByCountry = this.typeReturnsByCountry;
@@ -299,21 +317,30 @@ public class InvestmentDecisionSystem {
                 }
                 availableFunds[STATE_OWNER] = countryBudget.investableSurplus();
                 this.fundsByCountry.put(countryId, availableFunds);
-                this.localNeeds(world, countryId, countryMarket);
-
+                int planPriority = this.planPriorities.getOrDefault(countryId, 0) - 1;
+                PlanPriority plan = planPriority >= 0 ? PlanPriority.of(planPriority) : null;
+                this.localNeeds(world, countryId, countryMarket, plan);
+                float yearlyExpansion = this.yearlyExpansion(world, countryId, plan != null);
+                this.expansionCredits.put(countryId, Math.min(countryInvestment.expansionCredit() + yearlyExpansion / DAYS_PER_YEAR, Math.max(1f, yearlyExpansion * EXPANSION_CREDIT_YEARS)));
                 ObjectList<Candidate> candidates = candidatesByCountry.get(countryId);
                 if (candidates == null) {
                     candidates = this.noCandidates;
                 }
                 candidates.sort(CANDIDATE_ORDER);
+                double resourceFloor = plan == null ? 0.0 : availableFunds[STATE_OWNER] * (1.0 - PLANNED_RESOURCE_BUDGET_SHARE * plan.weight(PlanUtils.AGRICULTURE_SECTOR));
                 for (int c = 0; c < candidates.size(); c++) {
                     Candidate candidate = candidates.get(c);
                     if (!candidate.isMechanization()) {
-                        this.marketCandidates.add(candidate);
+                        if (plan == null) {
+                            this.marketCandidates.add(candidate);
+                        } else {
+                            this.addPlanCandidate(candidate, countryMarket, plan, this.levelOutput(world, countryId, candidate.buildingTypeId()));
+                        }
                         continue;
                     }
-                    int freeLevels = this.rationedLevels(candidate);
-                    while (freeLevels > 0 && finance(countryBank, countryInvestment, countryMarket, availableFunds, candidate.owner(), candidate.levelCost(), candidate.annualReturn())) {
+
+                    int freeLevels = plan == null ? this.rationedLevels(candidate) : this.plannedLevels(candidate, countryMarket);
+                    while (freeLevels > 0 && (plan == null || availableFunds[STATE_OWNER] > resourceFloor) && finance(countryBank, countryInvestment, countryMarket, availableFunds, candidate.owner(), candidate.levelCost(), candidate.annualReturn())) {
                         startMechanizationSite(world, this.ecsConstants, candidate.buildingId(), candidate.regionInstanceId(), candidate.countryId(), candidate.ownerTagId(), candidate.baseValue());
                         this.rgoPendingOutputs[candidate.goodIndex] += candidate.extraOutput;
                         availableFunds[candidate.owner()] -= candidate.levelCost();
@@ -321,10 +348,18 @@ public class InvestmentDecisionSystem {
                     }
                 }
 
-                LongObjectSlotMap<TypeReturn> typeReturns = typeReturnsByCountry.get(countryId);
-                if (typeReturns == null || this.regionsByCountry.get(countryId) == null) {
+                if (this.regionsByCountry.get(countryId) == null) {
                     continue;
                 }
+
+                if (pioneering) {
+                    this.addPioneers(world, countryId, countryMarket, countryBank.lendingRate(), globalMarket, plan);
+                }
+                LongObjectSlotMap<TypeReturn> typeReturns = typeReturnsByCountry.get(countryId);
+                if (typeReturns == null) {
+                    continue;
+                }
+
                 EntityView country = world.obtainEntityView(countryId);
                 CountryProfitDistributionPolicyView profitPolicy = country.getView(CountryProfitDistributionPolicy.class);
                 boolean stateConstruction = country.<CountryProductionPolicyView>getView(CountryProductionPolicy.class).stateConstruction() > 0f;
@@ -335,6 +370,10 @@ public class InvestmentDecisionSystem {
                         continue;
                     }
                     TypeReturn typeReturn = typeReturns.slotValue(slot);
+                    if (plan != null) {
+                        this.addPlanCandidate(this.newBuilding(world, countryId, stateTag, typeReturn), countryMarket, plan, this.levelOutput(world, countryId, typeReturn.buildingTypeId()));
+                        continue;
+                    }
                     this.addNewBuilding(world, this.marketCandidates, countryId, countryOwnerTag, typeReturn, countryBank.lendingRate(), true);
                     if (stateConstruction && countryOwnerTag != stateTag) {
                         this.addNewBuilding(world, this.marketCandidates, countryId, stateTag, typeReturn, countryBank.lendingRate(), true);
@@ -353,6 +392,14 @@ public class InvestmentDecisionSystem {
         this.stateCandidates.sort(CANDIDATE_ORDER);
         for (int c = 0; c < this.stateCandidates.size(); c++) {
             this.buildForNeed(world, this.stateCandidates.get(c), ruralTypes);
+        }
+        this.planCandidates.sort(CANDIDATE_ORDER);
+        for (int c = 0; c < this.planCandidates.size(); c++) {
+            this.fulfilPlan(world, this.planCandidates.get(c), ruralTypes);
+        }
+        for (LongFloatMap.Entry credit : this.expansionCredits) {
+            CountryInvestmentMutView countryInvestment = world.obtainEntityView(credit.key).getMutView(CountryInvestment.class);
+            countryInvestment.expansionCredit(credit.value);
         }
         GlobalMarketMutView market = world.obtainEntityView(this.ecsConstants.globalMarket()).getMutView(GlobalMarket.class);
         for (int g = 0; g < GOOD_COUNT; g++) {
@@ -375,26 +422,201 @@ public class InvestmentDecisionSystem {
         }
     }
 
-    private void localNeeds(World world, long countryId, CountryMarketView countryMarket) {
-        boolean[] localGoods = this.ecsConstants.localGoods();
-        double[] needs = this.needsPool.obtain();
-        for (int g = 0; g < GOOD_COUNT; g++) {
-            needs[g] = localGoods[g] ? countryMarket.goodDemandAmounts(g) : 0.0;
+    private void readPlans(Iter planIter) {
+        Field<CountryPlan> countryPlanField = planIter.field(CountryPlan.class, 0);
+        Field<CountryProductionPolicy> productionPolicyField = planIter.field(CountryProductionPolicy.class, 1);
+        for (int i = 0; i < planIter.count(); i++) {
+            if (PlanUtils.planned(productionPolicyField.getMutView(i))) {
+                CountryPlanView countryPlan = countryPlanField.getMutView(i);
+                this.planPriorities.put(planIter.entity(i), countryPlan.priority() + 1);
+            }
         }
+    }
+
+    private float yearlyExpansion(World world, long countryId, boolean planned) {
+        float levels = 0f;
         LongFloatMap countryPark = this.parkLevels.get(countryId);
         if (countryPark != null) {
             for (LongFloatMap.Entry type : countryPark) {
+                levels += type.value;
+            }
+        }
+        EntityView country = world.obtainEntityView(countryId);
+        float literacy = country.<CountryDevelopmentView>getView(CountryDevelopment.class).literacy();
+        levels += country.<CountryDemographicsView>getView(CountryDemographics.class).totalAdults() * EXPANSION_LEVELS_PER_ADULT;
+        return levels * INDUSTRIAL_EXPANSION_RATE * (ILLITERATE_EXPANSION_SHARE + (1f - ILLITERATE_EXPANSION_SHARE) * literacy) * (planned ? 1f + PLANNED_EXPANSION_BONUS : 1f);
+    }
+
+    private boolean hasCredit(long countryId) {
+        return this.expansionCredits.get(countryId) >= 1f;
+    }
+
+    private void takeCredit(long countryId) {
+        this.expansionCredits.put(countryId, this.expansionCredits.get(countryId) - 1f);
+    }
+
+    private float levelOutput(World world, long countryId, long buildingTypeId) {
+        return this.levelOutput(world, countryId, buildingTypeId, world.obtainEntityView(countryId).<CountryModernizationView>getView(CountryModernization.class).technicalLevel());
+    }
+
+    private float levelOutput(World world, long countryId, long buildingTypeId, float equipment) {
+        EntityView country = world.obtainEntityView(countryId);
+        return levelOutput(country.getView(CountryProductionTechnology.class), country.getView(CountryProductionPolicy.class), equipment, world.obtainEntityView(buildingTypeId).getView(EconomyBuildingType.class));
+    }
+
+    private static float levelOutput(CountryProductionTechnologyView production, CountryProductionPolicyView productionPolicy, float equipment, EconomyBuildingTypeView buildingType) {
+        return buildingType.goodOutputAmount() * outputScale(productionPolicy, equipment, production.factoryProductivities(buildingType.typeIndex()), buildingType, 1, 1f, 1f);
+    }
+
+    private int plannedLevels(Candidate candidate, CountryMarketView countryMarket) {
+        return MarketUtils.stockedClearingGap(countryMarket, candidate.goodIndex, this.ecsConstants.goodStockDays()[candidate.goodIndex]) > 0f ? candidate.freeLevels() : 0;
+    }
+
+    private void addPlanCandidate(Candidate candidate, CountryMarketView countryMarket, PlanPriority plan, float levelOutput) {
+        int good = candidate.goodIndex;
+        double demand = Math.max(countryMarket.goodDemandAmounts(good), levelOutput);
+        float score = PlanUtils.score(plan, this.ecsConstants.planSectors()[good], this.localNeedsByCountry.get(candidate.countryId())[good], demand);
+        if (score > 0f) {
+            candidate.annualReturn = score;
+            this.planCandidates.add(candidate);
+        }
+    }
+
+    private Candidate newBuilding(World world, long countryId, long ownerTagId, TypeReturn typeReturn) {
+        int good = world.obtainEntityView(typeReturn.buildingTypeId()).<EconomyBuildingTypeView>getView(EconomyBuildingType.class).goodOutputIndex();
+        return this.candidatePool.obtain().set(0, typeReturn.buildingTypeId(), 0, countryId, ownerTagId, ownerIndex(ownerTagId, this.ecsConstants), typeReturn.primaryWorkerPopTypeIndex(),
+            typeReturn.workersPerLevel(), 1, typeReturn.levelCost(), typeReturn.annualReturn()).building(good, true);
+    }
+
+    private void addPioneers(World world, long countryId, CountryMarketView countryMarket, float lendingRate, GlobalMarketView globalMarket, PlanPriority plan) {
+        EntityView country = world.obtainEntityView(countryId);
+        CountryProductionTechnologyView production = country.getView(CountryProductionTechnology.class);
+        CountryProductionPolicyView productionPolicy = country.getView(CountryProductionPolicy.class);
+        float technicalLevel = country.<CountryModernizationView>getView(CountryModernization.class).technicalLevel();
+        CountryProfitDistributionPolicyView profitPolicy = country.getView(CountryProfitDistributionPolicy.class);
+        float minWageFactor = country.<CountryLaborPolicyView>getView(CountryLaborPolicy.class).minWageFactor();
+        long ownerTagId = ownerTag(profitPolicy.capitalistProfitShareRate(), profitPolicy.workerProfitShareRate(), profitPolicy.stateProfitShareRate(), this.ecsConstants);
+        LongFloatMap countryPark = this.parkLevels.get(countryId);
+        for (int t = 0; t < this.buildingTypes.size(); t++) {
+            long buildingTypeId = this.buildingTypes.get(t);
+            if (countryPark != null && countryPark.containsKey(buildingTypeId)) {
+                continue;
+            }
+            EconomyBuildingTypeView buildingType = world.obtainEntityView(buildingTypeId).getView(EconomyBuildingType.class);
+            if (!TechnologyEffectUtils.unlocked(this.ecsConstants, production, buildingType.typeIndex())) {
+                continue;
+            }
+            int good = buildingType.goodOutputIndex();
+            float output = levelOutput(production, productionPolicy, technicalLevel, buildingType);
+            double[] needs = this.needs(countryId, good);
+            if (globalMarket.goodProductionAmounts(good) <= 0f && this.pendingOutputs[good] <= 0f) {
+                needs[good] = Math.max(needs[good], PIONEER_LEVELS * output);
+            }
+            double levelCost = levelCost(world, buildingTypeId, countryMarket);
+            if (needs[good] <= 0.0 || levelCost <= 0.0) {
+                continue;
+            }
+            double wages = ((double) countryMarket.wageCostsByPopType(buildingType.primaryWorkerPopTypeIndex()) * buildingType.primaryWorkerPopTypeRatio()
+                + (double) countryMarket.wageCostsByPopType(buildingType.secondaryWorkerPopTypeIndex()) * buildingType.secondaryWorkerPopTypeRatio())
+                * (1f + minWageFactor) * buildingType.workforce() / NEEDS_SCALING_FACTOR;
+            double inputs = recipeCost(buildingType, false, countryMarket) * inputScale(productionPolicy, technicalLevel, 1, 1f);
+            double dailyProfit = (double) output * countryMarket.goodBudgetPrices(good) - wages - inputs
+                - ModernizationUtils.machinePrice(buildingType, countryMarket) * ModernizationUtils.wearScale(1, technicalLevel);
+            float annualReturn = (float) (dailyProfit * DAYS_PER_YEAR / levelCost);
+            TypeReturn typeReturn = this.typeReturnPool.obtain().set(buildingTypeId, annualReturn, levelCost,
+                buildingType.workforce() * buildingType.primaryWorkerPopTypeRatio(), buildingType.primaryWorkerPopTypeIndex());
+            if (plan != null) {
+                this.addPlanCandidate(this.newBuilding(world, countryId, this.ecsConstants.countryTag(), typeReturn), countryMarket, plan, output);
+            } else {
+                this.addNewBuilding(world, this.marketCandidates, countryId, ownerTagId, typeReturn, lendingRate, true);
+            }
+        }
+    }
+
+    private static boolean fundPlan(EntityView country, double[] availableFunds, double cost) {
+        double shortfall = cost - availableFunds[STATE_OWNER];
+        if (shortfall <= 0.0) {
+            return true;
+        }
+        CountryBankMutView countryBank = country.getMutView(CountryBank.class);
+        if (countryBank.loans(STATE_OWNER) + shortfall > PLANNED_CREDIT_SHARE * countryBank.creditLimit()) {
+            return false;
+        }
+        CountryMarketMutView countryMarket = country.getMutView(CountryMarket.class);
+        BankUtils.draw(countryBank, shortfall);
+        countryBank.loans(STATE_OWNER, countryBank.loans(STATE_OWNER) + shortfall);
+        countryBank.borrowed(STATE_OWNER, countryBank.borrowed(STATE_OWNER) + shortfall);
+        countryMarket.treasury(countryMarket.treasury() + shortfall);
+        availableFunds[STATE_OWNER] += shortfall;
+        return true;
+    }
+
+    private void fulfilPlan(World world, Candidate candidate, boolean[] ruralTypes) {
+        long countryId = candidate.countryId();
+        double[] needs = this.localNeedsByCountry.get(countryId);
+        double[] availableFunds = this.fundsByCountry.get(countryId);
+        int good = candidate.goodIndex;
+        float levelOutput = this.levelOutput(world, countryId, candidate.buildingTypeId());
+        int freeLevels = candidate.freeLevels();
+        while (freeLevels > 0 && levelOutput > 0f && needs[good] > 0.0 && this.hasCredit(countryId)) {
+            long regionInstanceId = candidate.isNewBuilding() ? this.bestRegion(world, candidate, this.regionsByCountry.get(countryId), ruralTypes) : candidate.regionInstanceId();
+            if (regionInstanceId == 0 || !candidate.isNewBuilding()
+                && this.availableWorkers(world, regionInstanceId, candidate.primaryWorkerPopTypeIndex(), candidate.buildingTypeId(), ruralTypes) - this.reservedWorkers.get(regionInstanceId) < candidate.workersPerLevel()) {
+                return;
+            }
+            if (!fundPlan(world.obtainEntityView(countryId), availableFunds, candidate.levelCost())) {
+                return;
+            }
+            if (candidate.isNewBuilding()) {
+                this.startNewBuilding(world, candidate, regionInstanceId, availableFunds);
+            } else {
+                startSite(world, this.ecsConstants, candidate.buildingId(), candidate.buildingTypeId(), regionInstanceId, countryId, candidate.ownerTagId());
+                this.takeCredit(countryId);
+                availableFunds[STATE_OWNER] -= candidate.levelCost();
+                this.reservedWorkers.put(regionInstanceId, this.reservedWorkers.get(regionInstanceId) + candidate.workersPerLevel());
+            }
+            needs[good] -= levelOutput;
+            freeLevels--;
+        }
+    }
+
+    private void localNeeds(World world, long countryId, CountryMarketView countryMarket, PlanPriority plan) {
+        boolean[] localGoods = this.ecsConstants.localGoods();
+        double[] needs = this.needsPool.obtain();
+        double paidExports = plan != null ? this.importCoverage(countryMarket) : 0.0;
+        for (int g = 0; g < GOOD_COUNT; g++) {
+            if (plan != null) {
+                needs[g] = countryMarket.goodDemandAmounts(g) * (1.0 + PlanUtils.advance(plan, this.ecsConstants.planSectors()[g])) + countryMarket.goodExportedAmounts(g) * paidExports;
+            } else {
+                needs[g] = localGoods[g] ? countryMarket.goodDemandAmounts(g) : 0.0;
+            }
+        }
+        LongFloatMap countryPark = this.parkLevels.get(countryId);
+        LongFloatMap countryEquipment = this.parkEquipment.get(countryId);
+        if (countryPark != null) {
+            for (LongFloatMap.Entry type : countryPark) {
                 int good = world.obtainEntityView(type.key).<EconomyBuildingTypeView>getView(EconomyBuildingType.class).goodOutputIndex();
-                if (localGoods[good]) {
-                    needs[good] -= type.value * this.levelCapacities.get(type.key);
+                if (plan != null || localGoods[good]) {
+                    needs[good] -= countryEquipment.get(type.key) * this.levelOutput(world, countryId, type.key, 1f);
                 }
             }
         }
         this.localNeedsByCountry.put(countryId, needs);
     }
 
+    private double importCoverage(CountryMarketView countryMarket) {
+        float[] planPrices = this.ecsConstants.goodCosts();
+        double imports = 0.0;
+        double exports = 0.0;
+        for (int g = 0; g < GOOD_COUNT; g++) {
+            imports += (double) countryMarket.goodImportedAmounts(g) * planPrices[g];
+            exports += (double) countryMarket.goodExportedAmounts(g) * planPrices[g];
+        }
+        return exports > imports ? imports / exports : 1.0;
+    }
+
     private double[] needs(long countryId, int good) {
-        return this.ecsConstants.localGoods()[good] ? this.localNeedsByCountry.get(countryId) : this.worldNeeds;
+        return this.ecsConstants.localGoods()[good] || this.planPriorities.containsKey(countryId) ? this.localNeedsByCountry.get(countryId) : this.worldNeeds;
     }
 
     private void addNewBuilding(World world, ObjectList<Candidate> candidates, long countryId, long ownerTagId, TypeReturn typeReturn, float lendingRate, boolean profitable) {
@@ -408,9 +630,9 @@ public class InvestmentDecisionSystem {
     }
 
     private void invest(World world, Candidate candidate, boolean[] ruralTypes) {
-        float levelOutput = this.levelCapacities.get(candidate.buildingTypeId());
+        float levelOutput = this.levelOutput(world, candidate.countryId(), candidate.buildingTypeId());
         double[] needs = this.needs(candidate.countryId(), candidate.goodIndex);
-        if (levelOutput <= 0f || needs[candidate.goodIndex] <= 0.0) {
+        if (levelOutput <= 0f || needs[candidate.goodIndex] <= 0.0 || !this.hasCredit(candidate.countryId())) {
             return;
         }
         long countryId = candidate.countryId();
@@ -430,10 +652,11 @@ public class InvestmentDecisionSystem {
             return;
         }
         int freeLevels = candidate.freeLevels();
-        while (freeLevels > 0 && needs[candidate.goodIndex] > 0.0
+        while (freeLevels > 0 && needs[candidate.goodIndex] > 0.0 && this.hasCredit(countryId)
             && this.availableWorkers(world, candidate.regionInstanceId(), candidate.primaryWorkerPopTypeIndex(), candidate.buildingTypeId(), ruralTypes) - reservedWorkers.get(candidate.regionInstanceId()) >= candidate.workersPerLevel()
             && finance(countryBank, countryInvestment, countryMarket, availableFunds, candidate.owner(), candidate.levelCost(), candidate.annualReturn())) {
             startSite(world, this.ecsConstants, candidate.buildingId(), candidate.buildingTypeId(), candidate.regionInstanceId(), countryId, candidate.ownerTagId());
+            this.takeCredit(countryId);
             availableFunds[candidate.owner()] -= candidate.levelCost();
             reservedWorkers.put(candidate.regionInstanceId(), reservedWorkers.get(candidate.regionInstanceId()) + candidate.workersPerLevel());
             needs[candidate.goodIndex] -= levelOutput;
@@ -442,10 +665,10 @@ public class InvestmentDecisionSystem {
     }
 
     private void buildForNeed(World world, Candidate candidate, boolean[] ruralTypes) {
-        float levelOutput = this.levelCapacities.get(candidate.buildingTypeId());
+        float levelOutput = this.levelOutput(world, candidate.countryId(), candidate.buildingTypeId());
         double[] needs = this.needs(candidate.countryId(), candidate.goodIndex);
         double[] availableFunds = this.fundsByCountry.get(candidate.countryId());
-        if (levelOutput <= 0f || needs[candidate.goodIndex] <= 0.0 || availableFunds[STATE_OWNER] < candidate.levelCost()) {
+        if (levelOutput <= 0f || needs[candidate.goodIndex] <= 0.0 || availableFunds[STATE_OWNER] < candidate.levelCost() || !this.hasCredit(candidate.countryId())) {
             return;
         }
         long regionInstanceId = this.bestRegion(world, candidate, this.regionsByCountry.get(candidate.countryId()), ruralTypes);
@@ -502,6 +725,7 @@ public class InvestmentDecisionSystem {
 
     private void startNewBuilding(World world, Candidate candidate, long regionInstanceId, double[] availableFunds) {
         startSite(world, this.ecsConstants, 0, candidate.buildingTypeId(), regionInstanceId, candidate.countryId(), candidate.ownerTagId());
+        this.takeCredit(candidate.countryId());
         availableFunds[candidate.owner()] -= candidate.levelCost();
         this.reservedWorkers.put(regionInstanceId, this.reservedWorkers.get(regionInstanceId) + candidate.workersPerLevel());
         LongIntMap regionTypes = this.typesByRegion.get(regionInstanceId);
@@ -546,16 +770,19 @@ public class InvestmentDecisionSystem {
         this.reservedWorkers.clear();
         this.typesByRegion.clear();
         this.parkLevels.clear();
+        this.parkEquipment.clear();
         this.fundsByCountry.clear();
         this.localNeedsByCountry.clear();
         this.marketCandidates.clear();
         this.stateCandidates.clear();
-        this.sitesByType.clear();
         this.candidatesByCountry.clear();
         this.typeReturnsByCountry.clear();
         this.outputsByType.clear();
         this.capacitiesByType.clear();
-        this.levelCapacities.clear();
+        this.planPriorities.clear();
+        this.expansionCredits.clear();
+        this.planCandidates.clear();
+        Arrays.fill(this.pendingOutputs, 0f);
         this.levelsByType.clear();
         this.regionsByCountry.clear();
         this.regionTypesPool.releaseAll();
@@ -579,20 +806,6 @@ public class InvestmentDecisionSystem {
         regions.add(regionInstanceId);
     }
 
-    private float[] pendingOutputs(World world) {
-        float[] pendingOutputs = zeroed(this.pendingOutputs);
-        LongIntSlotMap sitesByType = this.sitesByType;
-        for (int slot = 0; slot < sitesByType.slotCount(); slot++) {
-            long buildingTypeId = sitesByType.slotKey(slot);
-            if (buildingTypeId == 0) {
-                continue;
-            }
-            EconomyBuildingTypeView buildingType = world.obtainEntityView(buildingTypeId).getView(EconomyBuildingType.class);
-            pendingOutputs[buildingType.goodOutputIndex()] += sitesByType.slotValue(slot) * this.levelCapacities.get(buildingTypeId);
-        }
-        return pendingOutputs;
-    }
-
     private void addLevels(LongObjectMap<LongFloatMap> park, long countryId, long buildingTypeId, float levels) {
         LongFloatMap countryPark = park.get(countryId);
         if (countryPark == null) {
@@ -607,7 +820,6 @@ public class InvestmentDecisionSystem {
         LongIntMap queuedLevels = this.queuedLevels;
         LongFloatMap reservedWorkers = this.reservedWorkers;
         LongObjectMap<LongIntMap> typesByRegion = this.typesByRegion;
-        LongIntSlotMap sitesByType = this.sitesByType;
         ConstructionSiteView site = world.obtainEntityView(siteId).getView(ConstructionSite.class);
         long buildingId = site.buildingId();
         long regionInstanceId = site.regionInstanceId();
@@ -624,8 +836,9 @@ public class InvestmentDecisionSystem {
         }
         if (buildingType.has(EconomyBuildingType.class)) {
             this.addLevels(this.parkLevels, site.countryId(), site.buildingTypeId(), 1f);
-            sitesByType.put(site.buildingTypeId(), sitesByType.get(site.buildingTypeId()) + 1);
+            this.addLevels(this.parkEquipment, site.countryId(), site.buildingTypeId(), this.world.obtainEntityView(site.countryId()).<CountryModernizationView>getView(CountryModernization.class).technicalLevel());
             EconomyBuildingTypeView typeData = buildingType.getView(EconomyBuildingType.class);
+            this.pendingOutputs[typeData.goodOutputIndex()] += this.levelOutput(world, site.countryId(), site.buildingTypeId());
             reservedWorkers.put(regionInstanceId, reservedWorkers.get(regionInstanceId) + typeData.workforce() * typeData.primaryWorkerPopTypeRatio());
         }
     }
@@ -636,17 +849,6 @@ public class InvestmentDecisionSystem {
         Arrays.fill(this.rgoCandidateGains, 0.0);
         this.buildingQuery.iter(this.buildingReader);
         this.rgoQuery.iter(this.rgoReader);
-        LongFloatSlotMap levelsByType = this.levelsByType;
-        for (int slot = 0; slot < levelsByType.slotCount(); slot++) {
-            long buildingTypeId = levelsByType.slotKey(slot);
-            if (buildingTypeId == 0) {
-                continue;
-            }
-            float levels = levelsByType.slotValue(slot);
-            if (levels > 0f) {
-                this.levelCapacities.put(buildingTypeId, this.capacitiesByType.get(buildingTypeId) / levels);
-            }
-        }
     }
 
     private void readBuildings(Iter buildingIter) {
@@ -667,6 +869,7 @@ public class InvestmentDecisionSystem {
         long countryId = 0;
         double levelCost = 0.0;
         float lendingRate = 0f;
+        float technicalLevel = 0f;
         CountryProductionPolicyView productionPolicy = null;
         float productivity = 0f;
         long stateTag = this.ecsConstants.countryTag();
@@ -682,6 +885,7 @@ public class InvestmentDecisionSystem {
                 CountryBankView countryBank = country.getView(CountryBank.class);
                 levelCost = levelCost(world, buildingTypeId, countryMarket);
                 lendingRate = countryBank.lendingRate();
+                technicalLevel = Math.max(countryMarket.productivityIndex(), country.<CountryModernizationView>getView(CountryModernization.class).technicalLevel());
                 productionPolicy = country.getView(CountryProductionPolicy.class);
                 productivity = country.<CountryProductionTechnologyView>getView(CountryProductionTechnology.class).factoryProductivities(buildingType.typeIndex());
             }
@@ -694,10 +898,12 @@ public class InvestmentDecisionSystem {
             }
             regionTypes.put(buildingTypeId, 1);
             this.addLevels(parkLevels, countryId, buildingTypeId, building.size());
+            this.addLevels(this.parkEquipment, countryId, buildingTypeId, building.size() * economyBuilding.equipment());
             outputsByType.put(buildingTypeId, outputsByType.get(buildingTypeId) + economyBuilding.production());
             RegionInstanceView regionInstance = world.obtainEntityView(building.parentId()).getView(RegionInstance.class);
-            float staffScale = Math.min(building.size(), economyBuilding.primaryWorkerAmount() / Math.max(1f, maxWorkers(buildingType, building.size(), buildingType.primaryWorkerPopTypeRatio())) * building.size());
-            float capacity = buildingType.goodOutputAmount() * outputScale(productionPolicy, productivity, buildingType, building.size(), secondaryFill(economyBuilding, buildingType, building.size(), staffScale), staffScale)
+            float staffRatio = economyBuilding.primaryWorkerAmount() / Math.max(1f, maxWorkers(buildingType, building.size(), buildingType.primaryWorkerPopTypeRatio()));
+            float staffScale = economyBuilding.utilization() > 0f ? building.size() * Math.min(1f, staffRatio / economyBuilding.utilization()) : 0f;
+            float capacity = buildingType.goodOutputAmount() * outputScale(productionPolicy, economyBuilding.equipment(), productivity, buildingType, building.size(), secondaryFill(economyBuilding, buildingType, building.size(), effectiveScale(economyBuilding, buildingType, building.size())), staffScale)
                 * (1f + managementBonus(economyBuilding, regionInstance, stateTag)) * (1f + infrastructureBonus(regionInstance)) * economyBuilding.maintenanceState();
             this.capacitiesByType.put(buildingTypeId, this.capacitiesByType.get(buildingTypeId) + capacity);
             levelsByType.put(buildingTypeId, levelsByType.get(buildingTypeId) + building.size());
@@ -706,7 +912,13 @@ public class InvestmentDecisionSystem {
                 continue;
             }
 
-            float annualReturn = (float) (economyBuilding.profitTrend() / building.size() * DAYS_PER_YEAR / levelCost);
+            if (economyBuilding.utilization() < EXPANSION_MINIMUM_UTILIZATION && !this.planPriorities.containsKey(countryId)) {
+                continue;
+            }
+
+            float wages = economyBuilding.primaryWorkerMinWage() + economyBuilding.secondaryWorkerMinWage();
+            float expectedProfit = (economyBuilding.profitTrend() + wages) * technicalLevel / economyBuilding.equipment() - wages;
+            float annualReturn = (float) (expectedProfit / building.size() * DAYS_PER_YEAR / levelCost);
             LongObjectSlotMap<TypeReturn> typeReturns = typeReturnsByCountry.get(countryId);
             if (typeReturns == null) {
                 typeReturns = this.typeReturnMapPool.obtain();
@@ -719,7 +931,7 @@ public class InvestmentDecisionSystem {
                 typeReturn.set(buildingTypeId, annualReturn, levelCost, workersPerLevel, primaryWorkerPopTypeIndex);
             }
             int owner = ownerIndex(economyBuilding.ownerTagId(), this.ecsConstants);
-            boolean qualifies = qualifies(owner, annualReturn, lendingRate);
+            boolean qualifies = this.planPriorities.containsKey(countryId) || qualifies(owner, annualReturn, lendingRate);
             if (!qualifies) {
                 continue;
             }
@@ -798,7 +1010,7 @@ public class InvestmentDecisionSystem {
             }
             DemographicsView demographics = demographicsField.getMutView(i);
             int activeWorkers = EmploymentUtils.activeWorkers(demographics.totalByPopType(workerIndex), workforceShare);
-            int maximumWorkers = rgo.endowmentShare() > 0f ? RgoUtils.neededWorkers(activeWorkers, RgoUtils.addedLevel(rgo))
+            int maximumWorkers = !rgoType.familyFarm() ? (int) (EXTRACTION_FULL_EMPLOYMENT * activeWorkers) : rgo.endowmentShare() > 0f ? RgoUtils.neededWorkers(activeWorkers, RgoUtils.addedLevel(rgo))
                 : Math.min((int) (rgo.endowment() * rgoType.workforce() * rgoType.workerPopTypeRatio()), activeWorkers);
             if (maximumWorkers <= 0 || rgo.workerAmount() < maximumWorkers) {
                 continue;

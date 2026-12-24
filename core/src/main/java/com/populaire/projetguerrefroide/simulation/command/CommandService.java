@@ -10,11 +10,13 @@ import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.system.diplomacy.DiplomacyUtils;
 import com.populaire.projetguerrefroide.system.event.EventEngine;
 import com.populaire.projetguerrefroide.system.event.EventPreference;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
+import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import io.github.elebras1.flecs.Entity;
@@ -25,6 +27,7 @@ import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.LAW_GROUP_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.PLAN_MAXIMUM_MODERNIZATION;
 
 public final class CommandService {
     private final World ecsWorld;
@@ -68,6 +71,7 @@ public final class CommandService {
             case ChooseEventOptionCommand choose -> this.economyPipelines.getEventEngine().choose(this.state.playerCountryId(), choose.pendingEventId(), choose.option());
             case TakeDecisionCommand take -> this.takeDecision(take.decisionId());
             case SetEventPreferenceCommand set -> this.setEventPreference(set.preference());
+            case SetPlanModernizationCommand set -> this.setPlanModernization(set.share());
             case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
             case DeclareWarCommand declare -> this.declareWar(declare.targetId(), declare.goal(), declare.subjectId());
             case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.targetId(), assign.advance());
@@ -221,6 +225,19 @@ public final class CommandService {
         return true;
     }
 
+    private boolean setPlanModernization(float share) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || share < 0f || share > PLAN_MAXIMUM_MODERNIZATION) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(countryId);
+        if (!PlanUtils.planned(country.getView(CountryProductionPolicy.class))) {
+            return false;
+        }
+        country.<CountryPlanMutView>getMutView(CountryPlan.class).modernization(share);
+        return true;
+    }
+
     private boolean setEventPreference(int preference) {
         if (preference < 0 || preference > EventPreference.FREE.ordinal()) {
             return false;
@@ -323,6 +340,10 @@ public final class CommandService {
         }
         EntityView country = this.ecsWorld.obtainEntityView(countryId);
         if (country.<CountryProductionPolicyView>getView(CountryProductionPolicy.class).stateConstruction() <= 0f) {
+            return false;
+        }
+        int typeIndex = this.ecsWorld.obtainEntityView(buildingTypeId).<EconomyBuildingTypeView>getView(EconomyBuildingType.class).typeIndex();
+        if (!TechnologyEffectUtils.unlocked(this.ecsConstants, country.getView(CountryProductionTechnology.class), typeIndex)) {
             return false;
         }
         long regionInstanceId = this.playerRegionInstance(regionId, countryId);

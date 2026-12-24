@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.CharArray;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
+import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
@@ -32,12 +33,24 @@ public class FactoryEntry extends UiWindow {
     private final TextFormat textFormat;
     private final EconomyDrawables drawables;
     private final CharArray text;
+    private final UiCatalog uiCatalog;
+    private int type;
+    private int outputGood;
+    private float production;
+    private int level;
+    private int maxLevel;
+    private int levelsQueued;
+    private int workers;
+    private int maxWorkers;
+    private float progress;
+    private boolean suspended;
     private long buildingId;
     private int emptyRegionIndex;
     private boolean site;
 
-    public FactoryEntry(UiBuilder ui, TextFormat textFormat, EconomyDrawables drawables, EconomyPanelListener listener) {
+    public FactoryEntry(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, EconomyDrawables drawables, EconomyPanelListener listener) {
         super(ui, 118f, 124f);
+        this.uiCatalog = uiCatalog;
         this.textFormat = textFormat;
         this.drawables = drawables;
         this.text = new CharArray(16);
@@ -64,6 +77,7 @@ public class FactoryEntry extends UiWindow {
         this.constructionProgressOverlay.setTouchable(Touchable.disabled);
         this.constructionProgress.setVisible(false);
         this.constructionProgress.setZIndex(this.constructionProgressOverlay.getZIndex());
+        ui.tooltip(this.factoryCheckbox, listener, this::describe);
         ui.onClick(this.factoryCheckbox, () -> {
             if (this.buildingId != 0) {
                 listener.onBuildingClicked(this.buildingId);
@@ -80,7 +94,15 @@ public class FactoryEntry extends UiWindow {
         this.showConstruction(false);
         this.suspendedIcon.setVisible(regions.buildingSuspended(building));
         this.productionNumber.setVisible(true);
-        this.productionNumber.setText(this.textFormat.fixed(this.text, regions.buildingProduction(building), 4));
+        this.production = regions.buildingProduction(building);
+        this.outputGood = regions.buildingOutputGood(building);
+        this.level = regions.buildingSize(building);
+        this.maxLevel = regions.buildingMaxLevel(building);
+        this.levelsQueued = regions.buildingLevelsQueued(building);
+        this.workers = regions.buildingWorkers(building);
+        this.maxWorkers = regions.buildingMaxWorkers(building);
+        this.suspended = regions.buildingSuspended(building);
+        this.productionNumber.setText(ResourceEntry.amount(this.textFormat, this.text, this.production));
         this.text.clear();
         this.text.append(regions.buildingSize(building));
         int levelsQueued = regions.buildingLevelsQueued(building);
@@ -98,6 +120,7 @@ public class FactoryEntry extends UiWindow {
         this.showBuilding(regions.siteType(site));
         this.showConstruction(true);
         float progress = regions.siteProgress(site);
+        this.progress = progress;
         this.constructionProgress.setWidth(this.constructionProgress.getPrefWidth() * progress);
         this.text.clear();
         this.buildProgressText.setText(this.text.append(Math.round(progress * 100f)).append('%'));
@@ -119,6 +142,37 @@ public class FactoryEntry extends UiWindow {
         this.levelText.setVisible(false);
     }
 
+    private String describe() {
+        if (this.site) {
+            return this.uiCatalog.buildingTypeName(this.type) + "\n" + this.ui.localise("TIP_SITE") + " : " + Math.round(this.progress * 100f) + "%";
+        }
+        if (this.buildingId == 0) {
+            return this.ui.localise("TIP_EMPTY");
+        }
+        CharArray out = new CharArray(128);
+        out.append(this.uiCatalog.buildingTypeName(this.type));
+        out.append('\n').append(this.ui.localise("MARKET_PRODUCTION")).append(" : ");
+        this.textFormat.fixed(this.text, this.production, 1);
+        out.append(this.text).append(' ');
+        if (this.outputGood >= 0) {
+            out.append(this.uiCatalog.goodName(this.outputGood)).append(' ');
+        }
+        out.append(this.ui.localise("ECO_PER_DAY"));
+        out.append('\n').append(this.ui.localise("TIP_LEVEL")).append(" : ").append(this.level).append(" / ").append(this.maxLevel);
+        if (this.levelsQueued > 0) {
+            out.append(" (").append(this.levelsQueued).append(' ').append(this.ui.localise("TIP_QUEUED")).append(')');
+        }
+        out.append('\n').append(this.ui.localise("ECO_WORKERS")).append(" : ");
+        this.textFormat.compact(this.text, this.workers);
+        out.append(this.text).append(" / ");
+        this.textFormat.compact(this.text, this.maxWorkers);
+        out.append(this.text);
+        if (this.suspended) {
+            out.append('\n').append(this.ui.localise("TIP_SUSPENDED"));
+        }
+        return out.toString();
+    }
+
     private void showBuilding(int type) {
         this.setBox(this.drawables.box());
         Drawable picture = this.drawables.building(type);
@@ -126,6 +180,7 @@ public class FactoryEntry extends UiWindow {
             this.buildingImage.setDrawable(picture);
         }
         this.buildingImage.setVisible(true);
+        this.type = type;
         Drawable colorBar = this.drawables.colorBar(type);
         this.factoryColorbar.setVisible(colorBar != null);
         if (colorBar != null && this.factoryColorbar.getDrawable() != colorBar) {

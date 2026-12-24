@@ -7,8 +7,10 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.InfrastructureUtils;
+import com.populaire.projetguerrefroide.system.modernization.ModernizationUtils;
 
 import static com.populaire.projetguerrefroide.system.construction.ConstructionUtils.finished;
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEAR;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_EFFICIENCY;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_UPKEEP_RATE;
 import static com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils.chooseAdvancedRecipe;
@@ -28,6 +30,8 @@ public class ConstructionCompletionSystem {
 
     private void complete(Iter iter) {
         Field<ConstructionSite> constructionSiteField = iter.field(ConstructionSite.class, 0);
+        EconomyCalendarView calendar = iter.stage().obtainEntityView(this.ecsConstants.economyCalendar()).getView(EconomyCalendar.class);
+        float year = calendar.startYear() + calendar.day() / DAYS_PER_YEAR;
         for (int i = 0; i < iter.count(); i++) {
             ConstructionSiteView site = constructionSiteField.getMutView(i);
             if (!finished(site)) {
@@ -51,11 +55,16 @@ public class ConstructionCompletionSystem {
                     EconomyBuildingTypeView buildingType = buildingTypeEntity.getView(EconomyBuildingType.class);
                     EntityView country = iter.stage().obtainEntityView(site.countryId());
                     boolean advancedRecipe = chooseAdvancedRecipe(buildingType, country.getView(CountryProductionTechnology.class), country.getView(CountryMarket.class));
-                    building.set(newEconomyBuilding(buildingType, advancedRecipe, site.ownerTagId()));
+                    building.set(newEconomyBuilding(buildingType, advancedRecipe, site.ownerTagId(), country.<CountryModernizationView>getView(CountryModernization.class).technicalLevel(), year));
                 }
                 continue;
             }
             InfrastructureUtils.levelUp(iter.stage(), this.ecsConstants, site.buildingId(), site.buildingTypeId());
+            EntityView building = iter.stage().obtainEntityView(site.buildingId());
+            if (building.has(EconomyBuilding.class)) {
+                float technicalLevel = iter.stage().obtainEntityView(site.countryId()).<CountryModernizationView>getView(CountryModernization.class).technicalLevel();
+                ModernizationUtils.expand(building.getMutView(EconomyBuilding.class), 1f / building.<BuildingView>getView(Building.class).size(), technicalLevel, year);
+            }
         }
     }
 }

@@ -54,9 +54,9 @@ public class DiplomacyPanelPresenter extends RequestingPresenter implements Dipl
             uiState::diplomacyPanelOpen, params -> params.index(uiState.diplomacyCountry()), RequestWatch.Staleness.EVERY_REVISION, this::applyDiplomacy);
     }
 
-    public void open() {
+    public void open(int countryIndex) {
         UiState uiState = this.session.uiState();
-        uiState.diplomacyCountry(-1);
+        uiState.diplomacyCountry(countryIndex);
         uiState.diplomacyPanelOpen(true);
         this.opening = true;
         this.requestedAction = null;

@@ -24,7 +24,7 @@ public class ConstructionUtils {
                 if (goodIndex < 0) {
                     break;
                 }
-                cost += (double) typeData.goodCostAmounts(k) * countryMarket.goodBudgetPrices(goodIndex);
+                cost += (double) typeData.goodCostAmounts(k) * countryMarket.equipmentIndex() * countryMarket.goodBudgetPrices(goodIndex);
             }
         } else if (buildingType.has(DevelopmentBuildingType.class)) {
             DevelopmentBuildingTypeView typeData = buildingType.getView(DevelopmentBuildingType.class);
@@ -59,10 +59,11 @@ public class ConstructionUtils {
         float[] goodAmounts = new float[MAX_GOODS];
         if (buildingType.has(EconomyBuildingType.class)) {
             EconomyBuildingTypeView typeData = buildingType.getView(EconomyBuildingType.class);
+            float equipment = world.obtainEntityView(countryId).<CountryMarketView>getView(CountryMarket.class).equipmentIndex();
             time = typeData.time();
             for (int k = 0; k < MAX_GOODS; k++) {
                 goodIndexes[k] = typeData.goodCostIndexes(k);
-                goodAmounts[k] = typeData.goodCostAmounts(k);
+                goodAmounts[k] = typeData.goodCostAmounts(k) * equipment;
             }
         } else if (buildingType.has(DevelopmentBuildingType.class)) {
             DevelopmentBuildingTypeView typeData = buildingType.getView(DevelopmentBuildingType.class);

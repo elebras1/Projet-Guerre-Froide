@@ -6,8 +6,9 @@ import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 import com.populaire.projetguerrefroide.system.population.PopulationMobilityUtils;
-
 import static com.populaire.projetguerrefroide.simulation.Constants.*;
 import static com.populaire.projetguerrefroide.system.population.EmploymentUtils.activeWorkers;
 import static com.populaire.projetguerrefroide.system.population.EmploymentUtils.activeShare;
@@ -39,16 +40,17 @@ public class RGOEmploymentSystem {
         float workerPopTypeRatio = rgoTypeData.workerPopTypeRatio();
         float slavePopTypeRatio = rgoTypeData.slavePopTypeRatio();
         int workerIndex = rgoTypeData.workerPopTypeIndex();
+        boolean familyFarm = rgoTypeData.familyFarm();
         int slaveIndex = rgoTypeData.slavePopTypeIndex();
 
         ResourceGatheringView firstResourceGathering = resourceGatheringField.getMutView(0);
         int goodIndex = firstResourceGathering.goodIndex();
-        boolean stocksAboveTarget = false;
-
+        float clearingGap = 0f;
         float workerBaseShare = this.ecsConstants.baseWorkforceShares()[workerIndex];
         boolean month = PopulationMobilityUtils.isMobilityDay(iter.stage(), this.ecsConstants);
         long countryId = 0;
         float workforceShare = 0f;
+        float labourSaving = 0f;
         CountryMarketView countryMarket = null;
         for (int i = 0; i < iter.count(); i++) {
             ResourceGatheringMutView resourceGathering = resourceGatheringField.getMutView(i);
@@ -60,19 +62,19 @@ public class RGOEmploymentSystem {
                 CountryPopulationPolicyView populationPolicy = country.getView(CountryPopulationPolicy.class);
                 workforceShare = activeShare(workerBaseShare, populationPolicy.workforceShareModifier());
                 countryMarket = country.getView(CountryMarket.class);
-                float inventory = countryMarket.goodStocks(goodIndex) - countryMarket.goodProducedAmounts(goodIndex);
-                stocksAboveTarget = inventory > this.ecsConstants.goodStockDays()[goodIndex] * countryMarket.goodSalesAmounts(goodIndex);
+                labourSaving = RgoUtils.farmLabourSaving(countryMarket, PlanUtils.planned(country.getView(CountryProductionPolicy.class)));
+                clearingGap = MarketUtils.stockedClearingGap(countryMarket, goodIndex, this.ecsConstants.goodStockDays()[goodIndex]);
             }
             int activeWorkerAmount = activeWorkers(demographics.totalByPopType(workerIndex), workforceShare);
 
             float capacity = resourceGathering.endowment() * workforce;
             int targetWorkers = (int) (capacity * workerPopTypeRatio);
             int targetSlaves = (int) (capacity * slavePopTypeRatio);
-            if (resourceGathering.endowmentShare() > 0f) {
+            if (familyFarm) {
                 resourceGathering.employmentRemainder(0f);
                 resourceGathering.vacancies(0);
                 resourceGathering.applicants(0f);
-                int neededWorkers = RgoUtils.neededWorkers(activeWorkerAmount, RgoUtils.addedLevel(resourceGathering));
+                int neededWorkers = RgoUtils.neededWorkers(activeWorkerAmount, labourSaving * RgoUtils.addedLevel(resourceGathering));
                 if (month) {
                     this.updateFamilyShare(resourceGathering, countryMarket, workerIndex, neededWorkers);
                 }
@@ -80,12 +82,9 @@ public class RGOEmploymentSystem {
                 resourceGathering.slaveAmount(Math.min(targetSlaves, demographics.totalByPopType(slaveIndex)));
                 continue;
             }
-            int maximumWorkers = Math.min(targetWorkers, activeWorkerAmount);
-
-            float adjustment = RGO_EMPLOYMENT_ADJUSTMENT_RATE * Math.clamp(resourceGathering.unitMargin(), -1f, 1f);
-            if (adjustment > 0f && stocksAboveTarget || adjustment < 0f && !stocksAboveTarget) {
-                adjustment = 0f;
-            }
+            int maximumWorkers = resourceGathering.endowmentShare() > 0f ? activeWorkerAmount : Math.min(targetWorkers, activeWorkerAmount);
+            float signal = clearingGap > 0f && resourceGathering.unitMargin() < 0f ? 0f : RESOURCE_CLEARING_GAIN * clearingGap;
+            float adjustment = RGO_EMPLOYMENT_ADJUSTMENT_RATE * Math.clamp(signal, -1f, 1f);
             float remainder = resourceGathering.employmentRemainder();
             if (adjustment == 0f || adjustment > 0f != remainder > 0f) {
                 remainder = 0f;
@@ -95,7 +94,8 @@ public class RGOEmploymentSystem {
             int workerAmount = resourceGathering.workerAmount() + moved;
             int boundedWorkerAmount = Math.max(0, Math.min(maximumWorkers, workerAmount));
             resourceGathering.employmentRemainder(boundedWorkerAmount == workerAmount ? step - moved : 0f);
-            resourceGathering.vacancies(adjustment > 0f ? Math.max(0, targetWorkers - activeWorkerAmount) : 0);
+            int openings = resourceGathering.endowmentShare() > 0f ? (boundedWorkerAmount >= maximumWorkers ? (int) (EXTRACTION_VACANCY_SHARE * activeWorkerAmount) : 0) : Math.max(0, targetWorkers - activeWorkerAmount);
+            resourceGathering.vacancies(adjustment > 0f ? openings : 0);
             resourceGathering.applicants(0f);
             resourceGathering.workerAmount(boundedWorkerAmount);
             resourceGathering.slaveAmount(Math.min(targetSlaves, demographics.totalByPopType(slaveIndex)));

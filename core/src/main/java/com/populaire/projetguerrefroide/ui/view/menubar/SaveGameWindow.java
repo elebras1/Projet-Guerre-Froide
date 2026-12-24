@@ -33,10 +33,10 @@ public class SaveGameWindow extends UiWindow {
         this.savegameLabel = ui.label(this, "SAVE_GAME", FontsSkin.Styles.Label.JOCKEY_24, 56f, -50f, 310f, 18f, Align.top, UiAnchor.UPPER_LEFT);
         this.games = ui.list(this, 60f, 9f, 287f, 324f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, SaveGameEntry::new);
         this.save = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_OK_BTN, 217f, 446f, UiAnchor.UPPER_LEFT);
-        this.saveBtnLabel = ui.label(this, "SAVE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 205f, 455f, 161f, 24f, Align.top, UiAnchor.UPPER_LEFT);
+        this.saveBtnLabel = ui.buttonLabel(this.save, "SAVE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE);
         this.cancel = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_CANCEL_BTN, 64f, 446f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.cancel, Input.Keys.ESCAPE);
-        this.cancelBtnLabel = ui.label(this, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED, 55f, 455f, 161f, 24f, Align.top, UiAnchor.UPPER_LEFT);
+        this.cancelBtnLabel = ui.buttonLabel(this.cancel, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED);
         this.gameName = ui.textField(this, null, null, "", FontsSkin.Styles.Label.JOCKEY_14, 75f, 378f, 270f, 14f, UiAnchor.UPPER_LEFT, 0f, 0f);
         ui.onClick(this.save, () -> onSave.accept(this.gameName.getText()));
         ui.onClick(this.cancel, onCancel);

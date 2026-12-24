@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.system.rgo;
 
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.plan.PlanUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Iter;
@@ -46,19 +47,26 @@ public class RGOProductionSystem {
         long countryId = 0;
         float rgoOutputModifier = 0f;
         float rgoProductivity = 0f;
+        float extractionProductivity = 1f;
+        float labourSaving = 1f;
+        boolean familyFarm = resourceGatheringTypeData.familyFarm();
         for(int i = 0; i < iter.count(); i++) {
             ResourceGatheringMutView resourceGathering = resourceGatheringField.getMutView(i);
             ProvinceView province = provinceField.getMutView(i);
             if (province.ownerId() != countryId) {
                 countryId = province.ownerId();
                 EntityView country = iter.stage().obtainEntityView(countryId);
-                rgoOutputModifier = country.<CountryProductionPolicyView>getView(CountryProductionPolicy.class).rgoOutputModifier();
+                CountryProductionPolicyView productionPolicy = country.getView(CountryProductionPolicy.class);
+                rgoOutputModifier = productionPolicy.rgoOutputModifier();
+                labourSaving = familyFarm ? RgoUtils.farmLabourSaving(country.getView(CountryMarket.class), PlanUtils.planned(productionPolicy)) : 1f;
+                extractionProductivity = familyFarm ? 1f : productionPolicy.extractionProductivity();
                 rgoProductivity = country.<CountryProductionTechnologyView>getView(CountryProductionTechnology.class).rgoProductivities(goodIndex);
             }
 
             float endowment = resourceGathering.endowment();
             float capacity = endowment * workforce;
-            float levelProduction = goodValue * resourceGathering.efficiency() * (1f + rgoOutputModifier + rgoProductivity);
+            float levelProduction = goodValue * resourceGathering.efficiency() * (1f + rgoOutputModifier + rgoProductivity)
+                * extractionProductivity;
             float baseProduction = endowment * levelProduction;
 
             int targetWorkers = (int) (capacity * workerPopTypeRatio);
@@ -69,7 +77,7 @@ public class RGOProductionSystem {
             float workerLevels = resourceGathering.workerAmount() / Math.max(1f, workforce * workerPopTypeRatio);
             float alpha = resourceGathering.endowmentShare();
             if (alpha > 0f) {
-                workerLevels *= 1f + RGO_MECHANIZATION_LABOUR_SAVING * RgoUtils.addedLevel(resourceGathering);
+                workerLevels *= 1f + RGO_MECHANIZATION_LABOUR_SAVING * labourSaving * RgoUtils.addedLevel(resourceGathering);
             }
             float scale = alpha > 0f ? (float) (Math.pow(endowment, alpha) * Math.pow(workerLevels, 1f - alpha)) : workerLevels;
             float coreProduction = scale * levelProduction * workerEffectMultiplier;

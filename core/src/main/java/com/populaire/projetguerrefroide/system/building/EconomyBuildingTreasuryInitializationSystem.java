@@ -53,7 +53,7 @@ public class EconomyBuildingTreasuryInitializationSystem {
             }
 
             int level = building.size();
-            float inputScale = inputScale(countryProductionPolicy, level, effectiveScale(economyBuilding, buildingTypeData, level));
+            float inputScale = inputScale(countryProductionPolicy, economyBuilding.equipment(), level, effectiveScale(economyBuilding, buildingTypeData, level));
             double dailyCost = inputCost(economyBuilding, countryMarket, inputScale)
                 + wageBill(countryMarket, regionInstance, buildingTypeData, countryLaborPolicy.minWageFactor(),
                     administeredWage(economyBuilding, countryLaborPolicy, this.stateOwnerTag), economyBuilding.primaryWorkerAmount(), economyBuilding.secondaryWorkerAmount());

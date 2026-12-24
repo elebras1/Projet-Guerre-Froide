@@ -128,6 +128,7 @@ public class FolderView extends UiWindow {
         for (int i = 0; i < this.claimEntries.length; i++) {
             this.claimEntries[i] = new ProvClaimsEntry(ui);
         }
+        this.iconNoResource.setVisible(false);
         this.cooperationBg.setVisible(false);
         this.coopLabel.setVisible(false);
         this.alliedCooperation.setVisible(false);
@@ -175,7 +176,6 @@ public class FolderView extends UiWindow {
         Drawable resource = goodIndex >= 0 ? this.resourceDrawables[goodIndex] : this.noResourceDrawable;
         this.iconResource.setDrawable(resource);
         this.iconResource.setSize(resource.getMinWidth(), resource.getMinHeight());
-        this.iconNoResource.setVisible(goodIndex < 0);
         if (province.resourceProduced() == -1f) {
             this.text.clear();
             this.text.append('-');

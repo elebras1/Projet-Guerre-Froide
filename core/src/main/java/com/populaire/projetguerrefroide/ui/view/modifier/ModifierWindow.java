@@ -41,7 +41,7 @@ public class ModifierWindow extends UiWindow {
         this.closeButton = ui.button(this, spycardSkin, UiSpycardSkin.Styles.Button.SPY_BTN_RED_BTN, 180f, 577f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.closeButton, Input.Keys.ESCAPE);
         ui.onClick(this.closeButton, () -> this.onClose.run());
-        this.closeLabel = ui.label(this, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED, 6f, 587f, 500f, 32f, Align.top, UiAnchor.UPPER_LEFT);
+        this.closeLabel = ui.buttonLabel(this.closeButton, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED);
         this.closeButton2 = ui.button(this, provinceSkin, UiProvinceSkin.Styles.Button.CLOSE_BTN_SMALL_BTN, 504f, 12f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.closeButton2, Input.Keys.ESCAPE);
         ui.onClick(this.closeButton2, () -> this.onClose.run());

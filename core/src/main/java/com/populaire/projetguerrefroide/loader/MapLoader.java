@@ -213,7 +213,7 @@ public final class MapLoader {
                                 if(buildingType.has(EconomyBuildingType.class)) {
                                     EconomyBuildingTypeView buildingTypeData = buildingType.getMutView(EconomyBuildingType.class);
                                     boolean advancedRecipe = regionBuildingModesById != null && regionBuildingModesById.get(buildingTypeId) == 1 && buildingTypeData.advancedGoodInputIndexes(0) >= 0;
-                                    building.set(EconomyBuildingUtils.newEconomyBuilding(buildingTypeData, advancedRecipe, 0));
+                                    building.set(EconomyBuildingUtils.newEconomyBuilding(buildingTypeData, advancedRecipe, 0, 1f, 0f));
                                 } else if (buildingType.has(SpecialBuildingType.class)) {
                                     building.set(new SpecialBuilding(0f, 0f));
                                 }

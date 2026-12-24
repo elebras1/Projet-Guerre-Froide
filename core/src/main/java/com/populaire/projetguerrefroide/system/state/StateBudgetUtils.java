@@ -38,8 +38,8 @@ public class StateBudgetUtils {
 
     public static float wageRate(CountryMarketView countryMarket, int popTypeIndex, float wageSlider, float subsistenceShare) {
         float lifeCosts = countryMarket.lifeCostsByPopType(popTypeIndex);
-        return subsistenceShare * lifeCosts + (1f - subsistenceShare) * wageSlider * (lifeCosts + countryMarket.everydayCostsByPopType(popTypeIndex)
-            + STATE_LUXURY_WAGE_SHARE * countryMarket.luxuryCostsByPopType(popTypeIndex));
+        return subsistenceShare * lifeCosts + (1f - subsistenceShare) * wageSlider * (lifeCosts + countryMarket.wageIndex() * (countryMarket.everydayCostsByPopType(popTypeIndex)
+            + STATE_LUXURY_WAGE_SHARE * countryMarket.luxuryCostsByPopType(popTypeIndex)));
     }
 
     public static float subsistenceShare(boolean conscript, CountryBudgetPolicyView budgetPolicy) {
@@ -51,7 +51,7 @@ public class StateBudgetUtils {
     }
 
     public static float pensionRate(CountryMarketView countryMarket, int popTypeIndex, float pension) {
-        return pension * (countryMarket.lifeCostsByPopType(popTypeIndex) + countryMarket.everydayCostsByPopType(popTypeIndex));
+        return pension * (countryMarket.lifeCostsByPopType(popTypeIndex) + countryMarket.wageIndex() * countryMarket.everydayCostsByPopType(popTypeIndex));
     }
 
     public static float pensionShare(CountryBudgetPolicyView budgetPolicy, boolean wageEarner) {
@@ -69,6 +69,41 @@ public class StateBudgetUtils {
     public static double stateInterestRate(double stateLoans, double creditLimit, float lendingRate) {
         double debtRatio = creditLimit > 0.0 ? Math.min(1.0, stateLoans / creditLimit) : 1.0;
         return lendingRate * (1.0 + debtRatio);
+    }
+
+    public static double demandShortfall(float inflation, float utilization, double unemployment, double stateLoans, double creditLimit) {
+        double headroom = creditLimit > 0.0 ? Math.clamp(1.0 - stateLoans / creditLimit, 0.0, 1.0) : 0.0;
+        double slack = Math.max(0.0, FULL_UTILIZATION - utilization);
+        double joblessness = Math.max(0.0, unemployment - NATURAL_UNEMPLOYMENT);
+        return Math.max(0.0, CENTRAL_BANK_TARGET_INFLATION - inflation + DEMAND_SLACK_WEIGHT * slack + DEMAND_UNEMPLOYMENT_WEIGHT * joblessness) * headroom;
+    }
+
+    public static double unemployment(CountryDemographicsView countryDemographics, float[] baseWorkforceShares, float workforceShareModifier) {
+        double active = 0.0;
+        double employed = 0.0;
+        for (int p = 0; p < POP_TYPE_COUNT; p++) {
+            active += (double) countryDemographics.totalByPopType(p) * EmploymentUtils.activeShare(baseWorkforceShares[p], workforceShareModifier);
+            employed += countryDemographics.employmentByPopType(p);
+        }
+        return active > 0.0 ? Math.clamp(1.0 - employed / active, 0.0, 1.0) : 0.0;
+    }
+    public static float householdTransfer(double demandShortfall, double stateDeposit, double householdLifeCost) {
+        double restitution = householdLifeCost > 0.0 ? stateDeposit / (STATE_RESERVE_DAYS * householdLifeCost) : 0.0;
+        return (float) (Math.min(MAXIMUM_HOUSEHOLD_TRANSFER, HOUSEHOLD_TRANSFER_GAIN * demandShortfall) + Math.min(MAXIMUM_STATE_RESTITUTION, restitution));
+    }
+
+    public static double householdLifeCost(CountryMarketView countryMarket, CountryDemographicsView countryDemographics) {
+        double cost = 0.0;
+        for (int p = 0; p < POP_TYPE_COUNT; p++) {
+            cost += (double) countryDemographics.totalByPopType(p) / NEEDS_SCALING_FACTOR * countryMarket.lifeCostsByPopType(p);
+        }
+        return cost;
+    }
+
+    public static float taxRelief(double demandShortfall, double stateDeposit, double dailyNeeds) {
+        double stimulus = TAX_RELIEF_GAIN * demandShortfall;
+        double restitution = dailyNeeds > 0.0 ? stateDeposit / (STATE_RESERVE_DAYS * dailyNeeds) : 0.0;
+        return (float) Math.min(MAXIMUM_TAX_RELIEF, stimulus + restitution);
     }
 
     public static double maintenanceCost(CountryMaintenanceView countryMaintenance, CountryMarketView countryMarket) {

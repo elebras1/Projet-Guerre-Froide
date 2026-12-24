@@ -12,6 +12,7 @@ import com.populaire.projetguerrefroide.ui.view.mainmenu.MainMenuListener;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 
 public class MainMenuPresenter implements Presenter, MainMenuListener {
+    private static final String PROJECT_PAGE_URL = "https://github.com/elebras1/Projet-Guerre-Froide";
     private final ScreenManager screenManager;
     private final UiContext uiContext;
     private final UiResources uiResources;
@@ -43,6 +44,11 @@ public class MainMenuPresenter implements Presenter, MainMenuListener {
     @Override
     public void onExitClicked() {
         Gdx.app.exit();
+    }
+
+    @Override
+    public void onProjectPageClicked() {
+        Gdx.net.openURI(PROJECT_PAGE_URL);
     }
 
     @Override

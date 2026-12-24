@@ -59,6 +59,8 @@ public class EconomyPanel extends UiWindow {
     private final CharArray text;
     private UiWindow shownView;
     private NationalMarket market;
+    private RegionsBuildings regions;
+    private boolean hidingEmptyRegions;
 
     public EconomyPanel(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, EconomyPanelListener listener) {
         super(ui, 1120f, 768f);
@@ -73,33 +75,31 @@ public class EconomyPanel extends UiWindow {
         this.bgEconomyTrade = ui.image(this, economySkin, UiEconomySkin.Drawables.BG_ECONOMY_TRADE, -22f, -5f, UiAnchor.UPPER_LEFT);
         this.economyPaper = ui.image(this, economySkin, UiEconomySkin.Drawables.ECONOMY_PAPER, 38f, 554f, UiAnchor.UPPER_LEFT);
         this.automateCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_AI_TGL, 61f, 75f, UiAnchor.UPPER_LEFT);
+        this.automateCheckbox.setVisible(false);
         this.closeButton = ui.button(this, uiSkin, UiSkin.Styles.Button.CLOSE_BTN, 1035f, 29f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.closeButton, Input.Keys.ESCAPE);
         this.headline = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_30_GLOW_GREEN, 45f, 30f, -1f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.sliderCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_ECO_TRADE_BTN, 809f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.sliderCheckbox, "ECONOMY", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.sliderCheckboxLabel = ui.label(this, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 803f, 75f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.sliderCheckboxLabel = ui.buttonLabel(this.sliderCheckbox, "ECONOMY", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.aiCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 900f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.aiCheckbox, "FINANCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.aiCheckboxLabel = ui.label(this, "FINANCES", FontsSkin.Styles.Label.JOCKEY_16_DARK, 893f, 75f, 80f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.aiCheckboxLabel = ui.buttonLabel(this.aiCheckbox, "FINANCES", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         this.resourceCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_TAB_AI_BTN, 978f, 70f, UiAnchor.UPPER_LEFT);
-        ui.buttonLabel(this.resourceCheckbox, "RESOURCES", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK).setVisible(false);
-        this.resourceCheckboxLabel = ui.label(this, "TRADE", FontsSkin.Styles.Label.JOCKEY_16_DARK, 971f, 75f, 80f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.resourceCheckboxLabel = ui.buttonLabel(this.resourceCheckbox, "TRADE", FontsSkin.Styles.Label.JOCKEY_16_DARK);
         // name_button : GFX_filter_all (sans asset PGF)
         this.dIButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_DI_BTN, 505f, 78f, UiAnchor.UPPER_LEFT);
         this.populationButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_POP_BTN, 575f, 78f, UiAnchor.UPPER_LEFT);
         this.workersButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ICON_WORKFORCE_BTN, 662f, 78f, UiAnchor.UPPER_LEFT);
         this.emptyRegionCheckbox = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_REGIONAL_TGL, 751f, 75f, UiAnchor.UPPER_LEFT);
         this.regionsListbox = ui.list(this, -210f, 108f, 980f, 450f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, rowUi -> new RegionBlock(rowUi, uiCatalog, textFormat, this.drawables, listener, this.collapsedRegions));
-        this.resourceView = ui.add(this, new EconomyResourceView(ui, textFormat, this.drawables, this::showSelectedGood), 784f, 64f, UiAnchor.UPPER_LEFT);
+        this.resourceView = ui.add(this, new EconomyResourceView(ui, uiCatalog, textFormat, this.drawables, listener, this::showSelectedGood), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.resourceView.setVisible(false);
-        this.resourceName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 811f, 105f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 830f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.sliderView = ui.add(this, new EconomySliderView(ui, textFormat), 786f, 64f, UiAnchor.UPPER_LEFT);
+        this.resourceName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 813f, 105f, 150f, 28f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.resourcePrice = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 835f, 105f, 200f, 28f, Align.topRight, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.sliderView = ui.add(this, new EconomySliderView(ui, textFormat, listener), 786f, 64f, UiAnchor.UPPER_LEFT);
         this.sliderView.setVisible(false);
-        this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat), 784f, 64f, UiAnchor.UPPER_LEFT);
+        this.aiView = ui.add(this, new EconomyAiView(ui, uiCatalog, textFormat, listener), 784f, 64f, UiAnchor.UPPER_LEFT);
         this.aiView.setVisible(false);
-        this.factoryInfo = ui.add(this, new FactoryInfo(ui, uiCatalog, this.drawables, listener), 177f, 370f, UiAnchor.UPPER_LEFT);
+        this.factoryInfo = ui.add(this, new FactoryInfo(ui, uiCatalog, textFormat, this.drawables, listener), 177f, 370f, UiAnchor.UPPER_LEFT);
         this.factoryInfo.setVisible(false);
         this.factoryBuild = ui.add(this, new FactoryBuild(ui, uiCatalog, textFormat, this.drawables, listener), -10f, 0f, UiAnchor.UPPER_LEFT);
         this.factoryBuild.setVisible(false);
@@ -108,6 +108,14 @@ public class EconomyPanel extends UiWindow {
         ui.onClick(this.sliderCheckbox, () -> this.selectTab(BUDGET_TAB, this.sliderView, listener));
         ui.onClick(this.aiCheckbox, () -> this.selectTab(FINANCES_TAB, this.aiView, listener));
         ui.onClick(this.resourceCheckbox, () -> this.selectTab(TRADE_TAB, this.resourceView, listener));
+        ui.tooltip(this.dIButton, listener, () -> ui.localise("TIP_SORT_DEVELOPMENT"));
+        ui.tooltip(this.populationButton, listener, () -> ui.localise("TIP_SORT_POPULATION"));
+        ui.tooltip(this.workersButton, listener, () -> ui.localise("TIP_SORT_WORKERS"));
+        ui.tooltip(this.emptyRegionCheckbox, listener, () -> ui.localise(this.hidingEmptyRegions ? "TIP_SHOW_EMPTY" : "TIP_HIDE_EMPTY"));
+        ui.onClick(this.emptyRegionCheckbox, () -> {
+            this.hidingEmptyRegions = !this.hidingEmptyRegions;
+            this.setData(this.regions);
+        });
         ui.onClick(this.dIButton, () -> listener.onSortRegions(SortType.DEVELOPPEMENT_INDEX));
         ui.onClick(this.populationButton, () -> listener.onSortRegions(SortType.POPULATION));
         ui.onClick(this.workersButton, () -> listener.onSortRegions(SortType.WORKFORCE));
@@ -115,10 +123,19 @@ public class EconomyPanel extends UiWindow {
     }
 
     public void setData(RegionsBuildings regions) {
-        int regionCount = regions.regionCount();
-        this.regionsListbox.setRowCount(regionCount);
-        for (int position = 0; position < regionCount; position++) {
-            this.regionsListbox.row(position).bind(regions, position);
+        this.regions = regions;
+        int rows = 0;
+        for (int position = 0; position < regions.regionCount(); position++) {
+            if (this.isListed(regions, position)) {
+                rows++;
+            }
+        }
+        this.regionsListbox.setRowCount(rows);
+        int row = 0;
+        for (int position = 0; position < regions.regionCount(); position++) {
+            if (this.isListed(regions, position)) {
+                this.regionsListbox.row(row++).bind(regions, position);
+            }
         }
     }
 
@@ -157,6 +174,10 @@ public class EconomyPanel extends UiWindow {
     public void clearSelectedBuildingInfoBlock() {
         this.economyPaper.setVisible(false);
         this.factoryInfo.setVisible(false);
+    }
+
+    private boolean isListed(RegionsBuildings regions, int position) {
+        return !this.hidingEmptyRegions || regions.regionBuildingCount(position) + regions.regionSiteCount(position) > 0;
     }
 
     private void selectTab(int tab, UiWindow view, EconomyPanelListener listener) {

@@ -1,6 +1,7 @@
 package com.populaire.projetguerrefroide.ui.view.diplomacy;
 
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -57,6 +58,7 @@ public class DiplomacyPanel extends UiWindow {
     private final Label headline;
     private final Button automateCheckbox;
     private final FlagImage ownCountryFlag;
+    private final TextureRegion ownCountryFlagRegion = new TextureRegion();
     private final Alignment alignment;
     private final UiList<DiplomaticCountryEntry> countryListbox;
     private final Image bgSortDiplo;
@@ -159,7 +161,7 @@ public class DiplomacyPanel extends UiWindow {
         this.countryInfo = ui.add(this, new CountryInfo(ui), 680f, 60f, UiAnchor.UPPER_LEFT);
         this.actionDetails = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_12_GLOW, 730f, 482f, 306f, 170f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.resultLabel = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_12_GLOW, 730f, 660f, 306f, 52f, Align.topLeft, UiAnchor.UPPER_LEFT);
-        this.ownCountryFlag = ui.flag(this, uiSkin, UiSkin.Drawables.MINIMASK, UiSkin.Drawables.MINISHIELD, 63f, 172f, UiAnchor.UPPER_LEFT);
+        this.ownCountryFlag = ui.flag(this, uiSkin, UiSkin.Drawables.DIPLOMACY_FLAG_MASK, UiSkin.Drawables.DIPLOMACY_FLAG_OVERLAY, 65f, 176f, UiAnchor.UPPER_LEFT);
 
         this.ui = ui;
         this.uiCatalog = uiCatalog;
@@ -231,7 +233,10 @@ public class DiplomacyPanel extends UiWindow {
 
     public void bind(DiplomacyDetails details) {
         this.details = details;
-        this.ownCountryFlag.setFlag(this.uiCatalog.flag(details.playerIndex()));
+        TextureRegion flag = this.uiCatalog.flag(details.playerIndex());
+        int cropWidth = Math.round(flag.getRegionHeight() * this.ownCountryFlag.getWidth() / this.ownCountryFlag.getHeight());
+        this.ownCountryFlagRegion.setRegion(flag, (flag.getRegionWidth() - cropWidth) / 2, 0, cropWidth, flag.getRegionHeight());
+        this.ownCountryFlag.setFlag(this.ownCountryFlagRegion);
         this.refreshRows();
         this.refreshCountry();
         this.refreshActions();

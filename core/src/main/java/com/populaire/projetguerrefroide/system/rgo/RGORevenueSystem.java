@@ -47,8 +47,9 @@ public class RGORevenueSystem {
 
         Field<Province> provinceField = iter.field(Province.class, 0);
         Field<ResourceGathering> resourceGatheringField = iter.field(ResourceGathering.class, 1);
-        int workerPopTypeIndex = iter.field(ResourceGatheringType.class, 2).<ResourceGatheringTypeView>getView(0).workerPopTypeIndex();
-
+        ResourceGatheringTypeView rgoType = iter.field(ResourceGatheringType.class, 2).getView(0);
+        int workerPopTypeIndex = rgoType.workerPopTypeIndex();
+        boolean familyFarm = rgoType.familyFarm();
         for(int i = 0; i < iter.count(); i++) {
             ProvinceView province = provinceField.getMutView(i);
             ResourceGatheringMutView resourceGathering = resourceGatheringField.getMutView(i);
@@ -67,7 +68,7 @@ public class RGORevenueSystem {
 
             float wageBill = wageBill(countryMarket, workerPopTypeIndex, countryLaborPolicy.minWageFactor(), resourceGathering.workerAmount());
             double inputs = this.dailyInputCost(resourceGathering, countryMarket);
-            countryMarket.goodRgoCosts(goodIndex, countryMarket.goodRgoCosts(goodIndex) + wageBill + inputs);
+            countryMarket.goodRgoCosts(goodIndex, countryMarket.goodRgoCosts(goodIndex) + (familyFarm ? 0f : wageBill) + inputs);
             countryMarket.goodRgoOutputs(goodIndex, countryMarket.goodRgoOutputs(goodIndex) + resourceGathering.production());
             float wage = (float) Math.min(wageBill, Math.max(0.0, treasury - inputs));
             treasury -= wage;

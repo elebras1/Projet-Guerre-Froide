@@ -13,5 +13,6 @@ public record CountryInvestment(
     @FixedArray(length = OWNER_COUNT) double[] spentToday,
     int sitesInProgress,
     int sitesStarted,
-    int sitesCompleted) {
+    int sitesCompleted,
+    float expansionCredit) {
 }

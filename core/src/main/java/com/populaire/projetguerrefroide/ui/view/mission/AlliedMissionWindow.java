@@ -37,12 +37,12 @@ public class AlliedMissionWindow extends UiWindow {
         this.currentlyAvailable = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 85f, 62f, 80f, 50f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.currentlyAssigned = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, -18f, 62f, 80f, 50f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.cancelAll = ui.button(this, missionSkin, UiMissionSkin.Styles.Button.MISSIONMAP_BUTTON_BTN, 177f, 55f, UiAnchor.UPPER_LEFT);
-        this.cancelAllLabel = ui.label(this, "CANCEL_ALL_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 106f, 60f, 250f, 32f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.cancelAllLabel = ui.buttonLabel(this.cancelAll, "CANCEL_ALL_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE);
         this.start = ui.button(this, missionSkin, UiMissionSkin.Styles.Button.MISSIONMAP_BUTTON_BTN, 177f, 90f, UiAnchor.UPPER_LEFT);
-        this.startMissionLabel = ui.label(this, "START_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 106f, 95f, 250f, 32f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.startMissionLabel = ui.buttonLabel(this.start, "START_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE);
         this.finish = ui.button(this, missionSkin, UiMissionSkin.Styles.Button.MISSIONMAP_BUTTON_BTN, 177f, 125f, UiAnchor.UPPER_LEFT);
-        this.finishLabel = ui.label(this, "DONE_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 106f, 130f, 250f, 32f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.finishLabel = ui.buttonLabel(this.finish, "DONE_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE);
         this.selectAll = ui.button(this, missionSkin, UiMissionSkin.Styles.Button.MISSIONMAP_BUTTON_BTN, 177f, 160f, UiAnchor.UPPER_LEFT);
-        this.selectAllLabel = ui.label(this, "SELECT_ALL_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 106f, 165f, 250f, 32f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.selectAllLabel = ui.buttonLabel(this.selectAll, "SELECT_ALL_MISSION", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE);
     }
 }

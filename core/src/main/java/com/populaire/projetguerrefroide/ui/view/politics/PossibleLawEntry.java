@@ -14,7 +14,7 @@ import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 public class PossibleLawEntry extends UiWindow {
-    private static final float WIDTH = 540f;
+    private static final float WIDTH = 605f;
     private static final float TEXT_X = 14f;
     private static final float TEXT_TOP = 31f;
     private static final float TEXT_WIDTH = WIDTH - TEXT_X - 50f;
@@ -39,14 +39,14 @@ public class PossibleLawEntry extends UiWindow {
         Skin politicsSkin = ui.skin(Skins.UI_POLITICS);
         this.currentIndicator = ui.ninePatch(this, politicsSkin, UiPoliticsSkin.Drawables.BG_SELECTED_LAW, 12, 40, 30, 12, 0f, 0f, WIDTH, MIN_HEIGHT, UiAnchor.UPPER_LEFT);
         this.possibleIndicator = ui.ninePatch(this, politicsSkin, UiPoliticsSkin.Drawables.BG_LAW, 12, 40, 30, 12, 0f, 0f, WIDTH, MIN_HEIGHT, UiAnchor.UPPER_LEFT);
-        this.name = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_PAPER, 62f, 9f, 400f, 20f, Align.top, UiAnchor.UPPER_LEFT);
+        this.name = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_PAPER, 62f, 9f, WIDTH - 124f, 20f, Align.top, UiAnchor.UPPER_LEFT);
         this.description = this.textLabel(FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.effect = this.textLabel(FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.support = this.textLabel(FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.state = this.textLabel(FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.stateStyle = ui.font(FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         this.blockedStyle = ui.font(FontsSkin.Styles.Label.ARIAL12_RED);
-        this.infoButton = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POLICY_INFO_BTN, 531f, 0f, UiAnchor.UPPER_LEFT);
+        this.infoButton = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.POLICY_INFO_BTN, WIDTH - 9f, 0f, UiAnchor.UPPER_LEFT);
         this.selectButton = ui.button(this, politicsSkin, UiPoliticsSkin.Styles.Button.BUTTON_POLITICS_DECISION_BTN, WIDTH - 37f, 32f, UiAnchor.UPPER_LEFT);
         this.infoButton.setVisible(false);
         ui.onClick(this.selectButton, () -> this.onSelect.run());

@@ -24,16 +24,19 @@ public class RegionEntryTitle extends UiWindow {
     private final Button showButton;
     private Runnable onToggle;
 
-    public RegionEntryTitle(UiBuilder ui) {
+    public RegionEntryTitle(UiBuilder ui, EconomyPanelListener listener) {
         super(ui, 720f, 42f);
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
         this.regionBgSmall = ui.image(this, economySkin, UiEconomySkin.Drawables.ECONOMY_REGION_PLATE_SMALL, 260f, 0f, UiAnchor.UPPER_LEFT);
         this.regionName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 270f, 12f, 180f, 22f, Align.topLeft, UiAnchor.UPPER_LEFT);
-        this.dINumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 696f, 12f, 60f, 22f, Align.top, UiAnchor.UPPER_LEFT);
-        this.populationNumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 770f, 12f, 60f, 22f, Align.top, UiAnchor.UPPER_LEFT);
-        this.workersNumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 839f, 12f, 95f, 22f, Align.top, UiAnchor.UPPER_LEFT);
+        this.dINumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 698f, 12f, 70f, 22f, Align.top, UiAnchor.UPPER_LEFT);
+        this.populationNumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 771f, 12f, 70f, 22f, Align.top, UiAnchor.UPPER_LEFT);
+        this.workersNumber = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 844f, 12f, 98f, 22f, Align.top, UiAnchor.UPPER_LEFT);
         this.showButton = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_PLATE_MIN_BTN, 943f, 7f, UiAnchor.UPPER_LEFT);
         ui.onClick(this.showButton, () -> this.onToggle.run());
+        ui.tooltip(this.dINumber, listener, () -> ui.localise("TIP_REGION_DEVELOPMENT"));
+        ui.tooltip(this.populationNumber, listener, () -> ui.localise("TIP_REGION_POPULATION"));
+        ui.tooltip(this.workersNumber, listener, () -> ui.localise("TIP_REGION_WORKERS"));
     }
 
     void setOnToggle(Runnable onToggle) {
@@ -47,6 +50,7 @@ public class RegionEntryTitle extends UiWindow {
     void bind(RegionsBuildings regions, int position, TextFormat textFormat, CharArray text) {
         text.clear();
         this.dINumber.setText(text.append(regions.regionDevelopmentIndex(position)).append('%'));
+        text.clear();
         this.populationNumber.setText(textFormat.compact(text, regions.regionPopulation(position)));
         this.workersNumber.setText(textFormat.compact(text, regions.regionWorkers(position)).append(" (").append(regions.regionWorkerRatio(position)).append("%)"));
     }

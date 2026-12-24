@@ -25,6 +25,9 @@ import com.populaire.projetguerrefroide.ui.widget.UiList;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 public class NewFactoryEntry extends UiWindow {
+    private static final float BAR_X = 100f;
+    private static final float BAR_Y = 2f;
+    private static final float INPUT_X = 112f;
     private final Image newFactoryBg;
     private final Label workforceNumber;
     private final Label costNumber;
@@ -33,11 +36,8 @@ public class NewFactoryEntry extends UiWindow {
     private final NewFactoryResMember newFactoryResOutputListbox;
     private final UiList<NewFactoryCostMember> factoryCostListbox;
     private final Image buildingImage;
-    private final Image band;
+    private final Image highlight;
     private final Label buildingName;
-    private final Drawable evenBand;
-    private final Drawable oddBand;
-    private final Drawable hoverBand;
     private final UiCatalog uiCatalog;
     private final TextFormat textFormat;
     private final EconomyDrawables drawables;
@@ -45,41 +45,41 @@ public class NewFactoryEntry extends UiWindow {
     private int regionIndex;
     private int buildingType;
     private boolean allowed;
-    private boolean odd;
-    private boolean hovered;
+    private BuildableBuildings buildings;
+    private int building;
 
     public NewFactoryEntry(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, EconomyDrawables drawables, EconomyPanelListener listener) {
-        super(ui, 719f, 62f);
+        super(ui, 731f, 70f);
         this.uiCatalog = uiCatalog;
         this.textFormat = textFormat;
         this.drawables = drawables;
         this.text = new CharArray(16);
         this.buildingType = -1;
         Skin economySkin = ui.skin(Skins.UI_ECONOMY);
-        this.newFactoryBg = ui.image(this, economySkin, UiEconomySkin.Drawables.BUILDINGS_BG, 33f, -3f, UiAnchor.UPPER_LEFT);
-        this.workforceNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 446f, 5f, 60f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.costNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GREEN, 545f, 5f, 40f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.dateNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 622f, 5f, 90f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.newFactoryResInputListbox = ui.add(this, new NewFactoryResMember(ui), 108f, 14f, UiAnchor.UPPER_LEFT);
-        this.newFactoryResOutputListbox = ui.add(this, new NewFactoryResMember(ui), 276f, 14f, UiAnchor.UPPER_LEFT);
+        this.newFactoryBg = ui.image(this, economySkin, UiEconomySkin.Drawables.FACTORY_BAR, BAR_X, BAR_Y, UiAnchor.UPPER_LEFT);
+        this.workforceNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 446f, 8f, 77f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.costNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GREEN, 528f, 8f, 94f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.dateNumber = ui.label(this, "000", FontsSkin.Styles.Label.JOCKEY_14_GLOW_BLUE, 628f, 8f, 95f, 28f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.newFactoryResInputListbox = ui.add(this, new NewFactoryResMember(ui), INPUT_X, 19f, UiAnchor.UPPER_LEFT);
+        this.newFactoryResOutputListbox = ui.add(this, new NewFactoryResMember(ui), 344f, 19f, UiAnchor.UPPER_LEFT);
         this.factoryCostListbox = ui.list(this, 426f, 2f, 129f, 33f, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, NewFactoryCostMember::new);
-        this.newFactoryBg.setVisible(false);
         this.factoryCostListbox.setVisible(false);
         Image buildingImage = new Image(drawables.building(-1));
         buildingImage.setScaling(Scaling.fit);
         buildingImage.setSize(64f, 34f);
-        this.buildingImage = ui.add(this, buildingImage, 40f, 14f, UiAnchor.UPPER_LEFT);
+        this.buildingImage = ui.add(this, buildingImage, 35f, 13f, UiAnchor.UPPER_LEFT);
         this.buildingImage.setTouchable(Touchable.disabled);
-        this.evenBand = ui.context().getColorTexturePool().get(Color.rgba8888(1f, 1f, 1f, 0.03f));
-        this.oddBand = ui.context().getColorTexturePool().get(Color.rgba8888(1f, 1f, 1f, 0.07f));
-        this.hoverBand = ui.context().getColorTexturePool().get(Color.rgba8888(0.4f, 0.8f, 1f, 0.16f));
-        Image band = new Image(this.evenBand);
-        band.setSize(680f, 58f);
-        this.band = ui.add(this, band, 36f, 2f, UiAnchor.UPPER_LEFT);
-        this.band.setTouchable(Touchable.disabled);
-        this.band.setZIndex(0);
-        this.buildingName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 108f, 0f, 330f, 16f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        Image frame = new Image(economySkin, UiEconomySkin.Drawables.BUILDING_TEMPLATE);
+        frame.setSize(68f, 36f);
+        ui.add(this, frame, 33f, 12f, UiAnchor.UPPER_LEFT).setTouchable(Touchable.disabled);
+        Image highlight = new Image(ui.context().getColorTexturePool().get(Color.rgba8888(0.4f, 0.8f, 1f, 0.16f)));
+        highlight.setSize(631f, 62f);
+        this.highlight = ui.add(this, highlight, BAR_X, BAR_Y, UiAnchor.UPPER_LEFT);
+        this.highlight.setTouchable(Touchable.disabled);
+        this.highlight.setVisible(false);
+        this.buildingName = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, INPUT_X, 49f, 328f, 16f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.setTouchable(Touchable.enabled);
+        ui.tooltip(this, listener, this::describe);
         ui.onClick(this, () -> {
             if (this.allowed) {
                 listener.onBuildBuildingClicked(this.regionIndex, this.buildingType);
@@ -102,11 +102,11 @@ public class NewFactoryEntry extends UiWindow {
         });
     }
 
-    void bind(BuildableBuildings buildings, int building, boolean odd) {
+    void bind(BuildableBuildings buildings, int building) {
+        this.buildings = buildings;
+        this.building = building;
         this.regionIndex = buildings.regionIndex();
         this.allowed = buildings.allowed();
-        this.odd = odd;
-        this.updateBand();
         int type = buildings.buildingType(building);
         if (type != this.buildingType) {
             this.buildingType = type;
@@ -129,22 +129,31 @@ public class NewFactoryEntry extends UiWindow {
             output.hideSlot(slot);
         }
         this.text.clear();
-        this.workforceNumber.setText(this.text.append(buildings.workforce(building)));
+        this.workforceNumber.setText(this.textFormat.compact(this.text, buildings.workforce(building)));
         this.costNumber.setText(this.textFormat.compact(this.text, Math.round(buildings.cost(building))));
         this.text.clear();
         this.dateNumber.setText(this.text.append(buildings.days(building)));
         this.setColor(1f, 1f, 1f, this.allowed ? 1f : 0.5f);
     }
 
-    private void setHovered(boolean hovered) {
-        this.hovered = hovered;
-        this.updateBand();
+    private String describe() {
+        CharArray out = new CharArray(192);
+        out.append(this.uiCatalog.buildingTypeName(this.buildingType));
+        out.append('\n').append(this.ui.localise("INPUT")).append(" : ");
+        for (int slot = 0; slot < this.buildings.inputCount(this.building); slot++) {
+            if (slot > 0) {
+                out.append(", ");
+            }
+            out.append(this.uiCatalog.goodName(this.buildings.inputGood(this.building, slot)));
+        }
+        out.append('\n').append(this.ui.localise("OUTPUT")).append(" : ").append(this.uiCatalog.goodName(this.buildings.outputGood(this.building)));
+        out.append('\n').append(this.ui.localise("ECO_WORKERS")).append(" : ").append(this.buildings.workforce(this.building));
+        out.append('\n').append(this.ui.localise("CONSTRUCTION_COST")).append(" : ").append(Math.round(this.buildings.cost(this.building)));
+        out.append('\n').append(this.ui.localise("CONSTRUCTION_TIME")).append(" : ").append(this.buildings.days(this.building)).append(' ').append(this.ui.localise("ECO_DAYS"));
+        return out.toString();
     }
 
-    private void updateBand() {
-        Drawable band = this.hovered && this.allowed ? this.hoverBand : this.odd ? this.oddBand : this.evenBand;
-        if (this.band.getDrawable() != band) {
-            this.band.setDrawable(band);
-        }
+    private void setHovered(boolean hovered) {
+        this.highlight.setVisible(hovered && this.allowed);
     }
 }

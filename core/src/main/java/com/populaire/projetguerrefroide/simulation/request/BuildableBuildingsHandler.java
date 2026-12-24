@@ -8,6 +8,7 @@ import com.populaire.projetguerrefroide.protocol.response.BuildableBuildings;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
+import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Flecs;
@@ -69,6 +70,7 @@ public final class BuildableBuildingsHandler extends RequestHandler<BuildableBui
         EntityView country = this.ecsWorld.obtainEntityView(this.countryId);
         CountryProductionPolicyView productionPolicy = country.getView(CountryProductionPolicy.class);
         CountryMarketView market = country.getView(CountryMarket.class);
+        CountryProductionTechnologyView production = country.getView(CountryProductionTechnology.class);
         response.allowed(productionPolicy.stateConstruction() > 0f);
         for (int type = 0; type < this.presentTypes.length; type++) {
             if (this.presentTypes[type] || this.catalog.buildingTypeKind(type) != Catalog.ECONOMY_BUILDING) {
@@ -76,6 +78,9 @@ public final class BuildableBuildingsHandler extends RequestHandler<BuildableBui
             }
             long typeId = this.catalog.buildingTypes().entityId(type);
             EconomyBuildingTypeView buildingType = this.ecsWorld.obtainEntityView(typeId).getView(EconomyBuildingType.class);
+            if (!TechnologyEffectUtils.unlocked(this.ecsConstants, production, buildingType.typeIndex())) {
+                continue;
+            }
             long outputGoodId = buildingType.goodOutputId();
             response.addBuilding(type, outputGoodId == 0 ? -1 : this.catalog.goods().indexOf(outputGoodId), buildingType.workforce(),
                 (float) ConstructionUtils.levelCost(this.ecsWorld, typeId, market), ConstructionUtils.duration(buildingType.time(), productionPolicy));

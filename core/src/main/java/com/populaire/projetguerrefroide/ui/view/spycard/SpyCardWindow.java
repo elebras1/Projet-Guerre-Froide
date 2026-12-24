@@ -33,10 +33,10 @@ public class SpyCardWindow extends UiWindow {
         this.spyPlate = ui.image(this, spycardSkin, UiSpycardSkin.Drawables.BG_SPIES, 0f, 0f, UiAnchor.UPPER_LEFT);
         this.spycardTitle = ui.label(this, "SPYCARD_TITLE", FontsSkin.Styles.Label.JOCKEY_18, 0f, 15f, 548f, 64f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.buy = ui.button(this, spycardSkin, UiSpycardSkin.Styles.Button.SPY_BTN_BLUE_BTN, 111f, 580f, UiAnchor.UPPER_LEFT);
-        this.buyLabel = ui.label(this, "BUY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 57f, 590f, 260f, 64f, Align.top, UiAnchor.UPPER_LEFT);
+        this.buyLabel = ui.buttonLabel(this.buy, "BUY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE);
         this.cancel = ui.button(this, spycardSkin, UiSpycardSkin.Styles.Button.SPY_BTN_RED_BTN, 275f, 580f, UiAnchor.UPPER_LEFT);
         ui.onClick(this.cancel, () -> this.onClose.run());
-        this.cancelLabel = ui.label(this, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED, 218f, 590f, 260f, 64f, Align.top, UiAnchor.UPPER_LEFT);
+        this.cancelLabel = ui.buttonLabel(this.cancel, "CLOSE", FontsSkin.Styles.Label.JOCKEY_16_GLOW_RED);
         this.cardsBox = ui.overlappingBox(this, 16f, 49f, 540f, 600f, 1f, false, UiAnchor.UPPER_LEFT);
         this.cardsBox.setTouchable(Touchable.childrenOnly);
         this.satelliteWindow = ui.add(this, new SatelliteWindow(ui), 0f, 394f, UiAnchor.UPPER_LEFT);

@@ -6,6 +6,7 @@ import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.market.MarketUtils;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.*;
 import static com.populaire.projetguerrefroide.util.ArrayUtils.zeroed;
@@ -22,6 +23,7 @@ public class StrategicStockPlanSystem {
             .with(CountryStrategicStock.class)
             .with(CountryMarket.class)
             .with(CountryBudget.class)
+            .with(CountryCentralBank.class)
             .iter(this::plan);
     }
 
@@ -44,11 +46,12 @@ public class StrategicStockPlanSystem {
         Field<CountryStrategicStock> countryStrategicStockField = iter.field(CountryStrategicStock.class, 0);
         Field<CountryMarket> countryMarketField = iter.field(CountryMarket.class, 1);
         Field<CountryBudget> countryBudgetField = iter.field(CountryBudget.class, 2);
+        Field<CountryCentralBank> countryCentralBankField = iter.field(CountryCentralBank.class, 3);
         for (int i = 0; i < iter.count(); i++) {
             CountryStrategicStockMutView stock = countryStrategicStockField.getMutView(i);
             CountryMarketView countryMarket = countryMarketField.getMutView(i);
             CountryBudgetMutView countryBudget = countryBudgetField.getMutView(i);
-
+            float priceLevel = MarketUtils.priceLevel(countryCentralBankField.getMutView(i));
             double stockValue = 0.0;
             for (int g = 0; g < goodCount; g++) {
                 stock.demandedAmounts(g, 0f);
@@ -74,7 +77,7 @@ public class StrategicStockPlanSystem {
                     continue;
                 }
                 float release = (float) (amount * excessShare);
-                float priceRatio = countryMarket.goodPrices(g) / costs[g];
+                float priceRatio = countryMarket.goodPrices(g) / (costs[g] * priceLevel);
                 boolean shortage = priceRatio >= 1f && countryMarket.goodStocks(g) < this.ecsConstants.goodStockDays()[g] * countryMarket.goodDemandAmounts(g);
                 if (priceRatio > STORAGE_SELL_PRICE_RATIO || shortage) {
                     release = Math.max(release, amount / STORAGE_RELEASE_DAYS);
@@ -96,7 +99,7 @@ public class StrategicStockPlanSystem {
                 if (!strategicStorage.storedGoods(g) || costs[g] <= 0f || stock.plannedReleases(g) > 0f) {
                     continue;
                 }
-                if (countryMarket.goodPrices(g) / costs[g] < STORAGE_BUY_PRICE_RATIO) {
+                if (countryMarket.goodPrices(g) / (costs[g] * priceLevel) < STORAGE_BUY_PRICE_RATIO) {
                     weights[g] = Math.max(0f, countryMarket.goodConsumedAmounts(g) - stock.purchasedAmounts(g)) * costs[g];
                     totalWeight += weights[g];
                 }
