@@ -39,7 +39,7 @@ public class RegionBlock extends UiWindow {
         this.entries = new ObjectList<>();
         this.regionIndex = -1;
         this.shownSlots = -1;
-        this.title = ui.add(this, new RegionEntryTitle(ui), 0f, 0f, UiAnchor.UPPER_LEFT);
+        this.title = ui.add(this, new RegionEntryTitle(ui, listener), 0f, 0f, UiAnchor.UPPER_LEFT);
         this.title.setOnToggle(() -> this.setCollapsed(!this.collapsed));
     }
 
@@ -57,7 +57,7 @@ public class RegionBlock extends UiWindow {
         int count = buildings + sites;
         int slots = count == 0 ? FACTORIES_PER_ROW : (count + FACTORIES_PER_ROW - 1) / FACTORIES_PER_ROW * FACTORIES_PER_ROW;
         while (this.entries.size() < slots) {
-            this.entries.add(new FactoryEntry(this.ui, this.textFormat, this.drawables, this.listener));
+            this.entries.add(new FactoryEntry(this.ui, this.uiCatalog, this.textFormat, this.drawables, this.listener));
         }
         int first = regions.regionBuildingStart(position);
         for (int i = 0; i < buildings; i++) {

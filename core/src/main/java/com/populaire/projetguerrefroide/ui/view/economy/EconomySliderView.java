@@ -1,5 +1,7 @@
 package com.populaire.projetguerrefroide.ui.view.economy;
 
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -64,13 +66,15 @@ public class EconomySliderView extends UiWindow {
     private final UiList<DomesticPanelSlider> slidersListbox;
     private final TextFormat textFormat;
     private final CharArray text;
+    private final Label suppliesLabel;
+    private final Label coverageLabel;
     private final String fundedPrefix;
     private final Drawable suppliesSatisfied;
     private final Drawable suppliesShort;
     private final Label.LabelStyle positiveStyle;
     private final Label.LabelStyle negativeStyle;
 
-    public EconomySliderView(UiBuilder ui, TextFormat textFormat) {
+    public EconomySliderView(UiBuilder ui, TextFormat textFormat, EconomyPanelListener listener) {
         super(ui, 302f, 400f);
         this.textFormat = textFormat;
         this.text = new CharArray(32);
@@ -119,12 +123,33 @@ public class EconomySliderView extends UiWindow {
         this.enableSatBuy.setVisible(false);
         this.suppliesScrollbar.setVisible(false);
         this.fuelIcon.setVisible(false);
-        this.fuelValue.setVisible(false);
         this.fuelScrollbar.setVisible(false);
         this.sliderArrowLeft.setVisible(false);
         this.sliderArrowRight.setVisible(false);
         this.stockAi.setVisible(false);
         this.fundedPrefix = ui.localise("BUDGET_FUNDED");
+        Color paper = new Color(0.64f, 0.68f, 0.66f, 1f);
+        for (float y = 196f; y <= 220f; y += 24f) {
+            Image cover = new Image(ui.context().getColorTexturePool().get(Color.rgba8888(paper)));
+            cover.setSize(116f, 20f);
+            cover.setTouchable(Touchable.disabled);
+            ui.add(this, cover, 32f, y, UiAnchor.UPPER_LEFT);
+        }
+        this.suppliesLabel = ui.label(this, "MILITARY_SUPPLIES", FontsSkin.Styles.Label.JOCKEY_14_DARK, 33f, 199f, 122f, 20f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.coverageLabel = ui.label(this, "SUPPLIES_COVERED", FontsSkin.Styles.Label.JOCKEY_14_DARK, 33f, 224f, 122f, 20f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.explain(listener, this.monthlyIncome, "TIP_INCOME");
+        this.explain(listener, this.taxIncome, "TIP_TAXES");
+        this.explain(listener, this.tariffIncome, "TIP_TARIFFS");
+        this.explain(listener, this.stateProfitIncome, "TIP_STATE_PROFITS");
+        this.explain(listener, this.fixedExpenses, "TIP_FIXED");
+        this.explain(listener, this.natstockpile, "TIP_STOCKPILE");
+        this.explain(listener, this.suppliesLabel, "TIP_SUPPLIES");
+        this.explain(listener, this.coverageLabel, "TIP_SUPPLIES");
+        this.explain(listener, this.militaryUpkeep, "TIP_MILITARY_PAY");
+        this.explain(listener, this.maintenance, "TIP_MAINTENANCE");
+        this.explain(listener, this.budget, "TIP_SERVICES");
+        this.explain(listener, this.spendingCoverage, "TIP_FUNDED");
+        this.explain(listener, this.balance, "TIP_BALANCE");
         this.suppliesSatisfied = economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_AMMO_GREEN);
         this.suppliesShort = economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_AMMO_RED);
         this.positiveStyle = ui.font(FontsSkin.Styles.Label.JOCKEY_16);
@@ -134,6 +159,10 @@ public class EconomySliderView extends UiWindow {
         this.slidersListbox.row(SOCIAL_PROTECTION).setService(economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_REINFORCE), ui.localise("BUDGET_SOCIAL_PROTECTION"));
         this.slidersListbox.row(STATE_CONSUMPTION).setService(economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_PROD), ui.localise("BUDGET_STATE_CONSUMPTION"));
         this.slidersListbox.row(PUBLIC_INVESTMENT).setService(economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_INVEST), ui.localise("BUDGET_PUBLIC_INVESTMENT"));
+        String[] tips = {"TIP_PUBLIC_WAGES", "TIP_SOCIAL", "TIP_PURCHASES", "TIP_INVESTMENT", "TIP_SUBSIDIES"};
+        for (int service = 0; service < PUBLIC_SERVICE_COUNT; service++) {
+            this.slidersListbox.row(service).setTooltip(listener, tips[service]);
+        }
         this.slidersListbox.row(ENTERPRISE_SUPPORT).setService(economySkin.getDrawable(UiEconomySkin.Drawables.ECO_ICON_INDUSTRY), ui.localise("BUDGET_ENTERPRISE_SUPPORT"));
     }
 
@@ -149,6 +178,8 @@ public class EconomySliderView extends UiWindow {
         if (this.suppliesIcon.getDrawable() != supplies) {
             this.suppliesIcon.setDrawable(supplies);
         }
+        this.text.clear();
+        this.fuelValue.setText(this.text.append(Math.round(finances.militarySupplySatisfaction() * 100f)).append('%'));
         this.setMoney(this.militaryUpkeepValue, finances.militaryPay());
         this.setMoney(this.maintenanceValue, finances.maintenance());
         this.setMoney(this.totalBudget, finances.publicServices());
@@ -166,6 +197,10 @@ public class EconomySliderView extends UiWindow {
         if (this.budgetBalance.getStyle() != balanceStyle) {
             this.budgetBalance.setStyle(balanceStyle);
         }
+    }
+
+    private void explain(EconomyPanelListener listener, Label label, String key) {
+        this.ui.tooltip(label, listener, () -> this.ui.localise(key));
     }
 
     private void setMoney(Label label, double value) {

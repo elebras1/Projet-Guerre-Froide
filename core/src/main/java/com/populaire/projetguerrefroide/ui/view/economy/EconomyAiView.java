@@ -88,7 +88,8 @@ public class EconomyAiView extends UiWindow {
         this.installationOptionCheck = ui.button(this, economySkin, UiEconomySkin.Styles.Button.ECO_AIKNOB_TGL, 209f, 245f, UiAnchor.UPPER_LEFT);
         this.treasury = ui.label(this, "TREASURY", FontsSkin.Styles.Label.JOCKEY_16_GLOW_BLUE, 29f, 287f, 300f, 64f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.treasuryValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_16, -49f, 287f, 300f, 64f, Align.topRight, UiAnchor.UPPER_LEFT);
-        this.sitesListbox = ui.list(this, 32f, 478f, 225f, 152f, UiAnchor.UPPER_LEFT, 15f, 0f, 0f, rowUi -> new AiBuildingEntry(rowUi, uiCatalog));
+        this.sitesListbox = ui.list(this, 32f, 478f, 225f, 152f, UiAnchor.UPPER_LEFT, 4f, 0f, 0f, rowUi -> new AiBuildingEntry(rowUi, uiCatalog));
+        this.sitesListbox.setScrollingDisabled(true, false);
         this.factoriesOptionCheck.setVisible(false);
         this.specialOptionCheck.setVisible(false);
         this.nuclearOptionCheck.setVisible(false);
@@ -116,6 +117,17 @@ public class EconomyAiView extends UiWindow {
         this.modernizationCostValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 151f, 430f, 100f, 20f, Align.topRight, UiAnchor.UPPER_LEFT);
         this.modernizationPace = ui.label(this, "PLAN_MODERNIZATION_PACE", FontsSkin.Styles.Label.JOCKEY_14, 32f, 450f, 170f, 20f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.modernizationPaceValue = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 151f, 450f, 100f, 20f, Align.topRight, UiAnchor.UPPER_LEFT);
+        this.explain(listener, this.stateFund, "TIP_STATE_FUND");
+        this.explain(listener, this.privateFund, "TIP_PRIVATE_FUND");
+        this.explain(listener, this.workersFund, "TIP_WORKERS_FUND");
+        this.explain(listener, this.constructionSites, "TIP_SITES");
+        this.explain(listener, this.publicDebt, "TIP_DEBT");
+        this.explain(listener, this.inflation, "TIP_INFLATION");
+        this.explain(listener, this.treasury, "TIP_TREASURY");
+        this.explain(listener, this.industry, "TIP_INDUSTRY");
+        this.explain(listener, this.machines, "TIP_EQUIPMENT");
+        this.explain(listener, this.limit, "TIP_LIMIT");
+        this.explain(listener, this.modernization, "TIP_MODERNIZATION");
         this.effectNow = ui.localise("PLAN_OUTPUT_NOW");
         this.effectLater = ui.localise("PLAN_OUTPUT_LATER");
         ui.onClick(this.modernizationLess, () -> listener.onPlanModernizationChanged(Math.max(0f, this.planModernization - PLAN_MODERNIZATION_STEP)));
@@ -127,7 +139,7 @@ public class EconomyAiView extends UiWindow {
         this.privateFundValue.setText(this.textFormat.compact(this.text, Math.round(finances.privateFund())));
         this.workersFundValue.setText(this.textFormat.compact(this.text, Math.round(finances.workersFund())));
         this.text.clear();
-        this.constructionSitesValue.setText(this.text.append(finances.siteCount()));
+        this.constructionSitesValue.setText(this.text.append(finances.levelCount()));
         this.publicDebtValue.setText(this.textFormat.compact(this.text, Math.round(finances.publicDebt())));
         this.inflationValue.setText(this.textFormat.fixed(this.text, finances.inflation() * 100.0, 1).append('%'));
         this.treasuryValue.setText(this.textFormat.compact(this.text, Math.round(finances.treasury())));
@@ -140,8 +152,12 @@ public class EconomyAiView extends UiWindow {
         int siteCount = finances.siteCount();
         this.sitesListbox.setRowCount(siteCount);
         for (int site = 0; site < siteCount; site++) {
-            this.sitesListbox.row(site).bind(finances.siteType(site), finances.siteRegion(site));
+            this.sitesListbox.row(site).bind(finances.siteType(site), finances.siteRegion(site), finances.siteLevels(site), finances.siteDaysLeft(site));
         }
+    }
+
+    private void explain(EconomyPanelListener listener, Label label, String key) {
+        this.ui.tooltip(label, listener, () -> this.ui.localise(key));
     }
 
     private void bindPlan(StateFinances finances) {

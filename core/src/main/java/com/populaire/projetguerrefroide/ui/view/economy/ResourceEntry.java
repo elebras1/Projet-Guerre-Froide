@@ -1,5 +1,7 @@
 package com.populaire.projetguerrefroide.ui.view.economy;
 
+import com.populaire.projetguerrefroide.ui.UiCatalog;
+import com.populaire.projetguerrefroide.ui.widget.TooltipListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -32,8 +34,14 @@ public class ResourceEntry extends UiWindow {
     private final EconomyDrawables drawables;
     private final CharArray text;
     private int goodIndex;
+    private final UiCatalog uiCatalog;
+    private float production;
+    private float demand;
+    private float price;
+    private float basePriceValue;
+    private float stock;
 
-    public ResourceEntry(UiBuilder ui, TextFormat textFormat, EconomyDrawables drawables, IntConsumer onSelect) {
+    public ResourceEntry(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, EconomyDrawables drawables, TooltipListener listener, IntConsumer onSelect) {
         super(ui, 231f, 48f);
         this.textFormat = textFormat;
         this.drawables = drawables;
@@ -52,6 +60,8 @@ public class ResourceEntry extends UiWindow {
         this.basePrice.setVisible(false);
         this.resourceIcon.setTouchable(Touchable.disabled);
         ui.onClick(this.resourceBg, () -> onSelect.accept(this.goodIndex));
+        this.uiCatalog = uiCatalog;
+        ui.tooltip(this.resourceBg, listener, this::describe);
     }
 
     void bind(NationalMarket market, int position) {
@@ -61,10 +71,31 @@ public class ResourceEntry extends UiWindow {
             Drawable good = this.drawables.good(goodIndex);
             this.resourceIcon.setDrawable(good);
         }
+        this.production = market.production(position);
+        this.demand = market.demand(position);
+        this.price = market.price(position);
+        this.basePriceValue = market.basePrice(position);
+        this.stock = market.stock(position);
         this.supplyNumber.setText(amount(this.textFormat, this.text, market.production(position)));
         this.demandNumber.setText(amount(this.textFormat, this.text, market.demand(position)));
         this.currentPrice.setText(this.textFormat.fixed(this.text, market.price(position), 2));
         this.availableNumber.setText(amount(this.textFormat, this.text, market.stock(position)));
+    }
+
+    private String describe() {
+        CharArray out = new CharArray(128);
+        out.append(this.uiCatalog.goodName(this.goodIndex));
+        this.line(out, "MARKET_PRODUCTION", this.production);
+        this.line(out, "MARKET_DEMAND", this.demand);
+        this.line(out, "MARKET_STOCK", this.stock);
+        this.line(out, "MARKET_PRICE", this.price);
+        this.line(out, "MARKET_BASE_PRICE", this.basePriceValue);
+        return out.toString();
+    }
+
+    private void line(CharArray out, String key, float value) {
+        this.textFormat.fixed(this.text, value, 2);
+        out.append('\n').append(this.ui.localise(key)).append(" : ").append(this.text);
     }
 
     static CharArray amount(TextFormat textFormat, CharArray text, float value) {

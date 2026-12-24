@@ -82,7 +82,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.topBarPresenter = new TopBarPresenter(session, this.uiContext, this, textFormat);
         this.provincePanelPresenter = new ProvincePanelPresenter(session, this.uiContext, this, textFormat);
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
-        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, textFormat);
+        this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, this, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
         this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);

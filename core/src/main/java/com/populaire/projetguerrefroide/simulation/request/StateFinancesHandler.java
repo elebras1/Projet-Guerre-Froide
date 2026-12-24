@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.simulation.request;
 
+import com.github.tommyettinger.ds.LongIntMap;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
@@ -36,6 +37,9 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
     private int[] siteRegions = new int[64];
     private int[] siteDaysLeft = new int[64];
     private int[] siteOrder = new int[64];
+    private int[] groupSites = new int[64];
+    private int[] groupLevels = new int[64];
+    private final LongIntMap groups = new LongIntMap();
 
     public StateFinancesHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
@@ -109,9 +113,10 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
         this.siteCount = 0;
         this.sitesSystem.run();
         this.sortSites();
-        for (int position = 0; position < this.siteCount; position++) {
-            int site = this.siteOrder[position];
-            response.addSite(this.siteTypes[site], this.siteRegions[site]);
+        this.groupSites();
+        for (int group = 0; group < this.groups.size(); group++) {
+            int site = this.groupSites[group];
+            response.addSite(this.siteTypes[site], this.siteRegions[site], this.groupLevels[group], this.siteDaysLeft[site]);
         }
         return true;
     }
@@ -167,10 +172,28 @@ public final class StateFinancesHandler extends RequestHandler<StateFinances> {
         }
     }
 
+    private void groupSites() {
+        this.groups.clear();
+        for (int position = 0; position < this.siteCount; position++) {
+            int site = this.siteOrder[position];
+            long key = (long) this.siteTypes[site] << Integer.SIZE | this.siteRegions[site] & 0xffffffffL;
+            int group = this.groups.getOrDefault(key, -1);
+            if (group < 0) {
+                group = this.groups.size();
+                this.groups.put(key, group);
+                this.groupSites[group] = site;
+                this.groupLevels[group] = 0;
+            }
+            this.groupLevels[group]++;
+        }
+    }
+
     private void fitSites(int size) {
         this.siteTypes = Columns.fit(this.siteTypes, size);
         this.siteRegions = Columns.fit(this.siteRegions, size);
         this.siteDaysLeft = Columns.fit(this.siteDaysLeft, size);
         this.siteOrder = Columns.fit(this.siteOrder, size);
+        this.groupSites = Columns.fit(this.groupSites, size);
+        this.groupLevels = Columns.fit(this.groupLevels, size);
     }
 }

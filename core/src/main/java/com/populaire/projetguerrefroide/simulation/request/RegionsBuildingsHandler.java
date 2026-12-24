@@ -10,7 +10,9 @@ import com.populaire.projetguerrefroide.protocol.response.Columns;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.artisan.ArtisanUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
+import com.populaire.projetguerrefroide.system.technology.ResearchUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.Flecs;
@@ -22,6 +24,7 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     private final FlecsSystem constructionSitesSystem;
     private final FlecsSystem provincesSystem;
     private final FlecsSystem buildingsSystem;
+    private final FlecsSystem regionInstancesSystem;
     private final LongIntMap levelsQueued;
     private final LongIntMap regionSlots;
     private long countryId;
@@ -30,6 +33,10 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     private int[] regionPopulations = new int[64];
     private int[] regionWorkers = new int[64];
     private int[] regionOrder = new int[64];
+    private float[] regionOutputs = new float[64];
+    private float[] regionLiteracies = new float[64];
+    private long[] regionAdults = new long[64];
+    private int[] regionDevelopmentIndexes = new int[64];
     private int[] regionBuildingCounts = new int[64];
     private int[] regionBuildingStarts = new int[64];
     private int buildingCount;
@@ -40,6 +47,9 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     private int[] buildingMaxLevels = new int[512];
     private int[] buildingWorkers = new int[512];
     private float[] buildingProductions = new float[512];
+    private int[] buildingMaxWorkers = new int[512];
+    private int[] buildingOutputGoods = new int[512];
+    private int[] buildingCostIndexes = new int[512];
     private boolean[] buildingSuspended = new boolean[512];
     private int[] buildingOrder = new int[512];
     private int siteCount;
@@ -60,7 +70,14 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         this.provincesSystem = this.ecsWorld.system("RegionsBuildingsProvincesRequest")
             .kind(0)
             .with(Province.class)
+            .with(ResourceGathering.class).optional()
             .iter(this::collectRegions);
+        this.regionInstancesSystem = this.ecsWorld.system("RegionsBuildingsInstancesRequest")
+            .kind(0)
+            .with(RegionInstance.class)
+            .with(RegionDemographics.class)
+            .with(RegionArtisans.class).optional()
+            .iter(this::collectRegionInstances);
         this.buildingsSystem = this.ecsWorld.system("RegionsBuildingsBuildingsRequest")
             .kind(0)
             .with(Building.class)
@@ -81,6 +98,7 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         this.siteCount = 0;
         this.productionPolicy = this.ecsWorld.obtainEntityView(this.countryId).getView(CountryProductionPolicy.class);
         this.provincesSystem.run();
+        this.regionInstancesSystem.run();
         this.constructionSitesSystem.run();
         this.buildingsSystem.run();
 
@@ -108,6 +126,8 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
             this.sortBuildingsById(this.regionBuildingStarts[slot], this.regionBuildingCounts[slot]);
         }
 
+        this.computeDevelopmentIndexes();
+
         int option = params.option();
         SortType sortType = option >= 0 && option < SORT_TYPES.length ? SORT_TYPES[option] : SortType.DEFAULT;
         for (int slot = 0; slot < this.regionCount; slot++) {
@@ -120,12 +140,12 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
             int population = this.regionPopulations[slot];
             int workers = this.regionWorkers[slot];
             int workerRatio = population > 0 ? (int) ((workers * 100.0f) / population) : 0;
-            response.addRegion(this.catalog.regions().indexOf(this.regionIds[slot]), population, workers, workerRatio, 0);
+            response.addRegion(this.catalog.regions().indexOf(this.regionIds[slot]), population, workers, workerRatio, this.regionDevelopmentIndexes[slot]);
             int first = this.regionBuildingStarts[slot];
             for (int i = 0; i < this.regionBuildingCounts[slot]; i++) {
                 int building = this.buildingOrder[first + i];
                 long buildingId = this.buildingIds[building];
-                response.addBuilding(buildingId, this.buildingTypes[building], this.buildingSizes[building], this.buildingMaxLevels[building], this.buildingWorkers[building], this.buildingProductions[building], this.levelsQueued.get(buildingId), this.buildingSuspended[building]);
+                response.addBuilding(buildingId, this.buildingTypes[building], this.buildingSizes[building], this.buildingMaxLevels[building], this.buildingWorkers[building], this.buildingProductions[building], this.levelsQueued.get(buildingId), this.buildingSuspended[building], this.buildingMaxWorkers[building], this.buildingOutputGoods[building]);
             }
             for (int site = 0; site < this.siteCount; site++) {
                 if (this.siteRegionSlots[site] == slot) {
@@ -181,6 +201,9 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
 
     private void collectRegions(Iter iter) {
         Field<Province> provinceField = iter.field(Province.class, 0);
+        boolean gathering = iter.isSet(1);
+        Field<ResourceGathering> resourceGatheringField = gathering ? iter.field(ResourceGathering.class, 1) : null;
+        float[] civilianGoodCosts = this.ecsConstants.civilianGoodCosts();
         for (int i = 0; i < iter.count(); i++) {
             ProvinceView province = provinceField.getMutView(i);
             if (province.ownerId() != this.countryId) {
@@ -194,8 +217,71 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
                 this.regionSlots.put(regionId, slot);
                 this.regionIds[slot] = regionId;
                 this.regionPopulations[slot] = 0;
+                this.regionOutputs[slot] = 0f;
+                this.regionLiteracies[slot] = 0f;
+                this.regionAdults[slot] = 0L;
             }
             this.regionPopulations[slot] += province.adultsAmount();
+            if (gathering) {
+                ResourceGatheringView resourceGathering = resourceGatheringField.getMutView(i);
+                this.regionOutputs[slot] += resourceGathering.production() * civilianGoodCosts[resourceGathering.goodIndex()];
+            }
+        }
+    }
+
+    private void collectRegionInstances(Iter iter) {
+        Field<RegionInstance> regionInstanceField = iter.field(RegionInstance.class, 0);
+        Field<RegionDemographics> regionDemographicsField = iter.field(RegionDemographics.class, 1);
+        boolean crafting = iter.isSet(2);
+        Field<RegionArtisans> regionArtisansField = crafting ? iter.field(RegionArtisans.class, 2) : null;
+        GlobalArtisanCraftsView crafts = ArtisanUtils.crafts(iter.stage(), this.ecsConstants);
+        float[] civilianGoodCosts = this.ecsConstants.civilianGoodCosts();
+        for (int i = 0; i < iter.count(); i++) {
+            RegionInstanceView regionInstance = regionInstanceField.getMutView(i);
+            if (regionInstance.ownerId() != this.countryId) {
+                continue;
+            }
+            int slot = this.regionSlots.get(regionInstance.regionId());
+            if (slot < 0) {
+                continue;
+            }
+            RegionDemographicsView regionDemographics = regionDemographicsField.getMutView(i);
+            this.regionLiteracies[slot] += regionDemographics.literacy();
+            this.regionAdults[slot] += regionDemographics.totalAdults();
+            if (!crafting) {
+                continue;
+            }
+            RegionArtisansView regionArtisans = regionArtisansField.getMutView(i);
+            for (int craft = 0; craft < crafts.count(); craft++) {
+                EconomyBuildingTypeView buildingType = this.ecsWorld.obtainEntityView(crafts.buildingTypeIds(craft)).getView(EconomyBuildingType.class);
+                this.regionOutputs[slot] += regionArtisans.production(craft) * civilianGoodCosts[buildingType.goodOutputIndex()];
+            }
+        }
+    }
+
+    private void computeDevelopmentIndexes() {
+        float[] civilianGoodCosts = this.ecsConstants.civilianGoodCosts();
+        for (int building = 0; building < this.buildingCount; building++) {
+            if (this.buildingOutputGoods[building] >= 0) {
+                this.regionOutputs[this.buildingRegionSlots[building]] += this.buildingProductions[building] * civilianGoodCosts[this.buildingCostIndexes[building]];
+            }
+        }
+        double countryOutput = 0.0;
+        long countryAdults = 0L;
+        for (int slot = 0; slot < this.regionCount; slot++) {
+            countryOutput += this.regionOutputs[slot];
+            countryAdults += this.regionAdults[slot];
+        }
+        float countryRatio = this.ecsWorld.obtainEntityView(this.countryId).<CountryDevelopmentView>getView(CountryDevelopment.class).outputRatio();
+        for (int slot = 0; slot < this.regionCount; slot++) {
+            long adults = this.regionAdults[slot];
+            if (adults <= 0L) {
+                this.regionDevelopmentIndexes[slot] = 0;
+                continue;
+            }
+            double outputRatio = countryOutput > 0.0 ? countryRatio * (this.regionOutputs[slot] / adults) / (countryOutput / countryAdults) : 0.0;
+            float literacy = Math.clamp(this.regionLiteracies[slot] / adults, 0f, 1f);
+            this.regionDevelopmentIndexes[slot] = Math.round(ResearchUtils.developmentIndex(ResearchUtils.outputPosition(outputRatio), literacy) * 100f);
         }
     }
 
@@ -237,7 +323,12 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
             this.buildingWorkers[position] = economyBuilding.primaryWorkerAmount() + economyBuilding.secondaryWorkerAmount();
             this.buildingProductions[position] = economyBuilding.production();
             this.buildingSuspended[position] = buildingEntity.has(suspendedTag) || economyBuilding.suspended();
-            this.buildingMaxLevels[position] = this.ecsWorld.obtainEntityView(typeId).<EconomyBuildingTypeView>getView(EconomyBuildingType.class).maxLevel();
+            EconomyBuildingTypeView buildingType = this.ecsWorld.obtainEntityView(typeId).getView(EconomyBuildingType.class);
+            this.buildingMaxLevels[position] = buildingType.maxLevel();
+            this.buildingMaxWorkers[position] = building.size() * buildingType.workforce();
+            long outputGoodId = buildingType.goodOutputId();
+            this.buildingCostIndexes[position] = buildingType.goodOutputIndex();
+            this.buildingOutputGoods[position] = outputGoodId == 0 ? -1 : this.catalog.goods().indexOf(outputGoodId);
         }
     }
 
@@ -255,7 +346,7 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     }
 
     private void sortRegions(SortType sortType) {
-        if (sortType == SortType.DEFAULT || sortType == SortType.DEVELOPPEMENT_INDEX) {
+        if (sortType == SortType.DEFAULT) {
             return;
         }
         for (int i = 1; i < this.regionCount; i++) {
@@ -271,7 +362,11 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
     }
 
     private int regionKey(int slot, SortType sortType) {
-        return sortType == SortType.POPULATION ? this.regionPopulations[slot] : this.regionWorkers[slot];
+        return switch (sortType) {
+            case DEVELOPPEMENT_INDEX -> this.regionDevelopmentIndexes[slot];
+            case POPULATION -> this.regionPopulations[slot];
+            default -> this.regionWorkers[slot];
+        };
     }
 
     private void fitRegions(int size) {
@@ -279,6 +374,10 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         this.regionPopulations = Columns.fit(this.regionPopulations, size);
         this.regionWorkers = Columns.fit(this.regionWorkers, size);
         this.regionOrder = Columns.fit(this.regionOrder, size);
+        this.regionOutputs = Columns.fit(this.regionOutputs, size);
+        this.regionLiteracies = Columns.fit(this.regionLiteracies, size);
+        this.regionAdults = Columns.fit(this.regionAdults, size);
+        this.regionDevelopmentIndexes = Columns.fit(this.regionDevelopmentIndexes, size);
         this.regionBuildingCounts = Columns.fit(this.regionBuildingCounts, size);
         this.regionBuildingStarts = Columns.fit(this.regionBuildingStarts, size);
     }
@@ -292,6 +391,9 @@ public final class RegionsBuildingsHandler extends RequestHandler<RegionsBuildin
         this.buildingWorkers = Columns.fit(this.buildingWorkers, size);
         this.buildingProductions = Columns.fit(this.buildingProductions, size);
         this.buildingSuspended = Columns.fit(this.buildingSuspended, size);
+        this.buildingMaxWorkers = Columns.fit(this.buildingMaxWorkers, size);
+        this.buildingOutputGoods = Columns.fit(this.buildingOutputGoods, size);
+        this.buildingCostIndexes = Columns.fit(this.buildingCostIndexes, size);
         this.buildingOrder = Columns.fit(this.buildingOrder, size);
     }
 }

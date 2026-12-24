@@ -16,6 +16,7 @@ import com.populaire.projetguerrefroide.protocol.response.BuildingDetails;
 import com.populaire.projetguerrefroide.protocol.response.NationalMarket;
 import com.populaire.projetguerrefroide.protocol.response.RegionsBuildings;
 import com.populaire.projetguerrefroide.protocol.response.StateFinances;
+import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiContext;
 import com.populaire.projetguerrefroide.ui.UiState;
@@ -30,14 +31,16 @@ import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 public class EconomyPanelPresenter extends RequestingPresenter implements EconomyPanelListener {
     private final UiContext uiContext;
     private final TextFormat textFormat;
+    private final GameFlowHandler gameFlowHandler;
     private EconomyPanel economyPanel;
     private RequestWatch<RegionsBuildings> regionsWatch;
     private boolean opening;
 
-    public EconomyPanelPresenter(GameSession session, UiContext uiContext, TextFormat textFormat) {
+    public EconomyPanelPresenter(GameSession session, UiContext uiContext, GameFlowHandler gameFlowHandler, TextFormat textFormat) {
         super(session);
         this.uiContext = uiContext;
         this.textFormat = textFormat;
+        this.gameFlowHandler = gameFlowHandler;
     }
 
     @Override
@@ -183,6 +186,16 @@ public class EconomyPanelPresenter extends RequestingPresenter implements Econom
     @Override
     public void onDemolishBuildingClicked(long buildingId) {
         this.session.channel().send(new DemolishBuildingCommand(buildingId));
+    }
+
+    @Override
+    public void showTooltip(String content) {
+        this.gameFlowHandler.showTooltip(content);
+    }
+
+    @Override
+    public void hideTooltip() {
+        this.gameFlowHandler.hideTooltip();
     }
 
     @Override

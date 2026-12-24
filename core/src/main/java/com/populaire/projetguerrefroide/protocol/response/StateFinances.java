@@ -36,10 +36,14 @@ public final class StateFinances extends Response {
     private double planModernizationCost;
     private int[] siteTypes = new int[32];
     private int[] siteRegions = new int[32];
+    private int[] siteLevels = new int[32];
+    private int[] siteDaysLeft = new int[32];
+    private int levelCount;
     private int siteCount;
 
     public void clear() {
         this.siteCount = 0;
+        this.levelCount = 0;
     }
 
     public void setIncome(double taxes, double tariffs, double stateProfits) {
@@ -91,12 +95,17 @@ public final class StateFinances extends Response {
         this.planModernizationCost = cost;
     }
 
-    public void addSite(int buildingTypeIndex, int regionIndex) {
+    public void addSite(int buildingTypeIndex, int regionIndex, int levels, int daysLeft) {
         int size = this.siteCount + 1;
         this.siteTypes = Columns.fit(this.siteTypes, size);
         this.siteRegions = Columns.fit(this.siteRegions, size);
+        this.siteLevels = Columns.fit(this.siteLevels, size);
+        this.siteDaysLeft = Columns.fit(this.siteDaysLeft, size);
         this.siteTypes[this.siteCount] = buildingTypeIndex;
         this.siteRegions[this.siteCount] = regionIndex;
+        this.siteLevels[this.siteCount] = levels;
+        this.siteDaysLeft[this.siteCount] = daysLeft;
+        this.levelCount += levels;
         this.siteCount++;
     }
 
@@ -238,6 +247,18 @@ public final class StateFinances extends Response {
 
     public double planModernizationCost() {
         return this.planModernizationCost;
+    }
+
+    public int levelCount() {
+        return this.levelCount;
+    }
+
+    public int siteLevels(int site) {
+        return this.siteLevels[site];
+    }
+
+    public int siteDaysLeft(int site) {
+        return this.siteDaysLeft[site];
     }
 
     public int siteCount() {

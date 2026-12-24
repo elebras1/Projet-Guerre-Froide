@@ -11,6 +11,7 @@ import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiEconomySkin;
 import com.populaire.projetguerrefroide.ui.widget.UiAnchor;
+import com.populaire.projetguerrefroide.ui.widget.TooltipListener;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
@@ -35,6 +36,10 @@ public class DomesticPanelSlider extends UiWindow {
         this.sliderIconButton.setDrawable(icon);
         this.sliderIconButton.setScaling(Scaling.fit);
         this.title.setText(title);
+    }
+
+    void setTooltip(TooltipListener listener, String key) {
+        this.ui.tooltip(this, listener, () -> this.ui.localise(key));
     }
 
     void setValue(CharSequence value) {
