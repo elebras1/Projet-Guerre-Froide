@@ -196,7 +196,7 @@ public final class CountryLoader {
             country.set(new CountryCentralBank(new float[GOOD_COUNT], new float[GOOD_COUNT], 0f, 0f, 0f, 0d));
             country.set(new CountryPublicWorks(0f, 0, 0d));
             country.set(new CountryMilitary(new float[GOOD_COUNT], new float[GOOD_COUNT], 0d, 0f, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0f, 0f, 0f, 0f, 0f, 0f, 0f));
-            country.set(new CountryTradePolicy(0f, 0f, new float[TARIFF_CATEGORY_COUNT], new float[TARIFF_CATEGORY_COUNT]));
+            country.set(new CountryTradePolicy(0f, 0f, new float[TARIFF_CATEGORY_COUNT], new float[TARIFF_CATEGORY_COUNT], 1f, 0d));
             country.set(new CountryProfitDistributionPolicy(BASE_CAPITALIST_PROFIT_SHARE, BASE_WORKER_PROFIT_SHARE, BASE_ARISTOCRAT_PROFIT_SHARE, BASE_STATE_PROFIT_SHARE));
             country.set(new CountryLaborPolicy(0f, false, 0f));
             country.set(new CountryProductionPolicy(0f, 0f, 0f, 0f, 0.2f, 0f, 0f, 0f));

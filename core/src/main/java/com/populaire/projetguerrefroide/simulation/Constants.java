@@ -184,6 +184,12 @@ public class Constants {
     public static final float TEACHER_RATIO = 0.0155f;
     public static final double TRADE_ELASTICITY = 5.0;
     public static final double TRADE_COST = 2.0;
+    public static final double MINIMUM_EXPORTABLE_SHARE = 0.25;
+    public static final int ORDER_SCALE_STEPS = 30;
+    public static final double EXCHANGE_ADJUSTMENT_RATE = 0.004;
+    public static final float EXCHANGE_TREND_DAYS = 90f;
+    public static final float MINIMUM_EXCHANGE_FACTOR = 0.4f;
+    public static final float MAXIMUM_EXCHANGE_FACTOR = 2.5f;
     public static final float STORAGE_BUY_PRICE_RATIO = 0.5f;
     public static final float STORAGE_SELL_PRICE_RATIO = 1.5f;
     public static final float STORAGE_BUY_RATE = 0.02f;

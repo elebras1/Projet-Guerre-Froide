@@ -4,6 +4,11 @@ import com.populaire.projetguerrefroide.component.CountryMarketView;
 import com.populaire.projetguerrefroide.component.GlobalMarketMutView;
 import com.populaire.projetguerrefroide.component.GlobalMarketView;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.EXCHANGE_ADJUSTMENT_RATE;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAXIMUM_EXCHANGE_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.MINIMUM_EXCHANGE_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.MINIMUM_EXPORTABLE_SHARE;
+import static com.populaire.projetguerrefroide.simulation.Constants.ORDER_SCALE_STEPS;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_STOCK_ADJUSTMENT_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
 import static com.populaire.projetguerrefroide.simulation.Constants.TRADE_COST;
@@ -18,11 +23,63 @@ public class MarketUtils {
         return floor + Math.max(0f, legalRate - floor) * (1f - Math.clamp(importShare, 0f, 1f));
     }
 
+    public static float exchangeFactor(float exchangeFactor, double balance, double income) {
+        if (income <= 0.0) {
+            return exchangeFactor;
+        }
+        double drift = EXCHANGE_ADJUSTMENT_RATE * Math.clamp(balance / income, -1.0, 1.0);
+        return (float) Math.clamp(exchangeFactor * Math.exp(drift), MINIMUM_EXCHANGE_FACTOR, MAXIMUM_EXCHANGE_FACTOR);
+    }
+
     public static double tradeWeight(float stock, float price, float cost) {
         if (stock <= 0f || price <= 0f) {
             return 0.0;
         }
         return stock * Math.pow((double) price / cost, -TRADE_ELASTICITY);
+    }
+
+    public static double exportableStock(float stock, double homeSales) {
+        return Math.max(MINIMUM_EXPORTABLE_SHARE * stock, stock - Math.max(0.0, homeSales));
+    }
+
+    public static double orderScale(double[] weights, double[] supplies, int count, double foreignDemand) {
+        if (foreignDemand <= 0.0) {
+            return Double.MAX_VALUE;
+        }
+        double low = Double.MAX_VALUE;
+        double high = 0.0;
+        double supply = 0.0;
+        for (int c = 0; c < count; c++) {
+            if (weights[c] > 0.0 && supplies[c] > 0.0) {
+                double scale = weights[c] / supplies[c];
+                low = Math.min(low, scale);
+                high = Math.max(high, scale);
+                supply += supplies[c];
+            }
+        }
+        if (supply <= foreignDemand) {
+            return low;
+        }
+        if (cappedWeight(weights, supplies, count, high) >= high * foreignDemand) {
+            return Double.MAX_VALUE;
+        }
+        for (int s = 0; s < ORDER_SCALE_STEPS; s++) {
+            double middle = Math.sqrt(low * high);
+            if (cappedWeight(weights, supplies, count, middle) >= middle * foreignDemand) {
+                low = middle;
+            } else {
+                high = middle;
+            }
+        }
+        return low;
+    }
+
+    private static double cappedWeight(double[] weights, double[] supplies, int count, double scale) {
+        double total = 0.0;
+        for (int c = 0; c < count; c++) {
+            total += Math.min(weights[c], supplies[c] * scale);
+        }
+        return total;
     }
 
     public static float importShare(double ownWeight, double foreignWeight, float tariff) {
