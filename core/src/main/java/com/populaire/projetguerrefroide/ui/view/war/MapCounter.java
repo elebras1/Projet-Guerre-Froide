@@ -22,6 +22,8 @@ public class MapCounter extends UiWindow {
     public static final float CLOSE_SIZE = 40f;
     public static final float FAR_SIZE = 28f;
     private static final float NUMBER_WIDTH = 22f;
+    private static final float NUMBER_DIGIT_WIDTH = 7f;
+    private static final float NUMBER_PADDING = 8f;
     private static final float NUMBER_HEIGHT = 16f;
     private static final float ACTIVITY_SIZE = 16f;
     private static final Color SELECTED = new Color(0f, 1f, 0f, 1f);
@@ -47,7 +49,7 @@ public class MapCounter extends UiWindow {
     private Runnable onExit;
 
     public MapCounter(UiBuilder ui) {
-        super(ui, CLOSE_SIZE, CLOSE_SIZE);
+        super(ui, 0f, 0f);
         Skin warSkin = ui.skin(Skins.UI_WAR);
         this.closePlate = warSkin.getDrawable(UiWarSkin.Drawables.MAP_COUNTER_PLATE);
         this.farPlate = warSkin.getDrawable(UiWarSkin.Drawables.MAP_COUNTER_PLATE_SMALL);
@@ -104,6 +106,13 @@ public class MapCounter extends UiWindow {
         });
     }
 
+    @Override
+    public void layout() {
+        super.layout();
+        this.number.setX((this.getWidth() - this.number.getWidth()) / 2f);
+        this.count.setX((this.getWidth() - this.count.getWidth()) / 2f);
+    }
+
     public int stack() {
         return this.stack;
     }
@@ -112,16 +121,20 @@ public class MapCounter extends UiWindow {
         return this.stack == stack && this.content == content;
     }
 
-    public void setCounter(int stack, long content, Drawable symbol, int colour, int count, boolean selected, int activity) {
+    public void setCounter(int stack, long content, Drawable symbol, int colour, CharSequence badge, boolean selected, int activity) {
         this.stack = stack;
         this.content = content;
         this.symbol.setDrawable(symbol);
         Color.rgba8888ToColor(this.tint, colour);
         this.plate.setColor(this.tint);
         this.selection.setVisible(selected);
-        this.number.setVisible(count > 1);
-        this.count.setVisible(count > 1);
-        this.count.setText(count);
+        this.number.setVisible(badge.length() > 0);
+        this.count.setVisible(badge.length() > 0);
+        this.count.setText(badge);
+        float width = Math.max(NUMBER_WIDTH, badge.length() * NUMBER_DIGIT_WIDTH + NUMBER_PADDING);
+        this.number.setWidth(width);
+        this.count.setWidth(width);
+        this.invalidate();
         this.activity.setVisible(activity > 0);
         this.activity.setDrawable(this.activities[activity]);
     }

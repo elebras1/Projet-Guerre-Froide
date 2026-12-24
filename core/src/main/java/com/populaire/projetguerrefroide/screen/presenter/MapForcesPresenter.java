@@ -8,9 +8,10 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.utils.CharArray;
-import com.github.tommyettinger.ds.IntIntMap;
+import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.LongIntMap;
+import com.github.tommyettinger.ds.LongList;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
@@ -19,6 +20,7 @@ import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiContext;
 import com.populaire.projetguerrefroide.ui.UiState;
+import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.request.RequestWatch;
 import com.populaire.projetguerrefroide.ui.view.war.MapCounter;
 import com.populaire.projetguerrefroide.ui.view.war.WarDrawables;
@@ -33,21 +35,32 @@ public class MapForcesPresenter extends RequestingPresenter {
     private static final int[] ACTIVITY_RANKS = {0, 2, 5, 3, 1, 4};
     private final UiContext uiContext;
     private final GameFlowHandler gameFlowHandler;
-    private final LongIntMap stackIndexes = new LongIntMap();
-    private final IntIntMap provinceFirstStacks = new IntIntMap();
+    private final LongIntMap groupIndexes = new LongIntMap();
+    private final IntList groupProvinces = new IntList();
+    private final IntList groupCamps = new IntList();
+    private final IntList groupFirstFormations = new IntList();
+    private final IntList groupLastFormations = new IntList();
+    private final FloatList groupMen = new FloatList();
+    private final LongList groupOrder = new LongList();
     private final IntList stackProvinces = new IntList();
+    private final IntList stackCamps = new IntList();
     private final IntList stackCountries = new IntList();
     private final IntList stackCounts = new IntList();
     private final IntList stackLeaders = new IntList();
     private final IntList stackActivities = new IntList();
     private final IntList stackFirstFormations = new IntList();
     private final IntList stackLastFormations = new IntList();
-    private final IntList stackNext = new IntList();
-    private final IntList stackSlots = new IntList();
-    private final IntList stackPeers = new IntList();
+    private final FloatList stackMen = new FloatList();
+    private final FloatList stackOffsets = new FloatList();
+    private final IntList stackFronts = new IntList();
     private final IntList formationNext = new IntList();
     private final ObjectList<MapCounter> counters = new ObjectList<>();
     private final CharArray tooltip = new CharArray(256);
+    private final CharArray badge = new CharArray(16);
+    private final TextFormat textFormat;
+    private int layoutVersion;
+    private int layoutForces = -1;
+    private float layoutZoom;
     private UiBuilder ui;
     private Stage stage;
     private Group layer;
@@ -64,6 +77,7 @@ public class MapForcesPresenter extends RequestingPresenter {
         super(session);
         this.uiContext = uiContext;
         this.gameFlowHandler = gameFlowHandler;
+        this.textFormat = new TextFormat(uiContext.getLocalisation());
     }
 
     @Override
@@ -101,21 +115,22 @@ public class MapForcesPresenter extends RequestingPresenter {
         this.layer.setVisible(true);
         boolean close = this.zoom <= CLOSE_ZOOM;
         float size = close ? MapCounter.CLOSE_SIZE : MapCounter.FAR_SIZE;
+        ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        if (this.layoutForces != this.appliedVersion || this.layoutZoom != this.zoom) {
+            this.group(provinces, close);
+            this.place(provinces, size);
+            this.layoutForces = this.appliedVersion;
+            this.layoutZoom = this.zoom;
+            this.layoutVersion++;
+        }
         float width = this.stage.getWidth();
         float height = this.stage.getHeight();
-        long content = ((long) this.appliedVersion << 32) | (this.session.uiState().formationSelectionVersion() & 0xFFFFFFFFL);
-        ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        long content = ((long) this.layoutVersion << 32) | (this.session.uiState().formationSelectionVersion() & 0xFFFFFFFFL);
         int used = 0;
         for (int stack = 0; stack < this.stackProvinces.size(); stack++) {
             int province = this.stackProvinces.get(stack);
-            float dx = provinces.positionX(province) - this.cameraX;
-            if (dx > WORLD_WIDTH / 2f) {
-                dx -= WORLD_WIDTH;
-            } else if (dx < -WORLD_WIDTH / 2f) {
-                dx += WORLD_WIDTH;
-            }
-            float offset = (this.stackSlots.get(stack) - (this.stackPeers.get(stack) - 1) / 2f) * (size + STACK_GAP);
-            float x = width / 2f + dx / this.worldPerPixelX + offset;
+            float dx = wrap(provinces.positionX(province) - this.cameraX);
+            float x = width / 2f + dx / this.worldPerPixelX + this.stackOffsets.get(stack);
             float y = height / 2f + (provinces.positionY(province) - this.cameraY) / this.worldPerPixelY;
             if (x < -size || x > width + size || y < -size || y > height + size) {
                 continue;
@@ -136,75 +151,140 @@ public class MapForcesPresenter extends RequestingPresenter {
     private void applyForces(MapForces forces) {
         this.forces = forces;
         this.appliedVersion++;
-        this.stackIndexes.clear();
-        this.provinceFirstStacks.clear();
+    }
+
+    private void group(ProvinceTable provinces, boolean close) {
+        this.groupIndexes.clear();
+        this.groupProvinces.clear();
+        this.groupCamps.clear();
+        this.groupFirstFormations.clear();
+        this.groupLastFormations.clear();
+        this.groupMen.clear();
+        this.formationNext.clear();
+        for (int position = 0; position < this.forces.count(); position++) {
+            this.formationNext.add(-1);
+            long key = this.groupKey(provinces, position, close);
+            int group = this.groupIndexes.getOrDefault(key, -1);
+            if (group < 0) {
+                this.groupIndexes.put(key, this.groupProvinces.size());
+                this.groupProvinces.add(this.forces.province(position));
+                this.groupCamps.add(this.forces.camp(position));
+                this.groupFirstFormations.add(position);
+                this.groupLastFormations.add(position);
+                this.groupMen.add(this.forces.men(position));
+                continue;
+            }
+            if (this.forces.men(position) > this.forces.men(this.groupFirstFormations.get(group))) {
+                this.groupProvinces.set(group, this.forces.province(position));
+            }
+            this.formationNext.set(this.groupLastFormations.get(group), position);
+            this.groupLastFormations.set(group, position);
+            this.groupMen.set(group, this.groupMen.get(group) + this.forces.men(position));
+        }
+    }
+
+    private long groupKey(ProvinceTable provinces, int position, boolean close) {
+        long country = this.forces.country(position);
+        if (close) {
+            return ((long) this.forces.province(position) << 32) | country;
+        }
+        int front = this.forces.front(position);
+        if (front != MapForces.NO_FRONT) {
+            return Long.MIN_VALUE | ((long) front << 32) | this.forces.camp(position);
+        }
+        return (1L << 62) | ((long) provinces.regionIndex(this.forces.province(position)) << 32) | country;
+    }
+
+    private void place(ProvinceTable provinces, float size) {
         this.stackProvinces.clear();
+        this.stackCamps.clear();
         this.stackCountries.clear();
         this.stackCounts.clear();
         this.stackLeaders.clear();
         this.stackActivities.clear();
         this.stackFirstFormations.clear();
         this.stackLastFormations.clear();
-        this.stackNext.clear();
-        this.stackSlots.clear();
-        this.stackPeers.clear();
-        this.formationNext.clear();
-        for (int position = 0; position < forces.count(); position++) {
-            int province = forces.province(position);
-            int country = forces.country(position);
-            long key = ((long) province << 32) | (country & 0xFFFFFFFFL);
-            int stack = this.stackIndexes.getOrDefault(key, -1);
-            if (stack < 0) {
-                stack = this.addStack(province, country, position);
-                this.stackIndexes.put(key, stack);
-            } else {
-                this.joinStack(stack, position);
+        this.stackMen.clear();
+        this.stackOffsets.clear();
+        this.stackFronts.clear();
+        this.groupOrder.clear();
+        for (int group = 0; group < this.groupProvinces.size(); group++) {
+            this.groupOrder.add(((long) (Integer.MAX_VALUE - (int) this.groupMen.get(group)) << 32) | group);
+        }
+        this.groupOrder.sort();
+        for (int i = 0; i < this.groupOrder.size(); i++) {
+            int group = (int) this.groupOrder.get(i);
+            int province = this.groupProvinces.get(group);
+            float offset = 0f;
+            int hit = this.overlapping(provinces, province, offset, size);
+            while (hit >= 0 && this.stackCamps.get(hit) != this.groupCamps.get(group)) {
+                offset += this.distance(provinces, province, offset, hit) + size + STACK_GAP;
+                hit = this.overlapping(provinces, province, offset, size);
+            }
+            int stack = hit >= 0 ? hit : this.addStack(group, offset);
+            for (int position = this.groupFirstFormations.get(group); position >= 0; ) {
+                int next = this.formationNext.get(position);
+                this.join(stack, position);
+                position = next;
             }
         }
+    }
+
+    private float distance(ProvinceTable provinces, int province, float offset, int stack) {
+        float dx = wrap(provinces.positionX(this.stackProvinces.get(stack)) - provinces.positionX(province));
+        return dx / this.worldPerPixelX + this.stackOffsets.get(stack) - offset;
+    }
+
+    private int overlapping(ProvinceTable provinces, int province, float offset, float size) {
         for (int stack = 0; stack < this.stackProvinces.size(); stack++) {
-            int province = this.stackProvinces.get(stack);
-            int peers = 0;
-            int slot = 0;
-            for (int other = this.provinceFirstStacks.get(province); other >= 0; other = this.stackNext.get(other)) {
-                if (other == stack) {
-                    slot = peers;
-                }
-                peers++;
+            float dy = (provinces.positionY(this.stackProvinces.get(stack)) - provinces.positionY(province)) / this.worldPerPixelY;
+            if (Math.abs(dy) < size && Math.abs(this.distance(provinces, province, offset, stack)) < size) {
+                return stack;
             }
-            this.stackSlots.set(stack, slot);
-            this.stackPeers.set(stack, peers);
         }
+        return -1;
     }
 
-    private int addStack(int province, int country, int position) {
-        int stack = this.stackProvinces.size();
-        this.stackProvinces.add(province);
-        this.stackCountries.add(country);
-        this.stackCounts.add(1);
-        this.stackLeaders.add(position);
-        this.stackActivities.add(this.forces.activity(position));
-        this.stackFirstFormations.add(position);
-        this.stackLastFormations.add(position);
-        this.formationNext.add(-1);
-        this.stackSlots.add(0);
-        this.stackPeers.add(0);
-        int first = this.provinceFirstStacks.getOrDefault(province, -1);
-        if (first < 0 || this.stackCountries.get(first) > country) {
-            this.stackNext.add(first);
-            this.provinceFirstStacks.put(province, stack);
-            return stack;
+    private static float wrap(float dx) {
+        if (dx > WORLD_WIDTH / 2f) {
+            return dx - WORLD_WIDTH;
         }
-        int previous = first;
-        while (this.stackNext.get(previous) >= 0 && this.stackCountries.get(this.stackNext.get(previous)) < country) {
-            previous = this.stackNext.get(previous);
-        }
-        this.stackNext.add(this.stackNext.get(previous));
-        this.stackNext.set(previous, stack);
-        return stack;
+        return dx < -WORLD_WIDTH / 2f ? dx + WORLD_WIDTH : dx;
     }
 
-    private void joinStack(int stack, int position) {
+    private int addStack(int group, float offset) {
+        int first = this.groupFirstFormations.get(group);
+        this.stackProvinces.add(this.groupProvinces.get(group));
+        this.stackCamps.add(this.groupCamps.get(group));
+        this.stackCountries.add(this.forces.country(first));
+        this.stackCounts.add(0);
+        this.stackLeaders.add(first);
+        this.stackActivities.add(this.forces.activity(first));
+        this.stackFirstFormations.add(-1);
+        this.stackLastFormations.add(-1);
+        this.stackMen.add(0f);
+        this.stackOffsets.add(offset);
+        this.stackFronts.add(0);
+        return this.stackProvinces.size() - 1;
+    }
+
+    private void join(int stack, int position) {
+        this.formationNext.set(position, -1);
+        int last = this.stackLastFormations.get(stack);
+        if (last < 0) {
+            this.stackFirstFormations.set(stack, position);
+        } else {
+            this.formationNext.set(last, position);
+        }
+        this.stackLastFormations.set(stack, position);
         this.stackCounts.set(stack, this.stackCounts.get(stack) + 1);
+        this.stackMen.set(stack, this.stackMen.get(stack) + this.forces.men(position));
+        if (this.zoom > CLOSE_ZOOM && this.forces.front(position) != MapForces.NO_FRONT) {
+            this.stackFronts.set(stack, 1);
+        }
+        if (this.forces.country(position) == this.session.uiState().playerCountry()) {
+            this.stackCountries.set(stack, this.forces.country(position));
+        }
         if (this.forces.priority(position) > this.forces.priority(this.stackLeaders.get(stack))) {
             this.stackLeaders.set(stack, position);
         }
@@ -212,9 +292,6 @@ public class MapForcesPresenter extends RequestingPresenter {
         if (ACTIVITY_RANKS[activity] > ACTIVITY_RANKS[this.stackActivities.get(stack)]) {
             this.stackActivities.set(stack, activity);
         }
-        this.formationNext.add(-1);
-        this.formationNext.set(this.stackLastFormations.get(stack), position);
-        this.stackLastFormations.set(stack, position);
     }
 
     private MapCounter counter(int index) {
@@ -231,30 +308,49 @@ public class MapForcesPresenter extends RequestingPresenter {
 
     private void fill(MapCounter counter, int stack, long content) {
         UiState uiState = this.session.uiState();
+        int own = 0;
         boolean selected = true;
         for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
-            selected &= uiState.formationSelected(this.forces.formationId(position));
+            if (this.forces.country(position) == uiState.playerCountry()) {
+                own++;
+                selected &= uiState.formationSelected(this.forces.formationId(position));
+            }
         }
-        int country = this.stackCountries.get(stack);
+        CharArray badge = this.badge;
+        badge.clear();
+        boolean front = this.stackFronts.get(stack) == 1;
+        if (front) {
+            this.textFormat.appendCompact(badge, Math.round(this.stackMen.get(stack)));
+        } else if (this.stackCounts.get(stack) > 1) {
+            badge.append(this.stackCounts.get(stack));
+        }
         counter.setCounter(stack, content, this.drawables.counter(this.forces.type(this.stackLeaders.get(stack))),
-            this.session.uiCatalog().catalog().countries().color(country), this.stackCounts.get(stack), selected, this.stackActivities.get(stack));
+            this.session.uiCatalog().catalog().countries().color(this.stackCountries.get(stack)), badge, own > 0 && selected, this.stackActivities.get(stack));
     }
 
     private void select(int stack) {
         UiState uiState = this.session.uiState();
-        if (this.stackCountries.get(stack) != uiState.playerCountry()) {
+        int player = uiState.playerCountry();
+        int own = 0;
+        boolean allSelected = true;
+        for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
+            if (this.forces.country(position) == player) {
+                own++;
+                allSelected &= uiState.formationSelected(this.forces.formationId(position));
+            }
+        }
+        if (own == 0) {
             return;
         }
         this.uiContext.getAudioContext().playClick();
         boolean adding = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
-        boolean allSelected = true;
-        for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
-            allSelected &= uiState.formationSelected(this.forces.formationId(position));
-        }
         if (!adding) {
             uiState.clearFormations();
         }
         for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
+            if (this.forces.country(position) != player) {
+                continue;
+            }
             long formationId = this.forces.formationId(position);
             if (adding && allSelected) {
                 uiState.deselectFormation(formationId);
@@ -267,12 +363,60 @@ public class MapForcesPresenter extends RequestingPresenter {
     private void showTooltip(int stack) {
         CharArray tooltip = this.tooltip;
         tooltip.clear();
-        tooltip.append(this.uiContext.getLocalisation().get(this.session.uiCatalog().catalog().countries().nameId(this.stackCountries.get(stack))));
-        for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
-            String nameId = this.forces.nameId(position);
-            tooltip.append('\n').append(this.uiContext.getLocalisation().getOrDefault(nameId, nameId));
+        boolean detailed = this.stackCounts.get(stack) == 1 || this.zoom <= CLOSE_ZOOM && this.singleCountry(stack);
+        if (detailed) {
+            this.appendCountry(tooltip, this.stackCountries.get(stack));
+            for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
+                String nameId = this.forces.nameId(position);
+                tooltip.append('\n').append(this.uiContext.getLocalisation().getOrDefault(nameId, nameId));
+            }
+        } else {
+            for (int position = this.stackFirstFormations.get(stack); position >= 0; position = this.formationNext.get(position)) {
+                if (!this.firstOfCountry(stack, position)) {
+                    continue;
+                }
+                int country = this.forces.country(position);
+                int count = 0;
+                float men = 0f;
+                for (int other = position; other >= 0; other = this.formationNext.get(other)) {
+                    if (this.forces.country(other) == country) {
+                        count++;
+                        men += this.forces.men(other);
+                    }
+                }
+                if (tooltip.length() > 0) {
+                    tooltip.append('\n');
+                }
+                this.appendCountry(tooltip, country);
+                tooltip.append(" : ").append(count).append(' ').append(this.uiContext.getLocalisation().get("WAR_SELECTED_FORMATIONS")).append(", ");
+                this.textFormat.appendCompact(tooltip, Math.round(men));
+                tooltip.append(' ').append(this.uiContext.getLocalisation().get("WAR_MEN"));
+            }
         }
         this.gameFlowHandler.showTooltip(tooltip.toString());
+    }
+
+    private void appendCountry(CharArray tooltip, int country) {
+        tooltip.append(this.uiContext.getLocalisation().get(this.session.uiCatalog().catalog().countries().nameId(country)));
+    }
+
+    private boolean singleCountry(int stack) {
+        int first = this.stackFirstFormations.get(stack);
+        for (int position = first; position >= 0; position = this.formationNext.get(position)) {
+            if (this.forces.country(position) != this.forces.country(first)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean firstOfCountry(int stack, int position) {
+        for (int other = this.stackFirstFormations.get(stack); other != position; other = this.formationNext.get(other)) {
+            if (this.forces.country(other) == this.forces.country(position)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.simulation.request;
 
+import com.github.tommyettinger.ds.LongOrderedSet;
 import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.LongObjectMap;
@@ -40,7 +41,9 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
     private final FlecsSystem formationsSystem;
     private final FlecsSystem battlesSystem;
     private final FlecsSystem frontProvincesSystem;
+    private final FlecsSystem mannedFormationsSystem;
     private final FlecsSystem unitsSystem;
+    private final LongOrderedSet mannedFormations = new LongOrderedSet();
     private final LongIntMap formationPositions = new LongIntMap();
     private final LongObjectMap<String> formationNames = new LongObjectMap<>();
     private final LongObjectMap<String> unitNames = new LongObjectMap<>();
@@ -70,6 +73,10 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             .with(Province.class)
             .with(this.ecsConstants.onFront(), Flecs.Wildcard)
             .iter(this::collectFrontProvinces);
+        this.mannedFormationsSystem = this.ecsWorld.system("MilitaryOverviewMannedFormationsRequest")
+            .kind(0)
+            .with(UnitInstance.class)
+            .iter(this::collectMannedFormations);
         this.unitsSystem = this.ecsWorld.system("MilitaryOverviewUnitsRequest")
             .kind(0)
             .with(UnitInstance.class)
@@ -108,6 +115,8 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         }
         this.battlesSystem.run();
         this.formationPositions.clear();
+        this.mannedFormations.clear();
+        this.mannedFormationsSystem.run();
         this.formationsSystem.run();
         this.unitsSystem.run();
         this.response = null;
@@ -204,10 +213,10 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         long landForceTag = this.ecsConstants.landForceTag();
         for (int i = 0; i < iter.count(); i++) {
             FormationView formation = formationField.getMutView(i);
-            if (formation.countryId() != this.countryId || formation.forceTypeTagId() != landForceTag) {
+            long formationId = iter.entity(i);
+            if (formation.countryId() != this.countryId || formation.forceTypeTagId() != landForceTag || !this.mannedFormations.contains(formationId)) {
                 continue;
             }
-            long formationId = iter.entity(i);
             long provinceId = formation.provinceId();
             String name = this.formationNames.get(formationId);
             if (name == null) {
@@ -275,6 +284,14 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             if (front >= 0) {
                 return front;
             }
+        }
+    }
+
+    private void collectMannedFormations(Iter iter) {
+        Field<UnitInstance> unitField = iter.field(UnitInstance.class, 0);
+        for (int i = 0; i < iter.count(); i++) {
+            UnitInstanceView unit = unitField.getMutView(i);
+            this.mannedFormations.add(unit.formationId());
         }
     }
 
