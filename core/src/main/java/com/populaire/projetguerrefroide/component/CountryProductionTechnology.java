@@ -12,6 +12,7 @@ public record CountryProductionTechnology(
     @FixedArray(length = GOOD_COUNT) float[] rgoProductivities,
     @FixedArray(length = MAX_ECONOMY_BUILDING_TYPES) float[] factoryProductivities,
     @FixedArray(length = MAX_ECONOMY_BUILDING_TYPES) boolean[] advancedRecipes,
+    @FixedArray(length = MAX_ECONOMY_BUILDING_TYPES) boolean[] unlockedBuildings,
     @FixedArray(length = GOOD_COUNT) int[] mechanizationCaps,
     @FixedArray(length = MAX_RGO_MODES) boolean[] rgoModes) {
 }

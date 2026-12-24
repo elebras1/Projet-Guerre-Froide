@@ -75,7 +75,7 @@ public final class TechnologyLoader {
                     }
                     technologyEntity.set(new Modifiers(modifierValues, modifierTagIds));
                 }
-                if (effects != null && (effects.rgoProductivity() != null || effects.factoryProductivity() != null || effects.productionMethods() != null || effects.rgoMechanizationCap() != null)) {
+                if (effects != null && (effects.rgoProductivity() != null || effects.factoryProductivity() != null || effects.productionMethods() != null || effects.unlockBuildings() != null || effects.rgoMechanizationCap() != null)) {
                     technologyEntity.set(this.production(technologyEntry.getKey(), effects));
                 }
                 index++;
@@ -91,12 +91,14 @@ public final class TechnologyLoader {
         int[] factoryTypeIndexes = new int[MAX_TECHNOLOGY_EFFECTS];
         float[] factoryProductivities = new float[MAX_TECHNOLOGY_EFFECTS];
         int[] recipeTypeIndexes = new int[MAX_TECHNOLOGY_EFFECTS];
+        int[] unlockTypeIndexes = new int[MAX_TECHNOLOGY_EFFECTS];
         int[] mechanizationGoodIndexes = new int[MAX_TECHNOLOGY_EFFECTS];
         int[] mechanizationCaps = new int[MAX_TECHNOLOGY_EFFECTS];
         Arrays.fill(mechanizationGoodIndexes, -1);
         Arrays.fill(rgoGoodIndexes, -1);
         Arrays.fill(factoryTypeIndexes, -1);
         Arrays.fill(recipeTypeIndexes, -1);
+        Arrays.fill(unlockTypeIndexes, -1);
         if (effects.rgoProductivity() != null) {
             int slot = 0;
             for (Map.Entry<String, Double> entry : effects.rgoProductivity().entrySet()) {
@@ -132,6 +134,18 @@ public final class TechnologyLoader {
                 slot++;
             }
         }
+        if (effects.unlockBuildings() != null) {
+            int slot = 0;
+            for (String buildingType : effects.unlockBuildings()) {
+                long buildingTypeId = this.ecsWorld.lookup(buildingType);
+                if (buildingTypeId == 0 || !this.ecsWorld.obtainEntityView(buildingTypeId).has(EconomyBuildingType.class)) {
+                    continue;
+                }
+                this.checkSlot(technologyName, slot);
+                unlockTypeIndexes[slot] = this.economyBuildingTypeIndex(technologyName, buildingType);
+                slot++;
+            }
+        }
         if (effects.rgoMechanizationCap() != null) {
             int slot = 0;
             for (Map.Entry<String, Double> entry : effects.rgoMechanizationCap().entrySet()) {
@@ -145,7 +159,7 @@ public final class TechnologyLoader {
                 slot++;
             }
         }
-        return new TechnologyProduction(rgoGoodIndexes, rgoProductivities, factoryTypeIndexes, factoryProductivities, recipeTypeIndexes, mechanizationGoodIndexes, mechanizationCaps);
+        return new TechnologyProduction(rgoGoodIndexes, rgoProductivities, factoryTypeIndexes, factoryProductivities, recipeTypeIndexes, unlockTypeIndexes, mechanizationGoodIndexes, mechanizationCaps);
     }
 
     private int economyBuildingTypeIndex(String technologyName, String buildingType) {

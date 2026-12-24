@@ -12,5 +12,6 @@ public record TechnologyEffectsJson(
     @JsonAttribute(name = "rgo_productivity") Map<String, Double> rgoProductivity,
     @JsonAttribute(name = "factory_productivity") Map<String, Double> factoryProductivity,
     @JsonAttribute(name = "production_methods") List<String> productionMethods,
+    @JsonAttribute(name = "unlock_buildings") List<String> unlockBuildings,
     @JsonAttribute(name = "rgo_mechanization_cap") Map<String, Double> rgoMechanizationCap) {
 }

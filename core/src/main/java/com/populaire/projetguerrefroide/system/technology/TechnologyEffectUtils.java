@@ -27,12 +27,19 @@ public final class TechnologyEffectUtils {
         for (int m = 0; m < mechanizationGoods.length; m++) {
             production.mechanizationCaps(mechanizationGoods[m], production.mechanizationCaps(mechanizationGoods[m]) + mechanizationCaps[m]);
         }
+        for (int unlockType : ecsConstants.technologyUnlockTypes()[technology]) {
+            production.unlockedBuildings(unlockType, true);
+        }
         for (int recipeType : ecsConstants.technologyRecipeTypes()[technology]) {
             production.advancedRecipes(recipeType, true);
         }
         for (int mode : ecsConstants.technologyRgoModes()[technology]) {
             production.rgoModes(mode, true);
         }
+    }
+
+    public static boolean unlocked(EcsConstants ecsConstants, CountryProductionTechnologyView production, int buildingTypeIndex) {
+        return !ecsConstants.lockedBuildingTypes()[buildingTypeIndex] || production.unlockedBuildings(buildingTypeIndex);
     }
 
     public static void applyAcquiredPolicies(EcsConstants ecsConstants, EntityView country) {

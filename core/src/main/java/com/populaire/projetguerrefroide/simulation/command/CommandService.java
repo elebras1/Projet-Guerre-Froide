@@ -13,6 +13,7 @@ import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.construction.ConstructionUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
+import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import io.github.elebras1.flecs.Entity;
@@ -180,6 +181,10 @@ public final class CommandService {
         }
         EntityView country = this.ecsWorld.obtainEntityView(countryId);
         if (country.<CountryProductionPolicyView>getView(CountryProductionPolicy.class).stateConstruction() <= 0f) {
+            return false;
+        }
+        int typeIndex = this.ecsWorld.obtainEntityView(buildingTypeId).<EconomyBuildingTypeView>getView(EconomyBuildingType.class).typeIndex();
+        if (!TechnologyEffectUtils.unlocked(this.ecsConstants, country.getView(CountryProductionTechnology.class), typeIndex)) {
             return false;
         }
         long regionInstanceId = this.playerRegionInstance(regionId, countryId);

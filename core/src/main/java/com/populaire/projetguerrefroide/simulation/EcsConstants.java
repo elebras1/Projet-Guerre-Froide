@@ -39,6 +39,7 @@ import static com.populaire.projetguerrefroide.simulation.Constants.IDEOLOGY_COU
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_MODIFIERS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_RGO_MODE_INPUTS;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_ECONOMY_BUILDING_TYPES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TECHNOLOGIES;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_TECHNOLOGY_EFFECTS;
 import static com.populaire.projetguerrefroide.simulation.Constants.POP_TYPE_COUNT;
@@ -170,6 +171,8 @@ public class EcsConstants {
     private final int[][] technologyFactoryTypes;
     private final float[][] technologyFactoryProductivities;
     private final int[][] technologyRecipeTypes;
+    private final int[][] technologyUnlockTypes;
+    private final boolean[] lockedBuildingTypes;
     private final int[][] technologyMechanizationGoods;
     private final int[][] technologyMechanizationCaps;
     private final int[][] technologyRgoModes;
@@ -277,6 +280,8 @@ public class EcsConstants {
         this.technologyFactoryTypes = new int[MAX_TECHNOLOGIES][0];
         this.technologyFactoryProductivities = new float[MAX_TECHNOLOGIES][0];
         this.technologyRecipeTypes = new int[MAX_TECHNOLOGIES][0];
+        this.technologyUnlockTypes = new int[MAX_TECHNOLOGIES][0];
+        this.lockedBuildingTypes = new boolean[MAX_ECONOMY_BUILDING_TYPES];
         this.technologyMechanizationGoods = new int[MAX_TECHNOLOGIES][0];
         this.technologyMechanizationCaps = new int[MAX_TECHNOLOGIES][0];
         this.technologyRgoModes = new int[MAX_TECHNOLOGIES][0];
@@ -451,11 +456,13 @@ public class EcsConstants {
                 int rgoCount = 0;
                 int factoryCount = 0;
                 int recipeCount = 0;
+                int unlockCount = 0;
                 int[] rgoGoods = new int[MAX_TECHNOLOGY_EFFECTS];
                 float[] rgoProductivities = new float[MAX_TECHNOLOGY_EFFECTS];
                 int[] factoryTypes = new int[MAX_TECHNOLOGY_EFFECTS];
                 float[] factoryProductivities = new float[MAX_TECHNOLOGY_EFFECTS];
                 int[] recipeTypes = new int[MAX_TECHNOLOGY_EFFECTS];
+                int[] unlockTypes = new int[MAX_TECHNOLOGY_EFFECTS];
                 int[] mechanizationGoods = new int[MAX_TECHNOLOGY_EFFECTS];
                 int[] mechanizationCaps = new int[MAX_TECHNOLOGY_EFFECTS];
                 int mechanizationCount = 0;
@@ -475,6 +482,11 @@ public class EcsConstants {
                         mechanizationCaps[mechanizationCount] = production.mechanizationCaps(e);
                         mechanizationCount++;
                     }
+                    if (production.unlockTypeIndexes(e) >= 0) {
+                        unlockTypes[unlockCount] = production.unlockTypeIndexes(e);
+                        this.lockedBuildingTypes[unlockTypes[unlockCount]] = true;
+                        unlockCount++;
+                    }
                     if (production.recipeTypeIndexes(e) >= 0) {
                         recipeTypes[recipeCount] = production.recipeTypeIndexes(e);
                         recipeCount++;
@@ -485,6 +497,7 @@ public class EcsConstants {
                 this.technologyFactoryTypes[index] = Arrays.copyOf(factoryTypes, factoryCount);
                 this.technologyFactoryProductivities[index] = Arrays.copyOf(factoryProductivities, factoryCount);
                 this.technologyRecipeTypes[index] = Arrays.copyOf(recipeTypes, recipeCount);
+                this.technologyUnlockTypes[index] = Arrays.copyOf(unlockTypes, unlockCount);
                 this.technologyMechanizationGoods[index] = Arrays.copyOf(mechanizationGoods, mechanizationCount);
                 this.technologyMechanizationCaps[index] = Arrays.copyOf(mechanizationCaps, mechanizationCount);
             }
@@ -712,6 +725,16 @@ public class EcsConstants {
     public float[][] technologyFactoryProductivities() {
         this.requireGlobals();
         return this.technologyFactoryProductivities;
+    }
+
+    public int[][] technologyUnlockTypes() {
+        this.requireGlobals();
+        return this.technologyUnlockTypes;
+    }
+
+    public boolean[] lockedBuildingTypes() {
+        this.requireGlobals();
+        return this.lockedBuildingTypes;
     }
 
     public int[][] technologyRecipeTypes() {
