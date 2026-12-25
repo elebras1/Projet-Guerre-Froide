@@ -112,6 +112,7 @@ public final class ComponentRegistry {
         ecsWorld.component(ProvinceMilitary.class);
         ecsWorld.component(RegionMilitary.class);
         ecsWorld.component(RegionGuerrilla.class);
+        ecsWorld.component(RegionVolunteers.class);
         ecsWorld.component(WarLedger.class);
         ecsWorld.component(PeaceOffer.class);
         ecsWorld.component(AllyCall.class);

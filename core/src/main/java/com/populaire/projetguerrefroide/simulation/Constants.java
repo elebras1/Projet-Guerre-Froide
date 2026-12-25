@@ -105,6 +105,10 @@ public class Constants {
     public static final String PENSION = "pension";
     public static final String BASIC_PENSION = "basic_pension";
     public static final String CONSCRIPTION = "conscription";
+    public static final String VOLUNTEER_MOBILISATION = "volunteer_mobilisation";
+    public static final String VOLUNTEER_UNIT_TYPE = "irregular";
+    public static final String VOLUNTEER_FORMATION_NAME = "volunteer_army";
+    public static final String VOLUNTEER_UNIT_NAME = "volunteer_regiment";
     public static final String PRODUCTION_MODIFIER = "production_modifier";
     public static final String STORAGE_CAPACITY = "storage_capacity";
     public static final String NAVAL_CAPACITY = "naval_capacity";
@@ -329,6 +333,7 @@ public class Constants {
     public static final float DECISIVE_WAR_SCORE = 50f;
     public static final float MAX_WAR_SUPPORT = 100f;
     public static final float CAPITULATION_WAR_SUPPORT = -100f;
+    public static final int DEFECTION_DAYS = 7;
     public static final int ARMISTICE_STALL_DAYS = 180;
     public static final float ARMISTICE_WAR_SUPPORT = 0f;
     public static final int WAR_SUPPORT_DAYS = 7;

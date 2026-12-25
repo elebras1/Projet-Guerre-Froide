@@ -135,7 +135,7 @@ public final class MapLoader {
 
             province.set(new ProvinceInfrastructure(0f));
             province.set(new ProvinceMilitary(0f, 0, provinceNameId, 0L));
-            province.set(new Routes(this.landProvinceCount++, 0, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES]));
+            province.set(new Routes(this.landProvinceCount++, 0, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES], false));
             province.set(new Province(coreIds, countryOwnerId, countryControllerId, terrainId, 0, 0, 0, childrenAmount, popsAmount, seniorsAmount, cultures.first(), cultures.second(), religions.first(), religions.second()));
             province.set(new ProvinceDemography(childrenPerAdult, 0f, 0f, 0f, 0f));
             province.set(new Demographics(0, 0, 0, 0f, 0f, 0f, 0f, 0f, 0f, new int[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0, 0, 0));
@@ -418,10 +418,16 @@ public final class MapLoader {
         long[] neighborIds = new long[MAX_ROUTES];
         long[] throughIds = new long[MAX_ROUTES];
         int count = 0;
+        boolean coastal = false;
         for (int i = 0; i < adjacencies.provinceIdsLength(); i++) {
             long neighborId = adjacencies.provinceIds(i);
-            if (neighborId != 0 && neighborId != provinceId && this.ecsWorld.obtainEntityView(neighborId).has(Routes.class)) {
+            if (neighborId == 0 || neighborId == provinceId) {
+                continue;
+            }
+            if (this.ecsWorld.obtainEntityView(neighborId).has(Routes.class)) {
                 neighborIds[count++] = neighborId;
+            } else if (this.ecsWorld.obtainEntityView(neighborId).has(this.ecsConstants.seaProvinceTag())) {
+                coastal = true;
             }
         }
         IntList provinceStraits = straitsByProvince.get(Integer.parseInt(name));
@@ -435,6 +441,7 @@ public final class MapLoader {
         double[] origin = this.spherePosition(name);
         RoutesMutView routes = province.getMutView(Routes.class);
         routes.count(count);
+        routes.coastal(coastal);
         for (int k = 0; k < count; k++) {
             EntityView neighbor = this.ecsWorld.obtainEntityView(neighborIds[k]);
             double[] target = this.spherePosition(neighbor.name());

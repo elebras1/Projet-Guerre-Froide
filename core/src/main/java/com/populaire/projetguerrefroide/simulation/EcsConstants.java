@@ -35,6 +35,7 @@ import io.github.elebras1.flecs.World;
 
 import java.util.Arrays;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.VOLUNTEER_UNIT_TYPE;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOVERNMENT_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.IDEOLOGY_COUNT;
@@ -145,6 +146,7 @@ public class EcsConstants {
     private final long onFront;
     private final long warFront;
     private long infantryTag;
+    private long volunteerUnitType;
     private long assaultTag;
     private long specialTag;
     private long supportTag;
@@ -352,6 +354,7 @@ public class EcsConstants {
         this.globalArtisanCrafts = ecsWorld.lookup(GLOBAL_ARTISAN_CRAFTS);
         this.economyCalendar = ecsWorld.lookup(ECONOMY_CALENDAR);
         this.eventSettings = ecsWorld.lookup(EVENT_SETTINGS);
+        this.volunteerUnitType = ecsWorld.lookup(VOLUNTEER_UNIT_TYPE);
         this.infantryTag = ecsWorld.lookup(UNIT_TYPE_INFANTRY);
         this.assaultTag = ecsWorld.lookup(UNIT_TYPE_ASSAULT);
         this.specialTag = ecsWorld.lookup(UNIT_TYPE_SPECIAL);
@@ -1030,6 +1033,10 @@ public class EcsConstants {
 
     public long rebels() {
         return this.rebels;
+    }
+
+    public long volunteerUnitType() {
+        return this.volunteerUnitType;
     }
 
     public long infantryTag() {

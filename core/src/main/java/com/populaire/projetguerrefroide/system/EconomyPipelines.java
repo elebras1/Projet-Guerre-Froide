@@ -405,6 +405,7 @@ public class EconomyPipelines {
         new RegionMilitaryInitializationSystem(ecsWorld, phaseInit);
         new FormationStrengthResetSystem(ecsWorld, phaseInit, true);
         new FormationStrengthSystem(ecsWorld, phaseInit, true);
+        new VolunteerMobilisationSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationStrengthResetSystem(ecsWorld, phaseWar, false);
         new FormationStrengthSystem(ecsWorld, phaseWar, false);
         new FormationDisbandSystem(ecsWorld, phaseWar);
@@ -422,6 +423,7 @@ public class EconomyPipelines {
         new FormationArrivalSystem(ecsWorld, this.ecsConstants, phaseWar);
         new RebelRetakeSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationDisplacementSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new FormationDefectionSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontStrengthResetSystem(ecsWorld, phaseWar);
         new FrontStrengthSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontAdvanceSystem(ecsWorld, phaseWar);

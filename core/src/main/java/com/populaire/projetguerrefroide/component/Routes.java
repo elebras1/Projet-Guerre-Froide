@@ -13,5 +13,5 @@ public record Routes(
     @FixedArray(length = MAX_ROUTES) long[] provinceIds,
     @FixedArray(length = MAX_ROUTES) int[] provinceIndexes,
     @FixedArray(length = MAX_ROUTES) float[] distances,
-    @FixedArray(length = MAX_ROUTES) long[] throughIds) {
+    @FixedArray(length = MAX_ROUTES) long[] throughIds, boolean coastal) {
 }

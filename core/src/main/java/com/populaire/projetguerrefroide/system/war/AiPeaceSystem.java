@@ -42,22 +42,20 @@ public class AiPeaceSystem {
         for (int i = 0; i < iter.count(); i++) {
             long warId = iter.entity(i);
             WarMutView war = warField.getMutView(i);
-            if (WarUtils.civilWar(war)) {
-                continue;
-            }
+            boolean civilWar = WarUtils.civilWar(war);
             long attackerId = war.attackerId();
             long defenderId = war.defenderId();
             boolean attackerPlayer = WarUtils.player(world, this.ecsConstants, attackerId);
             boolean defenderPlayer = WarUtils.player(world, this.ecsConstants, defenderId);
-            if (!attackerPlayer && WarUtils.goal(war.goalType()) != WarGoal.STATUS_QUO && WarUtils.goalCovered(war, today)) {
+            if (!civilWar && !attackerPlayer && WarUtils.goal(war.goalType()) != WarGoal.STATUS_QUO && WarUtils.goalCovered(war, today)) {
                 this.conclude(world, warId, war, attackerId, war.goalType(), war.goalSubjectId(), defenderPlayer, today);
             } else if (today - war.frontDay() >= ARMISTICE_STALL_DAYS && !(attackerPlayer && defenderPlayer)
                 && (attackerPlayer || WarUtils.armisticeAccepted(world, attackerId)) && (defenderPlayer || WarUtils.armisticeAccepted(world, defenderId))) {
                 this.conclude(world, warId, war, attackerPlayer ? defenderId : attackerId, WarGoal.ARMISTICE.ordinal(), 0L, attackerPlayer || defenderPlayer, today);
-            } else if (!attackerPlayer && WarUtils.whitePeaceWanted(war, WarUtils.ATTACKER, today)
+            } else if (!civilWar && !attackerPlayer && WarUtils.whitePeaceWanted(war, WarUtils.ATTACKER, today)
                 && (defenderPlayer || WarUtils.whitePeaceAccepted(war, WarUtils.DEFENDER, today))) {
                 this.conclude(world, warId, war, attackerId, WarGoal.STATUS_QUO.ordinal(), 0L, defenderPlayer, today);
-            } else if (!defenderPlayer && WarUtils.whitePeaceWanted(war, WarUtils.DEFENDER, today)
+            } else if (!civilWar && !defenderPlayer && WarUtils.whitePeaceWanted(war, WarUtils.DEFENDER, today)
                 && (attackerPlayer || WarUtils.whitePeaceAccepted(war, WarUtils.ATTACKER, today))) {
                 this.conclude(world, warId, war, defenderId, WarGoal.STATUS_QUO.ordinal(), 0L, attackerPlayer, today);
             }

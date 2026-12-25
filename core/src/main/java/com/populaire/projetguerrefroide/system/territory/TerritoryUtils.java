@@ -4,6 +4,7 @@ import com.populaire.projetguerrefroide.component.ProvinceTransfer;
 import com.populaire.projetguerrefroide.component.RegionArtisans;
 import com.populaire.projetguerrefroide.component.RegionDemographics;
 import com.populaire.projetguerrefroide.component.RegionInstance;
+import com.populaire.projetguerrefroide.component.RegionVolunteers;
 import com.populaire.projetguerrefroide.component.RegionInstanceIncome;
 import com.populaire.projetguerrefroide.component.RegionMilitary;
 import com.populaire.projetguerrefroide.component.RegionSpecialBuildings;
@@ -28,6 +29,7 @@ public final class TerritoryUtils {
         EntityView regionInstance = world.obtainEntityView(regionInstanceId);
         if (!regionInstance.has(RegionInstance.class)) {
             regionInstance.set(new RegionInstance(regionId, ownerId, new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 1f, 0f, 0f, 0));
+            regionInstance.set(new RegionVolunteers(0f, 0L));
             regionInstance.set(new RegionInstanceIncome(new float[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new int[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], new float[POP_TYPE_COUNT], 0f, 0f, 0f, 0f, 0f, 0f, 0, new float[POP_TYPE_COUNT], 0f, 0f));
             regionInstance.set(new RegionSpecialBuildings(0f, 0f));
             regionInstance.set(new RegionMilitary(0));

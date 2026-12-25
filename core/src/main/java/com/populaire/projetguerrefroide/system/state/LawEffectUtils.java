@@ -78,6 +78,7 @@ public final class LawEffectUtils {
                     case PENSION -> budgetPolicy.pensionRate(budgetPolicy.pensionRate() + modifierValue);
                     case BASIC_PENSION -> budgetPolicy.basicPensionRate(budgetPolicy.basicPensionRate() + modifierValue);
                     case CONSCRIPTION -> budgetPolicy.conscriptionRate(budgetPolicy.conscriptionRate() + modifierValue);
+                    case VOLUNTEER_MOBILISATION -> budgetPolicy.volunteerMobilisation(budgetPolicy.volunteerMobilisation() + modifierValue);
                 }
             }
         }
@@ -144,6 +145,7 @@ public final class LawEffectUtils {
                     case PENSION -> budgetPolicy.pensionRate(overrideValue);
                     case BASIC_PENSION -> budgetPolicy.basicPensionRate(overrideValue);
                     case CONSCRIPTION -> budgetPolicy.conscriptionRate(overrideValue);
+                    case VOLUNTEER_MOBILISATION -> budgetPolicy.volunteerMobilisation(overrideValue);
                 }
             }
         }
@@ -172,6 +174,7 @@ public final class LawEffectUtils {
         budgetPolicy.pensionRate(Math.max(0f, budgetPolicy.pensionRate()));
         budgetPolicy.basicPensionRate(Math.max(0f, budgetPolicy.basicPensionRate()));
         budgetPolicy.conscriptionRate(Math.clamp(budgetPolicy.conscriptionRate(), 0f, 1f));
+        budgetPolicy.volunteerMobilisation(Math.clamp(budgetPolicy.volunteerMobilisation(), 0f, 1f));
     }
 
     public static void recompute(World world, EcsConstants ecsConstants, long countryId) {
@@ -201,6 +204,7 @@ public final class LawEffectUtils {
         budgetPolicy.pensionRate(0f);
         budgetPolicy.basicPensionRate(0f);
         budgetPolicy.conscriptionRate(0f);
+        budgetPolicy.volunteerMobilisation(0f);
         educationPolicy.educationSpendingRate(0f);
         educationPolicy.educationEfficiency(0f);
         educationPolicy.researchEfficiency(0f);
