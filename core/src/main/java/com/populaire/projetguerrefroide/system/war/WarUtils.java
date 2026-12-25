@@ -1,5 +1,9 @@
 package com.populaire.projetguerrefroide.system.war;
 
+import com.populaire.projetguerrefroide.component.CountryMilitary;
+import com.populaire.projetguerrefroide.component.CountryMilitaryView;
+import com.populaire.projetguerrefroide.component.WarFleetsView;
+import com.populaire.projetguerrefroide.component.WarFleets;
 import com.populaire.projetguerrefroide.component.CountryWarSupport;
 import com.populaire.projetguerrefroide.component.CountryWarSupportView;
 import com.populaire.projetguerrefroide.component.AllyCall;
@@ -222,6 +226,7 @@ public final class WarUtils {
             case LIBERATE, CEDE_CORES, CIVIL_WAR -> MAX_WAR_SCORE;
         };
         world.obtainEntityView(warId).set(new War(attackerId, defenderId, startDay, startDay, 0f, 0f, 0, goal.ordinal(), defenderId, subjectId, 0f, cost, 0L, 0f, 0f, 0f, 0f, 0f, 0f, nameId));
+        world.obtainEntityView(warId).set(new WarFleets(false, false));
         return warId;
     }
 
@@ -324,6 +329,23 @@ public final class WarUtils {
 
     public static boolean armisticeAccepted(World world, long countryId) {
         return world.obtainEntityView(countryId).<CountryWarSupportView>getView(CountryWarSupport.class).value() < ARMISTICE_WAR_SUPPORT;
+    }
+
+    public static boolean canShip(World world, EcsConstants ecsConstants, long countryId) {
+        if (world.obtainEntityView(countryId).<CountryMilitaryView>getView(CountryMilitary.class).navalLoad() > 0f) {
+            return true;
+        }
+        for (int i = 0; ; i++) {
+            long warId = war(world, ecsConstants, countryId, i);
+            if (warId == 0) {
+                return false;
+            }
+            int side = side(world, ecsConstants, countryId, warId);
+            WarFleetsView fleets = world.obtainEntityView(warId).getView(WarFleets.class);
+            if (side == ATTACKER ? fleets.attacker() : fleets.defender()) {
+                return true;
+            }
+        }
     }
 
     public static boolean civilWar(WarView war) {

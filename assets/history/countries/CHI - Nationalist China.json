@@ -6553,7 +6553,51 @@
             ]
         }
     ],
-    "navies": [],
+    "navies": [
+        {
+            "name_id": "CHI_N1",
+            "province": 13186,
+            "base": 13186,
+            "ships": [
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S1"
+                },
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S2"
+                },
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S3"
+                },
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S4"
+                },
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S5"
+                },
+                {
+                    "type": "corvette",
+                    "strength": 1.0,
+                    "experience": 0.0,
+                    "name_id": "CHI_S6"
+                }
+            ]
+        }
+    ],
     "air_wings": [
         {
             "type": "multirole_fighter",

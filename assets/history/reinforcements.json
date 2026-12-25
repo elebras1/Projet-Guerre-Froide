@@ -1457,5 +1457,64 @@
                 ]
             }
         ]
-    }
+    },
+  "CHI_1946_returned_fleet": {
+    "navies": [
+      {
+        "name_id": "CHI_N2",
+        "province": 13186,
+        "base": 13186,
+        "ships": [
+          {
+            "type": "frigate",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S7"
+          },
+          {
+            "type": "frigate",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S8"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S9"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S10"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S11"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S12"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S13"
+          },
+          {
+            "type": "corvette",
+            "strength": 1.0,
+            "experience": 0.0,
+            "name_id": "CHI_S14"
+          }
+        ]
+      }
+    ]
+  }
 }

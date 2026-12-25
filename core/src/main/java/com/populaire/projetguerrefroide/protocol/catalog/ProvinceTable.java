@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.protocol.catalog;
 
+import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.IntIntMap;
 import com.github.tommyettinger.ds.IntLongMap;
 
@@ -18,8 +19,14 @@ public final class ProvinceTable {
     private final IntIntMap indexByColor;
     private final IntLongMap buildingPositions;
     private final int buildingTypeCount;
+    private final LongIntMap seaIndexes;
+    private final int[] seaPositionsX;
+    private final int[] seaPositionsY;
 
-    public ProvinceTable(NamedTable names, int[] regionIndexes, int[] terrainIndexes, int[] resourceGoodIndexes, int[] positionsX, int[] positionsY, int[] borderStarts, int[] borderEnds, int[] adjacencyStarts, int[] adjacencies, IntLongMap buildingPositions, int buildingTypeCount) {
+    public ProvinceTable(NamedTable names, int[] regionIndexes, int[] terrainIndexes, int[] resourceGoodIndexes, int[] positionsX, int[] positionsY, int[] borderStarts, int[] borderEnds, int[] adjacencyStarts, int[] adjacencies, IntLongMap buildingPositions, int buildingTypeCount, LongIntMap seaIndexes, int[] seaPositionsX, int[] seaPositionsY) {
+        this.seaIndexes = seaIndexes;
+        this.seaPositionsX = seaPositionsX;
+        this.seaPositionsY = seaPositionsY;
         this.names = names;
         this.regionIndexes = regionIndexes;
         this.terrainIndexes = terrainIndexes;
@@ -59,6 +66,11 @@ public final class ProvinceTable {
         return this.names.indexOf(entityId);
     }
 
+    public int routeIndexOf(long entityId) {
+        int index = this.names.indexOf(entityId);
+        return index >= 0 ? index : this.names.size() + this.seaIndexes.get(entityId);
+    }
+
     public int indexOfColor(int color) {
         return this.indexByColor.get(color);
     }
@@ -76,11 +88,11 @@ public final class ProvinceTable {
     }
 
     public int positionX(int index) {
-        return this.positionsX[index];
+        return index < this.names.size() ? this.positionsX[index] : this.seaPositionsX[index - this.names.size()];
     }
 
     public int positionY(int index) {
-        return this.positionsY[index];
+        return index < this.names.size() ? this.positionsY[index] : this.seaPositionsY[index - this.names.size()];
     }
 
     public int borderStart(int index) {

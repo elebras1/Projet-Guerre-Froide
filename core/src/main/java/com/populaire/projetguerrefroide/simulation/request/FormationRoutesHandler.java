@@ -146,7 +146,7 @@ public final class FormationRoutesHandler extends RequestHandler<FormationRoutes
         }
         this.current.begin(formationId, goalId, advancing);
         for (int i = 0; i < this.provinceIds.size(); i++) {
-            this.current.addProvince(this.catalog.provinces().indexOf(this.provinceIds.get(i)));
+            this.current.addProvince(this.catalog.provinces().routeIndexOf(this.provinceIds.get(i)));
         }
         this.current.end(days, province ? arrivalDay : this.today + days, this.today);
     }

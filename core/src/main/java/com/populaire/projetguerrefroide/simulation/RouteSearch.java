@@ -2,6 +2,8 @@ package com.populaire.projetguerrefroide.simulation;
 
 import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.LongList;
+import com.populaire.projetguerrefroide.component.SeaRoutes;
+import com.populaire.projetguerrefroide.component.SeaRoutesView;
 import com.populaire.projetguerrefroide.component.CountryRebellion;
 import com.populaire.projetguerrefroide.component.CountryRebellionView;
 import com.populaire.projetguerrefroide.component.FormationStrength;
@@ -16,6 +18,8 @@ import com.populaire.projetguerrefroide.component.RoutesView;
 import com.populaire.projetguerrefroide.component.Terrain;
 import com.populaire.projetguerrefroide.component.TerrainView;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
+import static com.populaire.projetguerrefroide.simulation.Constants.SEA_CONVOY_DISTANCE_PER_DAY;
+import static com.populaire.projetguerrefroide.simulation.Constants.SEA_EMBARK_STRENGTH_PER_PORT_LEVEL;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
@@ -28,6 +32,10 @@ public final class RouteSearch {
     private int[] heapPositions = new int[0];
     private int[] previous = new int[0];
     private long[] nodeIds = new long[0];
+    private int[] boardingDays = new int[0];
+    private int landCount;
+    private boolean shipping;
+    private float[] seaDistances = new float[0];
     private int heapSize;
     private int stamp;
     private int reached;
@@ -39,7 +47,8 @@ public final class RouteSearch {
     }
 
     public void prepare(World world) {
-        int provinceCount = world.count(Routes.class);
+        this.landCount = world.count(Routes.class);
+        int provinceCount = this.landCount + world.count(SeaRoutes.class);
         if (this.days.length == provinceCount) {
             return;
         }
@@ -49,6 +58,8 @@ public final class RouteSearch {
         this.heapPositions = new int[provinceCount];
         this.previous = new int[provinceCount];
         this.nodeIds = new long[provinceCount];
+        this.boardingDays = new int[provinceCount];
+        this.seaDistances = new float[provinceCount];
     }
 
     public int search(World world, long countryId, long fromId, long targetId, long formationId, boolean guerrilla) {
@@ -81,6 +92,7 @@ public final class RouteSearch {
         this.stamp++;
         this.heapSize = 0;
         this.accesses.clear();
+        this.shipping = WarUtils.canShip(world, this.ecsConstants, countryId);
         boolean front = world.obtainEntityView(targetId).has(Front.class);
         CountryRebellionView rebellion = world.obtainEntityView(countryId).getView(CountryRebellion.class);
         boolean rebels = !front && !guerrilla && rebellion.provinces() > 0 && rebellion.regionId() == targetId;
@@ -90,6 +102,10 @@ public final class RouteSearch {
         while (this.heapSize > 0) {
             int current = this.pop();
             long currentId = this.nodeIds[current];
+            if (current >= this.landCount) {
+                this.sail(world, countryId, current, currentId);
+                continue;
+            }
             if (this.reached(world, countryId, currentId, targetId, front, rebels, guerrilla)) {
                 this.reachedId = currentId;
                 this.reached = current;
@@ -118,17 +134,61 @@ public final class RouteSearch {
                 }
                 float speed = world.obtainEntityView(formationId).<FormationStrengthView>getView(FormationStrength.class).speeds(terrain);
                 int nextDays = currentDays + WarUtils.stepDays(distance, speed, infrastructure);
-                if (this.stamps[next] != this.stamp) {
-                    this.visit(next, nextId, nextDays, current);
-                    this.push(next);
-                } else if (nextDays < this.days[next]) {
-                    this.days[next] = nextDays;
-                    this.previous[next] = current;
-                    this.siftUp(this.heapPositions[next]);
-                }
+                this.relax(next, nextId, nextDays, current, 0, 0f);
             }
+            this.embark(world, countryId, current, currentId, formationId);
         }
         return WarUtils.UNREACHABLE;
+    }
+
+    private void embark(World world, long countryId, int current, long currentId, long formationId) {
+        EntityView province = world.obtainEntityView(currentId);
+        int portLevel = province.<ProvinceMilitaryView>getView(ProvinceMilitary.class).portLevel();
+        if (!this.shipping || portLevel <= 0 || !province.has(SeaRoutes.class) || !this.safePort(world, countryId, currentId)) {
+            return;
+        }
+        float strength = world.obtainEntityView(formationId).<FormationStrengthView>getView(FormationStrength.class).strength();
+        int boarded = this.days[current] + Math.max(1, (int) Math.ceil(strength / (portLevel * SEA_EMBARK_STRENGTH_PER_PORT_LEVEL)));
+        SeaRoutesView routes = world.obtainEntityView(currentId).getView(SeaRoutes.class);
+        for (int k = 0; k < routes.count(); k++) {
+            float distance = routes.distances(k);
+            this.relax(routes.provinceIndexes(k), routes.provinceIds(k), boarded + (int) Math.ceil(distance / SEA_CONVOY_DISTANCE_PER_DAY), current, boarded, distance);
+        }
+    }
+
+    private void sail(World world, long countryId, int current, long currentId) {
+        int boarded = this.boardingDays[current];
+        SeaRoutesView routes = world.obtainEntityView(currentId).getView(SeaRoutes.class);
+        for (int k = 0; k < routes.count(); k++) {
+            long nextId = routes.provinceIds(k);
+            int next = routes.provinceIndexes(k);
+            float distance = this.seaDistances[current] + routes.distances(k);
+            if (next < this.landCount
+                && (world.obtainEntityView(nextId).<ProvinceMilitaryView>getView(ProvinceMilitary.class).portLevel() <= 0 || !this.safePort(world, countryId, nextId))) {
+                continue;
+            }
+            this.relax(next, nextId, boarded + (int) Math.ceil(distance / SEA_CONVOY_DISTANCE_PER_DAY), current, boarded, distance);
+        }
+    }
+
+    private boolean safePort(World world, long countryId, long provinceId) {
+        ProvinceView province = world.obtainEntityView(provinceId).getView(Province.class);
+        return (this.access(world, countryId, province.controllerId(), province.ownerId()) & WarUtils.SAFE) != 0;
+    }
+
+    private void relax(int next, long nextId, int nextDays, int current, int boarded, float distance) {
+        if (this.stamps[next] != this.stamp) {
+            this.visit(next, nextId, nextDays, current);
+            this.boardingDays[next] = boarded;
+            this.seaDistances[next] = distance;
+            this.push(next);
+        } else if (this.heapPositions[next] >= 0 && (nextDays < this.days[next] || (nextDays == this.days[next] && distance < this.seaDistances[next]))) {
+            this.days[next] = nextDays;
+            this.previous[next] = current;
+            this.boardingDays[next] = boarded;
+            this.seaDistances[next] = distance;
+            this.siftUp(this.heapPositions[next]);
+        }
     }
 
     private boolean reached(World world, long countryId, long provinceId, long targetId, boolean front, boolean rebels, boolean guerrilla) {
@@ -173,6 +233,8 @@ public final class RouteSearch {
         this.days[province] = days;
         this.previous[province] = previous;
         this.heapPositions[province] = -1;
+        this.boardingDays[province] = 0;
+        this.seaDistances[province] = 0f;
     }
 
     private void push(int province) {

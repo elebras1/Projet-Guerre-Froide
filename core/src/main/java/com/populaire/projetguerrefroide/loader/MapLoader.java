@@ -134,7 +134,7 @@ public final class MapLoader {
             }
 
             province.set(new ProvinceInfrastructure(0f));
-            province.set(new ProvinceMilitary(0f, 0, provinceNameId, 0L));
+            province.set(new ProvinceMilitary(0f, 0, provinceNameId, 0L, 0));
             province.set(new Routes(this.landProvinceCount++, 0, 0, new long[MAX_ROUTES], new int[MAX_ROUTES], new float[MAX_ROUTES], new long[MAX_ROUTES], false));
             province.set(new Province(coreIds, countryOwnerId, countryControllerId, terrainId, 0, 0, 0, childrenAmount, popsAmount, seniorsAmount, cultures.first(), cultures.second(), religions.first(), religions.second()));
             province.set(new ProvinceDemography(childrenPerAdult, 0f, 0f, 0f, 0f));
@@ -369,6 +369,56 @@ public final class MapLoader {
         });
         query.destruct();
         this.loadLandmasses(provinceIds);
+        this.loadSeaRoutes(provinceIds);
+    }
+
+    private void loadSeaRoutes(LongList landIds) {
+        Query query = this.ecsWorld.query().with(this.ecsConstants.seaProvinceTag()).with(Adjacencies.class).build();
+        LongList seaIds = new LongList();
+        query.each((long provinceId) -> seaIds.add(provinceId));
+        query.destruct();
+        LongIntMap indexes = new LongIntMap();
+        for (int p = 0; p < landIds.size(); p++) {
+            indexes.put(landIds.get(p), this.ecsWorld.obtainEntityView(landIds.get(p)).<RoutesView>getView(Routes.class).index());
+        }
+        for (int s = 0; s < seaIds.size(); s++) {
+            indexes.put(seaIds.get(s), landIds.size() + s);
+        }
+        for (int s = 0; s < seaIds.size(); s++) {
+            this.loadSeaRoute(seaIds.get(s), indexes, false);
+        }
+        for (int p = 0; p < landIds.size(); p++) {
+            if (this.ecsWorld.obtainEntityView(landIds.get(p)).<RoutesView>getView(Routes.class).coastal()) {
+                this.loadSeaRoute(landIds.get(p), indexes, true);
+            }
+        }
+    }
+
+    private void loadSeaRoute(long provinceId, LongIntMap indexes, boolean land) {
+        AdjacenciesView adjacencies = this.ecsWorld.obtainEntityView(provinceId).getView(Adjacencies.class);
+        long[] neighborIds = new long[MAX_ADJACENCIES];
+        int[] neighborIndexes = new int[MAX_ADJACENCIES];
+        float[] distances = new float[MAX_ADJACENCIES];
+        int count = 0;
+        double[] origin = this.spherePosition(this.ecsWorld.obtainEntityView(provinceId).name());
+        for (int i = 0; i < adjacencies.provinceIdsLength(); i++) {
+            long neighborId = adjacencies.provinceIds(i);
+            if (neighborId == 0 || neighborId == provinceId || !indexes.containsKey(neighborId)) {
+                continue;
+            }
+            EntityView neighbor = this.ecsWorld.obtainEntityView(neighborId);
+            if (land && !neighbor.has(this.ecsConstants.seaProvinceTag())) {
+                continue;
+            }
+            double[] target = this.spherePosition(neighbor.name());
+            double dot = Math.clamp(origin[0] * target[0] + origin[1] * target[1] + origin[2] * target[2], -1d, 1d);
+            neighborIds[count] = neighborId;
+            neighborIndexes[count] = indexes.get(neighborId);
+            distances[count] = (float) (Math.acos(dot) * WORLD_CIRCUMFERENCE / (2d * Math.PI));
+            count++;
+            adjacencies = this.ecsWorld.obtainEntityView(provinceId).getView(Adjacencies.class);
+        }
+        this.ecsWorld.obtainEntityView(provinceId).set(new SeaRoutes(indexes.get(provinceId), count, neighborIds, neighborIndexes, distances));
     }
 
     private void loadLandmasses(LongList provinceIds) {

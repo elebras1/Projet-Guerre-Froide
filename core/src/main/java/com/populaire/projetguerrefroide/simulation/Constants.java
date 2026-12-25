@@ -16,6 +16,8 @@ public class Constants {
     public static final int MAX_STRAITS = 8;
     public static final int MAX_ROUTES = MAX_ADJACENCIES + MAX_STRAITS;
     public static final double WORLD_CIRCUMFERENCE = 4007.5d;
+    public static final float SEA_CONVOY_DISTANCE_PER_DAY = 45f;
+    public static final float SEA_EMBARK_STRENGTH_PER_PORT_LEVEL = 1f;
     public static final String FORT_LEVEL = "fort_level";
     public static final String INFRASTRUCTURE = "infrastructure";
     public static final String FORT_TERRAIN = "fort";

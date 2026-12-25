@@ -4,6 +4,7 @@ import com.github.tommyettinger.ds.BooleanList;
 import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.IntLongMap;
+import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.ObjectIntMap;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.component.*;
@@ -374,12 +375,21 @@ public final class CatalogBuilder {
         }
         int buildingTypeCount = buildingTypes.size();
         IntLongMap buildingPositions = new IntLongMap();
+        LongIntMap seaIndexes = new LongIntMap();
+        IntList seaPositionsX = new IntList();
+        IntList seaPositionsY = new IntList();
         Query positionQuery = this.ecsWorld.query().with(Position.class).build();
         positionQuery.each(positionId -> {
             EntityView positionEntity = this.ecsWorld.obtainEntityView(positionId);
             String name = positionEntity.name();
             PositionView position = positionEntity.getMutView(Position.class);
             int provinceIndex = names.indexOf(position.provinceId());
+            if (name != null && provinceIndex < 0 && name.endsWith(POSITION_INFIX + DEFAULT_POSITION)) {
+                seaIndexes.put(position.provinceId(), seaPositionsX.size());
+                seaPositionsX.add(position.x());
+                seaPositionsY.add(position.y());
+                return;
+            }
             if (name == null || provinceIndex < 0) {
                 return;
             }
@@ -400,6 +410,6 @@ public final class CatalogBuilder {
         });
         positionQuery.destruct();
 
-        return new ProvinceTable(names, regionIndexes.toArray(), terrainIndexes.toArray(), resourceGoodIndexes.toArray(), positionsX, positionsY, borderStarts.toArray(), borderEnds.toArray(), adjacencyStarts, adjacencies.toArray(), buildingPositions, buildingTypeCount);
+        return new ProvinceTable(names, regionIndexes.toArray(), terrainIndexes.toArray(), resourceGoodIndexes.toArray(), positionsX, positionsY, borderStarts.toArray(), borderEnds.toArray(), adjacencyStarts, adjacencies.toArray(), buildingPositions, buildingTypeCount, seaIndexes, seaPositionsX.toArray(), seaPositionsY.toArray());
     }
 }

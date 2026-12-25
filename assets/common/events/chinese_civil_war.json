@@ -1,5 +1,32 @@
 {
   "events": {
+    "151123": {
+      "trigger": {
+        "tag": "CHI"
+      },
+      "mean_time_to_happen": {
+        "days": 1
+      },
+      "window": {
+        "earliest": "1946-07-21",
+        "latest": "1946-08-20"
+      },
+      "fire_only_once": true,
+      "title": "EVTNAME151123",
+      "desc": "EVTDESC151123",
+      "picture": "1946_war_in_china",
+      "options": [
+        {
+          "name": "EVTOPTA151123",
+          "historical": true,
+          "effects": [
+            {
+              "reinforcements": "CHI_1946_returned_fleet"
+            }
+          ]
+        }
+      ]
+    },
     "152120": {
       "trigger": {
         "all": [

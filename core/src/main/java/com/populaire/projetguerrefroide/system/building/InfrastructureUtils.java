@@ -7,6 +7,7 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.FORT_LEVEL;
 import static com.populaire.projetguerrefroide.simulation.Constants.INFRASTRUCTURE;
+import static com.populaire.projetguerrefroide.simulation.Constants.NAVAL_CAPACITY;
 import static com.populaire.projetguerrefroide.simulation.Constants.PRODUCTION_MODIFIER;
 
 public class InfrastructureUtils {
@@ -64,11 +65,15 @@ public class InfrastructureUtils {
         EntityView type = world.obtainEntityView(buildingTypeId);
         float infrastructure = ModifierUtils.value(type, world.lookup(INFRASTRUCTURE));
         int fort = (int) ModifierUtils.value(type, world.lookup(FORT_LEVEL));
-        if (infrastructure == 0f && fort == 0) {
+        boolean port = ModifierUtils.value(type, world.lookup(NAVAL_CAPACITY)) > 0f;
+        if (infrastructure == 0f && fort == 0 && !port) {
             return;
         }
         ProvinceMilitaryMutView military = province.getMutView(ProvinceMilitary.class);
         military.infrastructure(military.infrastructure() + levels * infrastructure);
         military.fortLevel(military.fortLevel() + levels * fort);
+        if (port) {
+            military.portLevel(military.portLevel() + levels);
+        }
     }
 }

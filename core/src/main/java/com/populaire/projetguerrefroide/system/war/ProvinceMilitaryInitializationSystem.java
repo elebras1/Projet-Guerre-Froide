@@ -13,6 +13,7 @@ import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.FORT_LEVEL;
 import static com.populaire.projetguerrefroide.simulation.Constants.INFRASTRUCTURE;
+import static com.populaire.projetguerrefroide.simulation.Constants.NAVAL_CAPACITY;
 
 public class ProvinceMilitaryInitializationSystem {
 
@@ -29,7 +30,8 @@ public class ProvinceMilitaryInitializationSystem {
         EntityView type = world.obtainEntityView(iter.src(1));
         float infrastructure = ModifierUtils.value(type, world.lookup(INFRASTRUCTURE));
         float fort = ModifierUtils.value(type, world.lookup(FORT_LEVEL));
-        if (infrastructure == 0f && fort == 0f) {
+        float port = ModifierUtils.value(type, world.lookup(NAVAL_CAPACITY));
+        if (infrastructure == 0f && fort == 0f && port == 0f) {
             return;
         }
         Field<Building> buildingField = iter.field(Building.class, 0);
@@ -39,6 +41,9 @@ public class ProvinceMilitaryInitializationSystem {
             ProvinceMilitaryMutView military = world.obtainEntityView(building.parentId()).getMutView(ProvinceMilitary.class);
             military.infrastructure(military.infrastructure() + size * infrastructure);
             military.fortLevel(military.fortLevel() + (int) (size * fort));
+            if (port > 0f) {
+                military.portLevel(military.portLevel() + size);
+            }
         }
     }
 }

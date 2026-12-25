@@ -88,7 +88,7 @@ public class FormationAssignmentSystem {
             long targetId = this.requests.get(r + 3);
             int kind = (int) this.requests.get(r + 4);
             FormationStrengthView strength = world.obtainEntityView(formationId).getView(FormationStrength.class);
-            long slowest = this.slowestKey(strength);
+            long slowest = this.slowestKey(strength) * 31L + Float.floatToRawIntBits(strength.strength());
             boolean guerrilla = kind == WarUtils.ORDER_GUERRILLA;
             if (countryId != previousCountryId || fromId != previousFromId || targetId != previousTargetId || slowest != previousSlowest || guerrilla != (previousKind == WarUtils.ORDER_GUERRILLA)) {
                 previousDays = this.routeSearch.search(world, countryId, fromId, targetId, formationId, guerrilla);
