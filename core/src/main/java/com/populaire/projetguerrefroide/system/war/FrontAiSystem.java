@@ -3,6 +3,7 @@ package com.populaire.projetguerrefroide.system.war;
 import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.LongList;
+import com.github.tommyettinger.ds.LongOrderedSet;
 import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryRebellion;
 import com.populaire.projetguerrefroide.component.CountryRebellionView;
@@ -19,8 +20,12 @@ import com.populaire.projetguerrefroide.component.FormationStrengthView;
 import com.populaire.projetguerrefroide.component.FormationView;
 import com.populaire.projetguerrefroide.component.Front;
 import com.populaire.projetguerrefroide.component.FrontView;
+import com.populaire.projetguerrefroide.component.Province;
+import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.RegionGuerrilla;
 import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
+import com.populaire.projetguerrefroide.component.Routes;
+import com.populaire.projetguerrefroide.component.RoutesView;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.util.collection.LongObjectSlotMap;
@@ -50,6 +55,11 @@ public class FrontAiSystem {
     private final LongList usedRegions = new LongList();
     private final FloatList countryStrengths = new FloatList();
     private int wrap;
+    private final LongList queue = new LongList();
+    private final LongOrderedSet reachableRegions = new LongOrderedSet();
+    private int[] stamps = new int[0];
+    private int stamp;
+    private long explorer;
 
     public FrontAiSystem(World ecsWorld, EcsConstants ecsConstants, long phaseId) {
         this.ecsConstants = ecsConstants;
@@ -227,12 +237,18 @@ public class FrontAiSystem {
             return;
         }
         this.wrap = 0;
+        this.explorer = 0L;
         for (int i = 0; i < formations.size() && sum < quota; i++) {
             long formationId = formations.get(i);
             if (this.targets.get(i) != 0 || world.obtainEntityView(formationId).has(FormationBattle.class)) {
                 continue;
             }
-            this.targets.set(i, this.nextRegion());
+            this.explore(world, countryId, formationId);
+            long regionId = this.nextRegion();
+            if (regionId == 0) {
+                continue;
+            }
+            this.targets.set(i, regionId);
             this.kinds.set(i, WarUtils.ORDER_GUERRILLA);
             sum += this.strength(world, formationId);
         }
@@ -276,14 +292,59 @@ public class FrontAiSystem {
     }
 
     private long nextRegion() {
+        int reachable = 0;
         for (int c = 0; c < this.candidates.size(); c++) {
             long regionId = this.candidates.get(c);
+            if (!this.reachableRegions.contains(regionId)) {
+                continue;
+            }
+            reachable++;
             if (!this.usedRegions.contains(regionId)) {
                 this.usedRegions.add(regionId);
                 return regionId;
             }
         }
-        return this.candidates.get(this.wrap++ % this.candidates.size());
+        if (reachable == 0) {
+            return 0L;
+        }
+        int skip = this.wrap++ % reachable;
+        for (int c = 0; ; c++) {
+            long regionId = this.candidates.get(c);
+            if (this.reachableRegions.contains(regionId) && skip-- == 0) {
+                return regionId;
+            }
+        }
+    }
+
+    private void explore(World world, long countryId, long formationId) {
+        long fromId = world.obtainEntityView(formationId).<FormationView>getView(Formation.class).provinceId();
+        int fromIndex = world.obtainEntityView(fromId).<RoutesView>getView(Routes.class).index();
+        if (this.explorer == countryId && this.stamps[fromIndex] == this.stamp) {
+            return;
+        }
+        int provinceCount = world.count(Routes.class);
+        if (this.stamps.length != provinceCount) {
+            this.stamps = new int[provinceCount];
+        }
+        this.explorer = countryId;
+        this.stamp++;
+        this.reachableRegions.clear();
+        this.queue.clear();
+        this.queue.add(fromId);
+        this.stamps[fromIndex] = this.stamp;
+        for (int head = 0; head < this.queue.size(); head++) {
+            long provinceId = this.queue.get(head);
+            this.reachableRegions.add(world.obtainEntityView(provinceId).<ProvinceView>getView(Province.class).regionId());
+            RoutesView routes = world.obtainEntityView(provinceId).getView(Routes.class);
+            for (int k = 0; k < routes.count(); k++) {
+                int next = routes.provinceIndexes(k);
+                long nextId = routes.provinceIds(k);
+                if (this.stamps[next] != this.stamp && WarUtils.canEnter(world, this.ecsConstants, countryId, nextId)) {
+                    this.stamps[next] = this.stamp;
+                    this.queue.add(nextId);
+                }
+            }
+        }
     }
 
     private void garrisons(World world, long countryId, LongList formations) {
@@ -387,9 +448,15 @@ public class FrontAiSystem {
         }
     }
 
+    private boolean capitalLost(World world, long countryId) {
+        long capitalId = world.obtainEntityView(countryId).<CountryView>getView(Country.class).capitalId();
+        long controllerId = world.obtainEntityView(capitalId).<ProvinceView>getView(Province.class).controllerId();
+        return WarUtils.atWar(world, this.ecsConstants, countryId, controllerId);
+    }
+
     private long garrison(World world, long countryId, LongList formations) {
         long capitalRegionId = WarUtils.capitalRegion(world, countryId);
-        if (capitalRegionId == 0 || formations.size() < 2) {
+        if (capitalRegionId == 0 || formations.size() < 2 || this.capitalLost(world, countryId)) {
             return 0L;
         }
         long smallestId = 0L;
