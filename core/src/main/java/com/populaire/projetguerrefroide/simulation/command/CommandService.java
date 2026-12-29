@@ -82,8 +82,8 @@ public final class CommandService {
             case OrderUnitCommand order -> this.orderUnit(order.unitTypeId());
             case CancelUnitOrderCommand cancel -> this.cancelUnitOrder(cancel.orderId());
             case DisbandFormationCommand disband -> this.disbandFormation(disband.formationId());
-            case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.targetId(), assign.advance());
-            case OfferPeaceCommand offer -> this.offerPeace(offer.warId(), offer.goal(), offer.subjectId());
+            case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.targetId(), assign.order());
+            case OfferPeaceCommand offer -> this.offerPeace(offer.warId(), offer.term());
             case AnswerPeaceCommand answer -> this.answerPeace(answer.offerId(), answer.accept());
             case AnswerAllyCallCommand answer -> this.answerAllyCall(answer.callId(), answer.accept());
         };
@@ -122,7 +122,7 @@ public final class CommandService {
         return this.claimFound;
     }
 
-    private boolean assignFormations(long[] formationIds, long targetId, boolean advance) {
+    private boolean assignFormations(long[] formationIds, long targetId, ArmyOrder armyOrder) {
         long countryId = this.state.playerCountryId();
         if (countryId == 0 || formationIds == null || formationIds.length == 0 || targetId == 0 || !this.ecsWorld.isAlive(targetId)) {
             return false;
@@ -131,6 +131,12 @@ public final class CommandService {
         boolean front = target.has(Front.class) && WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, target.<FrontView>getView(Front.class).warId()) != WarUtils.NO_SIDE;
         if (!front && !target.has(this.ecsConstants.regionTag())) {
             return false;
+        }
+        if (armyOrder == ArmyOrder.GUERRILLA) {
+            int ideology = this.ecsConstants.ideologyIndex(this.ecsWorld.obtainEntityView(countryId).<CountryView>getView(Country.class).ideologyId());
+            if (front || !WarUtils.guerrillaAllowed(this.ecsWorld, this.ecsConstants, countryId, ideology, this.ecsWorld.obtainEntityView(targetId).getView(RegionGuerrilla.class))) {
+                return false;
+            }
         }
         boolean ordered = false;
         for (long formationId : formationIds) {
@@ -147,7 +153,7 @@ public final class CommandService {
             }
             FormationOrderMutView order = formation.ensure(FormationOrder.class);
             order.targetId(targetId);
-            order.order(advance ? WarUtils.ORDER_ADVANCE : WarUtils.ORDER_HOLD);
+            order.order(armyOrder.ordinal());
             ordered = true;
         }
         return ordered;
@@ -218,39 +224,22 @@ public final class CommandService {
         return true;
     }
 
-    private boolean offerPeace(long warId, WarGoal goal, long subjectId) {
+    private boolean offerPeace(long warId, WarGoal term) {
         long countryId = this.state.playerCountryId();
         if (countryId == 0 || warId == 0 || !this.ecsWorld.isAlive(warId) || !this.ecsWorld.obtainEntityView(warId).has(War.class)
-            || this.ecsWorld.obtainEntityView(warId).has(PeaceTreaty.class)) {
+            || WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, warId) == WarUtils.NO_SIDE) {
             return false;
         }
-        int side = WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, warId);
-        if (side == WarUtils.NO_SIDE) {
+        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
+        if (WarUtils.peaceRefusal(this.ecsWorld, this.ecsConstants, warId, countryId, term, today) != WarRefusal.NONE) {
             return false;
         }
         if (!WarUtils.leader(this.ecsWorld, warId, countryId)) {
-            if (goal != null) {
-                return false;
-            }
             WarUtils.withdraw(this.ecsWorld, this.ecsConstants, warId, countryId);
             return true;
         }
         WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
-        if (goal == WarGoal.ARMISTICE) {
-            if (!WarUtils.armisticeAccepted(this.ecsWorld, WarUtils.enemyLeader(this.ecsWorld, this.ecsConstants, warId, countryId))) {
-                return false;
-            }
-            WarUtils.sign(this.ecsWorld, warId, goal.ordinal(), 0L);
-            return true;
-        }
-        if (goal != null && (side != WarUtils.ATTACKER || goal.ordinal() != war.goalType() || subjectId != war.goalSubjectId())) {
-            return false;
-        }
-        int today = PoliticsUtils.today(this.ecsWorld, this.ecsConstants);
-        if (goal == null ? !WarUtils.whitePeaceAccepted(war, WarUtils.opposite(side), today) : !WarUtils.goalCovered(war, today)) {
-            return false;
-        }
-        WarUtils.sign(this.ecsWorld, warId, goal == null ? WarGoal.STATUS_QUO.ordinal() : goal.ordinal(), goal == null ? 0L : subjectId);
+        WarUtils.sign(this.ecsWorld, warId, term.ordinal(), term.ordinal() == war.goalType() ? war.goalSubjectId() : 0L);
         return true;
     }
 

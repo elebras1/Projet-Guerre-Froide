@@ -50,7 +50,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final DiplomacyPanelPresenter diplomacyPanelPresenter;
     private final EventWindowPresenter eventWindowPresenter;
     private final MenuMapPresenter menuMapPresenter;
-    private final PeaceOfferPresenter peaceOfferPresenter;
+    private final WarPresenter warPresenter;
     private final AllyCallPresenter allyCallPresenter;
     private final CombatPresenter combatPresenter;
     private final MilitaryPresenter militaryPresenter;
@@ -92,10 +92,10 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.productionPresenter = new ProductionPresenter(session, this.uiContext, this, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
-        this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);
+        this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, this, textFormat);
         this.eventWindowPresenter = new EventWindowPresenter(session, this.uiContext);
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
-        this.peaceOfferPresenter = new PeaceOfferPresenter(session, this.uiContext);
+        this.warPresenter = new WarPresenter(session, this.uiContext, this, textFormat);
         this.allyCallPresenter = new AllyCallPresenter(session, this.uiContext);
         this.combatPresenter = new CombatPresenter(session, this.uiContext);
         this.militaryPresenter = new MilitaryPresenter(session, this.uiContext, this, this.combatPresenter, this.provincePanelPresenter, textFormat);
@@ -113,7 +113,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.menuMapPresenter.initialize(this.stage);
         this.countryRankingPresenter.initialize(this.stage);
         this.eventWindowPresenter.initialize(this.stage);
-        this.peaceOfferPresenter.initialize(this.stage);
+        this.warPresenter.initialize(this.stage);
         this.allyCallPresenter.initialize(this.stage);
         this.militaryPresenter.initialize(this.stage);
         this.combatPresenter.initialize(this.stage);
@@ -128,7 +128,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.menuMapPresenter);
         this.presenters.add(this.countryRankingPresenter);
         this.presenters.add(this.eventWindowPresenter);
-        this.presenters.add(this.peaceOfferPresenter);
+        this.presenters.add(this.warPresenter);
         this.presenters.add(this.allyCallPresenter);
         this.presenters.add(this.militaryPresenter);
         this.presenters.add(this.combatPresenter);
@@ -366,6 +366,16 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     @Override
     public void toggleDiplomacyPanel() {
         this.openDiplomacyPanel(-1);
+    }
+
+    @Override
+    public void openWarPanel(long warId) {
+        this.warPresenter.open(warId);
+    }
+
+    @Override
+    public void stopTime() {
+        this.topBarPresenter.stopTime();
     }
 
     private void openDiplomacyPanel(int countryIndex) {

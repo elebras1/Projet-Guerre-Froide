@@ -20,18 +20,11 @@ public final class DiplomacyDetails extends Response {
     public static final int WAR_DECLARE_CEDE_CORES = 0;
     public static final int WAR_DECLARE_PROTECTORATE = 1;
     public static final int WAR_DECLARE_LIBERATE = 2;
-    public static final int WAR_WHITE_PEACE = 3;
-    public static final int WAR_DEMAND_GOAL = 4;
-    public static final int WAR_ARMISTICE = 5;
-    public static final int WAR_ACTION_COUNT = 6;
+    public static final int WAR_NEGOTIATE = 3;
+    public static final int WAR_ACTION_COUNT = 4;
     private static final int ACTION_COUNT = DiplomaticAction.values().length;
     private final int[] warRefusals = new int[WAR_ACTION_COUNT];
     private long warId;
-    private float warScore;
-    private float warCost;
-    private int warGoal;
-    private int warBattles;
-    private long warSubjectId;
     private int playerIndex;
     private float influence;
     private float neutrality;
@@ -135,13 +128,8 @@ public final class DiplomacyDetails extends Response {
         this.warRefusals[warAction] = refusal;
     }
 
-    public void setWar(long warId, float score, float cost, int goal, long subjectId, int battles) {
+    public void setWar(long warId) {
         this.warId = warId;
-        this.warSubjectId = subjectId;
-        this.warScore = score;
-        this.warCost = cost;
-        this.warGoal = goal;
-        this.warBattles = battles;
     }
 
     public int warRefusal(int warAction) {
@@ -150,26 +138,6 @@ public final class DiplomacyDetails extends Response {
 
     public long warId() {
         return this.warId;
-    }
-
-    public float warScore() {
-        return this.warScore;
-    }
-
-    public float warCost() {
-        return this.warCost;
-    }
-
-    public int warGoal() {
-        return this.warGoal;
-    }
-
-    public long warSubjectId() {
-        return this.warSubjectId;
-    }
-
-    public int warBattles() {
-        return this.warBattles;
     }
 
     public void addRelation(int countryIndex, int value) {

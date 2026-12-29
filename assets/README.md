@@ -3836,6 +3836,14 @@ This project is an unofficial fan-made project and is not affiliated with or end
 - ui/war/outliner_view_spy_tgl_on.png
 - ui/war/outliner_view_theatre_tgl_off.png
 - ui/war/outliner_view_theatre_tgl_on.png
+- ui/war/peace_bg.png
+- ui/war/peace_plate.png
+- ui/war/peace_side_tgl_off.png
+- ui/war/peace_side_tgl_on.png
+- ui/war/peace_sort_name_btn.png
+- ui/war/peace_sort_value_btn.png
+- ui/war/peace_term_tgl_off.png
+- ui/war/peace_term_tgl_on.png
 - ui/war/power_progress.png
 - ui/war/supplies_progressbar.png
 - ui/war/surface_overlay.png

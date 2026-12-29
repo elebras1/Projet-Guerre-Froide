@@ -25,7 +25,7 @@ public class DiploActionEntry extends UiWindow {
         super(ui, 220f, 20f);
         Skin diplomacySkin = ui.skin(Skins.UI_DIPLOMACY);
         this.buttonDiploaction = ui.button(this, diplomacySkin, UiDiplomacySkin.Styles.Button.DIPLOMACY_ACTION_BTN, 20f, 0f, UiAnchor.UPPER_LEFT);
-        this.actionName = ui.buttonLabel(this.buttonDiploaction, "PW_DIPLOMACY_ACTION", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
+        this.actionName = ui.ellipsisButtonLabel(this.buttonDiploaction, "PW_DIPLOMACY_ACTION", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK);
         ui.onClick(this.buttonDiploaction, () -> {
             if (this.enabled && this.onSelect != null) {
                 this.onSelect.run();

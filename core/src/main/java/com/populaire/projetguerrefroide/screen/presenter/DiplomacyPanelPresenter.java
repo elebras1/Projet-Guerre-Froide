@@ -1,7 +1,6 @@
 package com.populaire.projetguerrefroide.screen.presenter;
 
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
-import com.populaire.projetguerrefroide.protocol.command.OfferPeaceCommand;
 import com.populaire.projetguerrefroide.protocol.command.DeclareWarCommand;
 import com.populaire.projetguerrefroide.protocol.command.GameCommand;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -11,6 +10,7 @@ import com.populaire.projetguerrefroide.protocol.command.DiplomaticAction;
 import com.populaire.projetguerrefroide.protocol.command.DiplomaticActionCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.response.DiplomacyDetails;
+import com.populaire.projetguerrefroide.screen.GameFlowHandler;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
@@ -25,6 +25,7 @@ import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 public class DiplomacyPanelPresenter extends RequestingPresenter implements DiplomacyPanelListener {
     private final UiContext uiContext;
+    private final GameFlowHandler gameFlowHandler;
     private final TextFormat textFormat;
     private final CharArray resultText = new CharArray(160);
     private DiplomacyPanel diplomacyPanel;
@@ -35,9 +36,10 @@ public class DiplomacyPanelPresenter extends RequestingPresenter implements Dipl
     private int requestedRejections;
     private int requestedResults;
 
-    public DiplomacyPanelPresenter(GameSession session, UiContext uiContext, TextFormat textFormat) {
+    public DiplomacyPanelPresenter(GameSession session, UiContext uiContext, GameFlowHandler gameFlowHandler, TextFormat textFormat) {
         super(session);
         this.uiContext = uiContext;
+        this.gameFlowHandler = gameFlowHandler;
         this.textFormat = textFormat;
     }
 
@@ -150,14 +152,15 @@ public class DiplomacyPanelPresenter extends RequestingPresenter implements Dipl
         if (countryIndex < 0) {
             return;
         }
+        if (warAction == DiplomacyDetails.WAR_NEGOTIATE) {
+            this.gameFlowHandler.openWarPanel(details.warId());
+            return;
+        }
         long countryId = this.session.uiCatalog().catalog().countries().entityId(countryIndex);
         GameCommand command = switch (warAction) {
             case DiplomacyDetails.WAR_DECLARE_CEDE_CORES -> new DeclareWarCommand(countryId, WarGoal.CEDE_CORES, 0L);
             case DiplomacyDetails.WAR_DECLARE_PROTECTORATE -> new DeclareWarCommand(countryId, WarGoal.PROTECTORATE, 0L);
-            case DiplomacyDetails.WAR_DECLARE_LIBERATE -> new DeclareWarCommand(countryId, WarGoal.LIBERATE, countryId);
-            case DiplomacyDetails.WAR_WHITE_PEACE -> new OfferPeaceCommand(details.warId(), null, 0L);
-            case DiplomacyDetails.WAR_ARMISTICE -> new OfferPeaceCommand(details.warId(), WarGoal.ARMISTICE, 0L);
-            default -> new OfferPeaceCommand(details.warId(), WarGoal.values()[details.warGoal()], details.warSubjectId());
+            default -> new DeclareWarCommand(countryId, WarGoal.LIBERATE, countryId);
         };
         this.requestedAction = null;
         CharArray text = this.resultText;

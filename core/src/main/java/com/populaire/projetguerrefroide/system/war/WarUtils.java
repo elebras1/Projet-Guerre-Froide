@@ -21,6 +21,7 @@ import com.populaire.projetguerrefroide.component.ProvinceMilitary;
 import com.populaire.projetguerrefroide.component.ProvinceMilitaryMutView;
 import com.populaire.projetguerrefroide.component.ProvinceMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
 import com.populaire.projetguerrefroide.component.Terrain;
 import com.populaire.projetguerrefroide.component.TerrainView;
 import com.populaire.projetguerrefroide.component.Truce;
@@ -31,6 +32,7 @@ import com.populaire.projetguerrefroide.component.War;
 import com.populaire.projetguerrefroide.component.WarLedger;
 import com.populaire.projetguerrefroide.component.WarLedgerMutView;
 import com.populaire.projetguerrefroide.component.WarView;
+import com.populaire.projetguerrefroide.protocol.command.ArmyOrder;
 import com.populaire.projetguerrefroide.protocol.command.WarGoal;
 import com.populaire.projetguerrefroide.protocol.response.WarRefusal;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
@@ -40,25 +42,33 @@ import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.ARMISTICE_WAR_SUPPORT;
+import static com.populaire.projetguerrefroide.simulation.Constants.CAPITULATION_WAR_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.ALLY_CALL_REFUSED_RELATION;
 import static com.populaire.projetguerrefroide.simulation.Constants.DECISIVE_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_FACES;
 import static com.populaire.projetguerrefroide.simulation.Constants.ENGAGEMENT_NEUTRALITY_LIMIT;
+import static com.populaire.projetguerrefroide.simulation.Constants.GUERRILLA_MIN_SUPPORT;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_BATTLE_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROTECTORATE_PEACE_COST;
 import static com.populaire.projetguerrefroide.simulation.Constants.RETREAT_ORGANISATION_SHARE;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_PER_YEAR;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_DAYS;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_EXHAUSTION;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_LOSS_PERCENT;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_OCCUPIED_PERCENT;
+import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_WEEKLY_LOSS;
 
 public final class WarUtils {
     public static final int NO_SIDE = 0;
     public static final int ATTACKER = 1;
     public static final int DEFENDER = 2;
     public static final int CANCELLED = 3;
-    public static final int ORDER_HOLD = 0;
-    public static final int ORDER_ADVANCE = 1;
-    public static final int ORDER_GUERRILLA = 2;
+    public static final int ORDER_HOLD = ArmyOrder.HOLD.ordinal();
+    public static final int ORDER_ADVANCE = ArmyOrder.ADVANCE.ordinal();
+    public static final int ORDER_GUERRILLA = ArmyOrder.GUERRILLA.ordinal();
     public static final int PENDING = -1;
     public static final int FORBIDDEN = 0;
     public static final int ENTER = 1;
@@ -331,6 +341,41 @@ public final class WarUtils {
         return world.obtainEntityView(countryId).<CountryWarSupportView>getView(CountryWarSupport.class).value() < ARMISTICE_WAR_SUPPORT;
     }
 
+    public static WarRefusal peaceRefusal(World world, EcsConstants ecsConstants, long warId, long countryId, WarGoal term, int today) {
+        if (world.obtainEntityView(warId).has(PeaceTreaty.class)) {
+            return WarRefusal.PEACE_PENDING;
+        }
+        WarView war = world.obtainEntityView(warId).getView(War.class);
+        int side = side(world, ecsConstants, countryId, warId);
+        boolean leader = leader(world, warId, countryId);
+        return switch (term) {
+            case STATUS_QUO -> !leader || whitePeaceAccepted(war, opposite(side), today) ? WarRefusal.NONE : WarRefusal.INSUFFICIENT_SCORE;
+            case ARMISTICE -> !leader ? WarRefusal.NOT_LEADER
+                : armisticeAccepted(world, enemyLeader(world, ecsConstants, warId, countryId)) ? WarRefusal.NONE : WarRefusal.ENEMY_DETERMINED;
+            case LIBERATE, PROTECTORATE, CEDE_CORES, CIVIL_WAR -> !leader ? WarRefusal.NOT_LEADER
+                : term.ordinal() != war.goalType() || civilWar(war) ? WarRefusal.INVALID_GOAL
+                : side == DEFENDER || goalCovered(war, today) ? WarRefusal.NONE : WarRefusal.INSUFFICIENT_SCORE;
+        };
+    }
+
+    public static float weeklySupportLoss(CountryWarSupportView support, float exhaustion) {
+        return WAR_SUPPORT_WEEKLY_LOSS + WAR_SUPPORT_PER_OCCUPIED_PERCENT * support.occupiedPercent() + WAR_SUPPORT_PER_LOSS_PERCENT * support.lossPercent()
+            + WAR_SUPPORT_PER_EXHAUSTION * exhaustion;
+    }
+
+    public static int capitulationDay(CountryWarSupportView support, float exhaustion, int today) {
+        int weeks = (int) Math.ceil((support.value() - CAPITULATION_WAR_SUPPORT) / weeklySupportLoss(support, exhaustion));
+        return today - Math.floorMod(today, WAR_SUPPORT_DAYS) + weeks * WAR_SUPPORT_DAYS;
+    }
+
+    public static boolean capitulates(WarView war, long countryId) {
+        return !civilWar(war) || (war.attackerId() != countryId && war.defenderId() != countryId);
+    }
+
+    public static float battleScore(WarView war) {
+        return civilWar(war) ? 0f : Math.clamp(war.attackerBattleScore() - war.defenderBattleScore(), -MAX_BATTLE_SCORE, MAX_BATTLE_SCORE);
+    }
+
     public static boolean canShip(World world, EcsConstants ecsConstants, long countryId) {
         if (world.obtainEntityView(countryId).<CountryMilitaryView>getView(CountryMilitary.class).navalLoad() > 0f) {
             return true;
@@ -448,6 +493,22 @@ public final class WarUtils {
 
     public static boolean guerrillaHeld(long guerrillaId, long controllerId) {
         return guerrillaId != 0 && guerrillaId == controllerId;
+    }
+
+    public static float guerrillaSupport(RegionGuerrillaView region, int ideology) {
+        return ideology < 0 || region.population() == 0 ? 0f : region.supporters(ideology) / region.population();
+    }
+
+    public static boolean guerrillaOpen(World world, EcsConstants ecsConstants, long countryId, int ideology, RegionGuerrillaView region) {
+        return !region.contested() && guerrillaSupport(region, ideology) >= GUERRILLA_MIN_SUPPORT && atWar(world, ecsConstants, countryId, region.controllerId());
+    }
+
+    public static boolean guerrillaAllowed(World world, EcsConstants ecsConstants, long countryId, int ideology, RegionGuerrillaView region) {
+        return (region.countryId() == countryId && region.occupierId() != 0) || guerrillaOpen(world, ecsConstants, countryId, ideology, region);
+    }
+
+    public static boolean guerrillaHostile(World world, EcsConstants ecsConstants, long countryId, RegionGuerrillaView region) {
+        return region.provinceId() != 0 && atWar(world, ecsConstants, countryId, region.countryId());
     }
 
     public static long seed(World world, EcsConstants ecsConstants) {

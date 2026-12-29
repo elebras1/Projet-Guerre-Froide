@@ -8,8 +8,10 @@ import com.populaire.projetguerrefroide.component.AirWing;
 import com.populaire.projetguerrefroide.component.AirWingView;
 import com.populaire.projetguerrefroide.component.Battle;
 import com.populaire.projetguerrefroide.component.BattleView;
+import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryMilitary;
 import com.populaire.projetguerrefroide.component.CountryMilitaryView;
+import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.Formation;
 import com.populaire.projetguerrefroide.component.FormationAssignment;
 import com.populaire.projetguerrefroide.component.FormationAssignmentView;
@@ -20,12 +22,15 @@ import com.populaire.projetguerrefroide.component.FormationView;
 import com.populaire.projetguerrefroide.component.Front;
 import com.populaire.projetguerrefroide.component.FrontView;
 import com.populaire.projetguerrefroide.component.Province;
+import com.populaire.projetguerrefroide.component.RegionGuerrilla;
+import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
 import com.populaire.projetguerrefroide.component.Unit;
 import com.populaire.projetguerrefroide.component.UnitInstance;
 import com.populaire.projetguerrefroide.component.UnitInstanceView;
 import com.populaire.projetguerrefroide.component.UnitView;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
+import com.populaire.projetguerrefroide.protocol.command.ArmyOrder;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.MilitaryOverview;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
@@ -40,6 +45,7 @@ import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
 
 public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOverview> {
+    private static final ArmyOrder[] ARMY_ORDERS = ArmyOrder.values();
     private final FlecsSystem formationsSystem;
     private final FlecsSystem battlesSystem;
     private final FlecsSystem frontProvincesSystem;
@@ -94,6 +100,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
     @Override
     protected boolean fill(RequestParams params, MilitaryOverview response) {
         response.fitProvinces(this.catalog.provinces().size());
+        response.fitRegions(this.catalog.regions().size());
         response.clear();
         long countryId = this.state.playerCountryId();
         if (countryId == 0) {
@@ -105,6 +112,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         CountryMilitaryView countryMilitary = this.ecsWorld.obtainEntityView(countryId).getView(CountryMilitary.class);
         response.setReinforcement(Math.clamp(countryMilitary.supplySatisfaction(), 0f, 1f), MilitaryUtils.fillRatio(countryMilitary));
         this.collectFronts();
+        this.collectGuerrillas();
         if (response.frontCount() > 0) {
             this.sumsX.clear();
             this.sumsY.clear();
@@ -157,6 +165,21 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
                     attacker ? front.attackerProvinces() : front.defenderProvinces(),
                     attacker ? front.defenderProvinces() : front.attackerProvinces(),
                     front.battleCount());
+            }
+        }
+    }
+
+    private void collectGuerrillas() {
+        if (!WarUtils.atWar(this.ecsWorld, this.ecsConstants, this.countryId)) {
+            return;
+        }
+        int ideology = this.ecsConstants.ideologyIndex(this.ecsWorld.obtainEntityView(this.countryId).<CountryView>getView(Country.class).ideologyId());
+        for (int region = 0; region < this.catalog.regions().size(); region++) {
+            RegionGuerrillaView guerrilla = this.ecsWorld.obtainEntityView(this.catalog.regions().entityId(region)).getView(RegionGuerrilla.class);
+            if (WarUtils.guerrillaAllowed(this.ecsWorld, this.ecsConstants, this.countryId, ideology, guerrilla)) {
+                this.response.setRegionGuerrilla(region, MilitaryOverview.REGION_GUERRILLA_ALLOWED, WarUtils.guerrillaSupport(guerrilla, ideology));
+            } else if (WarUtils.guerrillaHostile(this.ecsWorld, this.ecsConstants, this.countryId, guerrilla)) {
+                this.response.setRegionGuerrilla(region, MilitaryOverview.REGION_GUERRILLA_HOSTILE, 0f);
             }
         }
     }
@@ -239,7 +262,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             }
             EntityView entity = this.ecsWorld.obtainEntityView(formationId);
             int state = MilitaryOverview.GARRISON;
-            boolean advancing = false;
+            int armyOrder = WarUtils.ORDER_HOLD;
             int front = -1;
             int regionIndex = -1;
             int arrivalDay = 0;
@@ -248,12 +271,12 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             } else if (entity.has(FormationAssignment.class)) {
                 FormationAssignmentView assignment = entity.getView(FormationAssignment.class);
                 long targetId = assignment.targetId();
-                advancing = assignment.order() == WarUtils.ORDER_ADVANCE;
+                armyOrder = assignment.order();
                 arrivalDay = assignment.arrivalDay();
                 front = this.response.indexOfFront(targetId);
                 regionIndex = front < 0 ? this.catalog.regions().indexOf(targetId) : -1;
                 boolean arrived = WarUtils.arrived(assignment, provinceId, this.today);
-                if (assignment.order() == WarUtils.ORDER_GUERRILLA) {
+                if (armyOrder == WarUtils.ORDER_GUERRILLA) {
                     state = MilitaryOverview.GUERRILLA;
                 } else if (!arrived) {
                     state = MilitaryOverview.EN_ROUTE;
@@ -268,7 +291,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             if (entity.has(FormationOrder.class)) {
                 ordered = true;
                 FormationOrderView order = entity.getView(FormationOrder.class);
-                advancing = order.order() == WarUtils.ORDER_ADVANCE;
+                armyOrder = order.order();
                 front = this.response.indexOfFront(order.targetId());
                 regionIndex = front < 0 ? this.catalog.regions().indexOf(order.targetId()) : -1;
             }
@@ -276,7 +299,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
                 state = MilitaryOverview.IN_BATTLE;
             }
             this.formationPositions.put(formationId, this.response.formationCount());
-            this.response.addFormation(formationId, name, this.catalog.provinces().indexOf(provinceId), state, advancing, front, regionIndex, arrivalDay, ordered);
+            this.response.addFormation(formationId, name, this.catalog.provinces().indexOf(provinceId), state, ARMY_ORDERS[armyOrder], front, regionIndex, arrivalDay, ordered);
         }
     }
 

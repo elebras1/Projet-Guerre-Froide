@@ -41,7 +41,7 @@ public class TopBarPresenter extends RequestingPresenter implements TopBarListen
     public void initialize(Stage stage) {
         UiState uiState = this.session.uiState();
         UiBuilder ui = new UiBuilder(this.uiContext);
-        this.topBar = new TopBar(ui, this.textFormat, this);
+        this.topBar = new TopBar(ui, this.session.uiCatalog(), this.textFormat, this);
         this.topBar.setFlag(this.session.uiCatalog().flag(uiState.playerCountry()));
         this.topBar.setSpeedState(uiState.displaySpeed());
         stage.addActor(this.topBar);
@@ -63,6 +63,13 @@ public class TopBarPresenter extends RequestingPresenter implements TopBarListen
             this.shownEpochDay = epochDay;
             this.topBar.setDate(this.dateText.format(this.dateChars, epochDay));
         }
+    }
+
+    public void stopTime() {
+        UiState uiState = this.session.uiState();
+        uiState.requestedPaused(true);
+        this.session.channel().requestPaused(true);
+        this.topBar.setSpeedState(uiState.displaySpeed());
     }
 
     @Override
@@ -107,6 +114,21 @@ public class TopBarPresenter extends RequestingPresenter implements TopBarListen
     @Override
     public void onDiplomacyClicked() {
         this.gameFlowHandler.toggleDiplomacyPanel();
+    }
+
+    @Override
+    public void onWarClicked(long warId) {
+        this.gameFlowHandler.openWarPanel(warId);
+    }
+
+    @Override
+    public void showTooltip(String content) {
+        this.gameFlowHandler.showTooltip(content);
+    }
+
+    @Override
+    public void hideTooltip() {
+        this.gameFlowHandler.hideTooltip();
     }
 
     @Override

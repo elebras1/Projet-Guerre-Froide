@@ -86,7 +86,7 @@ public class ProvinceGuerrillaSystem {
         long countryId = region.countryId();
         int ideology = this.ecsConstants.ideologyIndex(world.obtainEntityView(countryId).<CountryView>getView(Country.class).ideologyId());
         region = world.obtainEntityView(regionId).getMutView(RegionGuerrilla.class);
-        float support = ideology < 0 || region.population() == 0 ? 0f : region.supporters(ideology) / region.population();
+        float support = WarUtils.guerrillaSupport(region, ideology);
         float guerrillaStrength = region.guerrillaStrength();
         float occupierStrength = region.occupierStrength();
         int own = 0;

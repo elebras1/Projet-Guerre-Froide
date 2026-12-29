@@ -36,7 +36,6 @@ import io.github.elebras1.flecs.Iter;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.AI_ADVANCE_RATIO;
-import static com.populaire.projetguerrefroide.simulation.Constants.GUERRILLA_MIN_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.MILITARY_AI_DAYS;
 
 public class FrontAiSystem {
@@ -273,15 +272,10 @@ public class FrontAiSystem {
         for (int r = 0; r < regionIds.size(); r++) {
             long regionId = regionIds.get(r);
             RegionGuerrillaView region = world.obtainEntityView(regionId).getView(RegionGuerrilla.class);
-            long population = region.population();
-            if (region.contested() || population == 0) {
+            if (!WarUtils.guerrillaOpen(world, this.ecsConstants, countryId, ideology, region)) {
                 continue;
             }
-            float support = region.supporters(ideology) / population;
-            float score = support * population;
-            if (support < GUERRILLA_MIN_SUPPORT || !WarUtils.atWar(world, this.ecsConstants, countryId, region.controllerId())) {
-                continue;
-            }
+            float score = WarUtils.guerrillaSupport(region, ideology) * region.population();
             int position = this.candidates.size();
             while (position > 0 && this.scores.get(position - 1) < score) {
                 position--;

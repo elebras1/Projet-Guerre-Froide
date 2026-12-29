@@ -24,6 +24,7 @@ public final class RequestService {
     private final NationalMarketHandler nationalMarket;
     private final BuildableBuildingsHandler buildableBuildings;
     private final ProductionOverviewHandler productionOverview;
+    private final WarDetailsHandler warDetails;
     private final PoliticsDetailsHandler politicsDetails;
     private final DiplomacyDetailsHandler diplomacyDetails;
     private final CountryEventsHandler countryEvents;
@@ -48,6 +49,7 @@ public final class RequestService {
         this.nationalMarket = new NationalMarketHandler(simulationContext, state, header);
         this.buildableBuildings = new BuildableBuildingsHandler(simulationContext, state, header);
         this.productionOverview = new ProductionOverviewHandler(simulationContext, state, header);
+        this.warDetails = new WarDetailsHandler(simulationContext, state, header);
         this.politicsDetails = new PoliticsDetailsHandler(simulationContext, state, header);
         this.diplomacyDetails = new DiplomacyDetailsHandler(simulationContext, state, header, eventEngine);
         this.countryEvents = new CountryEventsHandler(simulationContext, state, header, eventEngine);
@@ -73,6 +75,7 @@ public final class RequestService {
         this.nationalMarket.setCatalog(catalog);
         this.buildableBuildings.setCatalog(catalog);
         this.productionOverview.setCatalog(catalog);
+        this.warDetails.setCatalog(catalog);
         this.politicsDetails.setCatalog(catalog);
         this.diplomacyDetails.setCatalog(catalog);
         this.countryEvents.setCatalog(catalog);
@@ -112,6 +115,7 @@ public final class RequestService {
             case STATE_FINANCES -> this.stateFinances.serve((Request<StateFinances>) request);
             case NATIONAL_MARKET -> this.nationalMarket.serve((Request<NationalMarket>) request);
             case PRODUCTION_OVERVIEW -> this.productionOverview.serve((Request<ProductionOverview>) request);
+            case WAR_DETAILS -> this.warDetails.serve((Request<WarDetails>) request);
             case BUILDABLE_BUILDINGS -> this.buildableBuildings.serve((Request<BuildableBuildings>) request);
             case POLITICS_DETAILS -> this.politicsDetails.serve((Request<PoliticsDetails>) request);
             case DIPLOMACY_DETAILS -> this.diplomacyDetails.serve((Request<DiplomacyDetails>) request);

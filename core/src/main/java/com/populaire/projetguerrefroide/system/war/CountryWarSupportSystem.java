@@ -22,10 +22,6 @@ import static com.populaire.projetguerrefroide.simulation.Constants.CAPITULATION
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_CAPITAL_LOSS;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_DAYS;
-import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_EXHAUSTION;
-import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_LOSS_PERCENT;
-import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_PER_OCCUPIED_PERCENT;
-import static com.populaire.projetguerrefroide.simulation.Constants.WAR_SUPPORT_WEEKLY_LOSS;
 
 public class CountryWarSupportSystem {
     private final EcsConstants ecsConstants;
@@ -58,6 +54,8 @@ public class CountryWarSupportSystem {
                 support.value(MAX_WAR_SUPPORT);
                 support.weekDeaths(0f);
                 support.capitalLost(false);
+                support.occupiedPercent(0f);
+                support.lossPercent(0f);
                 continue;
             }
             CountryCasualtiesMutView casualties = casualtiesField.getMutView(i);
@@ -76,7 +74,7 @@ public class CountryWarSupportSystem {
             support.capitalLost(capitalOccupied);
             if (weekly) {
                 long inPlay = support.inPlayPopulation();
-                float occupiedPercent = inPlay > 0 ? 100f * support.occupiedPopulation() / inPlay : 0f;
+                support.occupiedPercent(inPlay > 0 ? 100f * support.occupiedPopulation() / inPlay : 0f);
                 CountryDemographicsMutView demographics = demographicsField.getMutView(i);
                 long mobilisable = 0;
                 for (int p = 0; p < conscriptTypes.length; p++) {
@@ -84,9 +82,8 @@ public class CountryWarSupportSystem {
                         mobilisable += demographics.totalByPopType(p);
                     }
                 }
-                float lossPercent = mobilisable > 0 ? 100f * support.weekDeaths() / mobilisable : 0f;
-                float exhaustion = exhaustionField.<CountryExhaustionMutView>getMutView(i).value();
-                value -= WAR_SUPPORT_WEEKLY_LOSS + WAR_SUPPORT_PER_OCCUPIED_PERCENT * occupiedPercent + WAR_SUPPORT_PER_LOSS_PERCENT * lossPercent + WAR_SUPPORT_PER_EXHAUSTION * exhaustion;
+                support.lossPercent(mobilisable > 0 ? 100f * support.weekDeaths() / mobilisable : 0f);
+                value -= WarUtils.weeklySupportLoss(support, exhaustionField.<CountryExhaustionMutView>getMutView(i).value());
                 support.weekDeaths(0f);
                 support.inPlayPopulation(0L);
                 support.occupiedPopulation(0L);

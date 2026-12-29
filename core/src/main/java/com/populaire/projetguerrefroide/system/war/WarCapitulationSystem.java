@@ -44,8 +44,7 @@ public class WarCapitulationSystem {
                     continue;
                 }
                 WarView war = warEntity.getView(War.class);
-                boolean leader = war.defenderId() == countryId || war.attackerId() == countryId;
-                if (leader && WarUtils.civilWar(war)) {
+                if (!WarUtils.capitulates(war, countryId)) {
                     continue;
                 }
                 if (war.defenderId() == countryId) {

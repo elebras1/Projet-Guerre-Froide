@@ -200,6 +200,16 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     }
 
     @Override
+    public void openWarPanel(long warId) {
+
+    }
+
+    @Override
+    public void stopTime() {
+
+    }
+
+    @Override
     public void toggleOutliner() {
 
     }

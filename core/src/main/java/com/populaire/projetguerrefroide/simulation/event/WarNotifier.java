@@ -2,6 +2,11 @@ package com.populaire.projetguerrefroide.simulation.event;
 
 import com.github.tommyettinger.ds.LongLongMap;
 import com.github.tommyettinger.ds.LongSet;
+import com.populaire.projetguerrefroide.component.CountryExhaustion;
+import com.populaire.projetguerrefroide.component.CountryExhaustionView;
+import com.populaire.projetguerrefroide.component.CountryWarSupport;
+import com.populaire.projetguerrefroide.component.PeaceOffer;
+import com.populaire.projetguerrefroide.component.PeaceOfferView;
 import com.populaire.projetguerrefroide.component.AllyCall;
 import com.populaire.projetguerrefroide.component.AllyCallView;
 import com.populaire.projetguerrefroide.component.War;
@@ -12,8 +17,11 @@ import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.event.EventKind;
 import com.populaire.projetguerrefroide.protocol.event.EventRing;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.World;
+
+import static com.populaire.projetguerrefroide.simulation.Constants.CAPITULATION_WARNING_DAYS;
 
 public final class WarNotifier {
     private final EventRing events;
@@ -30,6 +38,7 @@ public final class WarNotifier {
     private int occupations;
     private int offers;
     private int calls;
+    private boolean capitulationNear;
 
     public WarNotifier(EventRing events, SimulationHeader header) {
         this.events = events;
@@ -64,7 +73,11 @@ public final class WarNotifier {
         }
         if (ledger.playerOffers() != this.offers) {
             this.offers = ledger.playerOffers();
-            this.events.publish(EventKind.PEACE_OFFERED, ledger.lastOfferId(), ledger.lastOfferFromId(), ledger.lastOfferGoal());
+            long offerId = ledger.lastOfferId();
+            if (world.isAlive(offerId)) {
+                long warId = world.obtainEntityView(offerId).<PeaceOfferView>getView(PeaceOffer.class).warId();
+                this.events.publish(EventKind.PEACE_OFFERED, warId, ledger.lastOfferFromId(), ledger.lastOfferGoal());
+            }
         }
         if (ledger.playerCalls() != this.calls) {
             this.calls = ledger.playerCalls();
@@ -111,5 +124,31 @@ public final class WarNotifier {
         }
         this.wars.clear();
         this.wars.addAll(this.currentWars);
+        this.checkCapitulation(world, ecsConstants, playerCountryId);
+    }
+
+    private void checkCapitulation(World world, EcsConstants ecsConstants, long playerCountryId) {
+        long threatenedWarId = this.threatenedWar(world, ecsConstants, playerCountryId);
+        if (threatenedWarId == 0) {
+            this.capitulationNear = false;
+            return;
+        }
+        int today = PoliticsUtils.today(world, ecsConstants);
+        float exhaustion = world.obtainEntityView(playerCountryId).<CountryExhaustionView>getView(CountryExhaustion.class).value();
+        int capitulationDay = WarUtils.capitulationDay(world.obtainEntityView(playerCountryId).getView(CountryWarSupport.class), exhaustion, today);
+        boolean near = capitulationDay - today <= CAPITULATION_WARNING_DAYS;
+        if (near && !this.capitulationNear) {
+            this.events.publish(EventKind.CAPITULATION_NEAR, threatenedWarId, playerCountryId, capitulationDay);
+        }
+        this.capitulationNear = near;
+    }
+
+    private long threatenedWar(World world, EcsConstants ecsConstants, long playerCountryId) {
+        for (int i = 0; ; i++) {
+            long warId = WarUtils.war(world, ecsConstants, playerCountryId, i);
+            if (warId == 0 || WarUtils.capitulates(world.obtainEntityView(warId).getView(War.class), playerCountryId)) {
+                return warId;
+            }
+        }
     }
 }

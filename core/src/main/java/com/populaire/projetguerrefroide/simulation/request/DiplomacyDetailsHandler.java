@@ -1,9 +1,6 @@
 package com.populaire.projetguerrefroide.simulation.request;
 
 import com.populaire.projetguerrefroide.component.Country;
-import com.populaire.projetguerrefroide.component.PeaceTreaty;
-import com.populaire.projetguerrefroide.component.War;
-import com.populaire.projetguerrefroide.component.WarView;
 import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
 import com.populaire.projetguerrefroide.component.CountryView;
@@ -133,28 +130,8 @@ public final class DiplomacyDetailsHandler extends RequestHandler<DiplomacyDetai
         response.setWarAction(DiplomacyDetails.WAR_DECLARE_LIBERATE,
             WarUtils.refusal(this.ecsWorld, this.ecsConstants, playerId, enemyId, WarGoal.LIBERATE, selectedId, false, today).ordinal());
         long warId = WarUtils.warBetween(this.ecsWorld, this.ecsConstants, playerId, selectedId);
-        if (warId == 0) {
-            response.setWar(0L, 0f, 0f, WarGoal.STATUS_QUO.ordinal(), 0L, 0);
-            response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, WarRefusal.NOT_AT_WAR.ordinal());
-            response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, WarRefusal.NOT_AT_WAR.ordinal());
-            response.setWarAction(DiplomacyDetails.WAR_ARMISTICE, WarRefusal.NOT_AT_WAR.ordinal());
-            return;
-        }
-        WarView war = this.ecsWorld.obtainEntityView(warId).getView(War.class);
-        int side = WarUtils.side(this.ecsWorld, this.ecsConstants, playerId, warId);
-        float score = side == WarUtils.ATTACKER ? war.score() : -war.score();
-        boolean leader = WarUtils.leader(this.ecsWorld, warId, playerId);
-        boolean pending = this.ecsWorld.obtainEntityView(warId).has(PeaceTreaty.class);
-        response.setWar(warId, score, war.cost(), war.goalType(), war.goalSubjectId(), war.battles());
-        WarRefusal white = pending ? WarRefusal.PEACE_PENDING : leader && !WarUtils.whitePeaceAccepted(war, WarUtils.opposite(side), today) ? WarRefusal.INSUFFICIENT_SCORE : WarRefusal.NONE;
-        WarRefusal demand = pending ? WarRefusal.PEACE_PENDING : !leader ? WarRefusal.NOT_LEADER
-            : side != WarUtils.ATTACKER || war.goalType() == WarGoal.STATUS_QUO.ordinal() ? WarRefusal.INVALID_GOAL
-            : !WarUtils.goalCovered(war, today) ? WarRefusal.INSUFFICIENT_SCORE : WarRefusal.NONE;
-        response.setWarAction(DiplomacyDetails.WAR_WHITE_PEACE, white.ordinal());
-        response.setWarAction(DiplomacyDetails.WAR_DEMAND_GOAL, demand.ordinal());
-        WarRefusal armistice = pending ? WarRefusal.PEACE_PENDING : !leader ? WarRefusal.NOT_LEADER
-            : !WarUtils.armisticeAccepted(this.ecsWorld, WarUtils.enemyLeader(this.ecsWorld, this.ecsConstants, warId, playerId)) ? WarRefusal.ENEMY_DETERMINED : WarRefusal.NONE;
-        response.setWarAction(DiplomacyDetails.WAR_ARMISTICE, armistice.ordinal());
+        response.setWar(warId);
+        response.setWarAction(DiplomacyDetails.WAR_NEGOTIATE, (warId == 0 ? WarRefusal.NOT_AT_WAR : WarRefusal.NONE).ordinal());
     }
 
     private boolean claims(long claimantId, long ownerId) {

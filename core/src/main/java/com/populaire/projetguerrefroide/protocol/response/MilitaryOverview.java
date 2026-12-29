@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.protocol.response;
 
+import com.populaire.projetguerrefroide.protocol.command.ArmyOrder;
 import com.populaire.projetguerrefroide.protocol.request.Response;
 
 import java.util.Arrays;
@@ -12,6 +13,9 @@ public final class MilitaryOverview extends Response {
     public static final int IN_BATTLE = 4;
     public static final int ROUTED = 5;
     public static final int GUERRILLA = 6;
+    public static final int REGION_NONE = 0;
+    public static final int REGION_GUERRILLA_ALLOWED = 1;
+    public static final int REGION_GUERRILLA_HOSTILE = 2;
     private long[] frontIds = new long[4];
     private int[] frontEnemies = new int[4];
     private int[] frontProvinces = new int[4];
@@ -35,7 +39,7 @@ public final class MilitaryOverview extends Response {
     private String[] formationNames = new String[16];
     private int[] formationProvinces = new int[16];
     private int[] formationStates = new int[16];
-    private boolean[] formationAdvancing = new boolean[16];
+    private int[] formationOrders = new int[16];
     private int[] formationFronts = new int[16];
     private int[] formationRegions = new int[16];
     private int[] formationArrivalDays = new int[16];
@@ -67,6 +71,8 @@ public final class MilitaryOverview extends Response {
     private float supply;
     private float recruits;
     private int[] provinceFronts = new int[0];
+    private int[] regionGuerrillas = new int[0];
+    private float[] regionSupports = new float[0];
 
     public void clear() {
         this.frontCount = 0;
@@ -76,6 +82,7 @@ public final class MilitaryOverview extends Response {
         this.fleetCount = 0;
         this.wingCount = 0;
         Arrays.fill(this.provinceFronts, -1);
+        Arrays.fill(this.regionGuerrillas, REGION_NONE);
     }
 
     public void fitProvinces(int provinceCount) {
@@ -83,6 +90,26 @@ public final class MilitaryOverview extends Response {
             this.provinceFronts = new int[provinceCount];
             Arrays.fill(this.provinceFronts, -1);
         }
+    }
+
+    public void fitRegions(int regionCount) {
+        if (this.regionGuerrillas.length != regionCount) {
+            this.regionGuerrillas = new int[regionCount];
+            this.regionSupports = new float[regionCount];
+        }
+    }
+
+    public void setRegionGuerrilla(int regionIndex, int guerrilla, float support) {
+        this.regionGuerrillas[regionIndex] = guerrilla;
+        this.regionSupports[regionIndex] = support;
+    }
+
+    public int regionGuerrilla(int regionIndex) {
+        return this.regionGuerrillas[regionIndex];
+    }
+
+    public float regionSupport(int regionIndex) {
+        return this.regionSupports[regionIndex];
     }
 
     public void setProvinceFront(int provinceIndex, int front) {
@@ -144,13 +171,13 @@ public final class MilitaryOverview extends Response {
         this.battleCount++;
     }
 
-    public void addFormation(long formationId, String nameId, int provinceIndex, int state, boolean advancing, int front, int regionIndex, int arrivalDay, boolean ordered) {
+    public void addFormation(long formationId, String nameId, int provinceIndex, int state, ArmyOrder order, int front, int regionIndex, int arrivalDay, boolean ordered) {
         int size = this.formationCount + 1;
         this.formationIds = Columns.fit(this.formationIds, size);
         this.formationNames = Columns.fit(this.formationNames, size);
         this.formationProvinces = Columns.fit(this.formationProvinces, size);
         this.formationStates = Columns.fit(this.formationStates, size);
-        this.formationAdvancing = Columns.fit(this.formationAdvancing, size);
+        this.formationOrders = Columns.fit(this.formationOrders, size);
         this.formationFronts = Columns.fit(this.formationFronts, size);
         this.formationRegions = Columns.fit(this.formationRegions, size);
         this.formationArrivalDays = Columns.fit(this.formationArrivalDays, size);
@@ -169,7 +196,7 @@ public final class MilitaryOverview extends Response {
         this.formationNames[position] = nameId;
         this.formationProvinces[position] = provinceIndex;
         this.formationStates[position] = state;
-        this.formationAdvancing[position] = advancing;
+        this.formationOrders[position] = order.ordinal();
         this.formationFronts[position] = front;
         this.formationRegions[position] = regionIndex;
         this.formationArrivalDays[position] = arrivalDay;
@@ -410,7 +437,11 @@ public final class MilitaryOverview extends Response {
     }
 
     public boolean formationAdvancing(int formation) {
-        return this.formationAdvancing[formation];
+        return this.formationOrders[formation] == ArmyOrder.ADVANCE.ordinal();
+    }
+
+    public boolean formationGuerrilla(int formation) {
+        return this.formationOrders[formation] == ArmyOrder.GUERRILLA.ordinal();
     }
 
     public int formationFront(int formation) {

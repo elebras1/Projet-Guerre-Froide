@@ -4,11 +4,14 @@ import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.War;
+import com.populaire.projetguerrefroide.component.WarView;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.CountryOverview;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
@@ -37,7 +40,15 @@ public final class CountryOverviewHandler extends RequestHandler<CountryOverview
         this.populationSystem.run();
         float influence = this.ecsWorld.obtainEntityView(this.countryId).<CountryDiplomacyView>getView(CountryDiplomacy.class).influence();
         response.set(this.countryIndex(this.countryId), this.population, 0, 0, 0, 0, 0, influence, 0, 0, 0, 0);
-        return true;
+        for (int w = 0; ; w++) {
+            long warId = WarUtils.war(this.ecsWorld, this.ecsConstants, this.countryId, w);
+            if (warId == 0) {
+                return true;
+            }
+            float score = this.ecsWorld.obtainEntityView(warId).<WarView>getView(War.class).score();
+            boolean attacker = WarUtils.side(this.ecsWorld, this.ecsConstants, this.countryId, warId) == WarUtils.ATTACKER;
+            response.addWar(warId, this.countryIndex(WarUtils.enemyLeader(this.ecsWorld, this.ecsConstants, warId, this.countryId)), attacker ? score : -score);
+        }
     }
 
     private void sumPopulation(Iter iter) {

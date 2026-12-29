@@ -92,7 +92,7 @@ public class DiplomacyPanel extends UiWindow {
     private final String[] actionLabels = new String[ACTIONS.length];
     private final String[] actionDescriptions = new String[ACTIONS.length];
     private final String[] refusalTexts;
-    private static final String[] WAR_ACTION_NAMES = {"declare_cede_cores", "declare_protectorate", "declare_liberate", "white_peace", "demand_goal", "armistice"};
+    private static final String[] WAR_ACTION_NAMES = {"declare_cede_cores", "declare_protectorate", "declare_liberate", "negotiate"};
     private final String[] warActionLabels = new String[DiplomacyDetails.WAR_ACTION_COUNT];
     private final String[] warActionDescriptions = new String[DiplomacyDetails.WAR_ACTION_COUNT];
     private final String[] warRefusalTexts;
@@ -555,13 +555,6 @@ public class DiplomacyPanel extends UiWindow {
         int warAction = this.hoveredWarAction;
         this.actionTitle.setText(this.warActionLabels[warAction]);
         text.append(this.warActionDescriptions[warAction]).append('\n');
-        if (details.warId() != 0) {
-            text.append(this.ui.localise("war_score")).append(" : ");
-            this.textFormat.appendFixed(text, details.warScore(), 1).append('\n');
-            text.append(this.ui.localise("war_peace_cost")).append(" : ");
-            this.textFormat.appendFixed(text, details.warCost(), 1).append('\n');
-            text.append(this.ui.localise("war_battles")).append(" : ").append(details.warBattles()).append('\n');
-        }
         int refusal = details.warRefusal(warAction);
         if (refusal != WarRefusal.NONE.ordinal()) {
             text.append(this.ui.localise("DIP_DETAILS_BLOCKED")).append(this.warRefusalTexts[refusal]);

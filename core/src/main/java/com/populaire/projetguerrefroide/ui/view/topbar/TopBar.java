@@ -10,7 +10,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.CharArray;
+import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.protocol.response.CountryOverview;
+import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.FontsSkin;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
@@ -70,6 +72,9 @@ public class TopBar extends UiWindow {
     private final Label dIPLOLabel;
     private final Label diploPeace;
     private final OverlappingBox diploStatus;
+    private final UiCatalog uiCatalog;
+    private final TopBarListener listener;
+    private final ObjectList<DiploWarIcon> warIcons = new ObjectList<>();
     private final Button topbarbuttonIntelligence;
     private final Label iNTELLabel;
     private final Image intSatIcon;
@@ -94,8 +99,10 @@ public class TopBar extends UiWindow {
     private final TextFormat textFormat;
     private final CharArray text;
 
-    public TopBar(UiBuilder ui, TextFormat textFormat, TopBarListener listener) {
+    public TopBar(UiBuilder ui, UiCatalog uiCatalog, TextFormat textFormat, TopBarListener listener) {
         super(ui);
+        this.uiCatalog = uiCatalog;
+        this.listener = listener;
         this.textFormat = textFormat;
         this.text = new CharArray(32);
         Skin topbarSkin = ui.skin(Skins.UI_TOPBAR);
@@ -149,7 +156,7 @@ public class TopBar extends UiWindow {
         this.topbarbuttonDiplo = ui.button(this, topbarSkin, UiTopbarSkin.Styles.Button.TAB_DIPLOMACY_BTN, 820f, 35f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.topbarbuttonDiplo, Input.Keys.F5);
         this.dIPLOLabel = ui.label(this, "DIPLOMACY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 828f, 67f, 75f, 30f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.diploPeace = ui.label(this, "", FontsSkin.Styles.Label.JOCKEY_14, 817f, 88f, 94f, 30f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.diploPeace = ui.label(this, "WAR_AT_PEACE", FontsSkin.Styles.Label.JOCKEY_14, 817f, 88f, 94f, 30f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
         this.diploStatus = ui.overlappingBox(this, 817f, 94f, 94f, 32f, 1f, false, UiAnchor.UPPER_LEFT);
         this.topbarbuttonIntelligence = ui.button(this, topbarSkin, UiTopbarSkin.Styles.Button.TAB_INTEL_BTN, 916f, 35f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.topbarbuttonIntelligence, Input.Keys.F6);
@@ -215,6 +222,22 @@ public class TopBar extends UiWindow {
         TextFormat.integer(this.text, country.ranking());
         if (!this.ranking.textEquals(this.text)) {
             this.ranking.setText(this.text);
+        }
+        this.showWars(country);
+    }
+
+    private void showWars(CountryOverview country) {
+        this.diploPeace.setVisible(country.warCount() == 0);
+        for (int war = this.warIcons.size(); war < country.warCount(); war++) {
+            DiploWarIcon icon = new DiploWarIcon(this.ui, this.uiCatalog, this.textFormat, this.listener);
+            this.warIcons.add(icon);
+            this.diploStatus.addActor(icon);
+        }
+        for (int war = this.warIcons.size() - 1; war >= country.warCount(); war--) {
+            this.warIcons.removeAt(war).remove();
+        }
+        for (int war = 0; war < country.warCount(); war++) {
+            this.warIcons.get(war).bind(country, war);
         }
     }
 

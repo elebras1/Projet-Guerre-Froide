@@ -9,6 +9,7 @@ import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.LongList;
 import com.github.tommyettinger.ds.ObjectIntMap;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
+import com.populaire.projetguerrefroide.protocol.command.ArmyOrder;
 import com.populaire.projetguerrefroide.protocol.command.AssignFormationsCommand;
 import com.populaire.projetguerrefroide.protocol.command.DisbandFormationCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
@@ -54,6 +55,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private static final int ORDER_HOLD = 0;
     private static final int ORDER_ADVANCE = 1;
     private static final int ORDER_STATION = 2;
+    private static final int ORDER_GUERRILLA = 3;
+    private static final int ORDER_HUNT = 4;
     private static final int ACTIVITY_NONE = 0;
     private static final int ACTIVITY_MOVING = 1;
     private static final int ACTIVITY_COMBAT = 2;
@@ -214,9 +217,16 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.closeTargets();
         int front = overview.provinceFront(provinceIndex);
         if (front >= 0) {
-            this.sendOrder(overview.frontId(front), this.selectionAdvancesOn(overview, front));
-        } else if (this.session.mapView().politicalMap().controller(provinceIndex) == this.session.uiState().playerCountry()) {
-            this.sendOrder(this.regionId(provinceIndex), false);
+            this.sendOrder(overview.frontId(front), this.selectionAdvancesOn(overview, front) ? ArmyOrder.ADVANCE : ArmyOrder.HOLD);
+            return;
+        }
+        int guerrilla = this.guerrillaAt(overview, provinceIndex);
+        if (guerrilla == MilitaryOverview.REGION_GUERRILLA_ALLOWED) {
+            this.openOrders(provinceIndex);
+        } else if (this.controlled(provinceIndex)) {
+            this.sendOrder(this.regionId(provinceIndex), ArmyOrder.HOLD);
+        } else if (guerrilla == MilitaryOverview.REGION_GUERRILLA_HOSTILE) {
+            this.sendOrder(this.regionId(provinceIndex), ArmyOrder.ADVANCE);
         }
     }
 
@@ -230,7 +240,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             int front = overview.provinceFront(provinceIndex);
             if (front >= 0) {
                 targetId = overview.frontId(front);
-            } else if (this.session.mapView().politicalMap().controller(provinceIndex) == this.session.uiState().playerCountry()) {
+            } else if (this.controlled(provinceIndex) || this.guerrillaAt(overview, provinceIndex) != MilitaryOverview.REGION_NONE) {
                 targetId = this.regionId(provinceIndex);
             }
         }
@@ -252,8 +262,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             int player = this.session.uiState().playerCountry();
             int front = overview.indexOfFront(this.highlightedTarget);
             int region = front < 0 ? this.session.uiCatalog().catalog().regions().indexOf(this.highlightedTarget) : -1;
+            boolean guerrilla = region >= 0 && overview.regionGuerrilla(region) != MilitaryOverview.REGION_NONE;
             for (int province = 0; province < provinces.size(); province++) {
-                if (front >= 0 ? overview.provinceFront(province) == front : region >= 0 && provinces.regionIndex(province) == region && politicalMap.controller(province) == player) {
+                if (front >= 0 ? overview.provinceFront(province) == front : region >= 0 && provinces.regionIndex(province) == region && (guerrilla || politicalMap.controller(province) == player)) {
                     this.highlighted.add(province);
                 }
             }
@@ -264,23 +275,29 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void openOrders(int provinceIndex) {
         MilitaryOverview overview = this.overviewWatch.response();
         int front = overview.provinceFront(provinceIndex);
-        if (front < 0 && this.session.mapView().politicalMap().controller(provinceIndex) != this.session.uiState().playerCountry()) {
+        int guerrilla = this.guerrillaAt(overview, provinceIndex);
+        this.orderKinds.clear();
+        if (front >= 0) {
+            this.orderKinds.add(ORDER_HOLD);
+            this.orderKinds.add(ORDER_ADVANCE);
+        } else if (guerrilla != MilitaryOverview.REGION_GUERRILLA_ALLOWED && this.controlled(provinceIndex)) {
+            this.orderKinds.add(ORDER_STATION);
+        }
+        if (guerrilla != MilitaryOverview.REGION_NONE) {
+            this.orderKinds.add(guerrilla == MilitaryOverview.REGION_GUERRILLA_ALLOWED ? ORDER_GUERRILLA : ORDER_HUNT);
+        }
+        if (this.orderKinds.isEmpty()) {
             this.closeOrders();
             return;
         }
         this.orderProvince = provinceIndex;
-        this.orderKinds.clear();
+        this.checkedOrder = front >= 0 && this.selectionAdvancesOn(overview, front) ? ORDER_ADVANCE : this.orderKinds.get(0);
         CharArray title = this.info;
         title.clear();
         if (front >= 0) {
-            this.orderKinds.add(ORDER_HOLD);
-            this.orderKinds.add(ORDER_ADVANCE);
-            this.checkedOrder = this.selectionAdvancesOn(overview, front) ? ORDER_ADVANCE : ORDER_HOLD;
             title.append(this.localise("WAR_FRONT")).append(" : ");
             this.appendFrontName(title, overview, front);
         } else {
-            this.orderKinds.add(ORDER_STATION);
-            this.checkedOrder = ORDER_STATION;
             title.append(this.session.uiCatalog().regionName(this.session.uiCatalog().catalog().provinces().regionIndex(provinceIndex)));
         }
         this.orderWindow.setTitle(title);
@@ -344,16 +361,28 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         MilitaryOverview overview = this.overviewWatch.response();
         if (overview != null && this.orderProvince >= 0) {
             int front = overview.provinceFront(this.orderProvince);
-            long targetId = front >= 0 ? overview.frontId(front) : this.regionId(this.orderProvince);
-            this.sendOrder(targetId, this.checkedOrder == ORDER_ADVANCE);
+            boolean frontOrder = front >= 0 && (this.checkedOrder == ORDER_HOLD || this.checkedOrder == ORDER_ADVANCE);
+            this.sendOrder(frontOrder ? overview.frontId(front) : this.regionId(this.orderProvince), switch (this.checkedOrder) {
+                case ORDER_ADVANCE, ORDER_HUNT -> ArmyOrder.ADVANCE;
+                case ORDER_GUERRILLA -> ArmyOrder.GUERRILLA;
+                default -> ArmyOrder.HOLD;
+            });
         }
         this.closeOrders();
     }
 
-    private void sendOrder(long targetId, boolean advance) {
+    private boolean controlled(int provinceIndex) {
+        return this.session.mapView().politicalMap().controller(provinceIndex) == this.session.uiState().playerCountry();
+    }
+
+    private int guerrillaAt(MilitaryOverview overview, int provinceIndex) {
+        return overview.regionGuerrilla(this.session.uiCatalog().catalog().provinces().regionIndex(provinceIndex));
+    }
+
+    private void sendOrder(long targetId, ArmyOrder order) {
         LongList selected = this.session.uiState().selectedFormations();
         if (!selected.isEmpty()) {
-            this.session.channel().send(new AssignFormationsCommand(selected.toArray(), targetId, advance));
+            this.session.channel().send(new AssignFormationsCommand(selected.toArray(), targetId, order));
         }
     }
 
@@ -377,6 +406,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         return switch (kind) {
             case ORDER_ADVANCE -> "WAR_ORDER_ADVANCE";
             case ORDER_STATION -> "WAR_ORDER_STATION";
+            case ORDER_GUERRILLA -> "WAR_ORDER_GUERRILLA";
+            case ORDER_HUNT -> "WAR_ORDER_HUNT";
             default -> "WAR_ORDER_HOLD";
         };
     }
@@ -761,7 +792,11 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
                 list.row(row).setStance(name.append(this.localise("WAR_STATION_IN_PLACE")), false);
             } else {
                 int region = this.sorted.get(inPlace ? row - 1 : row);
-                list.row(row).setStance(name.append(this.session.uiCatalog().regionName(region)), this.selectionOrdered && region == this.selectionRegion);
+                name.append(this.session.uiCatalog().regionName(region));
+                if (overview.regionGuerrilla(region) == MilitaryOverview.REGION_GUERRILLA_ALLOWED) {
+                    this.textFormat.appendPercent(name.append("  (").append(this.localise("WAR_STATE_GUERRILLA")).append(", ").append(this.localise("WAR_GUERRILLA_SUPPORT")).append(' '), overview.regionSupport(region), 0).append(')');
+                }
+                list.row(row).setStance(name, this.selectionOrdered && region == this.selectionRegion);
             }
         }
         list.layout();
@@ -780,8 +815,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             this.regionDistances.add(Integer.MAX_VALUE);
         }
         for (int province = 0; province < provinces.size(); province++) {
-            if (politicalMap.controller(province) == player) {
-                int region = provinces.regionIndex(province);
+            int region = provinces.regionIndex(province);
+            if (politicalMap.controller(province) == player || overview.regionGuerrilla(region) == MilitaryOverview.REGION_GUERRILLA_ALLOWED) {
                 this.regionDistances.set(region, Math.min(this.regionDistances.get(region), squaredDistance(provinces, from, province)));
             }
         }
@@ -810,7 +845,10 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         if (targetId == NO_TARGET) {
             this.stationSelected();
         } else {
-            this.sendOrder(targetId, this.targetOrder == UnitOrders.ADVANCE);
+            MilitaryOverview overview = this.overviewWatch.response();
+            int region = this.session.uiCatalog().catalog().regions().indexOf(targetId);
+            boolean guerrilla = this.targetOrder == UnitOrders.STATION && overview.regionGuerrilla(region) == MilitaryOverview.REGION_GUERRILLA_ALLOWED;
+            this.sendOrder(targetId, guerrilla ? ArmyOrder.GUERRILLA : this.targetOrder == UnitOrders.ADVANCE ? ArmyOrder.ADVANCE : ArmyOrder.HOLD);
         }
         this.closeTargets();
     }
@@ -831,7 +869,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         for (int i = 0; i < selected.size(); i++) {
             long formationId = selected.get(i);
             int provinceIndex = overview.formationProvince(overview.indexOfFormation(formationId));
-            this.session.channel().send(new AssignFormationsCommand(new long[]{formationId}, this.regionId(provinceIndex), false));
+            this.session.channel().send(new AssignFormationsCommand(new long[]{formationId}, this.regionId(provinceIndex), ArmyOrder.HOLD));
         }
     }
 
@@ -1109,8 +1147,11 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         if (!overview.formationOrdered(index)) {
             return "WAR_ORDER_NONE";
         }
+        if (overview.formationGuerrilla(index)) {
+            return "WAR_ORDER_GUERRILLA";
+        }
         if (overview.formationFront(index) < 0) {
-            return "WAR_ORDER_STATION";
+            return overview.formationAdvancing(index) ? "WAR_ORDER_HUNT" : "WAR_ORDER_STATION";
         }
         return overview.formationAdvancing(index) ? "WAR_ORDER_ADVANCE" : "WAR_ORDER_HOLD";
     }
@@ -1224,7 +1265,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void appendState(CharArray out, MilitaryOverview overview, int index) {
         this.appendStateName(out, overview, index);
         if (overview.formationAdvancing(index)) {
-            out.append(" - ").append(this.localise("WAR_ORDER_ADVANCE"));
+            out.append(" - ").append(this.localise(overview.formationRegion(index) >= 0 ? "WAR_ORDER_HUNT" : "WAR_ORDER_ADVANCE"));
         }
     }
 

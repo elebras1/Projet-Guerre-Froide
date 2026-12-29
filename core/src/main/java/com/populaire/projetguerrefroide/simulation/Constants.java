@@ -340,6 +340,7 @@ public class Constants {
     public static final int ARMISTICE_STALL_DAYS = 180;
     public static final float ARMISTICE_WAR_SUPPORT = 0f;
     public static final int WAR_SUPPORT_DAYS = 7;
+    public static final int CAPITULATION_WARNING_DAYS = 60;
     public static final float WAR_SUPPORT_WEEKLY_LOSS = 0.25f;
     public static final float WAR_SUPPORT_PER_OCCUPIED_PERCENT = 0.1f;
     public static final float WAR_SUPPORT_PER_LOSS_PERCENT = 2f;

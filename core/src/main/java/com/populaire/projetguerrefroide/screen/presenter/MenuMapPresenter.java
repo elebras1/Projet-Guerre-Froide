@@ -140,6 +140,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 String key = switch (news.kind()) {
                     case WAR_DECLARED -> "war_declared";
                     case PEACE_OFFERED -> "peace_offered";
+                    case CAPITULATION_NEAR -> "capitulation_near";
                     case BATTLE_STARTED -> "battle_started";
                     case BATTLE_ENDED -> news.value() > 0d ? "battle_won" : "battle_lost";
                     case PROVINCE_OCCUPIED -> "province_occupied";

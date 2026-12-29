@@ -215,7 +215,7 @@ public final class CountryLoader {
             country.set(new CountryRebellion(0, 0L));
             country.set(new CountryModifierEffects(0f, 0f));
             country.set(new CountryExhaustion(countryHistory.warExhaustion() != null ? countryHistory.warExhaustion().floatValue() : 0f, 0f, 0f));
-            country.set(new CountryWarSupport(MAX_WAR_SUPPORT, 0f, 0L, 0L, false));
+            country.set(new CountryWarSupport(MAX_WAR_SUPPORT, 0f, 0L, 0L, false, 0f, 0f));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

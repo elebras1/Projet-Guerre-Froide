@@ -1,6 +1,8 @@
 package com.populaire.projetguerrefroide.ui.view.topbar;
 
-public interface TopBarListener {
+import com.populaire.projetguerrefroide.ui.widget.TooltipListener;
+
+public interface TopBarListener extends TooltipListener {
     int onSpeedUp();
 
     int onSpeedDown();
@@ -11,6 +13,7 @@ public interface TopBarListener {
     void onPoliticsClicked();
     void onDiplomacyClicked();
     void onProductionClicked();
+    void onWarClicked(long warId);
 
     void onStatisticsClicked();
 

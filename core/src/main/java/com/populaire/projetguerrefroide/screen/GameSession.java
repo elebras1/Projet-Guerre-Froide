@@ -24,7 +24,7 @@ public final class GameSession implements Disposable {
     private final ObjectList<UnitDelivery> pendingUnitDeliveries;
     private final ObjectList<WorldNews> pendingWorldNews;
     private final ObjectList<WarNews> pendingWarNews;
-    private final ObjectList<WarNews> pendingPeaceOffers;
+    private final ObjectList<WarNews> pendingWarAlerts;
     private final ObjectList<WarNews> pendingAllyCalls;
     private final ObjectList<DiplomacyResult> pendingDiplomacyResults;
     private DiplomacyResult lastDiplomacyResult;
@@ -44,7 +44,7 @@ public final class GameSession implements Disposable {
         this.pendingUnitDeliveries = new ObjectList<>();
         this.pendingWorldNews = new ObjectList<>();
         this.pendingWarNews = new ObjectList<>();
-        this.pendingPeaceOffers = new ObjectList<>();
+        this.pendingWarAlerts = new ObjectList<>();
         this.pendingAllyCalls = new ObjectList<>();
         this.pendingDiplomacyResults = new ObjectList<>();
     }
@@ -94,12 +94,12 @@ public final class GameSession implements Disposable {
                 this.pendingWorldNews.add(new WorldNews(events.first(), events.second()));
             } else if (kind == EventKind.ALLY_CALLED) {
                 this.pendingAllyCalls.add(new WarNews(kind, events.first(), events.second(), events.value()));
-            } else if (kind == EventKind.WAR_DECLARED || kind == EventKind.PEACE_OFFERED || kind == EventKind.PEACE_SIGNED
+            } else if (kind == EventKind.WAR_DECLARED || kind == EventKind.PEACE_OFFERED || kind == EventKind.PEACE_SIGNED || kind == EventKind.CAPITULATION_NEAR
                 || kind == EventKind.BATTLE_STARTED || kind == EventKind.BATTLE_ENDED || kind == EventKind.PROVINCE_OCCUPIED) {
                 WarNews news = new WarNews(kind, events.first(), events.second(), events.value());
                 this.pendingWarNews.add(news);
-                if (kind == EventKind.PEACE_OFFERED) {
-                    this.pendingPeaceOffers.add(news);
+                if (kind == EventKind.PEACE_OFFERED || kind == EventKind.CAPITULATION_NEAR) {
+                    this.pendingWarAlerts.add(news);
                 }
             }
         }
@@ -141,8 +141,8 @@ public final class GameSession implements Disposable {
         return this.pendingAllyCalls;
     }
 
-    public ObjectList<WarNews> pendingPeaceOffers() {
-        return this.pendingPeaceOffers;
+    public ObjectList<WarNews> pendingWarAlerts() {
+        return this.pendingWarAlerts;
     }
 
     public boolean takeCountryEventsReceived() {
