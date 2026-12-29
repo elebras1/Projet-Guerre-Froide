@@ -15,7 +15,8 @@ public enum EventKind {
     PEACE_SIGNED,
     BATTLE_STARTED,
     BATTLE_ENDED,
-    PROVINCE_OCCUPIED;
+    PROVINCE_OCCUPIED,
+    UNIT_DELIVERED;
 
     private static final EventKind[] VALUES = values();
 

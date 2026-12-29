@@ -11,6 +11,8 @@ public final class UiState {
     private long selectedBuilding;
     private boolean provincePanelOpen;
     private boolean economyPanelOpen;
+    private boolean productionPanelOpen;
+    private int buildForce = -1;
     private boolean countryRankingOpen;
     private boolean politicsPanelOpen;
     private int lawGroup = -1;
@@ -129,6 +131,28 @@ public final class UiState {
     public void diplomacyCountry(int countryIndex) {
         if (this.diplomacyCountry != countryIndex) {
             this.diplomacyCountry = countryIndex;
+            this.changed();
+        }
+    }
+
+    public boolean productionPanelOpen() {
+        return this.productionPanelOpen;
+    }
+
+    public void productionPanelOpen(boolean open) {
+        if (this.productionPanelOpen != open) {
+            this.productionPanelOpen = open;
+            this.changed();
+        }
+    }
+
+    public int buildForce() {
+        return this.buildForce;
+    }
+
+    public void buildForce(int force) {
+        if (this.buildForce != force) {
+            this.buildForce = force;
             this.changed();
         }
     }

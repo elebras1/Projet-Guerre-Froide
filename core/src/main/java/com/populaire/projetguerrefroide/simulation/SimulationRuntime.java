@@ -14,6 +14,7 @@ import com.populaire.projetguerrefroide.protocol.request.RequestBoard;
 import com.populaire.projetguerrefroide.system.EconomyPipelines;
 import com.populaire.projetguerrefroide.simulation.request.RequestService;
 import com.populaire.projetguerrefroide.simulation.event.BuildingLevelUpNotificationSystem;
+import com.populaire.projetguerrefroide.simulation.event.UnitDeliveryNotificationSystem;
 import com.populaire.projetguerrefroide.simulation.event.CountryEventNotifier;
 import com.populaire.projetguerrefroide.simulation.event.LawEnactmentNotifier;
 import com.populaire.projetguerrefroide.simulation.event.WarNotifier;
@@ -225,6 +226,7 @@ public final class SimulationRuntime implements SimulationChannel {
         ComponentRegistry.register(this.ecsWorld);
         SimulationContext simulationContext = new SimulationContext(this.ecsWorld);
         new BuildingLevelUpNotificationSystem(this.ecsWorld, simulationContext.getEcsConstants(), this.events);
+        new UnitDeliveryNotificationSystem(this.ecsWorld, simulationContext.getEcsConstants(), this.events);
         this.economyPipelines = new EconomyPipelines(simulationContext);
         this.state = new SimulationState();
         this.requestService = new RequestService(simulationContext, this.state, this.header, this.economyPipelines.getEventEngine());

@@ -52,6 +52,7 @@ public final class CatalogBuilder {
         NamedTable religions = this.buildTagged(this.ecsConstants.religionTag(), false);
         IntList buildingTypeKinds = new IntList();
         NamedTable buildingTypes = this.buildBuildingTypes(buildingTypeKinds);
+        NamedTable unitTypes = this.buildColored(this.ecsWorld.query().with(Unit.class).build());
         NamedTable governments = this.buildGovernments();
         ObjectList<String> ministerImages = new ObjectList<>();
         NamedTable ministers = this.buildMinisters(ministerImages);
@@ -61,7 +62,7 @@ public final class CatalogBuilder {
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
+        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), unitTypes, terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
             this.ecsWorld.obtainEntityView(this.ecsConstants.rebels()).<ColorView>getView(Color.class).value());
     }
 

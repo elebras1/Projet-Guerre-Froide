@@ -10,6 +10,7 @@ public interface TopBarListener {
     void onEconomyClicked();
     void onPoliticsClicked();
     void onDiplomacyClicked();
+    void onProductionClicked();
 
     void onStatisticsClicked();
 

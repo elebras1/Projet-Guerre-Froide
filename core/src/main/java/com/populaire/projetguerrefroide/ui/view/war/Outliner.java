@@ -53,8 +53,6 @@ public class Outliner extends UiWindow {
         this.outlinerList = ui.list(this, 0f, LIST_TOP, 230f, LIST_MAX_HEIGHT, UiAnchor.UPPER_LEFT, 0f, 0f, 0f, OutlinerStandardEntry::new);
         this.outlinerBottom = ui.image(this, warSkin, UiWarSkin.Drawables.OUTLINER_BOTTOM, 0f, -BOTTOM_HEIGHT, UiAnchor.LOWER_LEFT);
         this.outlinerList.setScrollStep(18f);
-        this.outlinerViewAirunits.setVisible(false);
-        this.outlinerViewNavalunits.setVisible(false);
         this.outlinerViewAircombat.setVisible(false);
         this.outlinerViewNavalcombat.setVisible(false);
         this.outlinerViewBombonus.setVisible(false);
@@ -65,6 +63,8 @@ public class Outliner extends UiWindow {
         this.outlinerViewDeployment.setVisible(false);
         this.outlinerViewBuilding.setVisible(false);
         this.outlinerViewLandunits.setChecked(true);
+        this.outlinerViewAirunits.setChecked(true);
+        this.outlinerViewNavalunits.setChecked(true);
         this.outlinerViewLandcombat.setChecked(true);
         this.outlinerViewTheatre.setChecked(true);
     }
@@ -84,6 +84,14 @@ public class Outliner extends UiWindow {
         return this.outlinerViewLandunits.isChecked();
     }
 
+    public boolean showsFleets() {
+        return this.outlinerViewNavalunits.isChecked();
+    }
+
+    public boolean showsWings() {
+        return this.outlinerViewAirunits.isChecked();
+    }
+
     public boolean showsBattles() {
         return this.outlinerViewLandcombat.isChecked();
     }
@@ -94,6 +102,8 @@ public class Outliner extends UiWindow {
 
     public void onFilterChange(Runnable action) {
         this.ui.onChange(this.outlinerViewLandunits, action);
+        this.ui.onChange(this.outlinerViewAirunits, action);
+        this.ui.onChange(this.outlinerViewNavalunits, action);
         this.ui.onChange(this.outlinerViewLandcombat, action);
         this.ui.onChange(this.outlinerViewTheatre, action);
     }

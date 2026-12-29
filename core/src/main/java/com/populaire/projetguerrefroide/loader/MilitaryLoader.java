@@ -66,10 +66,10 @@ public final class MilitaryLoader {
             long forceTypeId = this.ecsConstants.getForceTypeTag(unitJson.type());
             long unitTypeId = this.ecsWorld.entity(unitJson.unitType());
 
-            long[] buildCostIds = new long[MAX_GOODS];
-            Arrays.fill(buildCostIds, -1);
+            int[] buildCostGoodIndexes = new int[MAX_GOODS];
+            Arrays.fill(buildCostGoodIndexes, -1);
             float[] buildCostAmounts = new float[MAX_GOODS];
-            this.context.fillGoodCosts(unitJson.buildCost(), buildCostIds, buildCostAmounts);
+            this.context.fillGoods(unitJson.buildCost(), buildCostGoodIndexes, new long[MAX_GOODS], buildCostAmounts);
             int[] supplyCostGoodIndexes = new int[MAX_GOODS];
             Arrays.fill(supplyCostGoodIndexes, -1);
             long[] supplyCostsIds = new long[MAX_GOODS];
@@ -98,7 +98,7 @@ public final class MilitaryLoader {
                 }
             }
 
-            unit.set(new Unit(forceTypeId, unitTypeId, (float) unitJson.attack(), (float) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (float) unitJson.maximumSpeed(), (float) unitJson.maxStrength(), buildCostIds, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts, new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], 0f, 0f));
+            unit.set(new Unit(forceTypeId, unitTypeId, (float) unitJson.attack(), (float) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (float) unitJson.maximumSpeed(), (float) unitJson.maxStrength(), buildCostGoodIndexes, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts, new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], 0f, 0f));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

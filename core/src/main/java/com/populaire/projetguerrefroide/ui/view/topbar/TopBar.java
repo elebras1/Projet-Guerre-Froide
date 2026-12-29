@@ -187,6 +187,7 @@ public class TopBar extends UiWindow {
         ui.onClick(this.topbarbuttonEconomy, listener::onEconomyClicked);
         ui.onClick(this.topbarbuttonPolitics, listener::onPoliticsClicked);
         ui.onClick(this.topbarbuttonDiplo, listener::onDiplomacyClicked);
+        ui.onClick(this.topbarbuttonProd, listener::onProductionClicked);
         ui.onClick(this.topbarbuttonStatistics, listener::onStatisticsClicked);
         ui.onClick(this.topbarMenubutton, listener::onMenuClicked);
         ui.onClick(this.topbarOutlinerbutton, listener::onOutlinerClicked);

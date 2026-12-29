@@ -44,6 +44,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     private final ProvincePanelPresenter provincePanelPresenter;
     private final TooltipPresenter tooltipPresenter;
     private final EconomyPanelPresenter economyPanelPresenter;
+    private final ProductionPresenter productionPresenter;
     private final CountryRankingPresenter countryRankingPresenter;
     private final PoliticsPanelPresenter politicsPanelPresenter;
     private final DiplomacyPanelPresenter diplomacyPanelPresenter;
@@ -88,6 +89,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.provincePanelPresenter = new ProvincePanelPresenter(session, this.uiContext, this, textFormat);
         this.tooltipPresenter = new TooltipPresenter(session, this.uiContext, skinUi, skinFlags);
         this.economyPanelPresenter = new EconomyPanelPresenter(session, this.uiContext, this, textFormat);
+        this.productionPresenter = new ProductionPresenter(session, this.uiContext, this, textFormat);
         this.countryRankingPresenter = new CountryRankingPresenter(session, this.uiContext, textFormat);
         this.politicsPanelPresenter = new PoliticsPanelPresenter(session, this.uiContext, textFormat);
         this.diplomacyPanelPresenter = new DiplomacyPanelPresenter(session, this.uiContext, textFormat);
@@ -105,6 +107,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.provincePanelPresenter.initialize(this.stage);
         this.tooltipPresenter.initialize(this.stage);
         this.economyPanelPresenter.initialize(this.stage);
+        this.productionPresenter.initialize(this.stage);
         this.politicsPanelPresenter.initialize(this.stage);
         this.diplomacyPanelPresenter.initialize(this.stage);
         this.menuMapPresenter.initialize(this.stage);
@@ -119,6 +122,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.presenters.add(this.provincePanelPresenter);
         this.presenters.add(this.tooltipPresenter);
         this.presenters.add(this.economyPanelPresenter);
+        this.presenters.add(this.productionPresenter);
         this.presenters.add(this.politicsPanelPresenter);
         this.presenters.add(this.diplomacyPanelPresenter);
         this.presenters.add(this.menuMapPresenter);
@@ -320,6 +324,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void toggleEconomyPanel() {
+        this.productionPresenter.close();
         this.countryRankingPresenter.close();
         this.politicsPanelPresenter.close();
         this.diplomacyPanelPresenter.close();
@@ -328,6 +333,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void toggleCountryRankingPanel() {
+        this.productionPresenter.close();
         this.economyPanelPresenter.close();
         this.politicsPanelPresenter.close();
         this.diplomacyPanelPresenter.close();
@@ -336,10 +342,20 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
 
     @Override
     public void togglePoliticsPanel() {
+        this.productionPresenter.close();
         this.economyPanelPresenter.close();
         this.countryRankingPresenter.close();
         this.diplomacyPanelPresenter.close();
         this.politicsPanelPresenter.open();
+    }
+
+    @Override
+    public void toggleProductionPanel() {
+        this.economyPanelPresenter.close();
+        this.countryRankingPresenter.close();
+        this.politicsPanelPresenter.close();
+        this.diplomacyPanelPresenter.close();
+        this.productionPresenter.toggle();
     }
 
     @Override
@@ -353,6 +369,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
     }
 
     private void openDiplomacyPanel(int countryIndex) {
+        this.productionPresenter.close();
         this.economyPanelPresenter.close();
         this.countryRankingPresenter.close();
         this.politicsPanelPresenter.close();

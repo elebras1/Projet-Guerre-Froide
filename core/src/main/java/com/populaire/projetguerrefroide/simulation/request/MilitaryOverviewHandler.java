@@ -4,6 +4,8 @@ import com.github.tommyettinger.ds.LongOrderedSet;
 import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.LongIntMap;
 import com.github.tommyettinger.ds.LongObjectMap;
+import com.populaire.projetguerrefroide.component.AirWing;
+import com.populaire.projetguerrefroide.component.AirWingView;
 import com.populaire.projetguerrefroide.component.Battle;
 import com.populaire.projetguerrefroide.component.BattleView;
 import com.populaire.projetguerrefroide.component.CountryMilitary;
@@ -43,6 +45,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
     private final FlecsSystem frontProvincesSystem;
     private final FlecsSystem mannedFormationsSystem;
     private final FlecsSystem unitsSystem;
+    private final FlecsSystem wingsSystem;
     private final LongOrderedSet mannedFormations = new LongOrderedSet();
     private final LongIntMap formationPositions = new LongIntMap();
     private final LongObjectMap<String> formationNames = new LongObjectMap<>();
@@ -81,6 +84,11 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             .kind(0)
             .with(UnitInstance.class)
             .iter(this::collectUnits);
+        this.wingsSystem = this.ecsWorld.system("MilitaryOverviewWingsRequest")
+            .kind(0)
+            .with(UnitInstance.class)
+            .with(AirWing.class)
+            .iter(this::collectWings);
     }
 
     @Override
@@ -119,6 +127,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         this.mannedFormationsSystem.run();
         this.formationsSystem.run();
         this.unitsSystem.run();
+        this.wingsSystem.run();
         this.response = null;
         return true;
     }
@@ -210,18 +219,23 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
 
     private void collectFormations(Iter iter) {
         Field<Formation> formationField = iter.field(Formation.class, 0);
-        long landForceTag = this.ecsConstants.landForceTag();
+        long seaForceTag = this.ecsConstants.seaForceTag();
         for (int i = 0; i < iter.count(); i++) {
             FormationView formation = formationField.getMutView(i);
             long formationId = iter.entity(i);
-            if (formation.countryId() != this.countryId || formation.forceTypeTagId() != landForceTag || !this.mannedFormations.contains(formationId)) {
+            if (formation.countryId() != this.countryId || !this.mannedFormations.contains(formationId)) {
                 continue;
             }
             long provinceId = formation.provinceId();
+            boolean sea = formation.forceTypeTagId() == seaForceTag;
             String name = this.formationNames.get(formationId);
             if (name == null) {
                 name = formation.nameId();
                 this.formationNames.put(formationId, name);
+            }
+            if (sea) {
+                this.response.addFleet(name, this.catalog.provinces().indexOf(provinceId));
+                continue;
             }
             EntityView entity = this.ecsWorld.obtainEntityView(formationId);
             int state = MilitaryOverview.GARRISON;
@@ -295,6 +309,28 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         }
     }
 
+    private void collectWings(Iter iter) {
+        Field<UnitInstance> unitField = iter.field(UnitInstance.class, 0);
+        Field<AirWing> wingField = iter.field(AirWing.class, 1);
+        for (int i = 0; i < iter.count(); i++) {
+            AirWingView wing = wingField.getMutView(i);
+            if (wing.countryId() != this.countryId) {
+                continue;
+            }
+            long provinceId = wing.baseId();
+            this.response.addWing(this.unitName(iter.entity(i), unitField.getMutView(i)), this.catalog.provinces().indexOf(provinceId));
+        }
+    }
+
+    private String unitName(long unitId, UnitInstanceView unit) {
+        String name = this.unitNames.get(unitId);
+        if (name == null) {
+            name = unit.nameId();
+            this.unitNames.put(unitId, name);
+        }
+        return name;
+    }
+
     private void collectUnits(Iter iter) {
         Field<UnitInstance> unitField = iter.field(UnitInstance.class, 0);
         for (int i = 0; i < iter.count(); i++) {
@@ -313,13 +349,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
                 typeName = this.ecsWorld.obtainEntityView(typeId).name();
                 this.typeNames.put(typeId, typeName);
             }
-            long unitId = iter.entity(i);
-            String unitName = this.unitNames.get(unitId);
-            if (unitName == null) {
-                unitName = unit.nameId();
-                this.unitNames.put(unitId, unitName);
-            }
-            this.response.addFormationUnit(position, typeName, unitName, unit.strength(), share, unit.experience(), this.crew(type), type.attack(), type.defence(), type.maximumSpeed());
+            this.response.addFormationUnit(position, typeName, this.unitName(iter.entity(i), unit), unit.strength(), share, unit.experience(), this.crew(type), type.attack(), type.defence(), type.maximumSpeed());
         }
     }
 }

@@ -328,6 +328,7 @@ public class EconomyPipelines {
         this.economyBuildingConsumptionSystem = new EconomyBuildingConsumptionSystem(ecsWorld, phaseConsumption);
         this.artisanDemandSystem = new ArtisanDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
         this.constructionDemandSystem = new ConstructionDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
+        new UnitConstructionDemandSystem(ecsWorld, phaseConsumption);
         this.rgoMechanizationDemandSystem = new RGOMechanizationDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
         this.rgoModeDemandSystem = new RGOModeDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
         this.stateConsumptionDemandSystem = new StateConsumptionDemandSystem(ecsWorld, simulationContext.getEcsConstants(), phaseConsumption);
@@ -342,6 +343,7 @@ public class EconomyPipelines {
         this.economyBuildingPurchaseSystem = new EconomyBuildingPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
         this.artisanPurchaseSystem = new ArtisanPurchaseSystem(ecsWorld, phaseSettlement);
         this.constructionPurchaseSystem = new ConstructionPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
+        new UnitConstructionPurchaseSystem(ecsWorld, phaseSettlement);
         this.rgoMechanizationPurchaseSystem = new RGOMechanizationPurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
         this.rgoModePurchaseSystem = new RGOModePurchaseSystem(ecsWorld, simulationContext.getEcsConstants(), phaseSettlement);
         this.stateConsumptionPurchaseSystem = new StateConsumptionPurchaseSystem(ecsWorld, phaseSettlement);
@@ -393,6 +395,7 @@ public class EconomyPipelines {
         this.publicWorksSystem = new PublicWorksSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.strategicStockPlanSystem = new StrategicStockPlanSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.constructionCompletionSystem = new ConstructionCompletionSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
+        new UnitConstructionCompletionSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.constructionClosureSystem = new ConstructionClosureSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.economyBuildingClosureSystem = new EconomyBuildingClosureSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
         this.investmentDecisionSystem = new InvestmentDecisionSystem(ecsWorld, simulationContext.getEcsConstants(), phaseState);
@@ -406,6 +409,7 @@ public class EconomyPipelines {
         new FormationStrengthResetSystem(ecsWorld, phaseInit, true);
         new FormationStrengthSystem(ecsWorld, phaseInit, true);
         new VolunteerMobilisationSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new UnitDisbandOrderSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationStrengthResetSystem(ecsWorld, phaseWar, false);
         new FormationStrengthSystem(ecsWorld, phaseWar, false);
         new FormationDisbandSystem(ecsWorld, phaseWar);
@@ -481,6 +485,7 @@ public class EconomyPipelines {
         new RegionTerritorySystem(ecsWorld, phaseTerritory);
         new CapitalSystem(ecsWorld, phaseTerritory);
         new UnitDissolutionSystem(ecsWorld, phaseTerritory);
+        new UnitConstructionDissolutionSystem(ecsWorld, phaseTerritory);
         new CountryDissolutionSystem(ecsWorld, this.ecsConstants, phaseTerritory);
         new ProvinceTransferEndSystem(ecsWorld, phaseTerritory);
         this.economyCalendarSystem = new EconomyCalendarSystem(ecsWorld, phaseCalendar);

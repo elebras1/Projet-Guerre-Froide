@@ -21,6 +21,7 @@ public final class GameSession implements Disposable {
     private final UiState uiState;
     private final ObjectList<Long> pendingBuildingLevelUps;
     private final ObjectList<LawResult> pendingLawResults;
+    private final ObjectList<UnitDelivery> pendingUnitDeliveries;
     private final ObjectList<WorldNews> pendingWorldNews;
     private final ObjectList<WarNews> pendingWarNews;
     private final ObjectList<WarNews> pendingPeaceOffers;
@@ -40,6 +41,7 @@ public final class GameSession implements Disposable {
         this.uiState = new UiState();
         this.pendingBuildingLevelUps = new ObjectList<>();
         this.pendingLawResults = new ObjectList<>();
+        this.pendingUnitDeliveries = new ObjectList<>();
         this.pendingWorldNews = new ObjectList<>();
         this.pendingWarNews = new ObjectList<>();
         this.pendingPeaceOffers = new ObjectList<>();
@@ -80,6 +82,8 @@ public final class GameSession implements Disposable {
                 this.pendingBuildingLevelUps.add(events.first());
             } else if (kind == EventKind.LAW_ENACTED || kind == EventKind.LAW_REJECTED) {
                 this.pendingLawResults.add(new LawResult(events.first(), kind == EventKind.LAW_ENACTED, (float) events.value()));
+            } else if (kind == EventKind.UNIT_DELIVERED) {
+                this.pendingUnitDeliveries.add(new UnitDelivery(events.first(), events.second()));
             } else if (kind == EventKind.COUNTRY_EVENT) {
                 this.countryEventsReceived = true;
             } else if (kind == EventKind.DIPLOMACY_RESULT) {
@@ -107,6 +111,10 @@ public final class GameSession implements Disposable {
 
     public ObjectList<LawResult> pendingLawResults() {
         return this.pendingLawResults;
+    }
+
+    public ObjectList<UnitDelivery> pendingUnitDeliveries() {
+        return this.pendingUnitDeliveries;
     }
 
     public DiplomacyResult lastDiplomacyResult() {
@@ -195,6 +203,9 @@ public final class GameSession implements Disposable {
     }
 
     public record LawResult(long lawId, boolean passed, float support) {
+    }
+
+    public record UnitDelivery(long unitTypeId, long provinceId) {
     }
 
     public record DiplomacyResult(long countryId, DiplomaticAction action, boolean accepted) {

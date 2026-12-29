@@ -86,12 +86,14 @@ public class UnitPanel extends UiWindow {
     private final Label supplyOrigin;
     private final Label orderLabel;
     private final Button cancelOrderButton;
+    private final Button disbandButton;
     private final Image expForce;
     private final Label locationLabel;
     private final float barWidth;
     private Runnable onClose;
     private Runnable onLocation;
     private Runnable onCancelOrder;
+    private Runnable onDisband;
     private IntConsumer onHover;
     private Runnable onExit;
     private final float supplyWidth;
@@ -148,6 +150,8 @@ public class UnitPanel extends UiWindow {
         this.brigades = ui.list(this, 8f, 207f, UnitBrigade.WIDTH, 102f, UiAnchor.UPPER_LEFT, BRIGADE_STEP - 24f, 0f, 0f, UnitBrigade::new);
         this.brigades.setScrollStep(BRIGADE_STEP);
         this.expForce = ui.image(this, warSkin, UiWarSkin.Drawables.EXP_MINISHIELD, 282f, -2f, UiAnchor.UPPER_LEFT);
+        this.disbandButton = ui.button(this, warSkin, UiWarSkin.Styles.Button.DISBAND_MULTIUNIT_BUTTON_BTN, 356f, 39f, UiAnchor.UPPER_LEFT);
+        ui.onClick(this.disbandButton, () -> this.onDisband.run());
         this.locationLabel = ui.buttonLabel(this.unitLocationButton, "", FontsSkin.Styles.Label.ARIAL12_BOLD);
         ui.barFill(this.eqpBar, warSkin, UiWarSkin.Drawables.EQP_PROGRESSBAR_SMALL, BAR_MARGIN);
         ui.barFill(this.manBar, warSkin, UiWarSkin.Drawables.MANPOWER_PROGRESSBAR_SMALL, BAR_MARGIN);
@@ -265,6 +269,14 @@ public class UnitPanel extends UiWindow {
     public void onHover(IntConsumer onHover, Runnable onExit) {
         this.onHover = onHover;
         this.onExit = onExit;
+    }
+
+    public void setDisbandable(boolean disbandable) {
+        this.disbandButton.setVisible(disbandable);
+    }
+
+    public void onDisband(Runnable onDisband) {
+        this.onDisband = onDisband;
     }
 
     public void onClose(Runnable onClose) {

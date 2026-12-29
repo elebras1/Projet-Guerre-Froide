@@ -5,14 +5,13 @@ import io.github.elebras1.flecs.World;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.DELIVERY_TOLERANCE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_GOODS;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_COST_SHARES;
 import static com.populaire.projetguerrefroide.simulation.Constants.RGO_MECHANIZATION_DAYS;
 import static com.populaire.projetguerrefroide.system.building.OwnerUtils.ownerIndex;
 
 public class ConstructionUtils {
-
-    private static final float DELIVERED_EPSILON = 1e-3f;
 
     public static double levelCost(World world, long buildingTypeId, CountryMarketView countryMarket) {
         EntityView buildingType = world.obtainEntityView(buildingTypeId);
@@ -136,7 +135,7 @@ public class ConstructionUtils {
             if (site.goodIndexes(k) < 0) {
                 break;
             }
-            if (site.goodsLeft(k) > DELIVERED_EPSILON) {
+            if (site.goodsLeft(k) > DELIVERY_TOLERANCE_DAYS * site.dailyGoods(k)) {
                 return false;
             }
         }

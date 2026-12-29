@@ -85,6 +85,7 @@ public class EcsConstants {
     private static final String REBELS = "REB";
     private static final String WAR_WITHDRAWAL = "WarWithdrawal";
     private static final String FORMATION_ROUTED = "FormationRouted";
+    private static final String FORMATION_DISBAND_ORDER = "FormationDisbandOrder";
     private static final String ON_FRONT = "OnFront";
     private static final String WAR_FRONT = "WarFront";
     private static final String COUNTRY_FLAG = "CountryFlag";
@@ -100,6 +101,7 @@ public class EcsConstants {
     public static final String ON_MAP = "OnMap";
     public static final String SUSPENDED = "Suspended";
     public static final String LEVELED_UP = "LeveledUp";
+    public static final String UNIT_DELIVERED = "UnitDelivered";
     public static final String RGO_TYPE = "RgoType";
     public static final String CAPITALIST_TAG = "CapitalistTag";
     public static final String WORKERS_TAG = "WorkersTag";
@@ -143,6 +145,7 @@ public class EcsConstants {
     private final long rebels;
     private final long warWithdrawal;
     private final long formationRouted;
+    private final long formationDisbandOrder;
     private final long onFront;
     private final long warFront;
     private long infantryTag;
@@ -170,6 +173,7 @@ public class EcsConstants {
     private final long onMap;
     private final long suspended;
     private final long leveledUp;
+    private final long unitDelivered;
     private final long rgoType;
     private final long capitalistTag;
     private final long workersTag;
@@ -276,6 +280,7 @@ public class EcsConstants {
         this.rebels = ecsWorld.entity(REBELS);
         this.warWithdrawal = ecsWorld.entity(WAR_WITHDRAWAL);
         this.formationRouted = ecsWorld.entity(FORMATION_ROUTED);
+        this.formationDisbandOrder = ecsWorld.entity(FORMATION_DISBAND_ORDER);
         this.onFront = ecsWorld.entity(ON_FRONT);
         this.warFront = ecsWorld.entity(WAR_FRONT);
         this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
@@ -291,6 +296,7 @@ public class EcsConstants {
         this.onMap = ecsWorld.entity(ON_MAP);
         this.suspended = ecsWorld.entity(SUSPENDED);
         this.leveledUp = ecsWorld.entity(LEVELED_UP);
+        this.unitDelivered = ecsWorld.entity(UNIT_DELIVERED);
         this.rgoType = ecsWorld.entity(RGO_TYPE);
         ecsWorld.obtainEntity(this.rgoType).add(Flecs.Traversable);
         this.capitalistTag = ecsWorld.entity(CAPITALIST_TAG);
@@ -1023,6 +1029,10 @@ public class EcsConstants {
         return this.formationRouted;
     }
 
+    public long formationDisbandOrder() {
+        return this.formationDisbandOrder;
+    }
+
     public long onFront() {
         return this.onFront;
     }
@@ -1117,6 +1127,10 @@ public class EcsConstants {
 
     public long leveledUp() {
         return this.leveledUp;
+    }
+
+    public long unitDelivered() {
+        return this.unitDelivered;
     }
 
     public long rgoType() {

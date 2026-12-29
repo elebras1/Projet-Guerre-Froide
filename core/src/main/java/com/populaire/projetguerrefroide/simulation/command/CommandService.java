@@ -17,6 +17,7 @@ import com.populaire.projetguerrefroide.system.war.WarUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
 import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
+import com.populaire.projetguerrefroide.simulation.DeploymentSearch;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import io.github.elebras1.flecs.Entity;
@@ -27,6 +28,8 @@ import io.github.elebras1.flecs.Query;
 import io.github.elebras1.flecs.World;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.LAW_GROUP_COUNT;
+import static com.populaire.projetguerrefroide.simulation.Constants.MAX_GOODS;
+import static com.populaire.projetguerrefroide.simulation.Constants.STATE_OWNER;
 import static com.populaire.projetguerrefroide.simulation.Constants.PLAN_MAXIMUM_MODERNIZATION;
 
 public final class CommandService {
@@ -39,6 +42,7 @@ public final class CommandService {
     private final Query regionInstanceQuery;
     private final Query economyBuildingQuery;
     private final Query provinceQuery;
+    private final DeploymentSearch deploymentSearch;
     private long claimantId;
     private long claimedOwnerId;
     private boolean claimFound;
@@ -57,6 +61,7 @@ public final class CommandService {
         this.regionInstanceQuery = this.ecsWorld.query().with(RegionInstance.class).build();
         this.economyBuildingQuery = this.ecsWorld.query().with(Building.class).with(EconomyBuilding.class).build();
         this.provinceQuery = this.ecsWorld.query().with(Province.class).build();
+        this.deploymentSearch = new DeploymentSearch(this.ecsWorld, this.ecsConstants);
     }
 
     public boolean handle(GameCommand command) {
@@ -74,6 +79,9 @@ public final class CommandService {
             case SetPlanModernizationCommand set -> this.setPlanModernization(set.share());
             case DiplomaticActionCommand diplomatic -> this.performDiplomaticAction(diplomatic.action(), diplomatic.targetId());
             case DeclareWarCommand declare -> this.declareWar(declare.targetId(), declare.goal(), declare.subjectId());
+            case OrderUnitCommand order -> this.orderUnit(order.unitTypeId());
+            case CancelUnitOrderCommand cancel -> this.cancelUnitOrder(cancel.orderId());
+            case DisbandFormationCommand disband -> this.disbandFormation(disband.formationId());
             case AssignFormationsCommand assign -> this.assignFormations(assign.formationIds(), assign.targetId(), assign.advance());
             case OfferPeaceCommand offer -> this.offerPeace(offer.warId(), offer.goal(), offer.subjectId());
             case AnswerPeaceCommand answer -> this.answerPeace(answer.offerId(), answer.accept());
@@ -143,6 +151,71 @@ public final class CommandService {
             ordered = true;
         }
         return ordered;
+    }
+
+    private boolean orderUnit(long unitTypeId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || !this.ecsWorld.isAlive(unitTypeId) || !this.ecsWorld.obtainEntityView(unitTypeId).has(Unit.class)) {
+            return false;
+        }
+        EntityView country = this.ecsWorld.obtainEntityView(countryId);
+        EntityView unitType = this.ecsWorld.obtainEntityView(unitTypeId);
+        if (unitType.has(UnitUnlock.class) && !country.<CountryTechnologyView>getView(CountryTechnology.class).acquired(unitType.<UnitUnlockView>getView(UnitUnlock.class).technologyIndex())) {
+            return false;
+        }
+        long provinceId = this.deploymentSearch.province(countryId, unitType.<UnitView>getView(Unit.class).forceTypeTagId());
+        if (provinceId == 0) {
+            return false;
+        }
+        UnitView unit = this.ecsWorld.obtainEntityView(unitTypeId).getView(Unit.class);
+        CountryMarketView countryMarket = this.ecsWorld.obtainEntityView(countryId).getView(CountryMarket.class);
+        int duration = unit.buildTime();
+        int[] goodIndexes = new int[MAX_GOODS];
+        float[] goodAmounts = new float[MAX_GOODS];
+        float[] dailyGoods = new float[MAX_GOODS];
+        double committedCost = 0.0;
+        for (int k = 0; k < MAX_GOODS; k++) {
+            goodIndexes[k] = unit.buildCostGoodIndexes(k);
+            if (goodIndexes[k] < 0) {
+                continue;
+            }
+            goodAmounts[k] = unit.buildCostAmounts(k);
+            dailyGoods[k] = goodAmounts[k] / duration;
+            committedCost += (double) goodAmounts[k] * countryMarket.goodBudgetPrices(goodIndexes[k]);
+        }
+        CountryInvestmentMutView countryInvestment = this.ecsWorld.obtainEntityView(countryId).getMutView(CountryInvestment.class);
+        countryInvestment.committed(STATE_OWNER, countryInvestment.committed(STATE_OWNER) + committedCost);
+        this.ecsWorld.obtainEntityView(this.ecsWorld.entity()).set(new UnitConstruction(countryId, unitTypeId, provinceId, duration, committedCost,
+            goodIndexes, goodAmounts, dailyGoods, new float[MAX_GOODS]));
+        return true;
+    }
+
+    private boolean cancelUnitOrder(long orderId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || !this.ecsWorld.isAlive(orderId) || !this.ecsWorld.obtainEntityView(orderId).has(UnitConstruction.class)) {
+            return false;
+        }
+        UnitConstructionView construction = this.ecsWorld.obtainEntityView(orderId).getView(UnitConstruction.class);
+        if (construction.countryId() != countryId) {
+            return false;
+        }
+        CountryInvestmentMutView countryInvestment = this.ecsWorld.obtainEntityView(countryId).getMutView(CountryInvestment.class);
+        countryInvestment.committed(STATE_OWNER, Math.max(0.0, countryInvestment.committed(STATE_OWNER) - construction.committedCost()));
+        this.ecsWorld.obtainEntityView(orderId).destruct();
+        return true;
+    }
+
+    private boolean disbandFormation(long formationId) {
+        long countryId = this.state.playerCountryId();
+        if (countryId == 0 || !this.ecsWorld.isAlive(formationId) || !this.ecsWorld.obtainEntityView(formationId).has(Formation.class)) {
+            return false;
+        }
+        EntityView formation = this.ecsWorld.obtainEntityView(formationId);
+        if (formation.<FormationView>getView(Formation.class).countryId() != countryId || formation.has(FormationBattle.class)) {
+            return false;
+        }
+        formation.add(this.ecsConstants.formationDisbandOrder());
+        return true;
     }
 
     private boolean offerPeace(long warId, WarGoal goal, long subjectId) {

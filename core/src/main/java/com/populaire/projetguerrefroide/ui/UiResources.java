@@ -98,6 +98,7 @@ public class UiResources {
         assetManager.load(Skins.UI_SPYCARD, Skin.class);
         assetManager.load(Skins.UI_MODIFIER, Skin.class);
         assetManager.load(Skins.UI_WAR, Skin.class);
+        assetManager.load(Skins.UI_PRODUCTION, Skin.class);
     }
 
     public void loadMainMenuLocalisation(UiContext uiContext) {

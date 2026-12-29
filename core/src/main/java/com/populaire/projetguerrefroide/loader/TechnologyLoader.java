@@ -5,6 +5,8 @@ import com.populaire.projetguerrefroide.component.EconomyBuildingTypeView;
 import com.populaire.projetguerrefroide.component.Modifiers;
 import com.populaire.projetguerrefroide.component.Technology;
 import com.populaire.projetguerrefroide.component.TechnologyProduction;
+import com.populaire.projetguerrefroide.component.Unit;
+import com.populaire.projetguerrefroide.component.UnitUnlock;
 import com.populaire.projetguerrefroide.dao.json.TechnologyEffectsJson;
 import com.populaire.projetguerrefroide.dao.json.TechnologyJson;
 import com.populaire.projetguerrefroide.system.technology.PolicyModifier;
@@ -78,10 +80,23 @@ public final class TechnologyLoader {
                 if (effects != null && (effects.rgoProductivity() != null || effects.factoryProductivity() != null || effects.productionMethods() != null || effects.unlockBuildings() != null || effects.rgoMechanizationCap() != null)) {
                     technologyEntity.set(this.production(technologyEntry.getKey(), effects));
                 }
+                if (effects != null && effects.unlockUnits() != null) {
+                    this.lockUnits(technologyEntry.getKey(), effects, index);
+                }
                 index++;
             }
         } catch (Exception exception) {
             throw new RuntimeException(exception);
+        }
+    }
+
+    private void lockUnits(String technologyName, TechnologyEffectsJson effects, int technologyIndex) {
+        for (String unitName : effects.unlockUnits()) {
+            long unitId = this.ecsWorld.lookup(unitName);
+            if (unitId == 0 || !this.ecsWorld.obtainEntityView(unitId).has(Unit.class)) {
+                throw new IllegalArgumentException("Unknown unit in " + technologyName + ": " + unitName);
+            }
+            this.ecsWorld.obtainEntityView(unitId).set(new UnitUnlock(technologyIndex));
         }
     }
 

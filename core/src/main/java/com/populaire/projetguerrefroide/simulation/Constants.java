@@ -322,6 +322,7 @@ public class Constants {
     public static final float MAX_BATTLE_SCORE = 35f;
     public static final float MAX_WAR_SCORE = 100f;
     public static final float PROVINCE_PEACE_COST = 280f;
+    public static final float DELIVERY_TOLERANCE_DAYS = 0.5f;
     public static final float PROTECTORATE_PEACE_COST = 85f;
     public static final float CAPITAL_PROVINCE_VALUE = 3f;
     public static final int MILITARY_AI_DAYS = 7;

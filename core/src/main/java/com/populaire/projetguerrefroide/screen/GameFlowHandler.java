@@ -5,6 +5,7 @@ public interface GameFlowHandler {
     void resume();
     void setInputEnabled(boolean enabled);
     void toggleEconomyPanel();
+    void toggleProductionPanel();
     void toggleCountryRankingPanel();
     void togglePoliticsPanel();
     void toggleDiplomacyPanel();

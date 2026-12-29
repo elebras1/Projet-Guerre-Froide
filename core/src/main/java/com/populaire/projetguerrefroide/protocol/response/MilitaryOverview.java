@@ -58,6 +58,12 @@ public final class MilitaryOverview extends Response {
     private float[] unitExperiences = new float[32];
     private float[] unitMen = new float[32];
     private int unitCount;
+    private String[] fleetNames = new String[16];
+    private int[] fleetProvinces = new int[16];
+    private int fleetCount;
+    private String[] wingNames = new String[16];
+    private int[] wingProvinces = new int[16];
+    private int wingCount;
     private float supply;
     private float recruits;
     private int[] provinceFronts = new int[0];
@@ -67,6 +73,8 @@ public final class MilitaryOverview extends Response {
         this.battleCount = 0;
         this.formationCount = 0;
         this.unitCount = 0;
+        this.fleetCount = 0;
+        this.wingCount = 0;
         Arrays.fill(this.provinceFronts, -1);
     }
 
@@ -205,6 +213,46 @@ public final class MilitaryOverview extends Response {
         this.formationAttacks[formation] += attack;
         this.formationDefences[formation] += defence;
         this.formationSpeeds[formation] = Math.min(this.formationSpeeds[formation], speed);
+    }
+
+    public void addFleet(String nameId, int provinceIndex) {
+        this.fleetNames = Columns.fit(this.fleetNames, this.fleetCount + 1);
+        this.fleetProvinces = Columns.fit(this.fleetProvinces, this.fleetCount + 1);
+        this.fleetNames[this.fleetCount] = nameId;
+        this.fleetProvinces[this.fleetCount] = provinceIndex;
+        this.fleetCount++;
+    }
+
+    public void addWing(String nameId, int provinceIndex) {
+        this.wingNames = Columns.fit(this.wingNames, this.wingCount + 1);
+        this.wingProvinces = Columns.fit(this.wingProvinces, this.wingCount + 1);
+        this.wingNames[this.wingCount] = nameId;
+        this.wingProvinces[this.wingCount] = provinceIndex;
+        this.wingCount++;
+    }
+
+    public int fleetCount() {
+        return this.fleetCount;
+    }
+
+    public String fleetName(int fleet) {
+        return this.fleetNames[fleet];
+    }
+
+    public int fleetProvince(int fleet) {
+        return this.fleetProvinces[fleet];
+    }
+
+    public int wingCount() {
+        return this.wingCount;
+    }
+
+    public String wingName(int wing) {
+        return this.wingNames[wing];
+    }
+
+    public int wingProvince(int wing) {
+        return this.wingProvinces[wing];
     }
 
     public int unitCount() {

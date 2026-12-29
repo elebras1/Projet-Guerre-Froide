@@ -165,6 +165,21 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             warNews.clear();
             this.refreshMessages();
         }
+        ObjectList<GameSession.UnitDelivery> unitDeliveries = this.session.pendingUnitDeliveries();
+        if (!unitDeliveries.isEmpty()) {
+            UiCatalog catalog = this.session.uiCatalog();
+            for (int i = 0; i < unitDeliveries.size(); i++) {
+                GameSession.UnitDelivery delivery = unitDeliveries.get(i);
+                CharArray text = this.lawText;
+                text.clear();
+                text.append(this.uiContext.getLocalisation().getOrDefault("unit_delivered", "unit_delivered")).append(" : ")
+                    .append(catalog.localized(catalog.catalog().unitTypes().nameId(catalog.catalog().unitTypes().indexOf(delivery.unitTypeId()))))
+                    .append(" (").append(catalog.provinceName(catalog.catalog().provinces().indexOf(delivery.provinceId()))).append(')');
+                this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
+            }
+            unitDeliveries.clear();
+            this.refreshMessages();
+        }
         ObjectList<GameSession.WorldNews> worldNews = this.session.pendingWorldNews();
         if (!worldNews.isEmpty()) {
             UiCatalog catalog = this.session.uiCatalog();

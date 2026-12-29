@@ -20,7 +20,7 @@ public record Unit(
     int buildTime,
     float maximumSpeed,
     float maxStrength,
-    @FixedArray(length = MAX_GOODS) long[] buildCostIds,
+    @FixedArray(length = MAX_GOODS) int[] buildCostGoodIndexes,
     @FixedArray(length = MAX_GOODS) float[] buildCostAmounts,
     @FixedArray(length = MAX_GOODS) int[] supplyCostGoodIndexes,
     @FixedArray(length = MAX_GOODS) long[] supplyCostIds,

@@ -63,6 +63,7 @@ public class MultiUnitPanel extends UiWindow {
     private final Image[] slotIcons;
     private final Label[] slotCounts;
     private Runnable onClose;
+    private Runnable onDisband;
     private IntConsumer onSlotHover;
     private Runnable onSlotExit;
 
@@ -134,10 +135,10 @@ public class MultiUnitPanel extends UiWindow {
         this.loadMultiunitBoat.setVisible(false);
         this.reorganizebutton.setVisible(false);
         this.mergebutton.setVisible(false);
-        this.disbandButton.setVisible(false);
         this.onClose = () -> {
         };
         ui.onClick(this.closeMultiunit, () -> this.onClose.run());
+        ui.onClick(this.disbandButton, () -> this.onDisband.run());
     }
 
     public UnitOrders orders() {
@@ -187,6 +188,10 @@ public class MultiUnitPanel extends UiWindow {
                 }
             }
         };
+    }
+
+    public void onDisband(Runnable onDisband) {
+        this.onDisband = onDisband;
     }
 
     public void onClose(Runnable onClose) {

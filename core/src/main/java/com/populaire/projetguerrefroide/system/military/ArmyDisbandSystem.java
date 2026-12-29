@@ -11,6 +11,7 @@ import io.github.elebras1.flecs.World;
 import io.github.elebras1.flecs.callback.IterCallback;
 import com.populaire.projetguerrefroide.component.*;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
+import com.populaire.projetguerrefroide.system.war.WarUtils;
 import com.populaire.projetguerrefroide.system.population.PopulationMobilityUtils;
 import com.populaire.projetguerrefroide.system.state.StateBudgetUtils;
 import com.populaire.projetguerrefroide.util.collection.LongObjectSlotMap;
@@ -81,7 +82,7 @@ public class ArmyDisbandSystem {
             for (int i = 0; i < iter.count(); i++) {
                 CountryBudgetView countryBudget = countryBudgetField.getMutView(i);
                 double gap = countryBudget.reservedNeeds() - countryBudget.statePostNeeds() - countryBudget.revenueTrend();
-                if (countryBudget.spendingRatio() < 1f && gap > 0.0) {
+                if (countryBudget.spendingRatio() < 1f && gap > 0.0 && !WarUtils.player(world, this.ecsConstants, iter.entity(i))) {
                     gaps.put(iter.entity(i), (float) gap);
                 }
             }

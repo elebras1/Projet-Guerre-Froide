@@ -88,6 +88,8 @@ public final class ComponentRegistry {
         ecsWorld.component(Unit.class);
         ecsWorld.component(Formation.class);
         ecsWorld.component(UnitInstance.class);
+        ecsWorld.component(UnitConstruction.class);
+        ecsWorld.component(UnitUnlock.class);
         ecsWorld.component(AirWing.class);
         ecsWorld.component(PopulationIdeology.class);
         ecsWorld.component(CountryPolitics.class);

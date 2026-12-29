@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.screen.presenter;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.CharArray;
 import com.github.tommyettinger.ds.IntList;
@@ -9,6 +10,7 @@ import com.github.tommyettinger.ds.LongList;
 import com.github.tommyettinger.ds.ObjectIntMap;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.protocol.command.AssignFormationsCommand;
+import com.populaire.projetguerrefroide.protocol.command.DisbandFormationCommand;
 import com.populaire.projetguerrefroide.protocol.request.RequestKind;
 import com.populaire.projetguerrefroide.protocol.response.FormationRoutes;
 import com.populaire.projetguerrefroide.protocol.response.MilitaryOverview;
@@ -22,6 +24,8 @@ import com.populaire.projetguerrefroide.ui.format.DateText;
 import com.populaire.projetguerrefroide.ui.format.LocaleUtils;
 import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.request.RequestWatch;
+import com.populaire.projetguerrefroide.ui.view.dialog.DefaultConfirm;
+import com.populaire.projetguerrefroide.ui.view.dialog.PopupListener;
 import com.populaire.projetguerrefroide.ui.view.war.LandUnitOrder;
 import com.populaire.projetguerrefroide.ui.view.war.MultiUnitPanel;
 import com.populaire.projetguerrefroide.ui.view.war.MultiUnitSelect;
@@ -36,14 +40,17 @@ import com.populaire.projetguerrefroide.ui.view.war.UnitPanel;
 import com.populaire.projetguerrefroide.ui.view.war.WarDrawables;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiList;
+import com.populaire.projetguerrefroide.ui.widget.UiWindow;
 
 import static com.populaire.projetguerrefroide.ProjetGuerreFroide.WORLD_WIDTH;
 
-public class MilitaryPresenter extends RequestingPresenter {
+public class MilitaryPresenter extends RequestingPresenter implements PopupListener {
     private static final int ROW_HEADER = 0;
     private static final int ROW_FRONT = 1;
     private static final int ROW_BATTLE = 2;
     private static final int ROW_FORMATION = 3;
+    private static final int ROW_FLEET = 4;
+    private static final int ROW_WING = 5;
     private static final int ORDER_HOLD = 0;
     private static final int ORDER_ADVANCE = 1;
     private static final int ORDER_STATION = 2;
@@ -84,6 +91,7 @@ public class MilitaryPresenter extends RequestingPresenter {
     private final IntList regionDistances = new IntList();
     private final IntList highlighted = new IntList();
     private final LongList targetIds = new LongList();
+    private final LongList disbandIds = new LongList();
     private final ObjectIntMap<String> typeCounts = new ObjectIntMap<>();
     private final CharArray info = new CharArray(64);
     private final CharArray entry = new CharArray(32);
@@ -91,7 +99,10 @@ public class MilitaryPresenter extends RequestingPresenter {
     private final CharArray extra = new CharArray(64);
     private final CharArray date = new CharArray(16);
     private final CharArray tooltip = new CharArray(128);
+    private UiBuilder confirmUi;
     private Outliner outliner;
+    private UiWindow confirmLayer;
+    private DefaultConfirm disbandConfirm;
     private UnitPanel unitPanel;
     private MultiUnitPanel multiPanel;
     private WarDrawables drawables;
@@ -145,6 +156,7 @@ public class MilitaryPresenter extends RequestingPresenter {
         this.unitPanel.setVisible(false);
         this.unitPanel.onClose(() -> this.session.uiState().clearFormations());
         this.unitPanel.onLocation(this::moveToSelected);
+        this.unitPanel.onDisband(this::confirmDisband);
         this.unitPanel.onCancelOrder(this::stationSelected);
         this.unitPanel.onHover(this::showUnitTooltip, this.gameFlowHandler::hideTooltip);
         this.unitPanel.orders().onOrder(this::chooseOrder);
@@ -155,6 +167,7 @@ public class MilitaryPresenter extends RequestingPresenter {
         this.multiPanel.setPosition(MULTI_PANEL_LEFT, this.stageHeight - UNIT_PANEL_TOP - MULTI_PANEL_HEIGHT);
         this.multiPanel.setVisible(false);
         this.multiPanel.onClose(() -> this.session.uiState().clearFormations());
+        this.multiPanel.onDisband(this::confirmDisband);
         this.multiPanel.onSlotHover(slot -> this.gameFlowHandler.showTooltip(this.localise(SLOT_KEYS[slot])), this.gameFlowHandler::hideTooltip);
         this.multiPanel.orders().onOrder(this::chooseOrder);
         this.multiPanel.orders().onHover(this::showOrderTooltip, this.gameFlowHandler::hideTooltip);
@@ -173,6 +186,11 @@ public class MilitaryPresenter extends RequestingPresenter {
         this.overviewWatch = this.watch(RequestKind.MILITARY_OVERVIEW, new MilitaryOverview(), new MilitaryOverview(),
             () -> this.outliner.isVisible() || this.hasSelection(), params -> {
             }, RequestWatch.Staleness.EVERY_REVISION, this::applyOverview);
+        this.confirmUi = ui;
+        this.confirmLayer = new UiWindow(ui);
+        this.confirmLayer.setSize(stage.getWidth(), stage.getHeight());
+        this.confirmLayer.setVisible(false);
+        stage.addActor(this.confirmLayer);
     }
 
     public void toggleOutliner() {
@@ -389,6 +407,8 @@ public class MilitaryPresenter extends RequestingPresenter {
         int fronts = overview.found() ? overview.frontCount() : 0;
         int battles = overview.found() ? overview.battleCount() : 0;
         int formations = overview.found() ? overview.formationCount() : 0;
+        int fleets = overview.found() ? overview.fleetCount() : 0;
+        int wings = overview.found() ? overview.wingCount() : 0;
         if (this.outliner.showsFronts() && fronts > 0) {
             this.sorted.clear();
             for (int front = 0; front < fronts; front++) {
@@ -401,8 +421,16 @@ public class MilitaryPresenter extends RequestingPresenter {
             this.addRows(ROW_BATTLE);
         }
         if (this.outliner.showsFormations() && formations > 0) {
-            this.sortFormations(overview, formations);
+            this.sortByName(overview, ROW_FORMATION, formations);
             this.addRows(ROW_FORMATION);
+        }
+        if (this.outliner.showsFleets() && fleets > 0) {
+            this.sortByName(overview, ROW_FLEET, fleets);
+            this.addRows(ROW_FLEET);
+        }
+        if (this.outliner.showsWings() && wings > 0) {
+            this.sortByName(overview, ROW_WING, wings);
+            this.addRows(ROW_WING);
         }
         UiList<OutlinerStandardEntry> list = this.outliner.entries();
         list.setRowCount(this.rowKinds.size());
@@ -420,7 +448,7 @@ public class MilitaryPresenter extends RequestingPresenter {
             switch (kind) {
                 case ROW_HEADER -> {
                     info.append(this.localise(this.headerKey(index))).append(" (");
-                    info.append(this.headerCount(index, fronts, battles, formations)).append(')');
+                    info.append(this.headerCount(overview, index)).append(')');
                     rowEntry.setHeader(info);
                 }
                 case ROW_FRONT -> {
@@ -438,6 +466,12 @@ public class MilitaryPresenter extends RequestingPresenter {
                     this.textFormat.appendFixed(entry, enemy, 1);
                     rowEntry.setEntry(info, entry, own >= enemy ? OutlinerStandardEntry.STYLE_GOOD : OutlinerStandardEntry.STYLE_BAD);
                     rowEntry.setActivity(ACTIVITY_COMBAT);
+                }
+                case ROW_FLEET, ROW_WING -> {
+                    info.append(this.rowName(overview, kind, index));
+                    entry.append(catalog.provinceName(kind == ROW_FLEET ? overview.fleetProvince(index) : overview.wingProvince(index)));
+                    rowEntry.setEntry(info, entry, OutlinerStandardEntry.STYLE_NORMAL);
+                    rowEntry.setActivity(0);
                 }
                 default -> {
                     info.append(this.formationName(overview, index));
@@ -482,16 +516,25 @@ public class MilitaryPresenter extends RequestingPresenter {
         }
     }
 
-    private void sortFormations(MilitaryOverview overview, int formations) {
+    private void sortByName(MilitaryOverview overview, int kind, int count) {
         this.sorted.clear();
-        for (int formation = 0; formation < formations; formation++) {
-            String name = this.formationName(overview, formation);
+        for (int index = 0; index < count; index++) {
+            String name = this.rowName(overview, kind, index);
             int position = this.sorted.size();
-            while (position > 0 && compareNatural(this.formationName(overview, this.sorted.get(position - 1)), name) > 0) {
+            while (position > 0 && compareNatural(this.rowName(overview, kind, this.sorted.get(position - 1)), name) > 0) {
                 position--;
             }
-            this.sorted.insert(position, formation);
+            this.sorted.insert(position, index);
         }
+    }
+
+    private String rowName(MilitaryOverview overview, int kind, int index) {
+        String nameId = switch (kind) {
+            case ROW_FLEET -> overview.fleetName(index);
+            case ROW_WING -> overview.wingName(index);
+            default -> overview.formationName(index);
+        };
+        return this.uiContext.getLocalisation().getOrDefault(nameId, nameId);
     }
 
     private static int compareNatural(String left, String right) {
@@ -558,9 +601,46 @@ public class MilitaryPresenter extends RequestingPresenter {
                 uiState.selectFormation(overview.formationId(index), add);
                 this.moveTo(overview.formationProvince(index));
             }
+            case ROW_FLEET -> this.moveTo(overview.fleetProvince(index));
+            case ROW_WING -> this.moveTo(overview.wingProvince(index));
             default -> {
             }
         }
+    }
+
+    private void confirmDisband() {
+        this.closeDisbandConfirm();
+        this.disbandIds.clear();
+        this.disbandIds.addAll(this.session.uiState().selectedFormations());
+        this.gameFlowHandler.hideTooltip();
+        TextureRegion flag = this.session.uiCatalog().flag(this.session.uiState().playerCountry());
+        this.disbandConfirm = new DefaultConfirm(this.confirmUi, "WAR_DISBAND_TITLE", "WAR_DISBAND_DESC", flag, flag, this);
+        this.disbandConfirm.setPosition((this.confirmLayer.getWidth() - this.disbandConfirm.getWidth()) / 2f, (this.confirmLayer.getHeight() - this.disbandConfirm.getHeight()) / 2f);
+        this.confirmLayer.addActor(this.disbandConfirm);
+        this.confirmLayer.setVisible(true);
+        this.confirmLayer.toFront();
+    }
+
+    private void closeDisbandConfirm() {
+        if (this.disbandConfirm != null) {
+            this.disbandConfirm.remove();
+            this.disbandConfirm = null;
+        }
+        this.confirmLayer.setVisible(false);
+    }
+
+    @Override
+    public void onOkClicked() {
+        for (int i = 0; i < this.disbandIds.size(); i++) {
+            this.session.channel().send(new DisbandFormationCommand(this.disbandIds.get(i)));
+        }
+        this.closeDisbandConfirm();
+        this.session.uiState().clearFormations();
+    }
+
+    @Override
+    public void onCancelClicked() {
+        this.closeDisbandConfirm();
     }
 
     private void fillPanel(MilitaryOverview overview) {
@@ -584,6 +664,7 @@ public class MilitaryPresenter extends RequestingPresenter {
         if (single) {
             int index = overview.indexOfFormation(selected.get(0));
             this.fillUnitPanel(overview, index);
+            this.unitPanel.setDisbandable(overview.formationState(index) != MilitaryOverview.IN_BATTLE);
             this.fillBrigades(overview, index);
             this.fillOrderButtons(overview, selected, this.unitPanel.orders());
         } else {
@@ -1183,15 +1264,19 @@ public class MilitaryPresenter extends RequestingPresenter {
         return switch (kind) {
             case ROW_FRONT -> "WAR_OUTLINER_FRONTS";
             case ROW_BATTLE -> "WAR_OUTLINER_BATTLES";
+            case ROW_FLEET -> "WAR_OUTLINER_FLEETS";
+            case ROW_WING -> "WAR_OUTLINER_WINGS";
             default -> "WAR_OUTLINER_FORMATIONS";
         };
     }
 
-    private int headerCount(int kind, int fronts, int battles, int formations) {
+    private int headerCount(MilitaryOverview overview, int kind) {
         return switch (kind) {
-            case ROW_FRONT -> fronts;
-            case ROW_BATTLE -> battles;
-            default -> formations;
+            case ROW_FRONT -> overview.frontCount();
+            case ROW_BATTLE -> overview.battleCount();
+            case ROW_FLEET -> overview.fleetCount();
+            case ROW_WING -> overview.wingCount();
+            default -> overview.formationCount();
         };
     }
 

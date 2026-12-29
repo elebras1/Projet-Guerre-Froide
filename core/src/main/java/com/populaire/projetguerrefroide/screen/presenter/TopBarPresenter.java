@@ -100,6 +100,11 @@ public class TopBarPresenter extends RequestingPresenter implements TopBarListen
     }
 
     @Override
+    public void onProductionClicked() {
+        this.gameFlowHandler.toggleProductionPanel();
+    }
+
+    @Override
     public void onDiplomacyClicked() {
         this.gameFlowHandler.toggleDiplomacyPanel();
     }

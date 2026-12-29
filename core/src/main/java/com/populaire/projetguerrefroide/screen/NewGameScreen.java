@@ -113,6 +113,10 @@ public class NewGameScreen implements Screen, GameInputListener, GameFlowHandler
     }
 
     @Override
+    public void toggleProductionPanel() {
+    }
+
+    @Override
     public void toggleEconomyPanel() {
 
     }
