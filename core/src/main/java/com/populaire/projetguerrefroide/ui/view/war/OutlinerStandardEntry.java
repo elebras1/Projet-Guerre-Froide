@@ -19,6 +19,8 @@ public class OutlinerStandardEntry extends UiWindow {
     public static final int STYLE_SELECTED = 1;
     public static final int STYLE_GOOD = 2;
     public static final int STYLE_BAD = 3;
+    private static final float TEXT_WIDTH = 195f;
+    private static final float TEXT_GAP = 6f;
     private static final float FLAG_WIDTH = 20f;
     private static final float FLAG_HEIGHT = 13f;
     private final Button outlinerStandard;
@@ -39,8 +41,9 @@ public class OutlinerStandardEntry extends UiWindow {
         super(ui, 218f, 18f);
         Skin warSkin = ui.skin(Skins.UI_WAR);
         this.outlinerStandard = ui.button(this, warSkin, UiWarSkin.Styles.Button.OUTLINER_STANDARD_BTN, 0f, 0f, UiAnchor.UPPER_LEFT);
-        this.entryText = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 30f, 0f, 195f, 32f, Align.topRight, UiAnchor.UPPER_LEFT);
-        this.infoText = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 30f, 0f, 195f, 32f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.entryText = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 30f, 0f, TEXT_WIDTH, 32f, Align.topRight, UiAnchor.UPPER_LEFT);
+        this.infoText = ui.label(this, "", FontsSkin.Styles.Label.ARIAL12, 30f, 0f, TEXT_WIDTH, 32f, Align.topLeft, UiAnchor.UPPER_LEFT);
+        this.infoText.setEllipsis(true);
         this.flag = ui.image(this, warSkin, UiWarSkin.Drawables.UNIT_ACTIVITY_1, 5f, 3f, UiAnchor.UPPER_LEFT);
         this.activity = ui.image(this, warSkin, UiWarSkin.Drawables.UNIT_ACTIVITY_1, 7f, 1f, UiAnchor.UPPER_LEFT);
         this.outlinerHeader = ui.image(this, warSkin, UiWarSkin.Drawables.OUTLINER_HEADER, 0f, 0f, UiAnchor.UPPER_LEFT);
@@ -81,6 +84,7 @@ public class OutlinerStandardEntry extends UiWindow {
         }
         this.infoText.setText(info);
         this.entryText.setText(entry);
+        this.infoText.setWidth(TEXT_WIDTH - this.entryText.getPrefWidth() - TEXT_GAP);
     }
 
     public void setFlag(Drawable flagDrawable) {

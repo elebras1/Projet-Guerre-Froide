@@ -156,8 +156,9 @@ public class TopBar extends UiWindow {
         this.topbarbuttonDiplo = ui.button(this, topbarSkin, UiTopbarSkin.Styles.Button.TAB_DIPLOMACY_BTN, 820f, 35f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.topbarbuttonDiplo, Input.Keys.F5);
         this.dIPLOLabel = ui.label(this, "DIPLOMACY", FontsSkin.Styles.Label.JOCKEY_16_DARK, 828f, 67f, 75f, 30f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.diploPeace = ui.label(this, "WAR_AT_PEACE", FontsSkin.Styles.Label.JOCKEY_14, 817f, 88f, 94f, 30f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
-        this.diploStatus = ui.overlappingBox(this, 817f, 94f, 94f, 32f, 1f, false, UiAnchor.UPPER_LEFT);
+        this.diploPeace = ui.label(this, "WAR_AT_PEACE", FontsSkin.Styles.Label.JOCKEY_14, 827f, 88f, 85f, 30f, Align.top, UiAnchor.UPPER_LEFT, 0f, 4f);
+        this.diploStatus = ui.overlappingBox(this, 827f, 94f, 85f, 32f, 1f, false, UiAnchor.UPPER_LEFT);
+        this.diploStatus.setAlign(Align.center);
         this.topbarbuttonIntelligence = ui.button(this, topbarSkin, UiTopbarSkin.Styles.Button.TAB_INTEL_BTN, 916f, 35f, UiAnchor.UPPER_LEFT);
         ui.shortcut(this, this.topbarbuttonIntelligence, Input.Keys.F6);
         this.iNTELLabel = ui.label(this, "INTEL", FontsSkin.Styles.Label.JOCKEY_16_DARK, 924f, 67f, 75f, 30f, Align.topLeft, UiAnchor.UPPER_LEFT, 0f, 4f);
