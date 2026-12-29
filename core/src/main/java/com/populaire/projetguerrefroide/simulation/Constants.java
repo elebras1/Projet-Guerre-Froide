@@ -174,6 +174,8 @@ public class Constants {
     public static final float ARTISAN_TREASURY_BUFFER_DAYS = 15f;
     public static final int STATE_POST_CAPACITY_WARMUP_DAYS = 30;
     public static final float DAYS_PER_YEAR = 365f;
+    public static final String AMMUNITION_GOOD = "ammunition";
+    public static final String FUEL_GOOD = "fuel";
     public static final float RURAL_WAGE_SHARE = 0.5f;
     public static final float RGO_TREASURY_BUFFER_DAYS = 15f;
     public static final float RGO_EMPLOYMENT_ADJUSTMENT_RATE = 0.003f;

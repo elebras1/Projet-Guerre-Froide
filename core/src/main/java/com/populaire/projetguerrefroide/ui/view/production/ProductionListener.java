@@ -1,5 +1,6 @@
 package com.populaire.projetguerrefroide.ui.view.production;
 
+import com.populaire.projetguerrefroide.protocol.response.ProductionOverview;
 import com.populaire.projetguerrefroide.ui.widget.TooltipListener;
 
 public interface ProductionListener extends TooltipListener {
@@ -7,9 +8,9 @@ public interface ProductionListener extends TooltipListener {
 
     void onBuildForceClicked(int force);
 
-    void onCloseUnitBuildClicked();
+    void onCloseBuilderClicked();
 
-    void onUnitTypeClicked(long unitTypeId);
+    void onOrderClicked(long unitTypeId, int quantity);
 
-    void onCancelOrderClicked(long orderId);
+    void onCancelOrderClicked(ProductionOverview production, int order, int quantity);
 }

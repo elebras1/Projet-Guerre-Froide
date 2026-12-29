@@ -36,6 +36,8 @@ import io.github.elebras1.flecs.World;
 import java.util.Arrays;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.VOLUNTEER_UNIT_TYPE;
+import static com.populaire.projetguerrefroide.simulation.Constants.AMMUNITION_GOOD;
+import static com.populaire.projetguerrefroide.simulation.Constants.FUEL_GOOD;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOOD_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.GOVERNMENT_COUNT;
 import static com.populaire.projetguerrefroide.simulation.Constants.IDEOLOGY_COUNT;
@@ -223,6 +225,8 @@ public class EcsConstants {
     private final long rgoMechanization;
     private final int[] mechanizationCostGoods = new int[RGO_MECHANIZATION_COST_GOODS.length];
     private final int[] mechanizationUpkeepGoods = new int[RGO_MECHANIZATION_UPKEEP_GOODS.length];
+    private int ammunitionGood;
+    private int fuelGood;
     private int technologyCount;
     private final long[] ideologyIds = new long[IDEOLOGY_COUNT];
     private final boolean[] radicalIdeologies = new boolean[IDEOLOGY_COUNT];
@@ -412,6 +416,8 @@ public class EcsConstants {
         for (int k = 0; k < RGO_MECHANIZATION_UPKEEP_GOODS.length; k++) {
             this.mechanizationUpkeepGoods[k] = goodIndex(ecsWorld, globalGoodData, RGO_MECHANIZATION_UPKEEP_GOODS[k]);
         }
+        this.ammunitionGood = goodIndex(ecsWorld, globalGoodData, AMMUNITION_GOOD);
+        this.fuelGood = goodIndex(ecsWorld, globalGoodData, FUEL_GOOD);
         this.globalsResolved = true;
     }
 
@@ -887,6 +893,16 @@ public class EcsConstants {
     public int[] mechanizationCostGoods() {
         this.requireGlobals();
         return this.mechanizationCostGoods;
+    }
+
+    public int ammunitionGood() {
+        this.requireGlobals();
+        return this.ammunitionGood;
+    }
+
+    public int fuelGood() {
+        this.requireGlobals();
+        return this.fuelGood;
     }
 
     public int[] mechanizationUpkeepGoods() {

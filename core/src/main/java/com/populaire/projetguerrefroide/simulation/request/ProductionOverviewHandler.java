@@ -8,21 +8,23 @@ import com.populaire.projetguerrefroide.simulation.DeploymentSearch;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
+import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Field;
 import io.github.elebras1.flecs.FlecsSystem;
 import io.github.elebras1.flecs.Iter;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_YEAR;
+
 public final class ProductionOverviewHandler extends RequestHandler<ProductionOverview> {
     private final FlecsSystem unitTypesSystem;
     private final FlecsSystem ordersSystem;
+    private final FlecsSystem unitsSystem;
+    private final FlecsSystem populationSystem;
     private final DeploymentSearch deploymentSearch;
     private final LongObjectMap<String> typeNames = new LongObjectMap<>();
     private ProductionOverview response;
     private long countryId;
-    private long landProvinceId;
-    private long seaProvinceId;
-    private long airProvinceId;
 
     public ProductionOverviewHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
@@ -35,6 +37,15 @@ public final class ProductionOverviewHandler extends RequestHandler<ProductionOv
             .kind(0)
             .with(UnitConstruction.class)
             .iter(this::addOrders);
+        this.unitsSystem = this.ecsWorld.system("ProductionOverviewUnitsRequest")
+            .kind(0)
+            .with(UnitInstance.class)
+            .with(AirWing.class).optional()
+            .iter(this::addUnits);
+        this.populationSystem = this.ecsWorld.system("ProductionOverviewPopulationRequest")
+            .kind(0)
+            .with(Province.class)
+            .iter(this::addPopulation);
     }
 
     @Override
@@ -45,12 +56,66 @@ public final class ProductionOverviewHandler extends RequestHandler<ProductionOv
             return false;
         }
         this.response = response;
-        this.landProvinceId = this.deploymentSearch.province(this.countryId, this.ecsConstants.landForceTag());
-        this.seaProvinceId = this.deploymentSearch.province(this.countryId, this.ecsConstants.seaForceTag());
-        this.airProvinceId = this.deploymentSearch.province(this.countryId, this.ecsConstants.airForceTag());
+        this.setForce(ProductionOverview.LAND, this.ecsConstants.landForceTag());
+        this.setForce(ProductionOverview.SEA, this.ecsConstants.seaForceTag());
+        this.setForce(ProductionOverview.AIR, this.ecsConstants.airForceTag());
+        CountryMilitaryView military = this.ecsWorld.obtainEntityView(this.countryId).getView(CountryMilitary.class);
+        float posts = 0f;
+        float filledPosts = 0f;
+        for (int popType = 0; popType < military.postsLength(); popType++) {
+            posts += military.posts(popType);
+            filledPosts += military.filledPosts(popType);
+        }
+        response.setMilitary(posts, filledPosts, military.supplySatisfaction());
+        this.populationSystem.run();
+        this.unitsSystem.run();
         this.unitTypesSystem.run();
         this.ordersSystem.run();
         return true;
+    }
+
+    private void setForce(int force, long forceTypeTagId) {
+        long provinceId = this.deploymentSearch.province(this.countryId, forceTypeTagId);
+        this.response.setForce(force, provinceId == 0 ? -1 : this.catalog.provinces().indexOf(provinceId));
+    }
+
+    private void addPopulation(Iter iter) {
+        Field<Province> provinceField = iter.field(Province.class, 0);
+        for (int i = 0; i < iter.count(); i++) {
+            ProvinceView province = provinceField.getMutView(i);
+            if (province.ownerId() == this.countryId) {
+                this.response.addPopulation(province.childrenAmount() + province.adultsAmount() + province.seniorsAmount());
+            }
+        }
+    }
+
+    private void addUnits(Iter iter) {
+        boolean airWings = iter.isSet(1);
+        Field<UnitInstance> unitInstanceField = iter.field(UnitInstance.class, 0);
+        Field<AirWing> airWingField = airWings ? iter.field(AirWing.class, 1) : null;
+        CountryMilitaryView military = this.ecsWorld.obtainEntityView(this.countryId).getView(CountryMilitary.class);
+        float fillRatio = MilitaryUtils.fillRatio(military);
+        for (int i = 0; i < iter.count(); i++) {
+            UnitInstanceView unitInstance = unitInstanceField.getMutView(i);
+            if (MilitaryUtils.countryId(this.ecsWorld, unitInstance, airWings ? airWingField.getMutView(i) : null) != this.countryId) {
+                continue;
+            }
+            UnitView unit = this.ecsWorld.obtainEntityView(unitInstance.typeId()).getView(Unit.class);
+            int force = this.force(unit.forceTypeTagId());
+            float scale = unit.supplyConsumption() * unitInstance.strength() * fillRatio * MilitaryUtils.baseCoverage(military, unit.forceTypeTagId(), this.ecsConstants) / DAYS_PER_YEAR;
+            float ammunition = 0f;
+            float fuel = 0f;
+            for (int k = 0; k < unit.supplyCostGoodIndexesLength(); k++) {
+                int goodIndex = unit.supplyCostGoodIndexes(k);
+                if (goodIndex == this.ecsConstants.ammunitionGood()) {
+                    ammunition += unit.supplyCostAmounts(k) * scale;
+                } else if (goodIndex == this.ecsConstants.fuelGood()) {
+                    fuel += unit.supplyCostAmounts(k) * scale;
+                }
+            }
+            this.response.addForceUnit(force, ammunition, fuel);
+            this.response.addServiceUnit(this.typeName(unitInstance.typeId()), force, unitInstance.strength());
+        }
     }
 
     private void addUnitTypes(Iter iter) {
@@ -73,13 +138,26 @@ public final class ProductionOverviewHandler extends RequestHandler<ProductionOv
                     cost += unit.buildCostAmounts(k) * market.goodBudgetPrices(goodIndex);
                 }
             }
-            int force = this.force(unit.forceTypeTagId());
-            this.response.addUnitType(unitTypeId, this.typeName(unitTypeId), force, unit.attack(), unit.defence(), unit.defaultOrganisation(),
-                unit.maximumSpeed(), cost, unit.buildTime(), this.provinceId(force) != 0);
+            float crew = 0f;
+            for (int k = 0; k < unit.crewAmountsLength(); k++) {
+                crew += unit.crewAmounts(k);
+            }
+            this.response.addUnitType(unitTypeId, this.typeName(unitTypeId), this.force(unit.forceTypeTagId()), unit.attack(), unit.defence(), unit.defaultOrganisation(),
+                unit.maximumSpeed(), cost, unit.buildTime(), Math.round(crew));
             for (int k = 0; k < unit.buildCostGoodIndexesLength(); k++) {
                 int goodIndex = unit.buildCostGoodIndexes(k);
                 if (goodIndex >= 0) {
-                    this.response.addGood(this.catalog.goods().indexOf(globalGood.goodIds(goodIndex)), unit.buildCostAmounts(k));
+                    this.response.addGood(this.catalog.goods().indexOf(globalGood.goodIds(goodIndex)), unit.buildCostAmounts(k), unit.buildCostAmounts(k) * market.goodBudgetPrices(goodIndex));
+                }
+            }
+            for (int k = 0; k < unit.supplyCostGoodIndexesLength(); k++) {
+                int goodIndex = unit.supplyCostGoodIndexes(k);
+                if (goodIndex >= 0) {
+                    float amount = unit.supplyCostAmounts(k) * unit.supplyConsumption() / DAYS_PER_YEAR;
+                    this.response.addUpkeepGood(this.catalog.goods().indexOf(globalGood.goodIds(goodIndex)), amount, amount * market.goodBudgetPrices(goodIndex));
+                    if (goodIndex == this.ecsConstants.fuelGood()) {
+                        this.response.setFuel(amount);
+                    }
                 }
             }
         }
@@ -106,15 +184,32 @@ public final class ProductionOverviewHandler extends RequestHandler<ProductionOv
             }
             float delivered = total > 0f ? 1f - left / total : 1f;
             float elapsed = 1f - (float) construction.daysLeft() / unit.buildTime();
-            this.response.addOrder(iter.entity(i), this.typeName(construction.unitTypeId()), this.force(unit.forceTypeTagId()),
-                construction.daysLeft(), Math.min(delivered, elapsed), left);
+            int order = this.orderGroup(construction, unit, globalGood);
+            this.response.addOrderUnit(order, iter.entity(i), Math.min(delivered, elapsed), left);
+            int position = 0;
             for (int k = 0; k < unit.buildCostGoodIndexesLength(); k++) {
-                int goodIndex = unit.buildCostGoodIndexes(k);
-                if (goodIndex >= 0) {
-                    this.response.addOrderGood(this.catalog.goods().indexOf(globalGood.goodIds(goodIndex)), unit.buildCostAmounts(k) - construction.goodsLeft(k), unit.buildCostAmounts(k));
+                if (unit.buildCostGoodIndexes(k) >= 0) {
+                    this.response.addOrderUnitGood(order, position, unit.buildCostAmounts(k) - construction.goodsLeft(k), unit.buildCostAmounts(k));
+                    position++;
                 }
             }
         }
+    }
+
+    private int orderGroup(UnitConstructionView construction, UnitView unit, GlobalGoodView globalGood) {
+        for (int order = 0; order < this.response.orderCount(); order++) {
+            if (this.response.orderTypeId(order) == construction.unitTypeId() && this.response.orderDaysLeft(order) == construction.daysLeft()) {
+                return order;
+            }
+        }
+        this.response.addOrder(construction.unitTypeId(), this.typeName(construction.unitTypeId()), this.force(unit.forceTypeTagId()), construction.daysLeft());
+        for (int k = 0; k < unit.buildCostGoodIndexesLength(); k++) {
+            int goodIndex = unit.buildCostGoodIndexes(k);
+            if (goodIndex >= 0) {
+                this.response.addOrderGood(this.catalog.goods().indexOf(globalGood.goodIds(goodIndex)));
+            }
+        }
+        return this.response.orderCount() - 1;
     }
 
     private int force(long forceTypeTagId) {
@@ -122,14 +217,6 @@ public final class ProductionOverviewHandler extends RequestHandler<ProductionOv
             return ProductionOverview.SEA;
         }
         return forceTypeTagId == this.ecsConstants.airForceTag() ? ProductionOverview.AIR : ProductionOverview.LAND;
-    }
-
-    private long provinceId(int force) {
-        return switch (force) {
-            case ProductionOverview.SEA -> this.seaProvinceId;
-            case ProductionOverview.AIR -> this.airProvinceId;
-            default -> this.landProvinceId;
-        };
     }
 
     private String typeName(long typeId) {
