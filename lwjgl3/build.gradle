@@ -19,6 +19,15 @@ apply plugin: 'io.github.fourlastor.construo'
 import io.github.fourlastor.construo.Target
 
 sourceSets.main.resources.srcDirs += [ rootProject.file('assets').path ]
+
+def wovenFolders = ['events', 'flags', 'fonts', 'loadingscreens', 'portraits', 'ui']
+
+processResources {
+  exclude { file ->
+    file.path.endsWith('.png') && !file.path.startsWith('ui/cursor/') && wovenFolders.contains(file.relativePath.segments[0])
+  }
+}
+
 application {
   mainClass = 'com.populaire.projetguerrefroide.lwjgl3.Launcher'
 }
