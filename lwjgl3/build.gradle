@@ -102,6 +102,7 @@ run {
   setIgnoreExitValue(true)
 
   if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
+  if (os.contains('linux')) jvmArgs += "-XX:TrimNativeHeapInterval=60000"
   jvmArgs += "-XX:+UseCompactObjectHeaders"
   jvmArgs += "--enable-native-access=ALL-UNNAMED"
 }
@@ -140,7 +141,7 @@ construo {
 
   roast {
     useZgc.set(false)
-    vmArgs.addAll("-XX:+UseCompactObjectHeaders", "--enable-native-access=ALL-UNNAMED")
+    vmArgs.addAll("-XX:+UseCompactObjectHeaders", "-XX:TrimNativeHeapInterval=60000", "--enable-native-access=ALL-UNNAMED")
   }
 
   rootProject.file('assets/music').eachFileMatch(~/.*\.mp3/) { track ->
