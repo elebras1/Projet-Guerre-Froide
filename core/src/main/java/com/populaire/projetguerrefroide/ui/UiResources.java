@@ -132,6 +132,7 @@ public class UiResources {
         uiContext.putAllLocalisation(this.localisationDao.readPopup());
         uiContext.putAllLocalisation(this.localisationDao.readProvinces());
         uiContext.putAllLocalisation(this.localisationDao.readRegions());
+        uiContext.putAllLocalisation(this.localisationDao.readSeaZones());
         uiContext.putAllLocalisation(this.localisationDao.readUnits());
         uiContext.putAllLocalisation(this.localisationDao.readLanguage());
         uiContext.putAllLocalisation(this.localisationDao.readInterface());

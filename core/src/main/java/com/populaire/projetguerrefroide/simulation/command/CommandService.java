@@ -18,6 +18,7 @@ import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.building.EconomyBuildingUtils;
 import com.populaire.projetguerrefroide.system.technology.TechnologyEffectUtils;
 import com.populaire.projetguerrefroide.simulation.DeploymentSearch;
+import com.populaire.projetguerrefroide.simulation.SeaSearch;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import io.github.elebras1.flecs.Entity;
@@ -43,6 +44,7 @@ public final class CommandService {
     private final Query economyBuildingQuery;
     private final Query provinceQuery;
     private final DeploymentSearch deploymentSearch;
+    private final SeaSearch seaSearch;
     private long claimantId;
     private long claimedOwnerId;
     private boolean claimFound;
@@ -62,6 +64,7 @@ public final class CommandService {
         this.economyBuildingQuery = this.ecsWorld.query().with(Building.class).with(EconomyBuilding.class).build();
         this.provinceQuery = this.ecsWorld.query().with(Province.class).build();
         this.deploymentSearch = new DeploymentSearch(this.ecsWorld, this.ecsConstants);
+        this.seaSearch = new SeaSearch(this.ecsConstants);
     }
 
     public boolean handle(GameCommand command) {
@@ -128,6 +131,9 @@ public final class CommandService {
             return false;
         }
         EntityView target = this.ecsWorld.obtainEntityView(targetId);
+        if (target.has(ProvinceMilitary.class)) {
+            return this.seaSearch.harbour(this.ecsWorld, countryId, targetId) && this.orderFormations(formationIds, countryId, this.ecsConstants.seaForceTag(), targetId, ArmyOrder.HOLD);
+        }
         boolean front = target.has(Front.class) && WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, target.<FrontView>getView(Front.class).warId()) != WarUtils.NO_SIDE;
         if (!front && !target.has(this.ecsConstants.regionTag())) {
             return false;
@@ -138,6 +144,10 @@ public final class CommandService {
                 return false;
             }
         }
+        return this.orderFormations(formationIds, countryId, this.ecsConstants.landForceTag(), targetId, armyOrder);
+    }
+
+    private boolean orderFormations(long[] formationIds, long countryId, long forceTypeTagId, long targetId, ArmyOrder armyOrder) {
         boolean ordered = false;
         for (long formationId : formationIds) {
             if (formationId == 0 || !this.ecsWorld.isAlive(formationId) || !this.ecsWorld.obtainEntityView(formationId).has(Formation.class)) {
@@ -145,7 +155,7 @@ public final class CommandService {
             }
             EntityView formation = this.ecsWorld.obtainEntityView(formationId);
             FormationView data = formation.getView(Formation.class);
-            if (data.countryId() != countryId || data.forceTypeTagId() != this.ecsConstants.landForceTag()) {
+            if (data.countryId() != countryId || data.forceTypeTagId() != forceTypeTagId) {
                 continue;
             }
             if (formation.has(FormationBattle.class) && (!formation.has(FormationAssignment.class) || formation.<FormationAssignmentView>getView(FormationAssignment.class).targetId() != targetId)) {

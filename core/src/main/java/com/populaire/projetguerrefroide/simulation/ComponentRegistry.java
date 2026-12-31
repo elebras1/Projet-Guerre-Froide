@@ -116,6 +116,7 @@ public final class ComponentRegistry {
         ecsWorld.component(RegionGuerrilla.class);
         ecsWorld.component(RegionVolunteers.class);
         ecsWorld.component(SeaRoutes.class);
+        ecsWorld.component(SeaZoneMember.class);
         ecsWorld.component(WarFleets.class);
         ecsWorld.component(WarLedger.class);
         ecsWorld.component(PeaceOffer.class);

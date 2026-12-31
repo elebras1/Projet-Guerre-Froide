@@ -53,6 +53,17 @@ public class TooltipPresenter extends RequestingPresenter {
         this.tooltip.setVisible(true);
     }
 
+    public void updateSeaTooltip(int seaZoneIndex) {
+        if (this.lockedByUi) {
+            return;
+        }
+        this.mapTooltipShown = false;
+        this.session.uiState().hoverProvince(-1);
+        this.tooltip.update(this.session.uiCatalog().seaZoneName(seaZoneIndex));
+        this.updatePosition(Gdx.input.getX(), Gdx.graphics.getHeight() - Gdx.input.getY());
+        this.tooltip.setVisible(true);
+    }
+
     private void refreshMapTooltip() {
         if (!this.mapTooltipShown || this.lockedByUi) {
             return;

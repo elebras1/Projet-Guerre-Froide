@@ -83,6 +83,9 @@ const PIX: vec2<f32> = vec2<f32>(XX, YY);
 
 const KNIGHT_SHIFT: f32 = 0.25;
 const NO_BORDER: f32 = 1.0e4;
+const LAND_ALPHA: f32 = 0.75;
+const SEA_ZONE_ALPHA: f32 = 0.25;
+const SEA_ZONE_STRENGTH: f32 = 0.35;
 const CLOSE_ZOOM_FULL: f32 = 0.7;
 const CLOSE_ZOOM_NONE: f32 = 0.9;
 const PROVINCE_BORDER_ZOOM_FULL: f32 = 0.5;
@@ -626,6 +629,16 @@ fn applyFront(color: vec3<f32>, borders: Borders, halfWidth: f32, pixel: f32) ->
     return mix(outlined, frontColor(borders.frontTone), lineCoverage(borders.frontDistance, halfWidth, pixel));
 }
 
+fn applySeaZone(water: vec3<f32>, own: vec4<f32>, other: vec4<f32>, coverage: f32) -> vec3<f32> {
+    let ownSea: f32 = coverage * step(SEA_ZONE_ALPHA, own.a) * (1.0 - step(LAND_ALPHA, own.a));
+    let otherSea: f32 = (1.0 - coverage) * step(SEA_ZONE_ALPHA, other.a) * (1.0 - step(LAND_ALPHA, other.a));
+    let weight: f32 = ownSea + otherSea;
+    if (weight == 0.0) {
+        return water;
+    }
+    return mix(water, (own.rgb * ownSea + other.rgb * otherSea) / weight, SEA_ZONE_STRENGTH);
+}
+
 fn applyGamma(color: vec3<f32>) -> vec3<f32> {
     return pow(max(color, vec3<f32>(0.0)), vec3<f32>(DISPLAY_GAMMA));
 }
@@ -643,8 +656,8 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let coverage: f32 = clamp(0.5 + borders.ownDistance / pixel, 0.0, 1.0);
     let ownMapMode: vec4<f32> = getPoliticalColour(textureLoad(textureMapMode, provinceKey(borders.own), 0));
     let otherMapMode: vec4<f32> = getPoliticalColour(textureLoad(textureMapMode, provinceKey(borders.other), 0));
-    let ownWeight: f32 = coverage * ownMapMode.a;
-    let otherWeight: f32 = (1.0 - coverage) * otherMapMode.a;
+    let ownWeight: f32 = coverage * step(LAND_ALPHA, ownMapMode.a);
+    let otherWeight: f32 = (1.0 - coverage) * step(LAND_ALPHA, otherMapMode.a);
     let landWeight: f32 = ownWeight + otherWeight;
 
     var landClose: vec3<f32> = vec3<f32>(0.0);
@@ -669,7 +682,7 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     }
 
     let land: vec3<f32> = mix(landFar, landClose, closeWeight);
-    let water: vec3<f32> = mix(waterFar, waterClose, closeWeight);
+    let water: vec3<f32> = applySeaZone(mix(waterFar, waterClose, closeWeight), ownMapMode, otherMapMode, coverage);
     var fragColor: vec3<f32> = mix(water, land, landWeight);
     fragColor = applyHighlight(fragColor, borders, ownWeight, otherWeight);
     fragColor = applyFront(fragColor, borders, frontHalfWidth, pixel);

@@ -62,6 +62,7 @@ import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
 public class EcsConstants {
     private static final String SEA_PROVINCE_TAG = "SeaProvinceTag";
     private static final String REGION_TAG = "RegionTag";
+    private static final String SEA_ZONE_TAG = "SeaZoneTag";
     private static final String CONTINENT_TAG = "ContinentTag";
     public static final String COUNTRY_TAG = "CountryTag";
     private static final String CULTURE_TAG = "CultureTag";
@@ -129,6 +130,7 @@ public class EcsConstants {
 
     private final long seaProvinceTag;
     private final long regionTag;
+    private final long seaZoneTag;
     private final long continentTag;
     private final long countryTag;
     private final long cultureTag;
@@ -259,6 +261,7 @@ public class EcsConstants {
     public EcsConstants(World ecsWorld) {
         this.seaProvinceTag = ecsWorld.entity(SEA_PROVINCE_TAG);
         this.regionTag = ecsWorld.entity(REGION_TAG);
+        this.seaZoneTag = ecsWorld.entity(SEA_ZONE_TAG);
         this.continentTag = ecsWorld.entity(CONTINENT_TAG);
         this.countryTag = ecsWorld.entity(COUNTRY_TAG);
         this.cultureTag = ecsWorld.entity(CULTURE_TAG);
@@ -975,6 +978,10 @@ public class EcsConstants {
 
     public long regionTag() {
         return this.regionTag;
+    }
+
+    public long seaZoneTag() {
+        return this.seaZoneTag;
     }
 
     public long continentTag() {

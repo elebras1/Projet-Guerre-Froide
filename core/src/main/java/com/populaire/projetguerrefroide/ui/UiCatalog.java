@@ -111,6 +111,10 @@ public final class UiCatalog {
         return regionIndex >= 0 ? this.localisation.get(this.catalog.regions().nameId(regionIndex)) : null;
     }
 
+    public String seaZoneName(int seaZoneIndex) {
+        return seaZoneIndex >= 0 ? this.localisation.get(this.catalog.seaZones().nameId(seaZoneIndex)) : null;
+    }
+
     public String buildingTypeName(int buildingTypeIndex) {
         if (buildingTypeIndex < 0) {
             return null;

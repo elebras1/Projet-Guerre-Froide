@@ -229,10 +229,11 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             case "mapmode_region" -> MapMode.REGION;
             case "mapmode_theatre" -> MapMode.RELATIONS;
             case "mapmode_weather" -> MapMode.POPULATION;
+            case "mapmode_naval" -> MapMode.NAVAL;
             default -> null;
         };
         if (mode == null) {
-            // mode EvW conservé sans donnée PGF (naval, aérien, révolte, ravitaillement,
+            // mode EvW conservé sans donnée PGF (aérien, révolte, ravitaillement,
             // infrastructures, économique) : le mode ne change pas, on recoche le mode actif
             this.menuBar.checkMapMode(this.mapModeName(this.session.uiState().mapMode()));
             this.uiContext.getAudioContext().playError();
@@ -253,6 +254,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
             case REGION -> "mapmode_region";
             case RELATIONS -> "mapmode_theatre";
             case POPULATION -> "mapmode_weather";
+            case NAVAL -> "mapmode_naval";
         };
     }
 

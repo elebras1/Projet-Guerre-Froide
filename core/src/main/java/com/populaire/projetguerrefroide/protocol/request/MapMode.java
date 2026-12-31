@@ -10,5 +10,6 @@ public enum MapMode {
     RESOURCES,
     REGION,
     RELATIONS,
-    POPULATION
+    POPULATION,
+    NAVAL
 }

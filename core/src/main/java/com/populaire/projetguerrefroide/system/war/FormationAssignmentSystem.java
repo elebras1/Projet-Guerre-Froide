@@ -39,6 +39,7 @@ public class FormationAssignmentSystem {
     private void assign(Iter iter) {
         World world = iter.stage();
         int today = PoliticsUtils.today(world, this.ecsConstants);
+        long landForceTag = this.ecsConstants.landForceTag();
         this.requests.clear();
         while (iter.next()) {
             boolean ordered = iter.isSet(1);
@@ -52,6 +53,9 @@ public class FormationAssignmentSystem {
             for (int i = 0; i < iter.count(); i++) {
                 long formationId = iter.entity(i);
                 FormationView formation = formationField.getMutView(i);
+                if (formation.forceTypeTagId() != landForceTag) {
+                    continue;
+                }
                 if (ordered) {
                     FormationOrderView order = orderField.getMutView(i);
                     long targetId = order.targetId();

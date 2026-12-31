@@ -129,6 +129,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private int selectionRegion;
     private boolean selectionAdvancing;
     private boolean selectionOrdered;
+    private boolean selectionFleet;
+    private int selectionBase;
 
     public MilitaryPresenter(GameSession session, UiContext uiContext, GameFlowHandler gameFlowHandler, CombatPresenter combatPresenter, ProvincePanelPresenter provincePanelPresenter, TextFormat textFormat) {
         super(session);
@@ -209,6 +211,13 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         if (overview == null || !this.hasSelection() || provinceIndex < 0) {
             return;
         }
+        if (this.selectionFleet) {
+            this.closeTargets();
+            if (overview.isPort(provinceIndex)) {
+                this.sendOrder(this.provinceId(provinceIndex), ArmyOrder.HOLD);
+            }
+            return;
+        }
         if (Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT)) {
             this.openOrders(provinceIndex);
             return;
@@ -236,7 +245,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             return;
         }
         long targetId = NO_TARGET;
-        if (provinceIndex >= 0 && this.hasSelection()) {
+        if (provinceIndex >= 0 && this.selectionFleet && this.hasSelection()) {
+            targetId = overview.isPort(provinceIndex) ? this.provinceId(provinceIndex) : NO_TARGET;
+        } else if (provinceIndex >= 0 && this.hasSelection()) {
             int front = overview.provinceFront(provinceIndex);
             if (front >= 0) {
                 targetId = overview.frontId(front);
@@ -256,8 +267,11 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
 
     private void applyHighlight(MilitaryOverview overview) {
         this.highlighted.clear();
-        if (this.highlightedTarget != NO_TARGET) {
-            ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        int target = this.highlightedTarget == NO_TARGET ? -1 : provinces.indexOf(this.highlightedTarget);
+        if (target >= 0) {
+            this.highlighted.add(target);
+        } else if (this.highlightedTarget != NO_TARGET) {
             PoliticalMap politicalMap = this.session.mapView().politicalMap();
             int player = this.session.uiState().playerCountry();
             int front = overview.indexOfFront(this.highlightedTarget);
@@ -386,6 +400,10 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         }
     }
 
+    private long provinceId(int provinceIndex) {
+        return this.session.uiCatalog().catalog().provinces().entityId(provinceIndex);
+    }
+
     private long regionId(int provinceIndex) {
         UiCatalog catalog = this.session.uiCatalog();
         return catalog.catalog().regions().entityId(catalog.catalog().provinces().regionIndex(provinceIndex));
@@ -437,8 +455,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.rowIndexes.clear();
         int fronts = overview.found() ? overview.frontCount() : 0;
         int battles = overview.found() ? overview.battleCount() : 0;
-        int formations = overview.found() ? overview.formationCount() : 0;
         int fleets = overview.found() ? overview.fleetCount() : 0;
+        int formations = overview.found() ? overview.formationCount() - fleets : 0;
         int wings = overview.found() ? overview.wingCount() : 0;
         if (this.outliner.showsFronts() && fronts > 0) {
             this.sorted.clear();
@@ -452,11 +470,11 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             this.addRows(ROW_BATTLE);
         }
         if (this.outliner.showsFormations() && formations > 0) {
-            this.sortByName(overview, ROW_FORMATION, formations);
+            this.sortByName(overview, ROW_FORMATION, overview.formationCount());
             this.addRows(ROW_FORMATION);
         }
         if (this.outliner.showsFleets() && fleets > 0) {
-            this.sortByName(overview, ROW_FLEET, fleets);
+            this.sortByName(overview, ROW_FLEET, overview.formationCount());
             this.addRows(ROW_FLEET);
         }
         if (this.outliner.showsWings() && wings > 0) {
@@ -498,9 +516,15 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
                     rowEntry.setEntry(info, entry, own >= enemy ? OutlinerStandardEntry.STYLE_GOOD : OutlinerStandardEntry.STYLE_BAD);
                     rowEntry.setActivity(ACTIVITY_COMBAT);
                 }
-                case ROW_FLEET, ROW_WING -> {
+                case ROW_FLEET -> {
+                    info.append(this.formationName(overview, index));
+                    entry.append(catalog.provinceName(overview.formationBase(index)));
+                    rowEntry.setEntry(info, entry, uiState.formationSelected(overview.formationId(index)) ? OutlinerStandardEntry.STYLE_SELECTED : OutlinerStandardEntry.STYLE_NORMAL);
+                    rowEntry.setActivity(this.activity(overview, index));
+                }
+                case ROW_WING -> {
                     info.append(this.rowName(overview, kind, index));
-                    entry.append(catalog.provinceName(kind == ROW_FLEET ? overview.fleetProvince(index) : overview.wingProvince(index)));
+                    entry.append(catalog.provinceName(overview.wingProvince(index)));
                     rowEntry.setEntry(info, entry, OutlinerStandardEntry.STYLE_NORMAL);
                     rowEntry.setActivity(0);
                 }
@@ -550,6 +574,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void sortByName(MilitaryOverview overview, int kind, int count) {
         this.sorted.clear();
         for (int index = 0; index < count; index++) {
+            if (kind != ROW_WING && overview.formationFleet(index) != (kind == ROW_FLEET)) {
+                continue;
+            }
             String name = this.rowName(overview, kind, index);
             int position = this.sorted.size();
             while (position > 0 && compareNatural(this.rowName(overview, kind, this.sorted.get(position - 1)), name) > 0) {
@@ -560,11 +587,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     }
 
     private String rowName(MilitaryOverview overview, int kind, int index) {
-        String nameId = switch (kind) {
-            case ROW_FLEET -> overview.fleetName(index);
-            case ROW_WING -> overview.wingName(index);
-            default -> overview.formationName(index);
-        };
+        String nameId = kind == ROW_WING ? overview.wingName(index) : overview.formationName(index);
         return this.uiContext.getLocalisation().getOrDefault(nameId, nameId);
     }
 
@@ -626,13 +649,12 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
                 this.combatPresenter.open(overview.battleProvince(index));
                 this.moveTo(overview.battleProvince(index));
             }
-            case ROW_FORMATION -> {
+            case ROW_FORMATION, ROW_FLEET -> {
                 boolean add = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT)
                     || Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT);
                 uiState.selectFormation(overview.formationId(index), add);
                 this.moveTo(overview.formationProvince(index));
             }
-            case ROW_FLEET -> this.moveTo(overview.fleetProvince(index));
             case ROW_WING -> this.moveTo(overview.wingProvince(index));
             default -> {
             }
@@ -713,7 +735,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         if (this.selectionOrdered) {
             current = this.selectionFront < 0 ? UnitOrders.STATION : this.selectionAdvancing ? UnitOrders.ADVANCE : UnitOrders.HOLD;
         }
-        orders.setOrders(current, overview.frontCount() > 0);
+        orders.setOrders(current, !this.selectionFleet && overview.frontCount() > 0);
         int index = overview.indexOfFormation(selected.get(0));
         int battle = selected.size() == 1 && overview.formationState(index) == MilitaryOverview.IN_BATTLE ? this.battleAt(overview, overview.formationProvince(index)) : -1;
         CharArray balance = this.extra;
@@ -746,6 +768,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             return;
         }
         this.closeOrders();
+        this.gameFlowHandler.hideTooltip();
         this.targetOrder = order;
         this.fillTargets(this.overviewWatch.response());
     }
@@ -755,7 +778,12 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.sorted.clear();
         boolean station = this.targetOrder == UnitOrders.STATION;
         boolean inPlace = station && this.session.uiState().selectedFormations().size() > 1;
-        if (station) {
+        if (this.selectionFleet) {
+            this.sortPorts(overview);
+            for (int i = 0; i < this.sorted.size(); i++) {
+                this.targetIds.add(this.provinceId(this.sorted.get(i)));
+            }
+        } else if (station) {
             this.sortRegions(overview);
             if (inPlace) {
                 this.targetIds.add(NO_TARGET);
@@ -783,7 +811,15 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         for (int row = 0; row < this.targetIds.size(); row++) {
             CharArray name = this.info;
             name.clear();
-            if (!station) {
+            if (this.selectionFleet) {
+                int port = this.sorted.get(row);
+                int controller = this.session.mapView().politicalMap().controller(port);
+                name.append(this.session.uiCatalog().provinceName(port));
+                if (controller != this.session.uiState().playerCountry()) {
+                    name.append(" - ").append(this.session.uiCatalog().countryName(controller));
+                }
+                list.row(row).setStance(name, port == this.selectionBase);
+            } else if (!station) {
                 this.appendFrontName(name, overview, row);
                 this.textFormat.appendFixed(name.append("  ("), overview.frontOwnStrength(row), 1).append(" / ");
                 this.textFormat.appendFixed(name, overview.frontEnemyStrength(row), 1).append(')');
@@ -803,6 +839,20 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.orderTargets.fit(this.localise(UnitOrders.key(this.targetOrder)), this.targetIds.size(), TARGETS_LEFT, this.stageHeight - TARGETS_TOP);
         this.showTargets(true);
         this.orderTargets.toFront();
+    }
+
+    private void sortPorts(MilitaryOverview overview) {
+        ProvinceTable provinces = this.session.uiCatalog().catalog().provinces();
+        int from = overview.formationProvince(overview.indexOfFormation(this.session.uiState().selectedFormations().get(0)));
+        for (int i = 0; i < overview.portCount(); i++) {
+            int port = overview.port(i);
+            int distance = squaredDistance(provinces, from, port);
+            int position = this.sorted.size();
+            while (position > 0 && squaredDistance(provinces, from, this.sorted.get(position - 1)) > distance) {
+                position--;
+            }
+            this.sorted.insert(position, port);
+        }
     }
 
     private void sortRegions(MilitaryOverview overview) {
@@ -842,7 +892,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
 
     private void chooseTarget(int row) {
         long targetId = this.targetIds.get(row);
-        if (targetId == NO_TARGET) {
+        if (this.selectionFleet) {
+            this.sendOrder(targetId, ArmyOrder.HOLD);
+        } else if (targetId == NO_TARGET) {
             this.stationSelected();
         } else {
             MilitaryOverview overview = this.overviewWatch.response();
@@ -869,7 +921,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         for (int i = 0; i < selected.size(); i++) {
             long formationId = selected.get(i);
             int provinceIndex = overview.formationProvince(overview.indexOfFormation(formationId));
-            this.session.channel().send(new AssignFormationsCommand(new long[]{formationId}, this.regionId(provinceIndex), ArmyOrder.HOLD));
+            this.session.channel().send(new AssignFormationsCommand(new long[]{formationId}, this.selectionFleet ? this.provinceId(provinceIndex) : this.regionId(provinceIndex), ArmyOrder.HOLD));
         }
     }
 
@@ -881,10 +933,10 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.tooltip.append(this.localise(switch (zone) {
             case UnitOrders.HOLD -> "WAR_TIP_HOLD";
             case UnitOrders.ADVANCE -> "WAR_TIP_ADVANCE";
-            case UnitOrders.STATION -> "WAR_TIP_STATION";
+            case UnitOrders.STATION -> this.selectionFleet ? "WAR_TIP_FLEET_BASE" : "WAR_TIP_STATION";
             default -> "WAR_TIP_BALANCE";
         }).replace("\\n", "\n"));
-        if (zone != UnitOrders.BALANCE) {
+        if (zone != UnitOrders.BALANCE && !this.selectionFleet) {
             this.tooltip.append('\n').append(this.localise("WAR_TIP_TARGET"));
         }
         this.gameFlowHandler.showTooltip(this.tooltip.toString());
@@ -893,7 +945,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void showUnitTooltip(int zone) {
         MilitaryOverview overview = this.overviewWatch.response();
         LongList selected = this.session.uiState().selectedFormations();
-        if (selected.isEmpty()) {
+        if (selected.isEmpty() || (this.selectionFleet && (zone == UnitPanel.HOVER_SUPPLY || zone == UnitPanel.HOVER_RECRUITS))) {
             return;
         }
         int index = overview.indexOfFormation(selected.get(0));
@@ -908,7 +960,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             case UnitPanel.HOVER_SPEED -> "WAR_TIP_SPEED";
             case UnitPanel.HOVER_SUPPLY -> "WAR_TIP_SUPPLY";
             case UnitPanel.HOVER_RECRUITS -> "WAR_TIP_RECRUITS";
-            case UnitPanel.HOVER_LOCATION -> "WAR_TIP_LOCATION";
+            case UnitPanel.HOVER_LOCATION -> this.selectionFleet ? "WAR_TIP_FLEET_LOCATION" : "WAR_TIP_LOCATION";
             default -> "WAR_TIP_CANCEL";
         }).replace("\\n", "\n"));
         switch (zone) {
@@ -1064,6 +1116,8 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             this.appendFrontRegion(assignment, overview, this.selectionFront);
         } else if (this.selectionRegion >= 0) {
             assignment.append(this.localise("WAR_REGION")).append(" : ").append(this.session.uiCatalog().regionName(this.selectionRegion));
+        } else if (this.selectionBase >= 0) {
+            assignment.append(this.localise("WAR_FLEET_BASE")).append(" : ").append(this.session.uiCatalog().provinceName(this.selectionBase));
         } else {
             assignment.append(this.localise("WAR_SEVERAL_ASSIGNMENTS"));
         }
@@ -1101,10 +1155,11 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         this.textFormat.appendFixed(defence, overview.formationDefence(index), 0);
         this.textFormat.appendPercent(organisation, organisationShare, 0);
         if (units > 0) {
-            this.textFormat.appendFixed(speed, overview.formationSpeed(index), 0).append(' ').append(this.localise("WAR_SPEED_UNIT"));
+            this.textFormat.appendFixed(speed, overview.formationSpeed(index), 0).append(' ').append(this.localise(this.selectionFleet ? "WAR_SPEED_KNOTS" : "WAR_SPEED_UNIT"));
         }
         this.unitPanel.setStatistics(experience, stars(overview.formationExperience(index)), attack, defence, organisation, speed);
         this.unitPanel.setReinforcement(overview.supply(), overview.recruits());
+        this.unitPanel.setReinforced(!this.selectionFleet);
         CharArray state = this.info;
         CharArray assignment = this.extra;
         state.clear();
@@ -1131,6 +1186,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     }
 
     private String haltReason(MilitaryOverview overview, int index) {
+        if (this.selectionFleet) {
+            return "WAR_STATE_PORT";
+        }
         int front = overview.formationFront(index);
         int region = overview.formationRegion(index);
         int provinceIndex = overview.formationProvince(index);
@@ -1147,6 +1205,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
         if (!overview.formationOrdered(index)) {
             return "WAR_ORDER_NONE";
         }
+        if (overview.formationFleet(index)) {
+            return "WAR_ORDER_FLEET_BASE";
+        }
         if (overview.formationGuerrilla(index)) {
             return "WAR_ORDER_GUERRILLA";
         }
@@ -1159,17 +1220,23 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void scanSelection(MilitaryOverview overview, LongList selected) {
         int front = overview.formationFront(overview.indexOfFormation(selected.get(0)));
         int region = overview.formationRegion(overview.indexOfFormation(selected.get(0)));
+        int base = overview.formationBase(overview.indexOfFormation(selected.get(0)));
+        boolean fleet = true;
         boolean advancing = true;
         boolean ordered = true;
         for (int i = 0; i < selected.size(); i++) {
             int index = overview.indexOfFormation(selected.get(i));
             front = overview.formationFront(index) == front ? front : -1;
             region = overview.formationRegion(index) == region ? region : -1;
+            base = overview.formationBase(index) == base ? base : -1;
+            fleet &= overview.formationFleet(index);
             advancing &= overview.formationAdvancing(index);
             ordered &= overview.formationOrdered(index);
         }
         this.selectionFront = front;
         this.selectionRegion = region;
+        this.selectionBase = base;
+        this.selectionFleet = fleet;
         this.selectionAdvancing = advancing;
         this.selectionOrdered = ordered && (front >= 0 || region >= 0);
     }
@@ -1204,7 +1271,9 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
     private void appendAssignment(CharArray out, MilitaryOverview overview, int index) {
         int front = overview.formationFront(index);
         int region = overview.formationRegion(index);
-        if (front >= 0 && (overview.formationOrdered(index) || overview.formationState(index) != MilitaryOverview.GARRISON)) {
+        if (overview.formationFleet(index)) {
+            out.append(this.localise("WAR_FLEET_BASE")).append(" : ").append(this.session.uiCatalog().provinceName(overview.formationBase(index)));
+        } else if (front >= 0 && (overview.formationOrdered(index) || overview.formationState(index) != MilitaryOverview.GARRISON)) {
             out.append(this.localise("WAR_FRONT")).append(" : ");
             this.appendFrontRegion(out, overview, front);
         } else if (region >= 0) {
@@ -1277,7 +1346,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             case MilitaryOverview.IN_BATTLE -> "WAR_STATE_IN_BATTLE";
             case MilitaryOverview.ROUTED -> "WAR_STATE_ROUTED";
             case MilitaryOverview.GUERRILLA -> "WAR_STATE_GUERRILLA";
-            default -> "WAR_STATE_GARRISON";
+            default -> overview.formationFleet(index) ? "WAR_STATE_PORT" : "WAR_STATE_GARRISON";
         };
         out.append(this.localise(key));
     }
@@ -1317,7 +1386,7 @@ public class MilitaryPresenter extends RequestingPresenter implements PopupListe
             case ROW_BATTLE -> overview.battleCount();
             case ROW_FLEET -> overview.fleetCount();
             case ROW_WING -> overview.wingCount();
-            default -> overview.formationCount();
+            default -> overview.formationCount() - overview.fleetCount();
         };
     }
 

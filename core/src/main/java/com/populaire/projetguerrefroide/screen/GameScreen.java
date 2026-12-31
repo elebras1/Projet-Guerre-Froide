@@ -16,6 +16,7 @@ import com.populaire.projetguerrefroide.adapter.graphics.WgCustomStage;
 import com.populaire.projetguerrefroide.adapter.graphics.WgProjection;
 import com.populaire.projetguerrefroide.adapter.graphics.WgScreenViewport;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
+import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.screen.input.GameInputHandler;
 import com.populaire.projetguerrefroide.screen.presenter.*;
 import com.populaire.projetguerrefroide.ui.UiResources;
@@ -187,8 +188,11 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         } else {
             this.militaryPresenter.hoverTarget(-1);
         }
+        int seaZone = this.session.uiState().mapMode() == MapMode.NAVAL && actor == null ? this.session.mapView().seaZoneAt(x, y) : -1;
         if (provinceIndex >= 0 && actor == null) {
             this.tooltipPresenter.updateMapTooltip(provinceIndex);
+        } else if (seaZone >= 0) {
+            this.tooltipPresenter.updateSeaTooltip(seaZone);
         } else {
             this.tooltipPresenter.hideMapTooltip();
         }

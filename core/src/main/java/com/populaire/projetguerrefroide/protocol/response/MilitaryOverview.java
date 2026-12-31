@@ -62,9 +62,11 @@ public final class MilitaryOverview extends Response {
     private float[] unitExperiences = new float[32];
     private float[] unitMen = new float[32];
     private int unitCount;
-    private String[] fleetNames = new String[16];
-    private int[] fleetProvinces = new int[16];
+    private boolean[] formationFleets = new boolean[16];
+    private int[] formationBases = new int[16];
     private int fleetCount;
+    private int[] ports = new int[16];
+    private int portCount;
     private String[] wingNames = new String[16];
     private int[] wingProvinces = new int[16];
     private int wingCount;
@@ -80,6 +82,7 @@ public final class MilitaryOverview extends Response {
         this.formationCount = 0;
         this.unitCount = 0;
         this.fleetCount = 0;
+        this.portCount = 0;
         this.wingCount = 0;
         Arrays.fill(this.provinceFronts, -1);
         Arrays.fill(this.regionGuerrillas, REGION_NONE);
@@ -188,6 +191,8 @@ public final class MilitaryOverview extends Response {
         this.formationDefences = Columns.fit(this.formationDefences, size);
         this.formationSpeeds = Columns.fit(this.formationSpeeds, size);
         this.formationOrdered = Columns.fit(this.formationOrdered, size);
+        this.formationFleets = Columns.fit(this.formationFleets, size);
+        this.formationBases = Columns.fit(this.formationBases, size);
         this.formationMen = Columns.fit(this.formationMen, size);
         this.formationFullMen = Columns.fit(this.formationFullMen, size);
         this.formationExperiences = Columns.fit(this.formationExperiences, size);
@@ -201,6 +206,8 @@ public final class MilitaryOverview extends Response {
         this.formationRegions[position] = regionIndex;
         this.formationArrivalDays[position] = arrivalDay;
         this.formationOrdered[position] = ordered;
+        this.formationFleets[position] = false;
+        this.formationBases[position] = -1;
         this.formationUnits[position] = 0;
         this.formationStrengths[position] = 0f;
         this.formationOrganisations[position] = 0f;
@@ -242,12 +249,40 @@ public final class MilitaryOverview extends Response {
         this.formationSpeeds[formation] = Math.min(this.formationSpeeds[formation], speed);
     }
 
-    public void addFleet(String nameId, int provinceIndex) {
-        this.fleetNames = Columns.fit(this.fleetNames, this.fleetCount + 1);
-        this.fleetProvinces = Columns.fit(this.fleetProvinces, this.fleetCount + 1);
-        this.fleetNames[this.fleetCount] = nameId;
-        this.fleetProvinces[this.fleetCount] = provinceIndex;
+    public void setFleet(int formation, int baseIndex) {
+        this.formationFleets[formation] = true;
+        this.formationBases[formation] = baseIndex;
         this.fleetCount++;
+    }
+
+    public boolean formationFleet(int formation) {
+        return this.formationFleets[formation];
+    }
+
+    public int formationBase(int formation) {
+        return this.formationBases[formation];
+    }
+
+    public void addPort(int provinceIndex) {
+        this.ports = Columns.fit(this.ports, this.portCount + 1);
+        this.ports[this.portCount++] = provinceIndex;
+    }
+
+    public int portCount() {
+        return this.portCount;
+    }
+
+    public int port(int position) {
+        return this.ports[position];
+    }
+
+    public boolean isPort(int provinceIndex) {
+        for (int position = 0; position < this.portCount; position++) {
+            if (this.ports[position] == provinceIndex) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void addWing(String nameId, int provinceIndex) {
@@ -260,14 +295,6 @@ public final class MilitaryOverview extends Response {
 
     public int fleetCount() {
         return this.fleetCount;
-    }
-
-    public String fleetName(int fleet) {
-        return this.fleetNames[fleet];
-    }
-
-    public int fleetProvince(int fleet) {
-        return this.fleetProvinces[fleet];
     }
 
     public int wingCount() {

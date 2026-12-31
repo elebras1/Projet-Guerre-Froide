@@ -423,6 +423,7 @@ public class EconomyPipelines {
         new FormationAssignmentRepairSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FrontAiSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationRepatriationSystem(ecsWorld, this.ecsConstants, phaseWar);
+        new FleetBaseSystem(ecsWorld, this.ecsConstants, phaseWar);
         new WarFleetResetSystem(ecsWorld, phaseWar);
         new WarFleetSystem(ecsWorld, this.ecsConstants, phaseWar);
         new FormationAssignmentSystem(ecsWorld, this.ecsConstants, phaseWar);

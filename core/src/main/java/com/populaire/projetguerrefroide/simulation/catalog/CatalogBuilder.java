@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.simulation.catalog;
 
 import com.github.tommyettinger.ds.BooleanList;
 import com.github.tommyettinger.ds.FloatList;
+import com.github.tommyettinger.ds.IntIntMap;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.IntLongMap;
 import com.github.tommyettinger.ds.LongIntMap;
@@ -43,6 +44,7 @@ public final class CatalogBuilder {
 
     public Catalog build(WorldData worldData) {
         NamedTable regions = this.buildTagged(this.ecsConstants.regionTag(), true);
+        NamedTable seaZones = this.buildTagged(this.ecsConstants.seaZoneTag(), true);
         NamedTable continents = this.buildTagged(this.ecsConstants.continentTag(), false);
         NamedTable countries = this.buildColored(this.ecsWorld.query().with(Country.class).build());
         NamedTable goods = this.buildColored(this.ecsWorld.query().with(Good.class).build());
@@ -62,7 +64,7 @@ public final class CatalogBuilder {
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
         ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
-        return new Catalog(provinces, regions, continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), unitTypes, terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
+        return new Catalog(provinces, regions, seaZones, this.buildSeaZoneByColor(seaZones), continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), unitTypes, terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
             this.ecsWorld.obtainEntityView(this.ecsConstants.rebels()).<ColorView>getView(Color.class).value());
     }
 
@@ -130,6 +132,18 @@ public final class CatalogBuilder {
         });
         query.destruct();
         return builder.build();
+    }
+
+    private IntIntMap buildSeaZoneByColor(NamedTable seaZones) {
+        IntIntMap seaZoneByColor = new IntIntMap();
+        seaZoneByColor.setDefaultValue(-1);
+        Query query = this.ecsWorld.query().with(SeaZoneMember.class).with(Color.class).build();
+        query.each(provinceId -> {
+            EntityView province = this.ecsWorld.obtainEntityView(provinceId);
+            seaZoneByColor.put(province.<ColorView>getView(Color.class).value(), seaZones.indexOf(province.<SeaZoneMemberView>getView(SeaZoneMember.class).zoneId()));
+        });
+        query.destruct();
+        return seaZoneByColor;
     }
 
     private NamedTable buildColored(Query query) {

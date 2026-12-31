@@ -28,6 +28,7 @@ public class WorldDaoImpl implements WorldDao {
     private final String countriesHistoryJsonFiles = this.historyPath + "countries.json";
     private final String leadersJsonFiles = this.historyPath + "leaders.json";
     private final String regionJsonFiles = this.mapPath + "region.json";
+    private final String seaZonesJsonFile = this.mapPath + "sea_zones.json";
     private final String provincesJsonFile = this.historyPath + "provinces.json";
     private final String definitionCsvFile = this.mapPath + "definition.csv";
     private final String provincesBitmapFile = this.mapPath + "provinces.bmp";
@@ -219,6 +220,11 @@ public class WorldDaoImpl implements WorldDao {
     @Override
     public Map<String, int[]> readRegions() {
         return this.readJson(this.regionJsonFiles, this.provinceListsType);
+    }
+
+    @Override
+    public Map<String, int[]> readSeaZones() {
+        return this.readJson(this.seaZonesJsonFile, this.provinceListsType);
     }
 
     @Override

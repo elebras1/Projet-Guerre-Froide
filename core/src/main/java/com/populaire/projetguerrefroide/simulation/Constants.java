@@ -16,7 +16,14 @@ public class Constants {
     public static final int MAX_STRAITS = 8;
     public static final int MAX_ROUTES = MAX_ADJACENCIES + MAX_STRAITS;
     public static final double WORLD_CIRCUMFERENCE = 4007.5d;
+    public static final double MAP_EQUATOR = 765d;
+    public static final double AMERICAS_SHIFT = 195d;
+    public static final double AMERICAS_SHIFT_WEST_START = -158d;
+    public static final double AMERICAS_SHIFT_WEST_END = -150d;
+    public static final double AMERICAS_SHIFT_EAST_START = -34d;
+    public static final double AMERICAS_SHIFT_EAST_END = -17d;
     public static final float SEA_CONVOY_DISTANCE_PER_DAY = 45f;
+    public static final float KNOT_DISTANCE_PER_DAY = 4.4448f;
     public static final float SEA_EMBARK_STRENGTH_PER_PORT_LEVEL = 1f;
     public static final String FORT_LEVEL = "fort_level";
     public static final String INFRASTRUCTURE = "infrastructure";

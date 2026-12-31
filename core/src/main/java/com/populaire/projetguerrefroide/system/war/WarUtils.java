@@ -49,6 +49,7 @@ import static com.populaire.projetguerrefroide.simulation.Constants.DICE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_FACES;
 import static com.populaire.projetguerrefroide.simulation.Constants.ENGAGEMENT_NEUTRALITY_LIMIT;
 import static com.populaire.projetguerrefroide.simulation.Constants.GUERRILLA_MIN_SUPPORT;
+import static com.populaire.projetguerrefroide.simulation.Constants.KNOT_DISTANCE_PER_DAY;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_BATTLE_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROTECTORATE_PEACE_COST;
@@ -456,6 +457,10 @@ public final class WarUtils {
             return UNREACHABLE;
         }
         return Math.max(1, (int) Math.ceil(distance / effectiveSpeed));
+    }
+
+    public static int sailingDays(float distance, float speed) {
+        return Math.max(1, (int) Math.ceil(distance / (speed * KNOT_DISTANCE_PER_DAY)));
     }
 
     public static int terrainIndex(World world, long provinceId) {

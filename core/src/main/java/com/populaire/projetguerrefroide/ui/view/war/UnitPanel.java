@@ -248,6 +248,13 @@ public class UnitPanel extends UiWindow {
         this.fuelBar.setWidth(this.supplyWidth * recruits);
     }
 
+    public void setReinforced(boolean reinforced) {
+        this.ammoIcon.setVisible(reinforced);
+        this.ammoBar.setVisible(reinforced);
+        this.fuelIcon.setVisible(reinforced);
+        this.fuelBar.setVisible(reinforced);
+    }
+
     public void setOrder(CharSequence order, CharSequence movement, boolean cancellable) {
         this.orderLabel.setText(order);
         this.objectives.setText(movement);

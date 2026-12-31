@@ -97,6 +97,7 @@ public final class MapView implements Disposable {
         return switch (mode) {
             case TERRAIN, TERRAIN_2, RESOURCES, REGION -> false;
             case POLITICAL, RELATIONS -> RequestWatch.Staleness.OWNERSHIP.stale(response, header);
+            case NAVAL -> RequestWatch.Staleness.OWNERSHIP_OR_CONTROL.stale(response, header);
             case IDEOLOGICAL, CULTURAL, RELIGIOUS, POPULATION -> RequestWatch.Staleness.MONTHLY.stale(response, header);
         };
     }
@@ -333,13 +334,19 @@ public final class MapView implements Disposable {
     }
 
     public int provinceIndexAt(int x, int y) {
+        return this.catalog.provinces().indexOfColor(this.colorAt(x, y));
+    }
+
+    public int seaZoneAt(int x, int y) {
+        return this.catalog.seaZoneOfColor(this.colorAt(x, y));
+    }
+
+    private int colorAt(int x, int y) {
         x = (x + WORLD_WIDTH) % WORLD_WIDTH;
         if (y < 0 || y >= this.provincesPixmap.getHeight()) {
-            return -1;
+            return 0;
         }
-        int provinceColor = this.provincesPixmap.getPixel(x, y);
-        int provinceColorRGB = (provinceColor & 0xFFFFFF00) | 255;
-        return this.catalog.provinces().indexOfColor(provinceColorRGB);
+        return (this.provincesPixmap.getPixel(x, y) & 0xFFFFFF00) | 255;
     }
 
     public void highlightProvinces(IntList provinceIndexes) {

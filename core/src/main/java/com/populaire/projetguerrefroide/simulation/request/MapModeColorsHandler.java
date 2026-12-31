@@ -15,9 +15,11 @@ import io.github.elebras1.flecs.Iter;
 
 public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
     private static final MapMode[] MAP_MODES = MapMode.values();
+    private static final int SEA_ALPHA = 0x80;
     private final FlecsSystem provincesSystem;
     private final FlecsSystem resourcesSystem;
     private final FlecsSystem populationSystem;
+    private final FlecsSystem seasSystem;
     private MapModeColors response;
     private MapMode mode;
     private int maxPopulation;
@@ -39,6 +41,11 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
             .kind(0)
             .with(Province.class)
             .iter(this::findMaxPopulation);
+        this.seasSystem = this.ecsWorld.system("MapModeSeasRequest")
+            .kind(0)
+            .with(SeaZoneMember.class)
+            .with(Color.class)
+            .iter(this::colorSeas);
     }
 
     @Override
@@ -58,6 +65,9 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
         this.provincesSystem.run();
         if (this.mode == MapMode.RESOURCES) {
             this.resourcesSystem.run();
+        }
+        if (this.mode == MapMode.NAVAL) {
+            this.seasSystem.run();
         }
         this.response = null;
         return true;
@@ -79,6 +89,7 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
                 case REGION -> this.colorRegion(provinceColor, province.regionId());
                 case RELATIONS -> this.colorRelation(provinceColor, province.ownerId());
                 case POPULATION -> this.colorPopulation(provinceColor, province);
+                case NAVAL -> this.colorPort(provinceColor, iter.entity(i), province.controllerId());
             }
         }
     }
@@ -162,6 +173,20 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
             if (population > this.maxPopulation) {
                 this.maxPopulation = population;
             }
+        }
+    }
+
+    private void colorPort(int provinceColor, long provinceId, long controllerId) {
+        boolean port = this.ecsWorld.obtainEntityView(provinceId).<ProvinceMilitaryView>getView(ProvinceMilitary.class).portLevel() > 0;
+        this.response.set(provinceColor, port ? this.countryColor(controllerId) : ColorUtils.getGreyRGBA());
+    }
+
+    private void colorSeas(Iter iter) {
+        Field<SeaZoneMember> memberField = iter.field(SeaZoneMember.class, 0);
+        Field<Color> colorField = iter.field(Color.class, 1);
+        for (int i = 0; i < iter.count(); i++) {
+            int seaZone = this.catalog.seaZones().indexOf(memberField.<SeaZoneMemberMutView>getMutView(i).zoneId());
+            this.response.set(colorField.<ColorMutView>getMutView(i).value(), ColorUtils.getSeaRGBA(this.catalog.seaZones().color(seaZone), SEA_ALPHA));
         }
     }
 

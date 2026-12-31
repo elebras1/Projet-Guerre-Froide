@@ -53,6 +53,7 @@ public final class WorldLoader {
         military.loadUnitTerrains(units);
         ProvinceBuildings provinceBuildings = map.loadProvinces(this.worldDao.readProvinces(), this.worldDao.readPopulationTemplates());
         map.loadRegions(this.worldDao.readRegions(), provinceBuildings);
+        map.loadSeaZones(this.worldDao.readSeaZones());
         IntLongMap provinces = map.loadProvinceDefinitions(this.worldDao.readProvinceDefinitions());
         Borders borders = map.loadBorders(this.worldDao.readProvincesBitmap(), provinces);
         Map<String, CountryHistoryJson> countriesHistory = this.worldDao.readCountriesHistory();

@@ -28,11 +28,14 @@ import com.populaire.projetguerrefroide.component.Unit;
 import com.populaire.projetguerrefroide.component.UnitInstance;
 import com.populaire.projetguerrefroide.component.UnitInstanceView;
 import com.populaire.projetguerrefroide.component.UnitView;
+import com.populaire.projetguerrefroide.component.ProvinceMilitary;
+import com.populaire.projetguerrefroide.component.ProvinceMilitaryMutView;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
 import com.populaire.projetguerrefroide.protocol.command.ArmyOrder;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.MilitaryOverview;
+import com.populaire.projetguerrefroide.simulation.SeaSearch;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.simulation.SimulationState;
 import com.populaire.projetguerrefroide.system.military.MilitaryUtils;
@@ -52,6 +55,8 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
     private final FlecsSystem mannedFormationsSystem;
     private final FlecsSystem unitsSystem;
     private final FlecsSystem wingsSystem;
+    private final FlecsSystem portsSystem;
+    private final SeaSearch seaSearch;
     private final LongOrderedSet mannedFormations = new LongOrderedSet();
     private final LongIntMap formationPositions = new LongIntMap();
     private final LongObjectMap<String> formationNames = new LongObjectMap<>();
@@ -68,6 +73,7 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
 
     public MilitaryOverviewHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
+        this.seaSearch = new SeaSearch(this.ecsConstants);
         this.formationsSystem = this.ecsWorld.system("MilitaryOverviewFormationsRequest")
             .kind(0)
             .with(Formation.class)
@@ -95,6 +101,11 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             .with(UnitInstance.class)
             .with(AirWing.class)
             .iter(this::collectWings);
+        this.portsSystem = this.ecsWorld.system("MilitaryOverviewPortsRequest")
+            .kind(0)
+            .with(Province.class)
+            .with(ProvinceMilitary.class)
+            .iter(this::collectPorts);
     }
 
     @Override
@@ -136,6 +147,9 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
         this.formationsSystem.run();
         this.unitsSystem.run();
         this.wingsSystem.run();
+        if (response.fleetCount() > 0) {
+            this.portsSystem.run();
+        }
         this.response = null;
         return true;
     }
@@ -250,17 +264,24 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
                 continue;
             }
             long provinceId = formation.provinceId();
+            long baseId = formation.baseId();
             boolean sea = formation.forceTypeTagId() == seaForceTag;
             String name = this.formationNames.get(formationId);
             if (name == null) {
                 name = formation.nameId();
                 this.formationNames.put(formationId, name);
             }
+            EntityView entity = this.ecsWorld.obtainEntityView(formationId);
             if (sea) {
-                this.response.addFleet(name, this.catalog.provinces().indexOf(provinceId));
+                boolean sailing = entity.has(FormationAssignment.class) && !WarUtils.arrived(entity.getView(FormationAssignment.class), provinceId, this.today);
+                long targetId = entity.has(FormationOrder.class) ? entity.<FormationOrderView>getView(FormationOrder.class).targetId() : baseId;
+                int fleet = this.response.formationCount();
+                this.formationPositions.put(formationId, fleet);
+                this.response.addFormation(formationId, name, this.catalog.provinces().indexOf(provinceId), sailing ? MilitaryOverview.EN_ROUTE : MilitaryOverview.GARRISON, ArmyOrder.HOLD, -1, -1,
+                    sailing ? entity.<FormationAssignmentView>getView(FormationAssignment.class).arrivalDay() : 0, targetId != provinceId);
+                this.response.setFleet(fleet, this.catalog.provinces().indexOf(targetId));
                 continue;
             }
-            EntityView entity = this.ecsWorld.obtainEntityView(formationId);
             int state = MilitaryOverview.GARRISON;
             int armyOrder = WarUtils.ORDER_HOLD;
             int front = -1;
@@ -300,6 +321,15 @@ public final class MilitaryOverviewHandler extends RequestHandler<MilitaryOvervi
             }
             this.formationPositions.put(formationId, this.response.formationCount());
             this.response.addFormation(formationId, name, this.catalog.provinces().indexOf(provinceId), state, ARMY_ORDERS[armyOrder], front, regionIndex, arrivalDay, ordered);
+        }
+    }
+
+    private void collectPorts(Iter iter) {
+        Field<ProvinceMilitary> militaryField = iter.field(ProvinceMilitary.class, 1);
+        for (int i = 0; i < iter.count(); i++) {
+            if (militaryField.<ProvinceMilitaryMutView>getMutView(i).portLevel() > 0 && this.seaSearch.harbour(this.ecsWorld, this.countryId, iter.entity(i))) {
+                this.response.addPort(this.catalog.provinces().indexOf(iter.entity(i)));
+            }
         }
     }
 

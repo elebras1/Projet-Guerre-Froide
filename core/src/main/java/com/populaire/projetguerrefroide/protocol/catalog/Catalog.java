@@ -1,11 +1,15 @@
 package com.populaire.projetguerrefroide.protocol.catalog;
 
+import com.github.tommyettinger.ds.IntIntMap;
+
 public final class Catalog {
     public static final int ECONOMY_BUILDING = 0;
     public static final int SPECIAL_BUILDING = 1;
     public static final int DEVELOPMENT_BUILDING = 2;
     private final ProvinceTable provinces;
     private final NamedTable regions;
+    private final NamedTable seaZones;
+    private final IntIntMap seaZoneByColor;
     private final NamedTable continents;
     private final NamedTable countries;
     private final NamedTable goods;
@@ -27,9 +31,11 @@ public final class Catalog {
     private final int[] borderPixels;
     private final int rebelColor;
 
-    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable unitTypes, NamedTable terrains, NamedTable modifiers, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels, int rebelColor) {
+    public Catalog(ProvinceTable provinces, NamedTable regions, NamedTable seaZones, IntIntMap seaZoneByColor, NamedTable continents, NamedTable countries, NamedTable goods, NamedTable buildingTypes, int[] buildingTypeKinds, NamedTable unitTypes, NamedTable terrains, NamedTable modifiers, NamedTable cultures, NamedTable religions, NamedTable governments, NamedTable ministers, String[] ministerImages, NamedTable ideologies, NamedTable lawGroups, NamedTable laws, LawTable lawTable, EventTable events, int[] borderPixels, int rebelColor) {
         this.provinces = provinces;
         this.regions = regions;
+        this.seaZones = seaZones;
+        this.seaZoneByColor = seaZoneByColor;
         this.continents = continents;
         this.countries = countries;
         this.goods = goods;
@@ -58,6 +64,14 @@ public final class Catalog {
 
     public NamedTable regions() {
         return this.regions;
+    }
+
+    public NamedTable seaZones() {
+        return this.seaZones;
+    }
+
+    public int seaZoneOfColor(int color) {
+        return this.seaZoneByColor.get(color);
     }
 
     public NamedTable continents() {

@@ -63,6 +63,8 @@ public interface WorldDao {
 
     Map<String, int[]> readRegions();
 
+    Map<String, int[]> readSeaZones();
+
     List<ProvinceDefinitionCsv> readProvinceDefinitions();
 
     Pixmap readProvincesBitmap();

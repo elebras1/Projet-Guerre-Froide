@@ -25,7 +25,6 @@ public final class MapLoader {
     private int terrainCount;
     private int landProvinceCount;
     private int mapWidth;
-    private int mapHeight;
 
     public MapLoader(WorldLoadingContext context) {
         this.context = context;
@@ -231,6 +230,16 @@ public final class MapLoader {
         }
     }
 
+    public void loadSeaZones(Map<String, int[]> seaZones) {
+        for (Map.Entry<String, int[]> seaZone : seaZones.entrySet()) {
+            long seaZoneId = this.ecsWorld.entity(seaZone.getKey());
+            this.ecsWorld.obtainEntityView(seaZoneId).add(this.ecsConstants.seaZoneTag());
+            for (int provinceId : seaZone.getValue()) {
+                this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(String.valueOf(provinceId))).set(new SeaZoneMember(seaZoneId));
+            }
+        }
+    }
+
     public IntLongMap loadProvinceDefinitions(List<ProvinceDefinitionCsv> definitions) {
         IntLongMap provinces = new IntLongMap(15000, 1f);
         try {
@@ -259,7 +268,6 @@ public final class MapLoader {
         int height = provincesPixmap.getHeight();
         int width = provincesPixmap.getWidth();
         this.mapWidth = width;
-        this.mapHeight = height;
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -507,9 +515,13 @@ public final class MapLoader {
 
     private double[] spherePosition(String provinceName) {
         PositionView position = this.ecsWorld.obtainEntityView(this.ecsWorld.lookup("province_" + provinceName + "_pos_default")).getView(Position.class);
-        double longitude = 2d * Math.PI * position.x() / this.mapWidth;
-        double colatitude = Math.PI * position.y() / this.mapHeight;
-        return new double[]{Math.cos(longitude) * Math.sin(colatitude), Math.sin(longitude) * Math.sin(colatitude), Math.cos(colatitude)};
+        double degrees = 360d * position.x() / this.mapWidth - 180d;
+        double westShift = Math.clamp((degrees - AMERICAS_SHIFT_WEST_START) / (AMERICAS_SHIFT_WEST_END - AMERICAS_SHIFT_WEST_START), 0d, 1d);
+        double eastShift = Math.clamp((AMERICAS_SHIFT_EAST_END - degrees) / (AMERICAS_SHIFT_EAST_END - AMERICAS_SHIFT_EAST_START), 0d, 1d);
+        double millerY = 2d * Math.PI * (position.y() - MAP_EQUATOR - AMERICAS_SHIFT * westShift * eastShift) / this.mapWidth;
+        double latitude = (Math.atan(Math.exp(millerY / 1.25d)) - Math.PI / 4d) / 0.4d;
+        double longitude = Math.toRadians(degrees);
+        return new double[]{Math.cos(longitude) * Math.cos(latitude), Math.sin(longitude) * Math.cos(latitude), Math.sin(latitude)};
     }
 
     private long lookupProvince(int provinceNameId) {

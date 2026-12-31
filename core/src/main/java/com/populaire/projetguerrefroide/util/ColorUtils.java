@@ -301,6 +301,13 @@ public class ColorUtils {
         return (red << 24) | (green << 16) | (blue << 8) | 255;
     }
 
+    public static int getSeaRGBA(int color, int alpha) {
+        int red = ((color >> 24) & 0xFF) / 3;
+        int green = 64 + ((color >> 16) & 0xFF) / 2;
+        int blue = 128 + ((color >> 8) & 0xFF) / 2;
+        return (red << 24) | (green << 16) | (blue << 8) | alpha;
+    }
+
     public static int getDeterministicRGBA(String input) {
         final int FNV_PRIME = 0x01000193;
         int hash = 0x811c9dc5;
