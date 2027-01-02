@@ -31,6 +31,7 @@ public final class RequestService {
     private final CountryModifiersHandler countryModifiers;
     private final MilitaryOverviewHandler militaryOverview;
     private final FormationRoutesHandler formationRoutes;
+    private final FleetRangeHandler fleetRange;
     private final BattleDetailsHandler battleDetails;
     private final MapForcesHandler mapForces;
 
@@ -56,6 +57,7 @@ public final class RequestService {
         this.countryModifiers = new CountryModifiersHandler(simulationContext, state, header);
         this.militaryOverview = new MilitaryOverviewHandler(simulationContext, state, header);
         this.formationRoutes = new FormationRoutesHandler(simulationContext, state, header);
+        this.fleetRange = new FleetRangeHandler(simulationContext, state, header);
         this.battleDetails = new BattleDetailsHandler(simulationContext, state, header);
         this.mapForces = new MapForcesHandler(simulationContext, state, header);
     }
@@ -82,6 +84,7 @@ public final class RequestService {
         this.countryModifiers.setCatalog(catalog);
         this.militaryOverview.setCatalog(catalog);
         this.formationRoutes.setCatalog(catalog);
+        this.fleetRange.setCatalog(catalog);
         this.battleDetails.setCatalog(catalog);
         this.mapForces.setCatalog(catalog);
     }
@@ -123,6 +126,7 @@ public final class RequestService {
             case COUNTRY_MODIFIERS -> this.countryModifiers.serve((Request<CountryModifiers>) request);
             case MILITARY_OVERVIEW -> this.militaryOverview.serve((Request<MilitaryOverview>) request);
             case FORMATION_ROUTES -> this.formationRoutes.serve((Request<FormationRoutes>) request);
+            case FLEET_RANGE -> this.fleetRange.serve((Request<FleetRange>) request);
             case BATTLE_DETAILS -> this.battleDetails.serve((Request<BattleDetails>) request);
             case MAP_FORCES -> this.mapForces.serve((Request<MapForces>) request);
         };

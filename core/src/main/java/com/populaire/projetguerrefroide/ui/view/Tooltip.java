@@ -94,7 +94,7 @@ public class Tooltip extends Table {
         this.resize();
     }
 
-    public void update(String text) {
+    public void update(CharSequence text) {
         if (!this.mainLabel.textEquals(text)) {
             this.mainLabel.setText(text);
             this.image.setDrawable(null);

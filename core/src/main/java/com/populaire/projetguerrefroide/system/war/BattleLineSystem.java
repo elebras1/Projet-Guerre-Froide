@@ -38,6 +38,8 @@ public class BattleLineSystem {
         if (world.count(Battle.class) == 0) {
             return;
         }
+        long seaForceTag = this.ecsConstants.seaForceTag();
+        long carrierShipTag = this.ecsConstants.carrierShipTag();
         long formationId = 0;
         boolean fighting = false;
         boolean attacker = false;
@@ -62,8 +64,9 @@ public class BattleLineSystem {
                 continue;
             }
             long role = type.typeTagId();
-            boolean front = role == this.ecsConstants.infantryTag() || role == this.ecsConstants.assaultTag() || role == this.ecsConstants.specialTag();
-            if (front || role == this.ecsConstants.supportTag()) {
+            boolean front = role == this.ecsConstants.infantryTag() || role == this.ecsConstants.assaultTag() || role == this.ecsConstants.specialTag()
+                || (type.forceTypeTagId() == seaForceTag && role != carrierShipTag);
+            if (front || role == this.ecsConstants.supportTag() || role == carrierShipTag) {
                 this.place(world.obtainEntityView(provinceId).getMutView(Battle.class), attacker, front, iter.entity(i), unit.strength());
             }
         }

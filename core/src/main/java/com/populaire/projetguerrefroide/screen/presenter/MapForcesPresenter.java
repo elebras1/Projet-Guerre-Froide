@@ -37,13 +37,13 @@ public class MapForcesPresenter extends RequestingPresenter {
     private final GameFlowHandler gameFlowHandler;
     private final LongIntMap groupIndexes = new LongIntMap();
     private final IntList groupProvinces = new IntList();
-    private final IntList groupCamps = new IntList();
+    private final IntList groupKinds = new IntList();
     private final IntList groupFirstFormations = new IntList();
     private final IntList groupLastFormations = new IntList();
     private final FloatList groupMen = new FloatList();
     private final LongList groupOrder = new LongList();
     private final IntList stackProvinces = new IntList();
-    private final IntList stackCamps = new IntList();
+    private final IntList stackKinds = new IntList();
     private final IntList stackCountries = new IntList();
     private final IntList stackCounts = new IntList();
     private final IntList stackLeaders = new IntList();
@@ -156,7 +156,7 @@ public class MapForcesPresenter extends RequestingPresenter {
     private void group(ProvinceTable provinces, boolean close) {
         this.groupIndexes.clear();
         this.groupProvinces.clear();
-        this.groupCamps.clear();
+        this.groupKinds.clear();
         this.groupFirstFormations.clear();
         this.groupLastFormations.clear();
         this.groupMen.clear();
@@ -168,7 +168,7 @@ public class MapForcesPresenter extends RequestingPresenter {
             if (group < 0) {
                 this.groupIndexes.put(key, this.groupProvinces.size());
                 this.groupProvinces.add(this.forces.province(position));
-                this.groupCamps.add(this.forces.camp(position));
+                this.groupKinds.add(this.forces.camp(position) * 2 + (this.forces.fleet(position) ? 1 : 0));
                 this.groupFirstFormations.add(position);
                 this.groupLastFormations.add(position);
                 this.groupMen.add(this.forces.men(position));
@@ -185,19 +185,26 @@ public class MapForcesPresenter extends RequestingPresenter {
 
     private long groupKey(ProvinceTable provinces, int position, boolean close) {
         long country = this.forces.country(position);
+        int province = this.forces.province(position);
+        if (this.forces.fleet(position)) {
+            country |= 1L << 61;
+        }
         if (close) {
-            return ((long) this.forces.province(position) << 32) | country;
+            return ((long) province << 32) | country;
         }
         int front = this.forces.front(position);
         if (front != MapForces.NO_FRONT) {
             return Long.MIN_VALUE | ((long) front << 32) | this.forces.camp(position);
         }
-        return (1L << 62) | ((long) provinces.regionIndex(this.forces.province(position)) << 32) | country;
+        if (provinces.isSea(province)) {
+            return (1L << 60) | ((long) provinces.seaZoneIndex(province) << 32) | country;
+        }
+        return (1L << 62) | ((long) provinces.regionIndex(province) << 32) | country;
     }
 
     private void place(ProvinceTable provinces, float size) {
         this.stackProvinces.clear();
-        this.stackCamps.clear();
+        this.stackKinds.clear();
         this.stackCountries.clear();
         this.stackCounts.clear();
         this.stackLeaders.clear();
@@ -217,7 +224,7 @@ public class MapForcesPresenter extends RequestingPresenter {
             int province = this.groupProvinces.get(group);
             float offset = 0f;
             int hit = this.overlapping(provinces, province, offset, size);
-            while (hit >= 0 && this.stackCamps.get(hit) != this.groupCamps.get(group)) {
+            while (hit >= 0 && this.stackKinds.get(hit) != this.groupKinds.get(group)) {
                 offset += this.distance(provinces, province, offset, hit) + size + STACK_GAP;
                 hit = this.overlapping(provinces, province, offset, size);
             }
@@ -255,7 +262,7 @@ public class MapForcesPresenter extends RequestingPresenter {
     private int addStack(int group, float offset) {
         int first = this.groupFirstFormations.get(group);
         this.stackProvinces.add(this.groupProvinces.get(group));
-        this.stackCamps.add(this.groupCamps.get(group));
+        this.stackKinds.add(this.groupKinds.get(group));
         this.stackCountries.add(this.forces.country(first));
         this.stackCounts.add(0);
         this.stackLeaders.add(first);
@@ -325,7 +332,7 @@ public class MapForcesPresenter extends RequestingPresenter {
             badge.append(this.stackCounts.get(stack));
         }
         counter.setCounter(stack, content, this.drawables.counter(this.forces.type(this.stackLeaders.get(stack))),
-            this.session.uiCatalog().catalog().countries().color(this.stackCountries.get(stack)), badge, own > 0 && selected, this.stackActivities.get(stack));
+            this.session.uiCatalog().catalog().countries().color(this.stackCountries.get(stack)), badge, own > 0 && selected, this.stackActivities.get(stack), this.forces.fleet(this.stackLeaders.get(stack)));
     }
 
     private void select(int stack) {

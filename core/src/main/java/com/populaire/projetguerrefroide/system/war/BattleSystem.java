@@ -10,6 +10,8 @@ import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceMilitary;
 import com.populaire.projetguerrefroide.component.ProvinceMilitaryMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.SeaRoutes;
+import com.populaire.projetguerrefroide.component.SeaRoutesMutView;
 import com.populaire.projetguerrefroide.component.Terrain;
 import com.populaire.projetguerrefroide.component.TerrainView;
 import com.populaire.projetguerrefroide.component.Unit;
@@ -36,8 +38,11 @@ import static com.populaire.projetguerrefroide.simulation.Constants.FORT_DEFENCE
 import static com.populaire.projetguerrefroide.simulation.Constants.ORGANISATION_DAMAGE_MULTIPLIER;
 import static com.populaire.projetguerrefroide.simulation.Constants.SOLDIER_DEATH_SHARE;
 import static com.populaire.projetguerrefroide.simulation.Constants.STRENGTH_DAMAGE_MULTIPLIER;
+import static com.populaire.projetguerrefroide.simulation.Constants.SUBMARINE_SURPRISE_BONUS;
+import static com.populaire.projetguerrefroide.simulation.Constants.SUBMARINE_SURPRISE_DAYS;
 
 public class BattleSystem {
+    private static final int OPEN_SEA = -1;
     private final EcsConstants ecsConstants;
     private boolean casualties;
 
@@ -46,8 +51,9 @@ public class BattleSystem {
         ecsWorld.system("BattleSystem")
             .kind(phaseId)
             .with(Battle.class)
-            .with(Province.class)
-            .with(ProvinceMilitary.class)
+            .with(Province.class).optional()
+            .with(ProvinceMilitary.class).optional()
+            .with(SeaRoutes.class).optional()
             .iter(this::fight);
     }
 
@@ -57,8 +63,10 @@ public class BattleSystem {
         long seed = WarUtils.seed(world, this.ecsConstants);
         this.casualties = false;
         Field<Battle> battleField = iter.field(Battle.class, 0);
-        Field<Province> provinceField = iter.field(Province.class, 1);
-        Field<ProvinceMilitary> militaryField = iter.field(ProvinceMilitary.class, 2);
+        boolean land = iter.isSet(1);
+        Field<Province> provinceField = land ? iter.field(Province.class, 1) : null;
+        Field<ProvinceMilitary> militaryField = land ? iter.field(ProvinceMilitary.class, 2) : null;
+        Field<SeaRoutes> seaRoutesField = land ? null : iter.field(SeaRoutes.class, 3);
         for (int i = 0; i < iter.count(); i++) {
             BattleMutView battle = battleField.getMutView(i);
             long warId = battle.warId();
@@ -67,16 +75,21 @@ public class BattleSystem {
                 continue;
             }
             if ((today - battle.startDay()) % DICE_DAYS == DICE_DAYS - 1) {
-                long provinceKey = militaryField.<ProvinceMilitaryMutView>getMutView(i).randomKey();
+                long provinceKey = land ? militaryField.<ProvinceMilitaryMutView>getMutView(i).randomKey() : seaRoutesField.<SeaRoutesMutView>getMutView(i).index();
                 battle.attackerDice(WarUtils.dice(seed, provinceKey, 0, today));
                 battle.defenderDice(WarUtils.dice(seed, provinceKey, 1, today));
             }
             promote(battle);
-            ProvinceView province = provinceField.getMutView(i);
-            int terrain = world.obtainEntityView(province.terrainId()).<TerrainView>getView(Terrain.class).index();
-            long controllerId = province.controllerId();
-            boolean defenderHome = controllerId != 0 && WarUtils.side(world, this.ecsConstants, controllerId, warId) == WarUtils.side(world, this.ecsConstants, battle.defenderId(), warId);
-            float fort = defenderHome ? 1f + FORT_DEFENCE_PER_LEVEL * militaryField.<ProvinceMilitaryMutView>getMutView(i).fortLevel() : 1f;
+            int terrain = OPEN_SEA;
+            float fort = 1f;
+            if (land) {
+                ProvinceView province = provinceField.getMutView(i);
+                terrain = world.obtainEntityView(province.terrainId()).<TerrainView>getView(Terrain.class).index();
+                long controllerId = province.controllerId();
+                boolean defenderHome = controllerId != 0 && WarUtils.side(world, this.ecsConstants, controllerId, warId) == WarUtils.side(world, this.ecsConstants, battle.defenderId(), warId);
+                fort = defenderHome ? 1f + FORT_DEFENCE_PER_LEVEL * militaryField.<ProvinceMilitaryMutView>getMutView(i).fortLevel() : 1f;
+            }
+            boolean surprise = battle.surprise() && today - battle.startDay() < SUBMARINE_SURPRISE_DAYS;
             float attackerModifier = COMBAT_MODIFIERS[Math.clamp(battle.attackerDice() + DICE_OFFSET, 0, COMBAT_MODIFIERS.length - 1)];
             float defenderModifier = COMBAT_MODIFIERS[Math.clamp(battle.defenderDice() + DICE_OFFSET, 0, COMBAT_MODIFIERS.length - 1)];
             float attackerLosses = 0f;
@@ -86,18 +99,18 @@ public class BattleSystem {
                 long defenderFront = slot < battle.defenderFrontCount() ? battle.defenderFront(slot) : 0;
                 if (defenderFront != 0) {
                     if (attackerFront != 0) {
-                        defenderLosses += this.hit(world, attackerFront, defenderFront, terrain, true, attackerModifier, fort, today);
+                        defenderLosses += this.hit(world, attackerFront, defenderFront, terrain, true, surprise, attackerModifier, fort, today);
                     }
                     if (slot < battle.attackerBackCount()) {
-                        defenderLosses += this.hit(world, battle.attackerBack(slot), defenderFront, terrain, true, attackerModifier, fort, today);
+                        defenderLosses += this.hit(world, battle.attackerBack(slot), defenderFront, terrain, true, surprise, attackerModifier, fort, today);
                     }
                 }
                 if (attackerFront != 0) {
                     if (defenderFront != 0) {
-                        attackerLosses += this.hit(world, defenderFront, attackerFront, terrain, false, defenderModifier, 1f, today);
+                        attackerLosses += this.hit(world, defenderFront, attackerFront, terrain, false, false, defenderModifier, 1f, today);
                     }
                     if (slot < battle.defenderBackCount()) {
-                        attackerLosses += this.hit(world, battle.defenderBack(slot), attackerFront, terrain, false, defenderModifier, 1f, today);
+                        attackerLosses += this.hit(world, battle.defenderBack(slot), attackerFront, terrain, false, false, defenderModifier, 1f, today);
                     }
                 }
             }
@@ -131,12 +144,15 @@ public class BattleSystem {
         }
     }
 
-    private float hit(World world, long shooterId, long targetId, int terrain, boolean attacking, float modifier, float fort, int today) {
+    private float hit(World world, long shooterId, long targetId, int terrain, boolean attacking, boolean surprise, float modifier, float fort, int today) {
         UnitInstanceMutView shooter = world.obtainEntityView(shooterId).getMutView(UnitInstance.class);
         shooter.experience(shooter.experience() + EXPERIENCE_GAIN_PER_COMBAT_DAY * (1f - shooter.experience()));
         UnitView shooterType = world.obtainEntityView(shooter.typeId()).getView(Unit.class);
-        float terrainModifier = attacking ? shooterType.terrainAttack(terrain) : shooterType.terrainDefence(terrain);
+        float terrainModifier = terrain == OPEN_SEA ? 0f : attacking ? shooterType.terrainAttack(terrain) : shooterType.terrainDefence(terrain);
         float stat = (attacking ? shooterType.attack() : shooterType.defence()) * Math.max(0f, 1f + terrainModifier);
+        if (surprise && shooterType.typeTagId() == this.ecsConstants.submarineShipTag()) {
+            stat *= 1f + SUBMARINE_SURPRISE_BONUS;
+        }
         UnitInstanceMutView target = world.obtainEntityView(targetId).getMutView(UnitInstance.class);
         float power = (stat * 0.1f + 1f) * modifier * MilitaryUtils.experienceFactor(shooter.experience()) / (fort * MilitaryUtils.experienceFactor(target.experience()));
         float strengthDamage = Math.min(STRENGTH_DAMAGE_MULTIPLIER * power / BASE_MILITARY_TACTICS, target.strength());

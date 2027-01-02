@@ -223,8 +223,8 @@ public class WorldDaoImpl implements WorldDao {
     }
 
     @Override
-    public Map<String, int[]> readSeaZones() {
-        return this.readJson(this.seaZonesJsonFile, this.provinceListsType);
+    public SeaZonesJson readSeaZones() {
+        return this.readJson(this.seaZonesJsonFile, SeaZonesJson.class);
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.populaire.projetguerrefroide.component.FormationBattle;
 import com.populaire.projetguerrefroide.component.FormationMutView;
 import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceView;
+import com.populaire.projetguerrefroide.component.SeaZoneMember;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import io.github.elebras1.flecs.Field;
@@ -38,6 +39,10 @@ public class FormationArrivalSystem {
             long destinationId = assignment.destinationId();
             FormationMutView formation = formationField.getMutView(i);
             if (arrivalDay == WarUtils.PENDING || arrivalDay > today || destinationId == 0 || formation.provinceId() == destinationId) {
+                continue;
+            }
+            if (world.obtainEntityView(destinationId).has(SeaZoneMember.class)) {
+                formation.provinceId(destinationId);
                 continue;
             }
             ProvinceView destination = world.obtainEntityView(destinationId).getView(Province.class);

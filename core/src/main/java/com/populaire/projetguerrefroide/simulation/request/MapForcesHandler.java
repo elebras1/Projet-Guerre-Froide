@@ -80,12 +80,14 @@ public final class MapForcesHandler extends RequestHandler<MapForces> {
         boolean assigned = iter.isSet(1);
         boolean fighting = iter.isSet(2);
         long landForceTag = this.ecsConstants.landForceTag();
+        long seaForceTag = this.ecsConstants.seaForceTag();
         Field<Formation> formationField = iter.field(Formation.class, 0);
         for (int i = 0; i < iter.count(); i++) {
             FormationView formation = formationField.getMutView(i);
             long formationId = iter.entity(i);
             String type = this.formationTypes.get(formationId);
-            if (formation.forceTypeTagId() != landForceTag || type == null) {
+            boolean fleet = formation.forceTypeTagId() == seaForceTag;
+            if ((formation.forceTypeTagId() != landForceTag && !fleet) || type == null) {
                 continue;
             }
             long provinceId = formation.provinceId();
@@ -94,7 +96,7 @@ public final class MapForcesHandler extends RequestHandler<MapForces> {
             if (camp < 0) {
                 continue;
             }
-            int front = this.front(provinceId, countryId);
+            int front = fleet ? MapForces.NO_FRONT : this.front(provinceId, countryId);
             if (camp == MapForces.ENEMY_CAMP && front == MapForces.NO_FRONT && !(fighting && this.playerBattle(provinceId))) {
                 continue;
             }
@@ -120,7 +122,7 @@ public final class MapForcesHandler extends RequestHandler<MapForces> {
                     activity = MapForces.HOLDING;
                 }
             }
-            this.response.addFormation(formationId, nameId, this.catalog.provinces().indexOf(provinceId), countryIndex, activity, type, this.formationPriorities.get(formationId), camp, front, this.formationMen.get(formationId));
+            this.response.addFormation(formationId, nameId, this.catalog.provinces().mapIndexOf(provinceId), countryIndex, activity, type, this.formationPriorities.get(formationId), camp, front, fleet, this.formationMen.get(formationId));
         }
     }
 

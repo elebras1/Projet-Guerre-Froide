@@ -54,7 +54,6 @@ public class Outliner extends UiWindow {
         this.outlinerBottom = ui.image(this, warSkin, UiWarSkin.Drawables.OUTLINER_BOTTOM, 0f, -BOTTOM_HEIGHT, UiAnchor.LOWER_LEFT);
         this.outlinerList.setScrollStep(18f);
         this.outlinerViewAircombat.setVisible(false);
-        this.outlinerViewNavalcombat.setVisible(false);
         this.outlinerViewBombonus.setVisible(false);
         this.outlinerViewBombonthem.setVisible(false);
         this.outlinerViewAo.setVisible(false);
@@ -66,6 +65,7 @@ public class Outliner extends UiWindow {
         this.outlinerViewAirunits.setChecked(true);
         this.outlinerViewNavalunits.setChecked(true);
         this.outlinerViewLandcombat.setChecked(true);
+        this.outlinerViewNavalcombat.setChecked(true);
         this.outlinerViewTheatre.setChecked(true);
     }
 
@@ -96,6 +96,10 @@ public class Outliner extends UiWindow {
         return this.outlinerViewLandcombat.isChecked();
     }
 
+    public boolean showsNavalBattles() {
+        return this.outlinerViewNavalcombat.isChecked();
+    }
+
     public boolean showsFronts() {
         return this.outlinerViewTheatre.isChecked();
     }
@@ -105,6 +109,7 @@ public class Outliner extends UiWindow {
         this.ui.onChange(this.outlinerViewAirunits, action);
         this.ui.onChange(this.outlinerViewNavalunits, action);
         this.ui.onChange(this.outlinerViewLandcombat, action);
+        this.ui.onChange(this.outlinerViewNavalcombat, action);
         this.ui.onChange(this.outlinerViewTheatre, action);
     }
 }

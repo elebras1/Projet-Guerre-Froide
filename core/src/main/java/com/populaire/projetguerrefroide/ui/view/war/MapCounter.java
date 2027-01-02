@@ -121,12 +121,13 @@ public class MapCounter extends UiWindow {
         return this.stack == stack && this.content == content;
     }
 
-    public void setCounter(int stack, long content, Drawable symbol, int colour, CharSequence badge, boolean selected, int activity) {
+    public void setCounter(int stack, long content, Drawable symbol, int colour, CharSequence badge, boolean selected, int activity, boolean fleet) {
         this.stack = stack;
         this.content = content;
         this.symbol.setDrawable(symbol);
         Color.rgba8888ToColor(this.tint, colour);
         this.plate.setColor(this.tint);
+        this.division.setVisible(!fleet);
         this.selection.setVisible(selected);
         this.number.setVisible(badge.length() > 0);
         this.count.setVisible(badge.length() > 0);

@@ -97,7 +97,7 @@ public final class MapView implements Disposable {
         return switch (mode) {
             case TERRAIN, TERRAIN_2, RESOURCES, REGION -> false;
             case POLITICAL, RELATIONS -> RequestWatch.Staleness.OWNERSHIP.stale(response, header);
-            case NAVAL -> RequestWatch.Staleness.OWNERSHIP_OR_CONTROL.stale(response, header);
+            case NAVAL -> RequestWatch.Staleness.EVERY_REVISION.stale(response, header);
             case IDEOLOGICAL, CULTURAL, RELIGIOUS, POPULATION -> RequestWatch.Staleness.MONTHLY.stale(response, header);
         };
     }

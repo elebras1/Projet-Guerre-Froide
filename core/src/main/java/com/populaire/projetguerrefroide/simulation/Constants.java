@@ -23,7 +23,9 @@ public class Constants {
     public static final double AMERICAS_SHIFT_EAST_START = -34d;
     public static final double AMERICAS_SHIFT_EAST_END = -17d;
     public static final float SEA_CONVOY_DISTANCE_PER_DAY = 45f;
+    public static final float NAUTICAL_MILE_DISTANCE = 0.1852f;
     public static final float KNOT_DISTANCE_PER_DAY = 4.4448f;
+    public static final double SEA_ZONE_AREA_UNIT = 10d;
     public static final float SEA_EMBARK_STRENGTH_PER_PORT_LEVEL = 1f;
     public static final String FORT_LEVEL = "fort_level";
     public static final String INFRASTRUCTURE = "infrastructure";
@@ -321,6 +323,9 @@ public class Constants {
     public static final int DICE_OFFSET = 3;
     public static final float[] COMBAT_MODIFIERS = {0f, 0.02f, 0.04f, 0.06f, 0.08f, 0.1f, 0.12f, 0.16f, 0.2f, 0.25f, 0.3f, 0.35f, 0.4f, 0.45f, 0.5f, 0.6f, 0.7f, 0.8f, 0.9f};
     public static final float RETREAT_ORGANISATION_SHARE = 0.1f;
+    public static final float SUBMARINE_SURPRISE_CHANCE = 0.25f;
+    public static final float SUBMARINE_SURPRISE_BONUS = 5f;
+    public static final int SUBMARINE_SURPRISE_DAYS = 3;
     public static final float SOLDIER_DEATH_SHARE = 0.2f;
     public static final float REINFORCE_SPEED = 0.2f;
     public static final float REINFORCE_HOME_FACTOR = 2f;
@@ -374,6 +379,9 @@ public class Constants {
     public static final String UNIT_TYPE_ASSAULT = "assault";
     public static final String UNIT_TYPE_SPECIAL = "special";
     public static final String UNIT_TYPE_SUPPORT = "support";
+    public static final String UNIT_TYPE_LIGHT_SHIP = "light_ship";
+    public static final String UNIT_TYPE_SUBMARINE_SHIP = "submarine_ship";
+    public static final String UNIT_TYPE_CARRIER_SHIP = "carrier_ship";
     public static final int ACCEPTANCE_RELATION = 50;
     public static final float IMPROVE_RELATION_COST = 2f;
     public static final float WORSEN_RELATION_COST = 1f;

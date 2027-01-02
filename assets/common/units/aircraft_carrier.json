@@ -4,7 +4,7 @@
     "aeroplanes": 1000,
     "weaponry": 335
   },
-  "attack": 4,
+  "attack": 40,
   "defence": 22,
   "priority": 40,
   "default_organisation": 45,
@@ -12,8 +12,10 @@
   "weighted_value": 5,
   "build_time": 730,
   "maximum_speed": 10,
+  "endurance": 25,
+  "detection_range": 15,
   "type": "sea",
-  "unit_type": "big_ship",
+  "unit_type": "carrier_ship",
   "max_strength": 100,
   "supply_cost": {
     "canned_food": 135.04,

@@ -6,6 +6,7 @@ import com.github.tommyettinger.ds.IntIntMap;
 import com.github.tommyettinger.ds.IntList;
 import com.github.tommyettinger.ds.IntLongMap;
 import com.github.tommyettinger.ds.LongIntMap;
+import com.github.tommyettinger.ds.LongList;
 import com.github.tommyettinger.ds.ObjectIntMap;
 import com.github.tommyettinger.ds.ObjectList;
 import com.populaire.projetguerrefroide.component.*;
@@ -15,12 +16,12 @@ import com.populaire.projetguerrefroide.protocol.catalog.EventTable;
 import com.populaire.projetguerrefroide.protocol.catalog.LawTable;
 import com.populaire.projetguerrefroide.protocol.catalog.NamedTable;
 import com.populaire.projetguerrefroide.protocol.catalog.ProvinceTable;
-import com.populaire.projetguerrefroide.util.ColorUtils;
 import com.populaire.projetguerrefroide.simulation.EcsConstants;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
 import com.populaire.projetguerrefroide.system.event.DecisionDefinition;
 import com.populaire.projetguerrefroide.system.event.EventDefinition;
 import com.populaire.projetguerrefroide.system.event.EventRegistry;
+import com.populaire.projetguerrefroide.util.ColorUtils;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.Flecs;
 import io.github.elebras1.flecs.Query;
@@ -63,7 +64,7 @@ public final class CatalogBuilder {
         IntList lawGroupIndexes = new IntList();
         NamedTable laws = this.buildLaws(lawGroups, lawGroupIndexes);
         LawTable lawTable = this.buildLawTable(lawGroups, laws, lawGroupIndexes.toArray(), ideologies.size());
-        ProvinceTable provinces = this.buildProvinces(regions, terrains, goods, buildingTypes);
+        ProvinceTable provinces = this.buildProvinces(regions, seaZones, terrains, goods, buildingTypes);
         return new Catalog(provinces, regions, seaZones, this.buildSeaZoneByColor(seaZones), continents, countries, goods, buildingTypes, buildingTypeKinds.toArray(), unitTypes, terrains, modifiers, cultures, religions, governments, ministers, ministerImages.toArray(new String[0]), ideologies, lawGroups, laws, lawTable, this.buildEvents(), worldData.borders().pixels(),
             this.ecsWorld.obtainEntityView(this.ecsConstants.rebels()).<ColorView>getView(Color.class).value());
     }
@@ -320,7 +321,7 @@ public final class CatalogBuilder {
         return builder.build();
     }
 
-    private ProvinceTable buildProvinces(NamedTable regions, NamedTable terrains, NamedTable goods, NamedTable buildingTypes) {
+    private ProvinceTable buildProvinces(NamedTable regions, NamedTable seaZones, NamedTable terrains, NamedTable goods, NamedTable buildingTypes) {
         NamedTable.Builder builder = new NamedTable.Builder();
         IntList regionIndexes = new IntList();
         IntList terrainIndexes = new IntList();
@@ -391,6 +392,9 @@ public final class CatalogBuilder {
         int buildingTypeCount = buildingTypes.size();
         IntLongMap buildingPositions = new IntLongMap();
         LongIntMap seaIndexes = new LongIntMap();
+        LongList seaIds = new LongList();
+        IntList seaColors = new IntList();
+        IntList seaZoneIndexes = new IntList();
         IntList seaPositionsX = new IntList();
         IntList seaPositionsY = new IntList();
         Query positionQuery = this.ecsWorld.query().with(Position.class).build();
@@ -400,7 +404,11 @@ public final class CatalogBuilder {
             PositionView position = positionEntity.getMutView(Position.class);
             int provinceIndex = names.indexOf(position.provinceId());
             if (name != null && provinceIndex < 0 && name.endsWith(POSITION_INFIX + DEFAULT_POSITION)) {
-                seaIndexes.put(position.provinceId(), seaPositionsX.size());
+                EntityView water = this.ecsWorld.obtainEntityView(position.provinceId());
+                seaIndexes.put(position.provinceId(), seaIds.size());
+                seaIds.add(position.provinceId());
+                seaColors.add(water.<ColorView>getView(Color.class).value());
+                seaZoneIndexes.add(water.has(SeaZoneMember.class) ? seaZones.indexOf(water.<SeaZoneMemberView>getView(SeaZoneMember.class).zoneId()) : -1);
                 seaPositionsX.add(position.x());
                 seaPositionsY.add(position.y());
                 return;
@@ -425,6 +433,6 @@ public final class CatalogBuilder {
         });
         positionQuery.destruct();
 
-        return new ProvinceTable(names, regionIndexes.toArray(), terrainIndexes.toArray(), resourceGoodIndexes.toArray(), positionsX, positionsY, borderStarts.toArray(), borderEnds.toArray(), adjacencyStarts, adjacencies.toArray(), buildingPositions, buildingTypeCount, seaIndexes, seaPositionsX.toArray(), seaPositionsY.toArray());
+        return new ProvinceTable(names, regionIndexes.toArray(), terrainIndexes.toArray(), resourceGoodIndexes.toArray(), positionsX, positionsY, borderStarts.toArray(), borderEnds.toArray(), adjacencyStarts, adjacencies.toArray(), buildingPositions, buildingTypeCount, seaIndexes, seaIds.toArray(), seaColors.toArray(), seaZoneIndexes.toArray(), seaPositionsX.toArray(), seaPositionsY.toArray());
     }
 }

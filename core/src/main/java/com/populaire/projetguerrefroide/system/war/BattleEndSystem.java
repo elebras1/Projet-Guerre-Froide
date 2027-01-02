@@ -2,6 +2,7 @@ package com.populaire.projetguerrefroide.system.war;
 
 import com.populaire.projetguerrefroide.component.Battle;
 import com.populaire.projetguerrefroide.component.BattleView;
+import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceCapture;
 import com.populaire.projetguerrefroide.component.ProvinceCaptureMutView;
 import com.populaire.projetguerrefroide.component.War;
@@ -52,7 +53,7 @@ public class BattleEndSystem {
                 war.defenderBattleScore(war.defenderBattleScore() + score);
             }
             war.battles(war.battles() + 1);
-            if (attackerWon || !battle.guerrilla()) {
+            if (world.obtainEntityView(provinceId).has(Province.class) && (attackerWon || !battle.guerrilla())) {
                 float loserLosses = attackerWon ? battle.defenderLosses() : battle.attackerLosses();
                 float losses = battle.attackerLosses() + battle.defenderLosses();
                 ProvinceCaptureMutView capture = world.obtainEntityView(provinceId).ensure(ProvinceCapture.class);

@@ -13,6 +13,8 @@ public final class MilitaryOverview extends Response {
     public static final int IN_BATTLE = 4;
     public static final int ROUTED = 5;
     public static final int GUERRILLA = 6;
+    public static final int AT_SEA = 7;
+    public static final int IN_REPAIR = 8;
     public static final int REGION_NONE = 0;
     public static final int REGION_GUERRILLA_ALLOWED = 1;
     public static final int REGION_GUERRILLA_HOSTILE = 2;
@@ -64,6 +66,8 @@ public final class MilitaryOverview extends Response {
     private int unitCount;
     private boolean[] formationFleets = new boolean[16];
     private int[] formationBases = new int[16];
+    private int[] formationZones = new int[16];
+    private float[] formationPresences = new float[16];
     private int fleetCount;
     private int[] ports = new int[16];
     private int portCount;
@@ -75,6 +79,10 @@ public final class MilitaryOverview extends Response {
     private int[] provinceFronts = new int[0];
     private int[] regionGuerrillas = new int[0];
     private float[] regionSupports = new float[0];
+    private float[] zoneOwnForces = new float[0];
+    private float[] zoneEnemyForces = new float[0];
+    private float[] zoneOwnCoverages = new float[0];
+    private float[] zoneEnemyCoverages = new float[0];
 
     public void clear() {
         this.frontCount = 0;
@@ -102,6 +110,38 @@ public final class MilitaryOverview extends Response {
         }
     }
 
+    public void fitZones(int zoneCount) {
+        if (this.zoneOwnForces.length != zoneCount) {
+            this.zoneOwnForces = new float[zoneCount];
+            this.zoneEnemyForces = new float[zoneCount];
+            this.zoneOwnCoverages = new float[zoneCount];
+            this.zoneEnemyCoverages = new float[zoneCount];
+        }
+    }
+
+    public void setZone(int zone, float ownForce, float enemyForce, float ownCoverage, float enemyCoverage) {
+        this.zoneOwnForces[zone] = ownForce;
+        this.zoneEnemyForces[zone] = enemyForce;
+        this.zoneOwnCoverages[zone] = ownCoverage;
+        this.zoneEnemyCoverages[zone] = enemyCoverage;
+    }
+
+    public float zoneOwnForce(int zone) {
+        return this.zoneOwnForces[zone];
+    }
+
+    public float zoneEnemyForce(int zone) {
+        return this.zoneEnemyForces[zone];
+    }
+
+    public float zoneOwnCoverage(int zone) {
+        return this.zoneOwnCoverages[zone];
+    }
+
+    public float zoneEnemyCoverage(int zone) {
+        return this.zoneEnemyCoverages[zone];
+    }
+
     public void setRegionGuerrilla(int regionIndex, int guerrilla, float support) {
         this.regionGuerrillas[regionIndex] = guerrilla;
         this.regionSupports[regionIndex] = support;
@@ -120,7 +160,7 @@ public final class MilitaryOverview extends Response {
     }
 
     public int provinceFront(int provinceIndex) {
-        return provinceIndex < 0 ? -1 : this.provinceFronts[provinceIndex];
+        return provinceIndex < 0 || provinceIndex >= this.provinceFronts.length ? -1 : this.provinceFronts[provinceIndex];
     }
 
     public int addFront(long frontId, int enemyIndex, float ownStrength, float enemyStrength, float ownProgress, float enemyProgress, int ownProvinces, int enemyProvinces, int battles) {
@@ -193,6 +233,8 @@ public final class MilitaryOverview extends Response {
         this.formationOrdered = Columns.fit(this.formationOrdered, size);
         this.formationFleets = Columns.fit(this.formationFleets, size);
         this.formationBases = Columns.fit(this.formationBases, size);
+        this.formationZones = Columns.fit(this.formationZones, size);
+        this.formationPresences = Columns.fit(this.formationPresences, size);
         this.formationMen = Columns.fit(this.formationMen, size);
         this.formationFullMen = Columns.fit(this.formationFullMen, size);
         this.formationExperiences = Columns.fit(this.formationExperiences, size);
@@ -208,6 +250,8 @@ public final class MilitaryOverview extends Response {
         this.formationOrdered[position] = ordered;
         this.formationFleets[position] = false;
         this.formationBases[position] = -1;
+        this.formationZones[position] = -1;
+        this.formationPresences[position] = 0f;
         this.formationUnits[position] = 0;
         this.formationStrengths[position] = 0f;
         this.formationOrganisations[position] = 0f;
@@ -249,9 +293,11 @@ public final class MilitaryOverview extends Response {
         this.formationSpeeds[formation] = Math.min(this.formationSpeeds[formation], speed);
     }
 
-    public void setFleet(int formation, int baseIndex) {
+    public void setFleet(int formation, int baseIndex, int zoneIndex, float presence) {
         this.formationFleets[formation] = true;
         this.formationBases[formation] = baseIndex;
+        this.formationZones[formation] = zoneIndex;
+        this.formationPresences[formation] = presence;
         this.fleetCount++;
     }
 
@@ -261,6 +307,18 @@ public final class MilitaryOverview extends Response {
 
     public int formationBase(int formation) {
         return this.formationBases[formation];
+    }
+
+    public int formationZone(int formation) {
+        return this.formationZones[formation];
+    }
+
+    public float formationPresence(int formation) {
+        return this.formationPresences[formation];
+    }
+
+    public boolean formationRaiding(int formation) {
+        return this.formationOrders[formation] == ArmyOrder.RAID.ordinal();
     }
 
     public void addPort(int provinceIndex) {

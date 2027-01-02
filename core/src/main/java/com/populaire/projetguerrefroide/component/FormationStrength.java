@@ -12,5 +12,9 @@ public record FormationStrength(
     float organisation,
     float attack,
     float defence,
+    float weakest,
+    int escorts,
+    float endurance,
+    float sweep,
     @FixedArray(length = MAX_TERRAINS) float[] speeds) {
 }

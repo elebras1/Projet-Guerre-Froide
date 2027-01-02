@@ -1,19 +1,18 @@
 package com.populaire.projetguerrefroide.system.war;
 
-import com.populaire.projetguerrefroide.component.CountryMilitary;
-import com.populaire.projetguerrefroide.component.CountryMilitaryView;
-import com.populaire.projetguerrefroide.component.WarFleetsView;
-import com.populaire.projetguerrefroide.component.WarFleets;
-import com.populaire.projetguerrefroide.component.CountryWarSupport;
-import com.populaire.projetguerrefroide.component.CountryWarSupportView;
 import com.populaire.projetguerrefroide.component.AllyCall;
+import com.populaire.projetguerrefroide.component.Country;
 import com.populaire.projetguerrefroide.component.CountryDiplomacy;
 import com.populaire.projetguerrefroide.component.CountryDiplomacyView;
+import com.populaire.projetguerrefroide.component.CountryMilitary;
+import com.populaire.projetguerrefroide.component.CountryMilitaryView;
+import com.populaire.projetguerrefroide.component.CountryView;
+import com.populaire.projetguerrefroide.component.CountryWarSupport;
+import com.populaire.projetguerrefroide.component.CountryWarSupportView;
 import com.populaire.projetguerrefroide.component.EventSettings;
 import com.populaire.projetguerrefroide.component.EventSettingsView;
-import com.populaire.projetguerrefroide.component.Country;
-import com.populaire.projetguerrefroide.component.CountryView;
 import com.populaire.projetguerrefroide.component.FormationAssignmentView;
+import com.populaire.projetguerrefroide.component.FormationStrengthView;
 import com.populaire.projetguerrefroide.component.PeaceTreaty;
 import com.populaire.projetguerrefroide.component.PeaceTreatyMutView;
 import com.populaire.projetguerrefroide.component.Province;
@@ -22,6 +21,9 @@ import com.populaire.projetguerrefroide.component.ProvinceMilitaryMutView;
 import com.populaire.projetguerrefroide.component.ProvinceMutView;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.RegionGuerrillaView;
+import com.populaire.projetguerrefroide.component.SeaTheatre;
+import com.populaire.projetguerrefroide.component.SeaTheatreView;
+import com.populaire.projetguerrefroide.component.SeaZoneMember;
 import com.populaire.projetguerrefroide.component.Terrain;
 import com.populaire.projetguerrefroide.component.TerrainView;
 import com.populaire.projetguerrefroide.component.Truce;
@@ -29,6 +31,8 @@ import com.populaire.projetguerrefroide.component.TruceView;
 import com.populaire.projetguerrefroide.component.UnitInstanceView;
 import com.populaire.projetguerrefroide.component.UnitView;
 import com.populaire.projetguerrefroide.component.War;
+import com.populaire.projetguerrefroide.component.WarFleets;
+import com.populaire.projetguerrefroide.component.WarFleetsView;
 import com.populaire.projetguerrefroide.component.WarLedger;
 import com.populaire.projetguerrefroide.component.WarLedgerMutView;
 import com.populaire.projetguerrefroide.component.WarView;
@@ -41,9 +45,10 @@ import com.populaire.projetguerrefroide.system.event.EventRandom;
 import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.ALLY_CALL_REFUSED_RELATION;
 import static com.populaire.projetguerrefroide.simulation.Constants.ARMISTICE_WAR_SUPPORT;
 import static com.populaire.projetguerrefroide.simulation.Constants.CAPITULATION_WAR_SUPPORT;
-import static com.populaire.projetguerrefroide.simulation.Constants.ALLY_CALL_REFUSED_RELATION;
+import static com.populaire.projetguerrefroide.simulation.Constants.DAYS_PER_CALENDAR_MONTH;
 import static com.populaire.projetguerrefroide.simulation.Constants.DECISIVE_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.DICE_FACES;
@@ -53,6 +58,11 @@ import static com.populaire.projetguerrefroide.simulation.Constants.KNOT_DISTANC
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_BATTLE_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.MAX_WAR_SCORE;
 import static com.populaire.projetguerrefroide.simulation.Constants.PROTECTORATE_PEACE_COST;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_ALLIED_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_CONTROLLED_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_HOME_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_HOSTILE_FACTOR;
+import static com.populaire.projetguerrefroide.simulation.Constants.REINFORCE_SPEED;
 import static com.populaire.projetguerrefroide.simulation.Constants.RETREAT_ORGANISATION_SHARE;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_DAYS;
 import static com.populaire.projetguerrefroide.simulation.Constants.WAR_FATIGUE_PER_YEAR;
@@ -70,6 +80,8 @@ public final class WarUtils {
     public static final int ORDER_HOLD = ArmyOrder.HOLD.ordinal();
     public static final int ORDER_ADVANCE = ArmyOrder.ADVANCE.ordinal();
     public static final int ORDER_GUERRILLA = ArmyOrder.GUERRILLA.ordinal();
+    public static final int ORDER_PATROL = ArmyOrder.PATROL.ordinal();
+    public static final int ORDER_RAID = ArmyOrder.RAID.ordinal();
     public static final int PENDING = -1;
     public static final int FORBIDDEN = 0;
     public static final int ENTER = 1;
@@ -461,6 +473,42 @@ public final class WarUtils {
 
     public static int sailingDays(float distance, float speed) {
         return Math.max(1, (int) Math.ceil(distance / (speed * KNOT_DISTANCE_PER_DAY)));
+    }
+
+    public static long theatre(World world, EcsConstants ecsConstants, long warId, long zoneId) {
+        for (int t = 0; ; t++) {
+            long theatreId = world.obtainEntityView(warId).target(ecsConstants.warTheatre(), t);
+            if (theatreId == 0 || world.obtainEntityView(theatreId).<SeaTheatreView>getView(SeaTheatre.class).zoneId() == zoneId) {
+                return theatreId;
+            }
+        }
+    }
+
+    public static boolean stationed(World world, FormationAssignmentView assignment, long provinceId, int today) {
+        return arrived(assignment, provinceId, today) && world.obtainEntityView(provinceId).has(SeaZoneMember.class);
+    }
+
+    public static float presence(FormationStrengthView strength, float distance) {
+        float travelDays = distance / (strength.speeds(0) * KNOT_DISTANCE_PER_DAY);
+        return strength.endurance() / (strength.endurance() + 2f * travelDays);
+    }
+
+    public static float coverage(float sweep, float area) {
+        return 1f - (float) Math.exp(-sweep / area);
+    }
+
+    public static float dailyReinforcement(World world, EcsConstants ecsConstants, long countryId, long provinceId) {
+        ProvinceView province = world.obtainEntityView(provinceId).getView(Province.class);
+        long controllerId = province.controllerId();
+        long ownerId = province.ownerId();
+        float location = REINFORCE_HOSTILE_FACTOR;
+        if (controllerId == countryId) {
+            location = ownerId == countryId ? REINFORCE_HOME_FACTOR : REINFORCE_CONTROLLED_FACTOR;
+        } else if ((access(world, ecsConstants, countryId, controllerId, ownerId) & SAFE) != 0) {
+            location = REINFORCE_ALLIED_FACTOR;
+        }
+        float supplySatisfaction = world.obtainEntityView(countryId).<CountryMilitaryView>getView(CountryMilitary.class).supplySatisfaction();
+        return (float) (REINFORCE_SPEED * location * Math.clamp(supplySatisfaction, 0f, 1f) / DAYS_PER_CALENDAR_MONTH);
     }
 
     public static int terrainIndex(World world, long provinceId) {

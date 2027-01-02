@@ -510,9 +510,9 @@ fn isSelected(province: u32) -> bool {
     return province == provinceId(pack4x8unorm(uniforms.colorProvinceSelected));
 }
 
-fn applyHighlight(color: vec3<f32>, borders: Borders, ownWeight: f32, otherWeight: f32) -> vec3<f32> {
-    let own = f32(loadData(borders.own) >> 31u) * ownWeight;
-    let other = f32(loadData(borders.other) >> 31u) * otherWeight;
+fn applyHighlight(color: vec3<f32>, borders: Borders, coverage: f32) -> vec3<f32> {
+    let own = f32(loadData(borders.own) >> 31u) * coverage;
+    let other = f32(loadData(borders.other) >> 31u) * (1.0 - coverage);
     return mix(color, HIGHLIGHT_COLOR, HIGHLIGHT_STRENGTH * (own + other));
 }
 
@@ -684,7 +684,7 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     let land: vec3<f32> = mix(landFar, landClose, closeWeight);
     let water: vec3<f32> = applySeaZone(mix(waterFar, waterClose, closeWeight), ownMapMode, otherMapMode, coverage);
     var fragColor: vec3<f32> = mix(water, land, landWeight);
-    fragColor = applyHighlight(fragColor, borders, ownWeight, otherWeight);
+    fragColor = applyHighlight(fragColor, borders, coverage);
     fragColor = applyFront(fragColor, borders, frontHalfWidth, pixel);
     fragColor = applyGamma(fragColor);
     return vec4<f32>(fragColor, 1.0);

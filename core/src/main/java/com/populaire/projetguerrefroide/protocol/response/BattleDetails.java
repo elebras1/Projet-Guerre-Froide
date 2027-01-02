@@ -12,6 +12,7 @@ public final class BattleDetails extends Response {
     private final int[] reserves = new int[2];
     private final int[] unitCounts = new int[2];
     private String[][] unitTypes = new String[2][8];
+    private String[][] unitNames = new String[2][8];
     private String[][] unitFormations = new String[2][8];
     private float[][] unitStrengths = new float[2][8];
     private float[][] unitOrganisations = new float[2][8];
@@ -20,6 +21,7 @@ public final class BattleDetails extends Response {
     private int days;
     private boolean playerAttacks;
     private boolean guerrilla;
+    private boolean surprise;
 
     public void clear(int provinceIndex) {
         this.provinceIndex = provinceIndex;
@@ -31,6 +33,11 @@ public final class BattleDetails extends Response {
         this.days = days;
         this.playerAttacks = playerAttacks;
         this.guerrilla = guerrilla;
+        this.surprise = false;
+    }
+
+    public void markSurprise() {
+        this.surprise = true;
     }
 
     public void setSide(int side, int countryIndex, int dice, float strength, float losses, int reserve) {
@@ -41,15 +48,17 @@ public final class BattleDetails extends Response {
         this.reserves[side] = reserve;
     }
 
-    public void addUnit(int side, String typeNameId, String formationNameId, float strength, float organisation, boolean back) {
+    public void addUnit(int side, String typeNameId, String nameId, String formationNameId, float strength, float organisation, boolean back) {
         int size = this.unitCounts[side] + 1;
         this.unitTypes[side] = Columns.fit(this.unitTypes[side], size);
+        this.unitNames[side] = Columns.fit(this.unitNames[side], size);
         this.unitFormations[side] = Columns.fit(this.unitFormations[side], size);
         this.unitStrengths[side] = Columns.fit(this.unitStrengths[side], size);
         this.unitOrganisations[side] = Columns.fit(this.unitOrganisations[side], size);
         this.unitBack[side] = Columns.fit(this.unitBack[side], size);
         int position = this.unitCounts[side];
         this.unitTypes[side][position] = typeNameId;
+        this.unitNames[side][position] = nameId;
         this.unitFormations[side][position] = formationNameId;
         this.unitStrengths[side][position] = strength;
         this.unitOrganisations[side][position] = organisation;
@@ -71,6 +80,10 @@ public final class BattleDetails extends Response {
 
     public boolean guerrilla() {
         return this.guerrilla;
+    }
+
+    public boolean surprise() {
+        return this.surprise;
     }
 
     public int country(int side) {
@@ -99,6 +112,10 @@ public final class BattleDetails extends Response {
 
     public String unitType(int side, int unit) {
         return this.unitTypes[side][unit];
+    }
+
+    public String unitName(int side, int unit) {
+        return this.unitNames[side][unit];
     }
 
     public String unitFormation(int side, int unit) {

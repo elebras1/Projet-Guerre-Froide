@@ -230,13 +230,18 @@ public final class MapLoader {
         }
     }
 
-    public void loadSeaZones(Map<String, int[]> seaZones) {
-        for (Map.Entry<String, int[]> seaZone : seaZones.entrySet()) {
+    public void loadSeaZones(SeaZonesJson seaZones) {
+        int index = 0;
+        for (Map.Entry<String, SeaZoneJson> seaZone : seaZones.zones().entrySet()) {
             long seaZoneId = this.ecsWorld.entity(seaZone.getKey());
             this.ecsWorld.obtainEntityView(seaZoneId).add(this.ecsConstants.seaZoneTag());
-            for (int provinceId : seaZone.getValue()) {
+            this.ecsWorld.obtainEntityView(seaZoneId).set(new SeaZone(index++, (float) (seaZone.getValue().area() * SEA_ZONE_AREA_UNIT)));
+            for (int provinceId : seaZone.getValue().provinces()) {
                 this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(String.valueOf(provinceId))).set(new SeaZoneMember(seaZoneId));
             }
+        }
+        for (int provinceId : seaZones.canals()) {
+            this.ecsWorld.obtainEntityView(this.ecsWorld.lookup(String.valueOf(provinceId))).add(this.ecsConstants.seaCanalTag());
         }
     }
 

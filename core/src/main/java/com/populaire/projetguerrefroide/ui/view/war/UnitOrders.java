@@ -21,11 +21,14 @@ public class UnitOrders extends UiWindow {
     public static final int BALANCE = 3;
     public static final int NONE = -1;
     private static final String[] KEYS = {"WAR_BUTTON_HOLD", "WAR_BUTTON_ADVANCE", "WAR_BUTTON_STATION"};
+    private static final String[] FLEET_KEYS = {"WAR_BUTTON_PATROL", "WAR_BUTTON_RAID", "WAR_BUTTON_BASE"};
     private static final Color CURRENT = Color.WHITE;
     private static final Color AVAILABLE = new Color(0.62f, 0.62f, 0.62f, 1f);
     private static final Color UNAVAILABLE = new Color(0.3f, 0.3f, 0.3f, 1f);
     private final Button[] orders;
     private final Label[] orderLabels;
+    private final String[] orderTexts;
+    private final String[] fleetTexts;
     private final Image objectiveProgress;
     private final Label balance;
     private final Label.LabelStyle normalStyle;
@@ -43,8 +46,12 @@ public class UnitOrders extends UiWindow {
             ui.button(this, warSkin, UiWarSkin.Styles.Button.UNITPANEL_MIDDLE_STANCE_BTN, 132f, 0f, UiAnchor.UPPER_LEFT),
             ui.button(this, warSkin, UiWarSkin.Styles.Button.UNITPANEL_SIDE_STANCE_BTN, 254f, 0f, UiAnchor.UPPER_LEFT)};
         this.orderLabels = new Label[this.orders.length];
+        this.orderTexts = new String[this.orders.length];
+        this.fleetTexts = new String[this.orders.length];
         for (int order = 0; order < this.orders.length; order++) {
             int bound = order;
+            this.orderTexts[order] = ui.localise(KEYS[order]);
+            this.fleetTexts[order] = ui.localise(FLEET_KEYS[order]);
             this.orderLabels[order] = ui.buttonLabel(this.orders[order], KEYS[order], FontsSkin.Styles.Label.ARIAL12_BOLD);
             ui.onClick(this.orders[order], () -> this.choose(bound));
             ui.onHover(this.orders[order], () -> this.onHover.accept(bound), () -> this.onExit.run());
@@ -65,13 +72,14 @@ public class UnitOrders extends UiWindow {
         };
     }
 
-    public static String key(int order) {
-        return KEYS[order];
+    public static String key(int order, boolean fleet) {
+        return fleet ? FLEET_KEYS[order] : KEYS[order];
     }
 
-    public void setOrders(int current, boolean fronts) {
+    public void setOrders(int current, boolean fronts, boolean fleet) {
         for (int order = 0; order < this.orders.length; order++) {
-            boolean available = fronts || order == STATION;
+            boolean available = fronts || fleet || order == STATION;
+            this.orderLabels[order].setText(fleet ? this.fleetTexts[order] : this.orderTexts[order]);
             this.orders[order].setDisabled(!available);
             this.orders[order].setColor(order == current ? CURRENT : available ? AVAILABLE : UNAVAILABLE);
             this.orderLabels[order].setStyle(order == current ? this.currentStyle : this.normalStyle);

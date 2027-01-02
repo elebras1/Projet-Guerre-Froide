@@ -134,6 +134,9 @@ public final class CommandService {
         if (target.has(ProvinceMilitary.class)) {
             return this.seaSearch.harbour(this.ecsWorld, countryId, targetId) && this.orderFormations(formationIds, countryId, this.ecsConstants.seaForceTag(), targetId, ArmyOrder.HOLD);
         }
+        if (target.has(SeaZone.class)) {
+            return (armyOrder == ArmyOrder.PATROL || armyOrder == ArmyOrder.RAID) && this.orderFormations(formationIds, countryId, this.ecsConstants.seaForceTag(), targetId, armyOrder);
+        }
         boolean front = target.has(Front.class) && WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, target.<FrontView>getView(Front.class).warId()) != WarUtils.NO_SIDE;
         if (!front && !target.has(this.ecsConstants.regionTag())) {
             return false;

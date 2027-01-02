@@ -36,7 +36,7 @@ public class LandUnitOrder extends UiWindow {
         Skin ingameSkin = ui.skin(Skins.UI_MAINMENU_IG);
         this.background = ui.button(this, warSkin, UiWarSkin.Styles.Button.ORDER_LAND_BG_BTN, 0f, 0f, UiAnchor.UPPER_LEFT);
         this.title = ui.label(this, "0", FontsSkin.Styles.Label.JOCKEY_24, 35f, 18f, 260f, 10f, Align.top, UiAnchor.UPPER_LEFT, 4f, 2f);
-        this.ordersList = ui.list(this, 22f, 64f, 280f, 224f, UiAnchor.UPPER_LEFT, 2f, 0f, 0f, OrderEntry::new);
+        this.ordersList = ui.list(this, 22f, 64f, 280f, 224f, UiAnchor.UPPER_LEFT, 2f, 0f, 0f, builder -> new OrderEntry(builder, UiWarSkin.Drawables.ORDER_LAND_CHKBOX_BG));
         this.syncCheckbox = ui.button(this, uiSkin, UiSkin.Styles.Button.CHECKBUTTON_TGL, 89f, 325f, UiAnchor.UPPER_LEFT);
         this.syncTitle = ui.label(this, "ORDER_SYNC_ARRIVAL", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK, 122f, 381f, 200f, 32f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.cancel = ui.button(this, ingameSkin, UiMainmenuIgSkin.Styles.Button.SETTINGS_CANCEL_BTN, 21f, 344f, UiAnchor.UPPER_LEFT);

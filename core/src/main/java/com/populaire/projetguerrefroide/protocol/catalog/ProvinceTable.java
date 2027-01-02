@@ -20,11 +20,17 @@ public final class ProvinceTable {
     private final IntLongMap buildingPositions;
     private final int buildingTypeCount;
     private final LongIntMap seaIndexes;
+    private final long[] seaIds;
+    private final int[] seaColors;
+    private final int[] seaZoneIndexes;
     private final int[] seaPositionsX;
     private final int[] seaPositionsY;
 
-    public ProvinceTable(NamedTable names, int[] regionIndexes, int[] terrainIndexes, int[] resourceGoodIndexes, int[] positionsX, int[] positionsY, int[] borderStarts, int[] borderEnds, int[] adjacencyStarts, int[] adjacencies, IntLongMap buildingPositions, int buildingTypeCount, LongIntMap seaIndexes, int[] seaPositionsX, int[] seaPositionsY) {
+    public ProvinceTable(NamedTable names, int[] regionIndexes, int[] terrainIndexes, int[] resourceGoodIndexes, int[] positionsX, int[] positionsY, int[] borderStarts, int[] borderEnds, int[] adjacencyStarts, int[] adjacencies, IntLongMap buildingPositions, int buildingTypeCount, LongIntMap seaIndexes, long[] seaIds, int[] seaColors, int[] seaZoneIndexes, int[] seaPositionsX, int[] seaPositionsY) {
         this.seaIndexes = seaIndexes;
+        this.seaIds = seaIds;
+        this.seaColors = seaColors;
+        this.seaZoneIndexes = seaZoneIndexes;
         this.seaPositionsX = seaPositionsX;
         this.seaPositionsY = seaPositionsY;
         this.names = names;
@@ -50,8 +56,20 @@ public final class ProvinceTable {
         return this.names.size();
     }
 
+    public int mapSize() {
+        return this.names.size() + this.seaIds.length;
+    }
+
+    public boolean isSea(int index) {
+        return index >= this.names.size();
+    }
+
+    public int seaZoneIndex(int index) {
+        return this.isSea(index) ? this.seaZoneIndexes[index - this.names.size()] : -1;
+    }
+
     public long entityId(int index) {
-        return this.names.entityId(index);
+        return this.isSea(index) ? this.seaIds[index - this.names.size()] : this.names.entityId(index);
     }
 
     public String nameId(int index) {
@@ -59,14 +77,14 @@ public final class ProvinceTable {
     }
 
     public int color(int index) {
-        return this.names.color(index);
+        return this.isSea(index) ? this.seaColors[index - this.names.size()] : this.names.color(index);
     }
 
     public int indexOf(long entityId) {
         return this.names.indexOf(entityId);
     }
 
-    public int routeIndexOf(long entityId) {
+    public int mapIndexOf(long entityId) {
         int index = this.names.indexOf(entityId);
         return index >= 0 ? index : this.names.size() + this.seaIndexes.get(entityId);
     }
@@ -88,11 +106,11 @@ public final class ProvinceTable {
     }
 
     public int positionX(int index) {
-        return index < this.names.size() ? this.positionsX[index] : this.seaPositionsX[index - this.names.size()];
+        return this.isSea(index) ? this.seaPositionsX[index - this.names.size()] : this.positionsX[index];
     }
 
     public int positionY(int index) {
-        return index < this.names.size() ? this.positionsY[index] : this.seaPositionsY[index - this.names.size()];
+        return this.isSea(index) ? this.seaPositionsY[index - this.names.size()] : this.positionsY[index];
     }
 
     public int borderStart(int index) {

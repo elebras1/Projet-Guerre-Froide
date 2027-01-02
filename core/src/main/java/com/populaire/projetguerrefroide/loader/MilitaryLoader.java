@@ -98,7 +98,7 @@ public final class MilitaryLoader {
                 }
             }
 
-            unit.set(new Unit(forceTypeId, unitTypeId, (float) unitJson.attack(), (float) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (float) unitJson.maximumSpeed(), (float) unitJson.maxStrength(), buildCostGoodIndexes, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts, new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], 0f, 0f));
+            unit.set(new Unit(forceTypeId, unitTypeId, (float) unitJson.attack(), (float) unitJson.defence(), (int) unitJson.priority(), (int) unitJson.defaultOrganisation(), (int) unitJson.supplyConsumption(), (int) unitJson.weightedValue(), (int) unitJson.buildTime(), (float) unitJson.maximumSpeed(), (float) unitJson.endurance(), (float) unitJson.detectionRange(), (float) unitJson.maxStrength(), buildCostGoodIndexes, buildCostAmounts, supplyCostGoodIndexes, supplyCostsIds, supplyCostsAmounts, crewPopTypeIndexes, crewAmounts, new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], new float[MAX_TERRAINS], 0f, 0f));
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

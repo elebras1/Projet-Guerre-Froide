@@ -75,8 +75,9 @@ public class MultiUnitSelect extends UiWindow {
         ui.onClick(this.onlyUnitFromSelectionButton, () -> this.onOnly.run());
     }
 
-    public void setFormation(Drawable counter, int stars, CharSequence name, CharSequence location, CharSequence strength, float strengthShare, float organisationShare) {
+    public void setFormation(Drawable counter, boolean fleet, int stars, CharSequence name, CharSequence location, CharSequence strength, float strengthShare, float organisationShare) {
         this.counterType.setDrawable(counter);
+        this.counterSize.setVisible(!fleet);
         this.unitPrideStar.setVisible(stars > 0);
         this.unitPrideStar.setDrawable(this.stars[stars]);
         this.unitname.setText(name);

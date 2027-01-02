@@ -63,7 +63,7 @@ public interface WorldDao {
 
     Map<String, int[]> readRegions();
 
-    Map<String, int[]> readSeaZones();
+    SeaZonesJson readSeaZones();
 
     List<ProvinceDefinitionCsv> readProvinceDefinitions();
 

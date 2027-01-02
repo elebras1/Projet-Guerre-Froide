@@ -11,8 +11,10 @@
   "weighted_value": 5,
   "build_time": 365,
   "maximum_speed": 10,
+  "endurance": 60,
+  "detection_range": 5,
   "type": "sea",
-  "unit_type": "light_ship",
+  "unit_type": "submarine_ship",
   "max_strength": 100,
   "supply_cost": {
     "canned_food": 40.51,

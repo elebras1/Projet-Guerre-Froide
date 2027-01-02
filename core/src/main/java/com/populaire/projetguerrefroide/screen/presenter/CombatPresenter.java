@@ -10,11 +10,15 @@ import com.populaire.projetguerrefroide.protocol.response.BattleDetails;
 import com.populaire.projetguerrefroide.screen.GameSession;
 import com.populaire.projetguerrefroide.ui.UiCatalog;
 import com.populaire.projetguerrefroide.ui.UiContext;
+import com.populaire.projetguerrefroide.ui.format.TextFormat;
 import com.populaire.projetguerrefroide.ui.request.RequestWatch;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.Skins;
 import com.populaire.projetguerrefroide.ui.skin.SkinNames.UiProvinceSkin;
+import com.populaire.projetguerrefroide.ui.view.war.CombatInfo;
 import com.populaire.projetguerrefroide.ui.view.war.CombatWindow;
 import com.populaire.projetguerrefroide.ui.view.war.DivisionOption;
+import com.populaire.projetguerrefroide.ui.view.war.ShipOption;
+import com.populaire.projetguerrefroide.ui.view.war.WarDrawables;
 import com.populaire.projetguerrefroide.ui.widget.SkinDrawables;
 import com.populaire.projetguerrefroide.ui.widget.UiBuilder;
 import com.populaire.projetguerrefroide.ui.widget.UiList;
@@ -24,19 +28,23 @@ public class CombatPresenter extends RequestingPresenter {
     private static final float WINDOW_HEIGHT = 800f;
     private static final float BACKGROUND_CENTRE_FROM_BOTTOM = 359f;
     private final UiContext uiContext;
+    private final TextFormat textFormat;
     private final CharArray title = new CharArray(64);
     private final CharArray first = new CharArray(48);
     private final CharArray second = new CharArray(48);
     private final CharArray third = new CharArray(48);
     private CombatWindow window;
     private RequestWatch<BattleDetails> battleWatch;
+    private WarDrawables drawables;
     private Drawable[] terrainDrawables;
+    private Drawable oceanDrawable;
     private int provinceIndex = -1;
     private boolean opening;
 
-    public CombatPresenter(GameSession session, UiContext uiContext) {
+    public CombatPresenter(GameSession session, UiContext uiContext, TextFormat textFormat) {
         super(session);
         this.uiContext = uiContext;
+        this.textFormat = textFormat;
     }
 
     @Override
@@ -51,6 +59,8 @@ public class CombatPresenter extends RequestingPresenter {
         stage.addActor(this.window);
         Catalog catalog = this.session.uiCatalog().catalog();
         Skin provinceSkin = ui.skin(Skins.UI_PROVINCE);
+        this.drawables = new WarDrawables(ui);
+        this.oceanDrawable = provinceSkin.getDrawable(UiProvinceSkin.Drawables.PROV_TERRAIN_OCEAN);
         Drawable plains = provinceSkin.getDrawable(UiProvinceSkin.Drawables.PROV_TERRAIN_PLAINS);
         this.terrainDrawables = new Drawable[catalog.terrains().size()];
         for (int i = 0; i < this.terrainDrawables.length; i++) {
@@ -81,22 +91,79 @@ public class CombatPresenter extends RequestingPresenter {
         UiCatalog catalog = this.session.uiCatalog();
         CharArray title = this.title;
         title.clear();
-        title.append(this.localise("WAR_BATTLE_OF")).append(' ').append(catalog.provinceName(battle.provinceIndex()));
+        boolean naval = catalog.catalog().provinces().isSea(battle.provinceIndex());
+        title.append(this.localise(naval ? "WAR_BATTLE_SEA" : "WAR_BATTLE_OF")).append(' ').append(catalog.provinceName(battle.provinceIndex()));
         CharArray length = this.first;
         length.clear();
         length.append(this.localise("WAR_BATTLE_DAY")).append(' ').append(battle.days());
         float attacker = battle.strength(BattleDetails.ATTACKER);
         float defender = battle.strength(BattleDetails.DEFENDER);
         float total = attacker + defender;
-        int terrainIndex = catalog.catalog().provinces().terrainIndex(battle.provinceIndex());
-        this.window.setBattle(title, length, this.terrainDrawables[terrainIndex], total <= 0f ? 0.5f : attacker / total);
-        this.fillSide(battle, BattleDetails.ATTACKER);
-        this.fillSide(battle, BattleDetails.DEFENDER);
+        Drawable terrain = naval ? this.oceanDrawable : this.terrainDrawables[catalog.catalog().provinces().terrainIndex(battle.provinceIndex())];
+        this.window.setBattle(title, length, terrain, total <= 0f ? 0.5f : attacker / total, naval);
+        if (naval) {
+            this.fillInfos(battle);
+            this.fillShips(battle, BattleDetails.ATTACKER);
+            this.fillShips(battle, BattleDetails.DEFENDER);
+        } else {
+            this.fillSide(battle, BattleDetails.ATTACKER);
+            this.fillSide(battle, BattleDetails.DEFENDER);
+        }
         if (this.opening) {
             this.window.setVisible(true);
             this.window.toFront();
             this.opening = false;
         }
+    }
+
+    private void fillInfos(BattleDetails battle) {
+        UiList<CombatInfo> infos = this.window.infos();
+        infos.setRowCount(battle.surprise() ? 4 : 3);
+        CharArray attacker = this.first;
+        CharArray defender = this.second;
+        attacker.clear();
+        defender.clear();
+        this.textFormat.appendFixed(attacker, battle.strength(BattleDetails.ATTACKER), 1);
+        this.textFormat.appendFixed(defender, battle.strength(BattleDetails.DEFENDER), 1);
+        infos.row(0).setInfo(this.localise("WAR_BATTLE_FORCE"), attacker, defender);
+        attacker.clear();
+        defender.clear();
+        this.textFormat.appendFixed(attacker, battle.losses(BattleDetails.ATTACKER), 1);
+        this.textFormat.appendFixed(defender, battle.losses(BattleDetails.DEFENDER), 1);
+        infos.row(1).setInfo(this.localise("WAR_BATTLE_LOSSES"), attacker, defender);
+        attacker.clear();
+        defender.clear();
+        attacker.append(battle.dice(BattleDetails.ATTACKER));
+        defender.append(battle.dice(BattleDetails.DEFENDER));
+        infos.row(2).setInfo(this.localise("WAR_BATTLE_DICE"), attacker, defender);
+        if (battle.surprise()) {
+            infos.row(3).setInfo(this.localise("WAR_BATTLE_SURPRISE"), "", "");
+        }
+        infos.layout();
+    }
+
+    private void fillShips(BattleDetails battle, int side) {
+        UiCatalog catalog = this.session.uiCatalog();
+        int countryIndex = battle.country(side);
+        CharArray count = this.first;
+        count.clear();
+        count.append(battle.unitCount(side)).append(' ').append(this.localise("WAR_SHIPS"));
+        if (battle.reserve(side) > 0) {
+            count.append(" (+").append(battle.reserve(side)).append(')');
+        }
+        UiList<ShipOption> ships;
+        if (side == BattleDetails.ATTACKER) {
+            this.window.navalAttacker().setSide(catalog.flag(countryIndex), catalog.countryName(countryIndex), count);
+            ships = this.window.navalAttacker().ships();
+        } else {
+            this.window.navalDefender().setSide(catalog.flag(countryIndex), catalog.countryName(countryIndex), count);
+            ships = this.window.navalDefender().ships();
+        }
+        ships.setRowCount(battle.unitCount(side));
+        for (int unit = 0; unit < battle.unitCount(side); unit++) {
+            ships.row(unit).setShip(this.drawables.hull(battle.unitType(side, unit)), this.localise(battle.unitName(side, unit)), battle.unitStrength(side, unit), battle.unitOrganisation(side, unit));
+        }
+        ships.layout();
     }
 
     private void fillSide(BattleDetails battle, int side) {

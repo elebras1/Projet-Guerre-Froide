@@ -11,6 +11,7 @@ public final class WarDrawables {
     private final Skin warSkin;
     private final ObjectMap<String, Drawable> counters = new ObjectMap<>();
     private final ObjectMap<String, Drawable> smallCounters = new ObjectMap<>();
+    private final ObjectMap<String, Drawable> hulls = new ObjectMap<>();
 
     public WarDrawables(UiBuilder ui) {
         this.warSkin = ui.skin(Skins.UI_WAR);
@@ -22,6 +23,10 @@ public final class WarDrawables {
 
     public Drawable smallCounter(String unitType) {
         return this.cached(this.smallCounters, "counter_small_", unitType);
+    }
+
+    public Drawable hull(String unitType) {
+        return this.cached(this.hulls, "hull_small_", unitType);
     }
 
     static Drawable[] activities(Skin warSkin) {

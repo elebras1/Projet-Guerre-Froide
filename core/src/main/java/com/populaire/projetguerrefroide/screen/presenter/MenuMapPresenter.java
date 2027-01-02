@@ -150,7 +150,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 text.clear();
                 text.append(this.uiContext.getLocalisation().getOrDefault(key, key));
                 boolean provinceNews = news.kind() == EventKind.BATTLE_STARTED || news.kind() == EventKind.BATTLE_ENDED || news.kind() == EventKind.PROVINCE_OCCUPIED;
-                int provinceIndex = provinceNews ? catalog.catalog().provinces().indexOf(news.entityId()) : -1;
+                int provinceIndex = provinceNews ? catalog.catalog().provinces().mapIndexOf(news.entityId()) : -1;
                 if (provinceIndex >= 0) {
                     text.append(" : ").append(catalog.provinceName(provinceIndex));
                 }
@@ -175,7 +175,7 @@ public class MenuMapPresenter extends RequestingPresenter implements MenuBarList
                 text.clear();
                 text.append(this.uiContext.getLocalisation().getOrDefault("unit_delivered", "unit_delivered")).append(" : ")
                     .append(catalog.localized(catalog.catalog().unitTypes().nameId(catalog.catalog().unitTypes().indexOf(delivery.unitTypeId()))))
-                    .append(" (").append(catalog.provinceName(catalog.catalog().provinces().indexOf(delivery.provinceId()))).append(')');
+                    .append(" (").append(catalog.provinceName(catalog.catalog().provinces().mapIndexOf(delivery.provinceId()))).append(')');
                 this.addMessage(new Message(MessageCategory.OTHERS, text.toString()));
             }
             unitDeliveries.clear();

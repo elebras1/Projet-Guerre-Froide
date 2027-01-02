@@ -56,6 +56,9 @@ import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_AS
 import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_INFANTRY;
 import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_SPECIAL;
 import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_SUPPORT;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_LIGHT_SHIP;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_SUBMARINE_SHIP;
+import static com.populaire.projetguerrefroide.simulation.Constants.UNIT_TYPE_CARRIER_SHIP;
 
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_FOOD;
 import static com.populaire.projetguerrefroide.simulation.Constants.TARIFF_RAW;
@@ -63,6 +66,7 @@ public class EcsConstants {
     private static final String SEA_PROVINCE_TAG = "SeaProvinceTag";
     private static final String REGION_TAG = "RegionTag";
     private static final String SEA_ZONE_TAG = "SeaZoneTag";
+    private static final String SEA_CANAL_TAG = "SeaCanalTag";
     private static final String CONTINENT_TAG = "ContinentTag";
     public static final String COUNTRY_TAG = "CountryTag";
     private static final String CULTURE_TAG = "CultureTag";
@@ -91,6 +95,7 @@ public class EcsConstants {
     private static final String FORMATION_DISBAND_ORDER = "FormationDisbandOrder";
     private static final String ON_FRONT = "OnFront";
     private static final String WAR_FRONT = "WarFront";
+    private static final String WAR_THEATRE = "WarTheatre";
     private static final String COUNTRY_FLAG = "CountryFlag";
     private static final String GLOBAL_FLAG_SET = "GlobalFlagSet";
     private static final String EVENT_FIRED = "EventFired";
@@ -131,6 +136,7 @@ public class EcsConstants {
     private final long seaProvinceTag;
     private final long regionTag;
     private final long seaZoneTag;
+    private final long seaCanalTag;
     private final long continentTag;
     private final long countryTag;
     private final long cultureTag;
@@ -152,11 +158,15 @@ public class EcsConstants {
     private final long formationDisbandOrder;
     private final long onFront;
     private final long warFront;
+    private final long warTheatre;
     private long infantryTag;
     private long volunteerUnitType;
     private long assaultTag;
     private long specialTag;
     private long supportTag;
+    private long lightShipTag;
+    private long submarineShipTag;
+    private long carrierShipTag;
     private final long colonizes;
     private final long isColonyOf;
     private final long mandates;
@@ -262,6 +272,7 @@ public class EcsConstants {
         this.seaProvinceTag = ecsWorld.entity(SEA_PROVINCE_TAG);
         this.regionTag = ecsWorld.entity(REGION_TAG);
         this.seaZoneTag = ecsWorld.entity(SEA_ZONE_TAG);
+        this.seaCanalTag = ecsWorld.entity(SEA_CANAL_TAG);
         this.continentTag = ecsWorld.entity(CONTINENT_TAG);
         this.countryTag = ecsWorld.entity(COUNTRY_TAG);
         this.cultureTag = ecsWorld.entity(CULTURE_TAG);
@@ -290,6 +301,7 @@ public class EcsConstants {
         this.formationDisbandOrder = ecsWorld.entity(FORMATION_DISBAND_ORDER);
         this.onFront = ecsWorld.entity(ON_FRONT);
         this.warFront = ecsWorld.entity(WAR_FRONT);
+        this.warTheatre = ecsWorld.entity(WAR_THEATRE);
         this.countryFlag = ecsWorld.entity(COUNTRY_FLAG);
         this.globalFlagSet = ecsWorld.entity(GLOBAL_FLAG_SET);
         this.eventFired = ecsWorld.entity(EVENT_FIRED);
@@ -372,6 +384,9 @@ public class EcsConstants {
         this.assaultTag = ecsWorld.lookup(UNIT_TYPE_ASSAULT);
         this.specialTag = ecsWorld.lookup(UNIT_TYPE_SPECIAL);
         this.supportTag = ecsWorld.lookup(UNIT_TYPE_SUPPORT);
+        this.lightShipTag = ecsWorld.lookup(UNIT_TYPE_LIGHT_SHIP);
+        this.submarineShipTag = ecsWorld.lookup(UNIT_TYPE_SUBMARINE_SHIP);
+        this.carrierShipTag = ecsWorld.lookup(UNIT_TYPE_CARRIER_SHIP);
         GlobalPopulationTypeView globalPopulationTypeData = ecsWorld.obtainEntityView(this.globalPopulationType).getView(GlobalPopulationType.class);
         this.statePostIndex = globalPopulationTypeData.statePostPopTypeIndex();
         for (int p = 0; p < POP_TYPE_COUNT; p++) {
@@ -984,6 +999,10 @@ public class EcsConstants {
         return this.seaZoneTag;
     }
 
+    public long seaCanalTag() {
+        return this.seaCanalTag;
+    }
+
     public long continentTag() {
         return this.continentTag;
     }
@@ -1064,6 +1083,10 @@ public class EcsConstants {
         return this.warFront;
     }
 
+    public long warTheatre() {
+        return this.warTheatre;
+    }
+
     public long rebels() {
         return this.rebels;
     }
@@ -1086,6 +1109,18 @@ public class EcsConstants {
 
     public long supportTag() {
         return this.supportTag;
+    }
+
+    public long lightShipTag() {
+        return this.lightShipTag;
+    }
+
+    public long submarineShipTag() {
+        return this.submarineShipTag;
+    }
+
+    public long carrierShipTag() {
+        return this.carrierShipTag;
     }
 
     public long colonizes() {

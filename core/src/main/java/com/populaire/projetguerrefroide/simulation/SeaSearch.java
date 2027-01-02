@@ -1,19 +1,26 @@
 package com.populaire.projetguerrefroide.simulation;
 
 import com.github.tommyettinger.ds.BinaryHeap;
+import com.github.tommyettinger.ds.FloatList;
 import com.github.tommyettinger.ds.LongList;
+import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceMilitary;
 import com.populaire.projetguerrefroide.component.ProvinceMilitaryView;
-import com.populaire.projetguerrefroide.component.Province;
 import com.populaire.projetguerrefroide.component.ProvinceView;
 import com.populaire.projetguerrefroide.component.Routes;
 import com.populaire.projetguerrefroide.component.SeaRoutes;
 import com.populaire.projetguerrefroide.component.SeaRoutesView;
+import com.populaire.projetguerrefroide.component.SeaZone;
+import com.populaire.projetguerrefroide.component.SeaZoneMember;
+import com.populaire.projetguerrefroide.component.SeaZoneMemberView;
+import com.populaire.projetguerrefroide.component.SeaZoneView;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
+import io.github.elebras1.flecs.EntityView;
 import io.github.elebras1.flecs.World;
 
 public final class SeaSearch {
     public static final float UNREACHABLE = Float.MAX_VALUE;
+    private static final long ANY_ZONE = -1L;
     private final EcsConstants ecsConstants;
     private final BinaryHeap<Node> heap = new BinaryHeap<>();
     private Node[] nodes = new Node[0];
@@ -26,11 +33,32 @@ public final class SeaSearch {
     }
 
     public float nearestPort(World world, long countryId, long fromId) {
-        return this.explore(world, countryId, fromId, 0L);
+        return this.explore(world, countryId, fromId, 0L, 0L);
     }
 
     public float port(World world, long countryId, long fromId, long portId) {
-        return this.explore(world, countryId, fromId, portId);
+        return this.explore(world, countryId, fromId, portId, 0L);
+    }
+
+    public float nearestZone(World world, long countryId, long fromId) {
+        return this.explore(world, countryId, fromId, 0L, ANY_ZONE);
+    }
+
+    public float zone(World world, long countryId, long fromId, long zoneId) {
+        return this.explore(world, countryId, fromId, 0L, zoneId);
+    }
+
+    public void zones(World world, long fromId, FloatList distances) {
+        this.start(world, fromId);
+        while (this.heap.notEmpty()) {
+            Node node = this.heap.pop();
+            float distance = node.value;
+            if (node.province >= this.landCount && this.station(world, node.provinceId, ANY_ZONE)) {
+                int zone = world.obtainEntityView(world.obtainEntityView(node.provinceId).<SeaZoneMemberView>getView(SeaZoneMember.class).zoneId()).<SeaZoneView>getView(SeaZone.class).index();
+                distances.set(zone, Math.min(distances.get(zone), distance));
+            }
+            this.expand(world, node, distance);
+        }
     }
 
     public long reachedId() {
@@ -57,28 +85,44 @@ public final class SeaSearch {
         return (WarUtils.access(world, this.ecsConstants, countryId, province.controllerId(), province.ownerId()) & WarUtils.SAFE) != 0;
     }
 
-    private float explore(World world, long countryId, long fromId, long portId) {
-        this.prepare(world);
-        this.stamp++;
-        this.heap.clear();
-        this.visit(world.obtainEntityView(fromId).<SeaRoutesView>getView(SeaRoutes.class).index(), fromId, 0f, null);
+    private float explore(World world, long countryId, long fromId, long portId, long zoneId) {
+        this.start(world, fromId);
         while (this.heap.notEmpty()) {
             Node node = this.heap.pop();
             float distance = node.value;
             boolean land = node.province < this.landCount;
-            if (land && (portId == 0L ? this.harbour(world, countryId, node.provinceId) : node.provinceId == portId)) {
+            if (zoneId != 0L ? !land && this.station(world, node.provinceId, zoneId) : land && (portId == 0L ? this.harbour(world, countryId, node.provinceId) : node.provinceId == portId)) {
                 this.reached = node;
                 return distance;
             }
-            if (land && node.previous != null) {
-                continue;
-            }
-            SeaRoutesView routes = world.obtainEntityView(node.provinceId).getView(SeaRoutes.class);
-            for (int k = 0; k < routes.count(); k++) {
-                this.visit(routes.provinceIndexes(k), routes.provinceIds(k), distance + routes.distances(k), node);
-            }
+            this.expand(world, node, distance);
         }
         return UNREACHABLE;
+    }
+
+    private void start(World world, long fromId) {
+        this.prepare(world);
+        this.stamp++;
+        this.heap.clear();
+        this.visit(world.obtainEntityView(fromId).<SeaRoutesView>getView(SeaRoutes.class).index(), fromId, 0f, null);
+    }
+
+    private void expand(World world, Node node, float distance) {
+        if (node.province < this.landCount && node.previous != null) {
+            return;
+        }
+        SeaRoutesView routes = world.obtainEntityView(node.provinceId).getView(SeaRoutes.class);
+        for (int k = 0; k < routes.count(); k++) {
+            this.visit(routes.provinceIndexes(k), routes.provinceIds(k), distance + routes.distances(k), node);
+        }
+    }
+
+    private boolean station(World world, long provinceId, long zoneId) {
+        EntityView province = world.obtainEntityView(provinceId);
+        if (!province.has(SeaZoneMember.class) || province.has(this.ecsConstants.seaCanalTag())) {
+            return false;
+        }
+        return zoneId == ANY_ZONE || province.<SeaZoneMemberView>getView(SeaZoneMember.class).zoneId() == zoneId;
     }
 
     private void visit(int province, long provinceId, float distance, Node previous) {

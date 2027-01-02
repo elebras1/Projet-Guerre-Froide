@@ -19,6 +19,8 @@ public record Unit(
     int weightedValue,
     int buildTime,
     float maximumSpeed,
+    float endurance,
+    float detectionRange,
     float maxStrength,
     @FixedArray(length = MAX_GOODS) int[] buildCostGoodIndexes,
     @FixedArray(length = MAX_GOODS) float[] buildCostAmounts,

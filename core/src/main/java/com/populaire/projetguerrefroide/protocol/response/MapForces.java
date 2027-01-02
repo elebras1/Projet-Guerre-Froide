@@ -21,6 +21,7 @@ public final class MapForces extends Response {
     private int[] priorities = new int[64];
     private int[] camps = new int[64];
     private int[] fronts = new int[64];
+    private boolean[] fleets = new boolean[64];
     private float[] men = new float[64];
     private int count;
 
@@ -28,7 +29,7 @@ public final class MapForces extends Response {
         this.count = 0;
     }
 
-    public void addFormation(long formationId, String nameId, int provinceIndex, int countryIndex, int activity, String type, int priority, int camp, int front, float men) {
+    public void addFormation(long formationId, String nameId, int provinceIndex, int countryIndex, int activity, String type, int priority, int camp, int front, boolean fleet, float men) {
         int size = this.count + 1;
         this.formationIds = Columns.fit(this.formationIds, size);
         this.nameIds = Columns.fit(this.nameIds, size);
@@ -39,6 +40,7 @@ public final class MapForces extends Response {
         this.priorities = Columns.fit(this.priorities, size);
         this.camps = Columns.fit(this.camps, size);
         this.fronts = Columns.fit(this.fronts, size);
+        this.fleets = Columns.fit(this.fleets, size);
         this.men = Columns.fit(this.men, size);
         int position = this.count;
         this.formationIds[position] = formationId;
@@ -50,6 +52,7 @@ public final class MapForces extends Response {
         this.priorities[position] = priority;
         this.camps[position] = camp;
         this.fronts[position] = front;
+        this.fleets[position] = fleet;
         this.men[position] = men;
         this.count++;
     }
@@ -92,6 +95,10 @@ public final class MapForces extends Response {
 
     public int front(int position) {
         return this.fronts[position];
+    }
+
+    public boolean fleet(int position) {
+        return this.fleets[position];
     }
 
     public float men(int position) {

@@ -18,7 +18,7 @@ public class MilitaryUtils {
     public static long createFormation(World world, long countryId, long forceTypeTagId, long provinceId, long baseId, String nameId) {
         long formationId = world.entity();
         world.obtainEntityView(formationId).set(new Formation(countryId, forceTypeTagId, provinceId, baseId, nameId));
-        world.obtainEntityView(formationId).set(new FormationStrength(0, 0f, 0f, 0f, 0f, new float[MAX_TERRAINS]));
+        world.obtainEntityView(formationId).set(new FormationStrength(0, 0f, 0f, 0f, 0f, 0f, 0, 0f, 0f, new float[MAX_TERRAINS]));
         return formationId;
     }
 

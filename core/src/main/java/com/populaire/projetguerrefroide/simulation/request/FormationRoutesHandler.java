@@ -11,6 +11,7 @@ import com.populaire.projetguerrefroide.component.FormationOrderView;
 import com.populaire.projetguerrefroide.component.FormationStrength;
 import com.populaire.projetguerrefroide.component.FormationStrengthView;
 import com.populaire.projetguerrefroide.component.FormationView;
+import com.populaire.projetguerrefroide.component.SeaZone;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.FormationRoutes;
@@ -111,9 +112,7 @@ public final class FormationRoutesHandler extends RequestHandler<FormationRoutes
                 }
             }
             if (forceTypeTagId == seaForceTag) {
-                if (targetId != fromId) {
-                    this.addSeaRoute(formationId, fromId, targetId, arrivalDay);
-                }
+                this.addSeaRoute(formationId, fromId, arrivalDay == WarUtils.PENDING || destinationId != formation.baseId() ? targetId : destinationId, arrivalDay);
             } else if (arrivalDay == WarUtils.PENDING) {
                 this.addRoute(formationId, fromId, targetId, false, WarUtils.PENDING, order);
             } else if (destinationId != fromId) {
@@ -149,23 +148,33 @@ public final class FormationRoutesHandler extends RequestHandler<FormationRoutes
         this.writeRoute(formationId, goalId, advancing, days, province ? arrivalDay : WarUtils.PENDING);
     }
 
-    private void addSeaRoute(long formationId, long fromId, long portId, int arrivalDay) {
-        if (this.keepRoute(formationId, fromId, portId, false, arrivalDay)) {
+    private void addSeaRoute(long formationId, long fromId, long goalId, int arrivalDay) {
+        if (this.keepRoute(formationId, fromId, goalId, false, arrivalDay)) {
             return;
         }
-        float distance = this.seaSearch.port(this.ecsWorld, this.countryId, fromId, portId);
-        if (distance == SeaSearch.UNREACHABLE) {
+        float distance = this.ecsWorld.obtainEntityView(goalId).has(SeaZone.class)
+            ? this.seaSearch.zone(this.ecsWorld, this.countryId, fromId, goalId)
+            : this.seaSearch.port(this.ecsWorld, this.countryId, fromId, goalId);
+        if (distance == SeaSearch.UNREACHABLE || this.seaSearch.reachedId() == fromId) {
             return;
         }
         this.provinceIds.clear();
         this.seaSearch.appendRoute(this.provinceIds);
+        this.skipCanal(this.provinceIds.size() - 2);
+        this.skipCanal(1);
         float speed = this.ecsWorld.obtainEntityView(formationId).<FormationStrengthView>getView(FormationStrength.class).speeds(0);
-        this.writeRoute(formationId, portId, false, WarUtils.sailingDays(distance, speed), arrivalDay);
+        this.writeRoute(formationId, goalId, false, WarUtils.sailingDays(distance, speed), arrivalDay);
+    }
+
+    private void skipCanal(int position) {
+        if (this.provinceIds.size() > 2 && this.ecsWorld.obtainEntityView(this.provinceIds.get(position)).has(this.ecsConstants.seaCanalTag())) {
+            this.provinceIds.removeAt(position);
+        }
     }
 
     private boolean keepRoute(long formationId, long fromId, long goalId, boolean advancing, int arrivalDay) {
         int route = this.knownRoutes.getOrDefault(formationId, -1);
-        if (route < 0 || this.known.goalId(route) != goalId || this.known.origin(route) != this.catalog.provinces().indexOf(fromId)) {
+        if (route < 0 || this.known.goalId(route) != goalId || this.known.origin(route) != this.catalog.provinces().mapIndexOf(fromId)) {
             return false;
         }
         this.current.begin(formationId, goalId, advancing);
@@ -179,7 +188,7 @@ public final class FormationRoutesHandler extends RequestHandler<FormationRoutes
     private void writeRoute(long formationId, long goalId, boolean advancing, int days, int arrivalDay) {
         this.current.begin(formationId, goalId, advancing);
         for (int i = 0; i < this.provinceIds.size(); i++) {
-            this.current.addProvince(this.catalog.provinces().routeIndexOf(this.provinceIds.get(i)));
+            this.current.addProvince(this.catalog.provinces().mapIndexOf(this.provinceIds.get(i)));
         }
         this.endRoute(days, arrivalDay);
     }

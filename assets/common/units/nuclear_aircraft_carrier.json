@@ -5,7 +5,7 @@
     "weaponry": 502,
     "refined_uranium": 167
   },
-  "attack": 6,
+  "attack": 66,
   "defence": 26,
   "priority": 45,
   "default_organisation": 50,
@@ -13,8 +13,10 @@
   "weighted_value": 5,
   "build_time": 800,
   "maximum_speed": 12,
+  "endurance": 90,
+  "detection_range": 15,
   "type": "sea",
-  "unit_type": "big_ship",
+  "unit_type": "carrier_ship",
   "max_strength": 100,
   "supply_cost": {
     "canned_food": 135.04,

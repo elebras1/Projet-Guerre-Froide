@@ -104,6 +104,9 @@ public final class UiCatalog {
     }
 
     public String provinceName(int provinceIndex) {
+        if (provinceIndex >= 0 && this.catalog.provinces().isSea(provinceIndex)) {
+            return this.seaZoneName(this.catalog.provinces().seaZoneIndex(provinceIndex));
+        }
         return provinceIndex >= 0 ? this.localisation.get(this.catalog.provinces().nameId(provinceIndex)) : null;
     }
 

@@ -18,8 +18,11 @@ import com.populaire.projetguerrefroide.system.politics.PoliticsUtils;
 import com.populaire.projetguerrefroide.system.war.WarUtils;
 import io.github.elebras1.flecs.EntityView;
 
+import static com.populaire.projetguerrefroide.simulation.Constants.SUBMARINE_SURPRISE_DAYS;
+
 public final class BattleDetailsHandler extends RequestHandler<BattleDetails> {
     private final LongObjectMap<String> typeNames = new LongObjectMap<>();
+    private final LongObjectMap<String> unitNames = new LongObjectMap<>();
     private final LongObjectMap<String> formationNames = new LongObjectMap<>();
 
     public BattleDetailsHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
@@ -41,7 +44,9 @@ public final class BattleDetailsHandler extends RequestHandler<BattleDetails> {
         BattleView battle = province.getView(Battle.class);
         long countryId = this.state.playerCountryId();
         int side = WarUtils.side(this.ecsWorld, this.ecsConstants, countryId, battle.warId());
-        response.setBattle(PoliticsUtils.today(this.ecsWorld, this.ecsConstants) - battle.startDay() + 1, side != WarUtils.NO_SIDE && (side == WarUtils.ATTACKER) == battle.warAttackerAttacks(), battle.guerrilla());
+        int elapsed = PoliticsUtils.today(this.ecsWorld, this.ecsConstants) - battle.startDay();
+        boolean surprise = battle.surprise() && elapsed < SUBMARINE_SURPRISE_DAYS;
+        response.setBattle(elapsed + 1, side != WarUtils.NO_SIDE && (side == WarUtils.ATTACKER) == battle.warAttackerAttacks(), battle.guerrilla());
         response.setSide(BattleDetails.ATTACKER, this.countryIndex(battle.attackerId()), battle.attackerDice(), battle.attackerStrength(), battle.attackerLosses(),
             battle.attackerReserve());
         response.setSide(BattleDetails.DEFENDER, this.countryIndex(battle.defenderId()), battle.defenderDice(), battle.defenderStrength(), battle.defenderLosses(),
@@ -52,10 +57,18 @@ public final class BattleDetailsHandler extends RequestHandler<BattleDetails> {
                 long unitId = this.lineUnit(provinceId, line, u);
                 if (this.ecsWorld.isAlive(unitId)) {
                     this.addUnit(response, unitId, line < 2 ? BattleDetails.ATTACKER : BattleDetails.DEFENDER, (line & 1) == 1);
+                    if (surprise && line < 2 && this.submarine(unitId)) {
+                        response.markSurprise();
+                    }
                 }
             }
         }
         return true;
+    }
+
+    private boolean submarine(long unitId) {
+        long typeId = this.ecsWorld.obtainEntityView(unitId).<UnitInstanceView>getView(UnitInstance.class).typeId();
+        return this.ecsWorld.obtainEntityView(typeId).<UnitView>getView(Unit.class).typeTagId() == this.ecsConstants.submarineShipTag();
     }
 
     private int lineCount(long provinceId, int line) {
@@ -84,6 +97,11 @@ public final class BattleDetailsHandler extends RequestHandler<BattleDetails> {
         long formationId = unit.formationId();
         float strength = unit.strength();
         float organisation = unit.organisation();
+        String name = this.unitNames.get(unitId);
+        if (name == null) {
+            name = unit.nameId();
+            this.unitNames.put(unitId, name);
+        }
         String typeName = this.typeNames.get(typeId);
         if (typeName == null) {
             typeName = this.ecsWorld.obtainEntityView(typeId).name();
@@ -95,6 +113,6 @@ public final class BattleDetailsHandler extends RequestHandler<BattleDetails> {
             this.formationNames.put(formationId, formationName);
         }
         int maxOrganisation = this.ecsWorld.obtainEntityView(typeId).<UnitView>getView(Unit.class).defaultOrganisation();
-        response.addUnit(side, typeName, formationName, strength, maxOrganisation == 0 ? 1f : organisation / maxOrganisation, back);
+        response.addUnit(side, typeName, name, formationName, strength, maxOrganisation == 0 ? 1f : organisation / maxOrganisation, back);
     }
 }

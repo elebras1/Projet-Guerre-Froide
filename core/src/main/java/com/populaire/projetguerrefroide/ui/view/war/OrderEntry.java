@@ -19,11 +19,11 @@ public class OrderEntry extends UiWindow {
     private final Label name;
     private Runnable onSelect;
 
-    public OrderEntry(UiBuilder ui) {
+    public OrderEntry(UiBuilder ui, String background) {
         super(ui, 250f, 32f);
         Skin warSkin = ui.skin(Skins.UI_WAR);
         Skin uiSkin = ui.skin(Skins.UI);
-        this.checkboxBg = ui.image(this, warSkin, UiWarSkin.Drawables.ORDER_LAND_CHKBOX_BG, 0f, 0f, UiAnchor.UPPER_LEFT);
+        this.checkboxBg = ui.image(this, warSkin, background, 0f, 0f, UiAnchor.UPPER_LEFT);
         this.checkbox = ui.button(this, uiSkin, UiSkin.Styles.Button.CHECKBUTTON_TGL, 3f, 2f, UiAnchor.UPPER_LEFT);
         this.name = ui.label(this, "", FontsSkin.Styles.Label.ARIAL_11_BOLD_BLACK, 45f, 10f, 250f, 24f, Align.topLeft, UiAnchor.UPPER_LEFT);
         this.onSelect = () -> {

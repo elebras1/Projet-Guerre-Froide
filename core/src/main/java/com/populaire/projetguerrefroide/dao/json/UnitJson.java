@@ -17,6 +17,8 @@ public record UnitJson(
     @JsonAttribute(name = "weighted_value", mandatory = true) double weightedValue,
     @JsonAttribute(name = "build_time", mandatory = true) double buildTime,
     @JsonAttribute(name = "maximum_speed", mandatory = true) double maximumSpeed,
+    double endurance,
+    @JsonAttribute(name = "detection_range") double detectionRange,
     @JsonAttribute(name = "max_strength", mandatory = true) double maxStrength,
     @JsonAttribute(name = "build_cost", mandatory = true) Map<String, Double> buildCost,
     @JsonAttribute(name = "supply_cost", mandatory = true) Map<String, Double> supplyCost,

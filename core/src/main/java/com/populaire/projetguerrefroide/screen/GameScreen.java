@@ -98,7 +98,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.menuMapPresenter = new MenuMapPresenter(session, this.uiContext, this);
         this.warPresenter = new WarPresenter(session, this.uiContext, this, textFormat);
         this.allyCallPresenter = new AllyCallPresenter(session, this.uiContext);
-        this.combatPresenter = new CombatPresenter(session, this.uiContext);
+        this.combatPresenter = new CombatPresenter(session, this.uiContext, textFormat);
         this.militaryPresenter = new MilitaryPresenter(session, this.uiContext, this, this.combatPresenter, this.provincePanelPresenter, textFormat);
         this.mapForcesPresenter = new MapForcesPresenter(session, this.uiContext, this);
         this.initializeDebug();
@@ -158,7 +158,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         this.session.uiState().selectProvince(provinceIndex);
         this.session.uiState().clearFormations();
         this.session.mapView().highlightProvince(provinceIndex);
-        boolean battleOpened = this.militaryPresenter.openBattleAt(provinceIndex);
+        boolean battleOpened = this.militaryPresenter.openBattleAt(provinceIndex, this.session.mapView().seaZoneAt(x, y));
         int ownerIndex = this.session.mapView().ownerOf(provinceIndex);
         if (!battleOpened && ownerIndex >= 0 && ownerIndex != this.session.uiState().playerCountry()) {
             this.provincePanelPresenter.close();
@@ -175,7 +175,7 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         }
         int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
         this.uiContext.getAudioContext().playClick();
-        this.militaryPresenter.moveSelection(provinceIndex);
+        this.militaryPresenter.moveSelection(provinceIndex, this.session.mapView().seaZoneAt(x, y));
     }
 
     @Override
@@ -183,16 +183,16 @@ public class GameScreen implements Screen, GameInputListener, GameFlowHandler {
         int provinceIndex = this.session.mapView().provinceIndexAt(x, y);
         Actor actor = this.mouseActor();
         boolean overCounter = actor != null && this.mapForcesPresenter.contains(actor);
-        if (provinceIndex >= 0 && (actor == null || overCounter)) {
-            this.militaryPresenter.hoverTarget(provinceIndex);
+        int seaZone = this.session.mapView().seaZoneAt(x, y);
+        if (actor == null || overCounter) {
+            this.militaryPresenter.hoverTarget(provinceIndex, seaZone);
         } else {
-            this.militaryPresenter.hoverTarget(-1);
+            this.militaryPresenter.hoverTarget(-1, -1);
         }
-        int seaZone = this.session.uiState().mapMode() == MapMode.NAVAL && actor == null ? this.session.mapView().seaZoneAt(x, y) : -1;
         if (provinceIndex >= 0 && actor == null) {
             this.tooltipPresenter.updateMapTooltip(provinceIndex);
-        } else if (seaZone >= 0) {
-            this.tooltipPresenter.updateSeaTooltip(seaZone);
+        } else if (seaZone >= 0 && actor == null && (this.session.uiState().mapMode() == MapMode.NAVAL || this.militaryPresenter.hasFleetSelected())) {
+            this.tooltipPresenter.updateSeaTooltip(this.militaryPresenter.describeSea(seaZone));
         } else {
             this.tooltipPresenter.hideMapTooltip();
         }

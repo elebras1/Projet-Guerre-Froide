@@ -215,8 +215,9 @@ public class UnitPanel extends UiWindow {
         ui.onClick(this.unitLocationButton, () -> this.onLocation.run());
     }
 
-    public void setUnit(Drawable counter, String name, CharSequence location, CharSequence men, float strengthShare, float organisationShare) {
+    public void setUnit(Drawable counter, boolean fleet, String name, CharSequence location, CharSequence men, float strengthShare, float organisationShare) {
         this.counterType.setDrawable(counter);
+        this.counterSize.setVisible(!fleet);
         this.unitname.setText(name);
         this.locationLabel.setText(location);
         this.unitstrength.setText(men);
@@ -246,13 +247,6 @@ public class UnitPanel extends UiWindow {
         this.fuelIcon.setDrawable(recruits < LOW_SUPPLY ? this.recruitsLow : this.recruitsFull);
         this.ammoBar.setWidth(this.supplyWidth * supply);
         this.fuelBar.setWidth(this.supplyWidth * recruits);
-    }
-
-    public void setReinforced(boolean reinforced) {
-        this.ammoIcon.setVisible(reinforced);
-        this.ammoBar.setVisible(reinforced);
-        this.fuelIcon.setVisible(reinforced);
-        this.fuelBar.setVisible(reinforced);
     }
 
     public void setOrder(CharSequence order, CharSequence movement, boolean cancellable) {

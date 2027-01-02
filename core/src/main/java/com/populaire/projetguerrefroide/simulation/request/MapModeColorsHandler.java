@@ -1,8 +1,10 @@
 package com.populaire.projetguerrefroide.simulation.request;
 
+import com.github.tommyettinger.ds.IntList;
 import com.populaire.projetguerrefroide.component.*;
-import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.SimulationHeader;
+import com.populaire.projetguerrefroide.protocol.catalog.NamedTable;
+import com.populaire.projetguerrefroide.protocol.request.MapMode;
 import com.populaire.projetguerrefroide.protocol.request.RequestParams;
 import com.populaire.projetguerrefroide.protocol.response.MapModeColors;
 import com.populaire.projetguerrefroide.simulation.SimulationContext;
@@ -16,16 +18,20 @@ import io.github.elebras1.flecs.Iter;
 public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
     private static final MapMode[] MAP_MODES = MapMode.values();
     private static final int SEA_ALPHA = 0x80;
+    private static final int DOMINANCE_RANGE = 100;
     private final FlecsSystem provincesSystem;
     private final FlecsSystem resourcesSystem;
     private final FlecsSystem populationSystem;
     private final FlecsSystem seasSystem;
+    private final SeaControl seaControl;
+    private final IntList seaColors = new IntList();
     private MapModeColors response;
     private MapMode mode;
     private int maxPopulation;
 
     public MapModeColorsHandler(SimulationContext simulationContext, SimulationState state, SimulationHeader header) {
         super(simulationContext, state, header);
+        this.seaControl = new SeaControl(this.ecsConstants);
         this.provincesSystem = this.ecsWorld.system("MapModeColorsRequest")
             .kind(0)
             .with(Province.class)
@@ -67,6 +73,7 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
             this.resourcesSystem.run();
         }
         if (this.mode == MapMode.NAVAL) {
+            this.colorZones();
             this.seasSystem.run();
         }
         this.response = null;
@@ -181,12 +188,25 @@ public final class MapModeColorsHandler extends RequestHandler<MapModeColors> {
         this.response.set(provinceColor, port ? this.countryColor(controllerId) : ColorUtils.getGreyRGBA());
     }
 
+    private void colorZones() {
+        NamedTable seaZones = this.catalog.seaZones();
+        this.seaControl.collect(this.ecsWorld, seaZones, this.state.playerCountryId());
+        this.seaColors.clear();
+        for (int zone = 0; zone < seaZones.size(); zone++) {
+            float own = this.seaControl.ownForce(zone);
+            float enemy = this.seaControl.enemyForce(zone);
+            this.seaColors.add(own + enemy == 0f
+                ? ColorUtils.getSeaRGBA(seaZones.color(zone), SEA_ALPHA)
+                : ColorUtils.getRedToGreenGradientRGBA(Math.round(DOMINANCE_RANGE * (own - enemy) / (own + enemy)), DOMINANCE_RANGE) & ~0xFF | SEA_ALPHA);
+        }
+    }
+
     private void colorSeas(Iter iter) {
         Field<SeaZoneMember> memberField = iter.field(SeaZoneMember.class, 0);
         Field<Color> colorField = iter.field(Color.class, 1);
         for (int i = 0; i < iter.count(); i++) {
             int seaZone = this.catalog.seaZones().indexOf(memberField.<SeaZoneMemberMutView>getMutView(i).zoneId());
-            this.response.set(colorField.<ColorMutView>getMutView(i).value(), ColorUtils.getSeaRGBA(this.catalog.seaZones().color(seaZone), SEA_ALPHA));
+            this.response.set(colorField.<ColorMutView>getMutView(i).value(), this.seaColors.get(seaZone));
         }
     }
 
